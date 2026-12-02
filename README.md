@@ -1,3 +1,5 @@
+<div align="center">
+
 # Product Owner - Create Tickets & Stories
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/product-owner_create-tickets-and-stories?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/product-owner_create-tickets-and-stories/stargazers)
@@ -6,11 +8,13 @@
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
+**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[FigJam diagrams](#9--figjam-diagrams)** · **[FAQ](#14--faq)**
+
+</div>
+
 &nbsp;
 
 ## 1. 📝 OVERVIEW
-
-**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[FigJam diagrams](#9--figjam-diagrams)** · **[FAQ](#14--faq)**
 
 A product owner in a folder: it turns a rough request into a ticket your developers can build from, a design briefing, a bug report, a Story or Epic, or a source-safe doc. When a flow is easier to see than to read, it draws that too, as a FigJam board.
 
