@@ -641,7 +641,7 @@
         "mcp-server/README.md",
         "graph-metadata.json"
       ],
-      "base_commit": "4868ed36a21b982a93cc1ebe8edc95c840ba8816",
+      "base_commit": "23171e9fe550d0de05dd3d16777a689f9976b25c",
       "files": {
         "INSTALL-GUIDE.md": "d27f54dfe79373e5dea507a138925a98391a69af2d6386a8f26ba098f8a72367",
         "README.md": "f83a3bd9dc79f59abecf314cb6ee6d3130ee49074b423748d9b6f9d458c8c3dc",
@@ -703,7 +703,7 @@
         "manual-testing-playbook/third-party-via-cm/notion-search-workspace.md": "1ad55833a2e841ec35a6ed390943111bfaa128b3700465e534e0a8f7ccc44fd9",
         "mcp-server/.nvmrc": "9185b9f67843cabfa8054f65ce47ce0b52036b0bfe07ae5a6b834d97cc127140",
         "mcp-server/index.ts": "e4bbe672bbe710ea78b98ed0184919aeee81e78a99c099e7f2dfa38bc09455b8",
-        "mcp-server/package-lock.json": "1dd8ecf92bd0280de5a5869f6dc9e944bc9d453316d569cd236b8f756184044a",
+        "mcp-server/package-lock.json": "9814bcf270bc4f71af3c589f8ae0f9517e0dc6cc9514e3f7995ad1afba0235bb",
         "mcp-server/package.json": "5d5519fe8f893744344e8378f1c6010c8ca0c7b0bb9311e2dd56ad9546ddb60c",
         "mcp-server/tsconfig.json": "666988d440f15ed10f15a32c6ebe28a0a6ffbfe6d8328d67567e2d2365d24b05",
         "mcp-server/scripts/README.md": "946ccc5e07dd058e23da5d70cb6343680940e2932918423852937f58de3fda90",
