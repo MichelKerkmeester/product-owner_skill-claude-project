@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "packet_id": "system/platform/009-user-guide-and-readme",
+  "spec_folder": "system/platform/009-user-guide-and-readme",
+  "parent_id": "system/platform",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "product owner user guide",
+      "product owner readme alignment",
+      "product owner user guide plan",
+      "product owner user guide tasks",
+      "product owner user guide implementation summary"
+    ],
+    "key_topics": [
+      "product",
+      "owner",
+      "user",
+      "guide",
+      "readme",
+      "alignment",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "operator",
+      "chose"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "mcp-browser-use/ROUTER.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "mcp-code-mode/mcp-server/package-lock.json",
+      "claude project/README.md",
+      "mcp-figma/INSTALL-GUIDE.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "ROUTER.md",
+        "kind": "doc",
+        "path": "mcp-browser-use/ROUTER.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "package-lock.json",
+        "kind": "config",
+        "path": "mcp-code-mode/mcp-server/package-lock.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "claude project/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "INSTALL-GUIDE.md",
+        "kind": "doc",
+        "path": "mcp-figma/INSTALL-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Product Owner",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement On",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Anyone",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Human Voice Rules",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Prompt Improver",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "On 2026-12-02 the operator chose a user guide for every public repository, the README shared parts aligned and the existing guides aligned to the house style",
+    "created_at": "2026-12-02T10:39:32.225Z",
+    "last_save_at": "2026-12-02T11:07:31.914Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b45dba5733055e473dec4f9d0681aa0ab1fa5bb8dd6714ce29c863c3f9f6d015",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "419fa8db35c4717aaef5c1bdd8eda616871ed325eebe70b0971d8c8bf8844c54",
+      "plan.md": "aca5e4bdb1b93fc1d640eca5e083fc15b201c3a9eebcc5df4e508b7ec389555f",
+      "tasks.md": "8c3aebce27d03f007915d2ea3827457c924213ede12fe15717d737b6478055ff",
+      "implementation-summary.md": "764b37e286c8d51dacdf3b97d229a1ff64305861befd8da550ec0fd43fc72f12"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

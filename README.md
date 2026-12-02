@@ -10,6 +10,8 @@
 
 ## 1. 📝 OVERVIEW
 
+**[Quick start](#3--quick-start)** · **[Modes and routing](#4--modes-and-routing)** · **[FigJam diagrams](#9--figjam-diagrams)** · **[FAQ](#14--faq)**
+
 A product owner in a folder: it turns a rough request into a ticket your developers can build from, a design briefing, a bug report, a Story or Epic, or a source-safe doc. When a flow is easier to see than to read, it draws that too, as a FigJam board.
 
 Describe what you need in plain words or start with a `$` command. Product Owner drafts against a fixed template, checks the draft and only then hands it over. You keep the decisions. It does the structure, the formatting, the checking and the delivery.
@@ -189,11 +191,11 @@ A feature name is not a scope, so the first reply saves one question as `export/
 1. Paste `claude project/Custom Instructions.md` into the custom instructions of a Project named **Product Owner**
 2. Remove superseded knowledge uploads, then upload all 73 files in `claude project/knowledge/` with their filenames unchanged
 3. Start a chat and ask for a task. The reply opens with a Deliverable Block, the artifact rendered in the side panel, because a Project cannot write files
-4. Optionally add the ClickUp and Figma connectors to push tasks and draw boards. [USER-GUIDE.md](./USER-GUIDE.md) Section 6 walks through adding them and checking that each one works, and the rest of the guide covers day-to-day use
+4. Optionally add the ClickUp and Figma connectors to push tasks and draw boards. [USER-GUIDE.md](./USER-GUIDE.md) Section 2 walks through adding them and Section 7 checks that each one works, and the rest of the guide covers day-to-day use
 
 ### Connect ClickUp and Figma
 
-This step is optional and for terminal agents. In Claude Desktop or claude.ai, the Project uses ClickUp's and Figma's own connectors instead, as [USER-GUIDE.md](./USER-GUIDE.md) Section 6 describes.
+This step is optional and for terminal agents. In Claude Desktop or claude.ai, the Project uses ClickUp's and Figma's own connectors instead, as [USER-GUIDE.md](./USER-GUIDE.md) Section 2 describes.
 
 The repository carries its own Code Mode setup: `.utcp_config.json` registers the `clickup_official` and `figma` manuals, and `.mcp.json` and `opencode.json` start the vendored server in `mcp-code-mode/` through `scripts/code-mode.cjs`. The same config registers the `aside` and `chrome_devtools_live` manuals, which the ClickUp gap pass and columns routine drive. Their packets are vendored as modes of the `mcp-browser-use/` hub, so a clone of this repository carries their setup and troubleshooting. The server needs Node 24, because its `isolated-vm` sandbox has no build for a later Node. The launcher finds an installed Node 24 through nvm, fnm, volta or `PATH` even when your default `node` is newer.
 
@@ -372,7 +374,7 @@ The reply names the saved file and proves the save. It never pastes the artifact
 
 #### ClickUp Push Targets
 
-Copy `claude project/templates/Product Owner - Local - Push Targets.md` into `claude project/local/`, which git ignores, and add each ClickUp list and doc by name under the team that owns it. When one fits the artifact, the reply offers it alongside a private doc. When several could fit, it asks which, and when none does, it asks where and recommends a private doc. A document lands as a new page in the named doc. The claude.ai Project reads the same file once you upload it to your own Project, as [USER-GUIDE.md](./USER-GUIDE.md) Section 5 shows.
+Copy `claude project/templates/Product Owner - Local - Push Targets.md` into `claude project/local/`, which git ignores, and add each ClickUp list and doc by name under the team that owns it. When one fits the artifact, the reply offers it alongside a private doc. When several could fit, it asks which, and when none does, it asks where and recommends a private doc. A document lands as a new page in the named doc. The claude.ai Project reads the same file once you upload it to your own Project, as [USER-GUIDE.md](./USER-GUIDE.md) Section 6 shows.
 
 #### How a Push Works
 
@@ -407,7 +409,7 @@ The reader's question picks the type.
 | Which entities exist, what fields do they carry and how do they relate? | ER |
 | Which tasks and phases are active when? | Gantt |
 
-When two types fit, such as an architecture and a sequence for the same system, its first reply asks only which question your reader has, before any other question. Ask for a journey, a timeline, a class diagram or a C4 view and it offers the nearest type it draws: a user flow, a gantt, an ER diagram or an architecture. It does not draw pie charts, mindmaps, Venn or quadrant charts, and it says so rather than drawing a stand-in.
+When two types fit, such as an architecture and a sequence for the same system, its first reply asks only which question your reader has, before any other question. Ask for a `journey`, a timeline, a class diagram or a C4 view and it offers the nearest type it draws: a user flow, a gantt, an ER diagram or an architecture. It does not draw pie charts, mindmaps, Venn or quadrant charts, and it says so rather than drawing a stand-in.
 
 #### What a Composed Board Looks Like
 
@@ -578,95 +580,95 @@ The Claude Project files are written by hand from the skill sources, so a matchi
 
 ## 14. ❓ FAQ
 
-**Q: Does Product Owner implement the task it writes?**
+### Does Product Owner implement the task it writes?
 
 No. It writes backlog and documentation artifacts and draws diagrams. A Doc may explain source-backed code or a runbook, but live implementation and live diagnosis are out of scope.
 
-**Q: Why did `$task` ask me a question instead of drafting?**
+### Why did `$task` ask me a question instead of drafting?
 
 A command picks the artifact and does not supply the scope. `$task` with only a feature name still gets its context question. Adding `$quick` is the one way to skip routine intake and accept smart defaults.
 
-**Q: What does `$quick` skip?**
+### What does `$quick` skip?
 
 Length, optional sections and routine Task and Bug questions. It never skips source classification, conflict gates, factuality, refinement fidelity or the export receipt. A Quick doc is shorter, not looser.
 
-**Q: What happens when two sources disagree?**
+### What happens when two sources disagree?
 
 The draft stops. One question lists the conflicting claims and asks which source governs each. Recency and duplicate wording never decide.
 
-**Q: What if I state one requirement and the model finds four?**
+### What if I state one requirement and the model finds four?
 
 Your count wins. States and edge cases inside a stated requirement never become extra requirements.
 
-**Q: Does it push to ClickUp on its own?**
+### Does it push to ClickUp on its own?
 
 No. The local file is saved first, without asking. A ClickUp write waits for an explicit yes in the current conversation, every time.
 
-**Q: Do I need the claude.ai package?**
+### Do I need the claude.ai package?
 
 No. The terminal route is complete on its own. The Project package exists for people who work in claude.ai.
 
-
-**Q: Does it write to my FigJam file without asking?**
+### Does it write to my FigJam file without asking?
 
 No. Only a yes to the gate's own question writes, and the gate comes after the playback. A yes to the Brief or the playback never writes.
 
-**Q: Can I move a box after the board is drawn?**
+### Can I move a box after the board is drawn?
 
 Yes, by hand in FigJam. Product Owner itself never moves, resizes, restyles or rewires a composed node. A change it makes goes into the model, and the board is composed again after your yes.
 
-**Q: Can my team change the colours or the type on every board?**
+### Can my team change the colours or the type on every board?
 
 Yes. Edit the token block in `sk-create-figjam/assets/figjam-design.md`, which says what each colour means, which pair carries the first glance, the type sizes and the words on the key, and run `python3 sk-create-figjam/scripts/compose_board.py --design-check` to see what the boards will use. Every board composed after the edit follows it. A token that would weaken contrast or compete with the first glance falls back to the shipped value and is named in the reply. Colours stay on FigJam's own palette, so anyone can still recolour a shape from FigJam's picker.
+
 &nbsp;
 
 ## 15. 🔧 TROUBLESHOOTING
 
-**`$task` or `$bug` replies with a question**
+### `$task` or `$bug` replies with a question
 
 The command routed the request, but the scope is missing. Answer in one reply, or resend with `$quick` to accept smart defaults.
 
-**A Doc request stops before drafting**
+### A Doc request stops before drafting
 
 A missing field, an open conflict, an unapproved restructure or a subject no source covers blocked the draft. Answer the consolidated question with the source or decision it names.
 
-**The route does not match the request**
+### The route does not match the request
 
 A token is not an exact command, or framing outranked a topic word. Check it with `python3 benchmark/router/route_contract.py --request "<request>"`, then use one command.
 
-**UI feedback routed to Bug**
+### UI feedback routed to Bug
 
 The wording read as a defect, such as "fix" or "broken" with no polish or Figma term. Use `$task`, or phrase it as polish or Figma alignment.
 
-**A Story has no Requirements section**
+### A Story has no Requirements section
 
 The source supplied no hard value. Supply the exact values the build must meet, such as sizes or strings.
 
-**No `Path:` or `Verified:` line**
+### No `Path:` or `Verified:` line
 
 The read-back failed twice. Treat the artifact as undelivered and rerun the request.
 
-**The `Verified:` line count differs from the file**
+### The `Verified:` line count differs from the file
 
 The model printed a different number than the read returned. Trust the file on disk.
 
-**ClickUp shows raw `###` or `**`**
+### ClickUp shows raw `###` or `**`
 
 The push used the plain `description` field. Push again with `markdown_description`.
 
-**A Mermaid block instead of a board**
+### A Mermaid block instead of a board
 
 No Figma route is connected in this session. Switch on the Figma connector in the Project, or connect Figma's MCP in your agent CLI.
 
-**A board with no title, zones, key or source line**
+### A board with no title, zones, key or source line
 
 The composing tool was not connected, so Figma's generator or the Figma Desktop route drew it. Connect the Figma MCP's `use_figma` tool and ask for the board again.
 
-**`Read-back: not possible` with a limit named**
+### `Read-back: not possible` with a limit named
 
 Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts, since the board may still exist, and wait for the limit to reset.
 
-[USER-GUIDE.md](./USER-GUIDE.md) Section 7 covers connector problems inside a claude.ai Project.
+[USER-GUIDE.md](./USER-GUIDE.md) Section 9 covers connector problems inside a claude.ai Project.
 
 &nbsp;
 

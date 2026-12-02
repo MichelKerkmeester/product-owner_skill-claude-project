@@ -1,6 +1,6 @@
 # Product Owner User Guide
 
-> One line in, a ready-to-ship task, bug, Story or doc out. Ask for a diagram and Product Owner composes a framed FigJam board, checked against its sources before a single shape lands.
+> One line in, a ready-to-ship task, bug, Story or doc out. Ask for a diagram and Product Owner composes a framed FigJam board, checked against its sources before a single shape lands. This guide covers the steps you take yourself: setup, everyday requests, checks, updates and fixes.
 
 ---
 
@@ -10,21 +10,113 @@ Product Owner turns rough notes, screenshots and pasted text into backlog work y
 
 Two habits run through every request. It asks before it guesses, in one combined question rather than a drip of them. And it writes nothing to ClickUp or Figma until you say yes in the same chat.
 
+Pick by where you chat with Claude:
+
 | Where you chat | What it delivers |
 | --- | --- |
 | Claude Desktop or claude.ai, connectors on | Drafts, FigJam boards and ClickUp pushes, each after your yes |
 | Claude Desktop or claude.ai, no connector | Every draft, and a diagram as a checked Mermaid model to keep |
 | Claude Code, Codex, OpenCode or another terminal agent | The same drafts saved under `export/`, set up as `README.md` describes |
 
-New here? Section 6 connects ClickUp and Figma once per account. Everything else works without them.
+New here? Section 2 sets up either route and connects ClickUp and Figma once per account. Everything else works without them. Type each command on one line in a terminal, from the repository folder.
 
 ---
 
-## 2. ASK FOR AN ARTIFACT
+## 2. SET UP
+
+Both routes run the same rules and the same templates. Pick the one that matches where you chat, or set up both.
+
+### In a claude.ai Project
+
+A Project cannot write files, so each artifact renders in the chat first, in a Deliverable Block with the path it would carry.
+
+1. On claude.ai, make a Project named **Product Owner**.
+2. Paste `claude project/Custom Instructions.md` into the Project's custom instructions.
+3. Remove superseded knowledge uploads, then upload all 73 files in `claude project/knowledge/` with their filenames unchanged, as `claude project/README.md` lists them.
+4. Start a chat and ask for a task. The reply opens with a Deliverable Block, the artifact rendered in the side panel.
+
+### In a terminal agent
+
+Writing tickets, stories and docs needs no package and no API key.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/MichelKerkmeester/product-owner_create-tickets-and-stories.git
+   cd product-owner_create-tickets-and-stories
+   ```
+
+2. Open the folder in an agent CLI that reads `AGENTS.md`, such as Claude Code, Codex, OpenCode or Pi, and point the model at that file. It reads the hub `SKILL.md` and `ROUTER.md`, then the packet that fits the request. From then on it works as the Product Owner.
+3. Ask for a task:
+
+   ```text
+   $task I need a task for the creator payout pause feature.
+   ```
+
+   A feature name is not a scope, so the first reply saves one question as `export/001 - task-creator-payout-pause-clarification.md` and drafts nothing. Answer it in one message and the task lands in `export/002 - task-creator-payout-pause.md`.
+
+Your generated files stay local. `.gitignore` keeps everything under `export/` out of git except `.gitkeep` and `export/benchmark/`, and your dotenv file and filled push targets in `claude project/local/` stay local too.
+
+### Connect ClickUp and Figma
+
+This step is optional. Set it up once per Claude account. In Claude Desktop and claude.ai, both are remote connectors run by ClickUp and Figma, so nothing installs on your computer.
+
+**What you need**
+
+- **A Claude plan that allows connectors.** ClickUp documents adding its server under **Settings > Connectors** on Pro, Team and Enterprise plans
+- **A ClickUp account** with access to the workspace you push to. Sign-in is OAuth, and ClickUp's server takes no API key
+- **A Figma account** for boards. Figma limits a Starter plan and a View or Collab seat to six tool calls a month, which one or two boards can use up
+- **The Product Owner Project**, from the steps above
+
+**Add the connectors**
+
+1. In Claude Desktop or claude.ai, open **Settings > Connectors**.
+2. **ClickUp:** add ClickUp from the connector list. If it is not listed, add a custom connector with the URL `https://mcp.clickup.com/mcp`.
+3. **Figma:** add Figma from the connector list. If it is not listed, add a custom connector with the URL `https://mcp.figma.com/mcp`.
+4. Sign in when each one asks, and allow access.
+
+Menu names can differ by Claude version. The two URLs are the ones ClickUp and Figma publish.
+
+**Switch them on in each chat**
+
+Open **Projects > Product Owner**, start a new chat and switch ClickUp and Figma on under **+ > Connectors**. A connector switched off in the chat counts as no connector, so the Project drafts and offers no push.
+
+### Connect ClickUp and Figma from a terminal agent
+
+A terminal agent has no claude.ai connectors. The repository carries its own Code Mode setup instead: `.utcp_config.json` registers the `clickup_official` and `figma` manuals, and `.mcp.json` and `opencode.json` start the vendored server in `mcp-code-mode/` through `scripts/code-mode.cjs`. The same config registers the `aside` and `chrome_devtools_live` manuals, which the ClickUp gap pass and columns routine drive. The server needs Node 24, because its `isolated-vm` sandbox has no build for a later Node. The launcher finds an installed Node 24 through nvm, fnm, volta or `PATH` even when your default `node` is newer.
+
+```bash
+cp .env.example .env                      # figma_FIGMA_API_KEY, optional
+nvm install 24                            # or any manager, as long as a Node 24 is installed
+cd mcp-code-mode/mcp-server && nvm exec 24 npm ci && nvm exec 24 npm run build && cd ../..
+```
+
+Restart the agent CLI so it reads `.mcp.json` or `opencode.json`. The first ClickUp call opens a ClickUp sign-in in the browser, since `mcp-remote` authenticates with OAuth and needs no key. FigJam boards draw through Figma's hosted MCP when your agent CLI connects it.
+
+### Draw through Figma Desktop
+
+When your agent CLI has no Figma MCP connection, Flow Mode can draw user flows and processes with no lanes through Figma Desktop with `figma-ds-cli`. Set it up once per machine:
+
+```bash
+bash mcp-figma/scripts/install.sh          # figma-ds-cli 1.2.0 or later, from the silships repository
+figma-ds-cli --version                     # must print 1.2.0 or later
+```
+
+Then import the bridge plugin once in Figma Desktop and run `figma-ds-cli connect --safe` in each session. The README's "Draw Through Figma Desktop" section has every step, and [mcp-figma/INSTALL-GUIDE.md](./mcp-figma/INSTALL-GUIDE.md) covers the daemon and troubleshooting. A Project cannot run this route.
+
+---
+
+## 3. ASK FOR AN ARTIFACT
 
 ### Pick a Command
 
-Start a message with a command, or describe what you want in plain words. "Write a bug for the login loop" and "document how payouts work" route just as well as `$bug` and `$doc`.
+Start a message with a command, or describe what you want in plain words. "Write a bug for the login loop" and "document how payouts work" route just as well as `$bug` and `$doc`. A few more you can send as written:
+
+- `$task I need a task for the creator payout pause feature.` starts with one question about scope
+- `$quick $task Add a "Copy link" button to the share sheet` skips the question and drafts at once
+- `write a Story for saved searches and break it into tasks` returns a Story and its tasks together
+- `turn this QA feedback on the booking flow into tickets` returns feedback tickets
+- `put the launch plan on a FigJam gantt chart` draws a board, as Section 4 shows
 
 | Command | Short | Result |
 | --- | --- | --- |
@@ -35,7 +127,7 @@ Start a message with a command, or describe what you want in plain words. "Write
 | `$story` | `$s` | A Story with numbered Given/When/Then acceptance criteria. `$prd` and `$p` work too |
 | `$epic` | `$e` | An Epic with its goal and scope, ready to split into Stories |
 | `$doc` | `$d` | A guide, catalog, behavior reference, runbook, API reference or proposal |
-| `$flow` | `$figjam` | A diagram on a FigJam board, covered in Section 3 |
+| `$flow` | `$figjam` | A diagram on a FigJam board, covered in Section 4 |
 | `$quick` | `$q` | Place it before any command for the leanest draft with smart defaults |
 
 Need a Story and its tasks together? Ask for both in one message, such as "write a Story for saved searches and break it into tasks". The Story arrives with one task file per task, under one number.
@@ -73,7 +165,7 @@ The default is a Standard pass, which weighs the work from at least three angles
 
 ---
 
-## 3. DRAW A FIGJAM DIAGRAM
+## 4. DRAW A FIGJAM DIAGRAM
 
 Paste screenshots, a Figma link, a product doc, a schema or a plan, and ask for a board. Product Owner picks the diagram your reader needs, models it with every item tied to its source, checks the model against the type's rules and composes a finished board. No dragging boxes. No guessing at a step the sources never showed.
 
@@ -155,7 +247,7 @@ Pie charts, mindmaps, Venn diagrams, class diagrams, journeys, timelines, quadra
 
 ---
 
-## 4. STEER THE RESULT
+## 5. STEER THE RESULT
 
 ### Answer the Open Items
 
@@ -171,7 +263,7 @@ Ask for both in one message, such as "write a Story for the new checkout and mak
 
 ---
 
-## 5. SEND IT TO CLICKUP
+## 6. SEND IT TO CLICKUP
 
 ### The Offer
 
@@ -194,31 +286,7 @@ When more than one list could fit, the offer names them and asks which.
 
 ---
 
-## 6. CONNECT CLICKUP AND FIGMA
-
-Set this up once per Claude account. Both are remote connectors run by ClickUp and Figma, so nothing installs on your computer.
-
-### What You Need
-
-- **A Claude plan that allows connectors.** ClickUp documents adding its server under **Settings > Connectors** on Pro, Team and Enterprise plans
-- **A ClickUp account** with access to the workspace you push to. Sign-in is OAuth, and ClickUp's server takes no API key
-- **A Figma account** for boards. Figma limits a Starter plan and a View or Collab seat to six tool calls a month, which one or two boards can use up
-- **The Product Owner Project.** Make a Project on claude.ai, paste `claude project/Custom Instructions.md` into its instructions and upload every file in `claude project/knowledge/`, as `claude project/README.md` lists them
-
-### Add the Connectors
-
-1. In Claude Desktop or claude.ai, open **Settings > Connectors**.
-2. **ClickUp:** add ClickUp from the connector list. If it is not listed, add a custom connector with the URL `https://mcp.clickup.com/mcp`.
-3. **Figma:** add Figma from the connector list. If it is not listed, add a custom connector with the URL `https://mcp.figma.com/mcp`.
-4. Sign in when each one asks, and allow access.
-
-Menu names can differ by Claude version. The two URLs are the ones ClickUp and Figma publish.
-
-### Switch Them On in Each Chat
-
-Open **Projects > Product Owner**, start a new chat and switch ClickUp and Figma on under **+ > Connectors**. A connector switched off in the chat counts as no connector, so the Project drafts and offers no push.
-
-### Check That It Works
+## 7. CHECK THAT IT WORKS
 
 **ClickUp.** Ask `$quick $task Add a "Copy link" button to the share sheet`. The reply renders the task and closes on the ClickUp offer. Name a target and allow the ClickUp tools if Claude asks. The reply then names what it created and confirms the body it read back matches.
 
@@ -229,31 +297,63 @@ Open **Projects > Product Owner**, start a new chat and switch ClickUp and Figma
 3. The gate follows as its own reply and names your Figma plan. Answer `Yes` and allow the Figma tools if Claude asks.
 4. The reply gives the board URL and a `Read-back:` line, such as `Read-back: 6 of 6 nodes, 6 of 6 connectors`. Open the URL to see the board.
 
-A Mermaid block with a note that there is no Figma connector means the connector is off in this chat. Section 7 has the fix.
+A Mermaid block with a note that there is no Figma connector means the connector is off in this chat. Section 9 has the fix.
+
+**The clone itself.** In a terminal agent, run the repository's gates from the repository folder:
+
+```bash
+bash benchmark/gates/run_gates.sh
+```
+
+A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared skill folder above it ends with `16 of 18 gates pass, 2 skipped`. The gates cover routing, the output format, links and the vendored skills, and they test the repository, not a model. `benchmark/gates/README.md` documents each one.
 
 ---
 
-## 7. TROUBLESHOOTING
+## 8. UPDATE
+
+1. Pull the newest files from the repository.
+2. Bring the vendored skills in step with the public Skilled repository. This command also runs the gates:
+
+   ```bash
+   bash scripts/update-vendored.sh
+   ```
+
+   It reads a cached clone of the public repository, so no checkout of Skilled is needed. It prints a `rebuild:` line for any server whose source or dependencies moved, and those lines run before the gates. `--package NAME` limits the run to one entry and `--ref REF` reads another branch, tag or commit. [scripts/README.md](./scripts/README.md) Section 5 covers the rest, including how to vendor a new skill.
+3. If you use a Project, paste the new `claude project/Custom Instructions.md` into its instructions and re-upload every changed file in `claude project/knowledge/` under the same filename. A Project reads hand-written copies of the skill files, so a change to a template reaches it only after you upload its knowledge file. The live Project is a separate manual upload.
+4. Run the checks in Section 7 again.
+5. Read the newest release notes to see what changed: `changelog/v1.0.39.0.md` for the hub, `sk-product-owner/changelog/v1.2.23.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.22.0.md` for the FigJam packet.
+
+---
+
+## 9. TROUBLESHOOTING
 
 | What you see | Why | What to do |
 | --- | --- | --- |
 | No ClickUp offer at the end of a reply | The ClickUp connector is off in this chat or not added | Check **+ > Connectors** in the chat, then **Settings > Connectors** |
 | A Mermaid block and "no Figma connector" instead of a board | The Figma connector is off in this chat or not added | Check **+ > Connectors** in the chat, then **Settings > Connectors** |
-| It asks where in ClickUp every time | No push targets file is uploaded, or nothing in it fits the artifact | Add the list or doc under a name that says what goes there and upload the file again, as Section 5 shows, or send a list link |
+| It asks where in ClickUp every time | No push targets file is uploaded, or nothing in it fits the artifact | Add the list or doc under a name that says what goes there and upload the file again, as Section 6 shows, or send a list link |
 | The ClickUp task shows `##`, `**` or `- []` as text | The push used the plain description field | Ask it to update the task through `markdown_description`, and report it as a defect |
 | `Read-back: not possible` with a limit named | Your Figma plan or seat has used its monthly tool calls | The board may still exist, so open your FigJam drafts. Upgrade the seat, or wait for the limit to reset |
 | `Read-back: not possible, the connector has no read tool` | The Figma connector exposes no read tool in this chat | The board is not checked, so look at it yourself before you rely on it |
 | A plain board with no title, zones or key, and the reply says it was generated | Figma's own generator drew it, because the compose tool was not available | The diagram follows the model, only plainer. Reconnect the Figma connector and ask it to compose the board again |
 | A sign-in loop or an access error | The connector's sign-in expired or lacks workspace access | Remove and add the connector again under **Settings > Connectors** |
-| It mentions `figma-ds-cli` or Figma Desktop | That is the terminal route, which a Project cannot run | Add the Figma connector, as Section 6 shows. `README.md` sets up the desktop route for terminal agents |
+| It mentions `figma-ds-cli` or Figma Desktop | That is the terminal route, which a Project cannot run | Add the Figma connector, as Section 2 shows. `README.md` sets up the desktop route for terminal agents |
 | A ClickUp tool error that names a parameter | ClickUp changed its tool fields | It reads tool names from the connector at run time. Report the error with the tool name |
+| `$task` or `$bug` replies with a question | The command routed the request, but the scope is missing | Answer in one reply, or resend with `$quick` to accept smart defaults |
+| The request routed to the wrong artifact | A token is not an exact command, or framing outranked a topic word | Use one exact command. In a terminal, check it with `python3 benchmark/router/route_contract.py --request "<request>"` |
+| No `Path:` or `Verified:` line in a terminal reply | The read-back failed twice | Treat the artifact as undelivered and rerun the request |
+
+`README.md` Section 15 lists the rest, such as a Doc request that stops before drafting and a Story with no Requirements section.
 
 ---
 
-## 8. RELATED RESOURCES
+## 10. RELATED RESOURCES
 
-- [README.md](./README.md): What Product Owner is, and the setup for terminal agents
+- [README.md](./README.md): What Product Owner is, how it works and the full setup for terminal agents
+- [AGENTS.md](./AGENTS.md): The entry point, export protocol and command registry your agent follows
 - [sk-create-figjam/SKILL.md](./sk-create-figjam/SKILL.md): The FigJam diagram workflow and the Figma tools it calls
 - [sk-product-owner/SKILL.md](./sk-product-owner/SKILL.md): The rules behind every task, briefing, bug, Story, Epic and doc
 - [claude project/README.md](./claude%20project/README.md): What the Project contains and how to upload it
 - [mcp-click-up/SKILL.md](./mcp-click-up/SKILL.md): The ClickUp tools and their parameters
+- [mcp-figma/INSTALL-GUIDE.md](./mcp-figma/INSTALL-GUIDE.md): The Figma Desktop route, its daemon and troubleshooting
+- [SYNC.md](./SYNC.md): How the Project package is kept in step with the skill

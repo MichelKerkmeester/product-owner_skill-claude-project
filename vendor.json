@@ -306,11 +306,11 @@
       "exclude": [
         "graph-metadata.json"
       ],
-      "base_commit": "ab45d376ce1ab495c620fb63a70c539f2ba65a88",
+      "base_commit": "90f4c874a185dbf886b1b0970fe85a2bf830bbc4",
       "files": {
         "README.md": "6cd9d1320bcfbfe3e611662986aec39c290bce8779fe053addcdf5242c32c710",
-        "ROUTER.md": "be5d645cd6e9d15a503db551ffbc192b8b79af9fd74a65b44e88ce16e4484d0d",
-        "SKILL.md": "c52ffe5698ec26ebd2b4a78839f2338b14c8884c315c4025e4fcc6a5b439ab5d",
+        "ROUTER.md": "668935bf63d0b05849d31103bb6b684c71d586ea223cd4804b95f2380525a96c",
+        "SKILL.md": "3b89529eaefc681bd67a347bb7185bb9529f9aacd433b0d80a252abaa7849ee8",
         "description.json": "a7f1a2e998c74caa252ed6294b25efbdeea41e3ef4b6c84acb04899290581ba9",
         "hub-router.json": "88688c89ddcc2349417f1c6c9a33245012d06ce2d3fbd091e0aecbca242bcede",
         "leaf-manifest.json": "092611dda02c62bae8f035056a650306e9da0db60df53a857a839957986526fc",
@@ -347,9 +347,9 @@
         "changelog/v1.1.1.0.md": "98192effa1cc27f41e7bdc97eca7ff8514fd6235d60707c8c268022cf3f28b92",
         "changelog/v1.1.2.0.md": "b39d8153a8797cd31a359c0ca8731a3ed5537ad27f58ae5b041e0113df45757b",
         "changelog/v1.1.3.0.md": "c2ee9bbbc35cd09f0758215ccf6781aa4a2fb1eb1a263cdb9d8aef6917b661c5",
-        "changelog/v1.1.4.0.md": "0319c00e159797491678e98c3d07db73dad6abb8d98beef56ab6e301c88e965b",
+        "changelog/v1.1.4.0.md": "5470c17657da731eb5b7de69ca71175906a6f3c4c556c6763183ff4a5e5b1618",
         "changelog/v1.1.5.0.md": "8c3731b569b1cd4a14576f228851fca1bb6fffaee6009bfd59f838a307f813fb",
-        "manual-testing-playbook/manual-testing-playbook.md": "0226e58e0f79f634d2ae7f6821855c657291926dc25311b7a8b2caa4cd270818",
+        "manual-testing-playbook/manual-testing-playbook.md": "d9c946b9e725dc22357f542643f521042b096aa391181dd20d96ae1733aab2ab",
         "manual-testing-playbook/hub-routing/ambiguous-defer.md": "b4365cf83411ec33575485313e418ba9e967a3d541eba4c28dc00d8d88bc7bbe",
         "manual-testing-playbook/hub-routing/aside-browser-automation.md": "81575dab1e8fd67c43952ddd0fe9264e7c764a7bd749e87d24b5c2b2aa9ab592",
         "manual-testing-playbook/hub-routing/bladebro-stealth-browser.md": "0d04e09c0a1a4150b82439d1d8d85ebd2fd969e96ad730d643ddb2ad6e03dba1",
@@ -641,7 +641,7 @@
         "mcp-server/README.md",
         "graph-metadata.json"
       ],
-      "base_commit": "4db9cef56bc6f23a29cdad93b3f31284f1c2c3ee",
+      "base_commit": "4868ed36a21b982a93cc1ebe8edc95c840ba8816",
       "files": {
         "INSTALL-GUIDE.md": "d27f54dfe79373e5dea507a138925a98391a69af2d6386a8f26ba098f8a72367",
         "README.md": "f83a3bd9dc79f59abecf314cb6ee6d3130ee49074b423748d9b6f9d458c8c3dc",
@@ -703,7 +703,7 @@
         "manual-testing-playbook/third-party-via-cm/notion-search-workspace.md": "1ad55833a2e841ec35a6ed390943111bfaa128b3700465e534e0a8f7ccc44fd9",
         "mcp-server/.nvmrc": "9185b9f67843cabfa8054f65ce47ce0b52036b0bfe07ae5a6b834d97cc127140",
         "mcp-server/index.ts": "e4bbe672bbe710ea78b98ed0184919aeee81e78a99c099e7f2dfa38bc09455b8",
-        "mcp-server/package-lock.json": "90d58ab2de3c974d638ae2f2a74ec00f2dbd87d4f050f4bb5f6a0e8248e182f3",
+        "mcp-server/package-lock.json": "1dd8ecf92bd0280de5a5869f6dc9e944bc9d453316d569cd236b8f756184044a",
         "mcp-server/package.json": "5d5519fe8f893744344e8378f1c6010c8ca0c7b0bb9311e2dd56ad9546ddb60c",
         "mcp-server/tsconfig.json": "666988d440f15ed10f15a32c6ebe28a0a6ffbfe6d8328d67567e2d2365d24b05",
         "mcp-server/scripts/README.md": "946ccc5e07dd058e23da5d70cb6343680940e2932918423852937f58de3fda90",
