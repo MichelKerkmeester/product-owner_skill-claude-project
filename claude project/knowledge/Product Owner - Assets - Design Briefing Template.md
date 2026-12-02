@@ -1,6 +1,6 @@
 # Product Owner - Assets - Design Briefing Template
 
-The scaffold a design briefing is copied from, with the core and optional sections, the audience headings, the facet grammar and the formatting rules that govern how it is filled.
+The scaffold a design briefing is copied from, with the core and optional sections, the audience lines, the facet grammar and the formatting rules that govern how it is filled.
 
 ---
 
@@ -12,7 +12,7 @@ Provides a reusable markdown scaffold for briefing the Product Design team on wh
 
 ### Usage
 
-Use this scaffold with the Briefing Mode document, which holds the wider briefing rules. Title the briefing by the title rule in the Custom Instructions Rules section. Copy the template, remove optional sections that do not apply and keep the section headings, audience headings and facet labels as written. Do not end a newly authored or rewritten bullet item with a full stop.
+Use this scaffold with the Briefing Mode document, which holds the wider briefing rules. Title the briefing by the title rule in the Custom Instructions Rules section. Copy the template, remove optional sections that do not apply and keep the section headings, audience lines and facet labels as written. Do not end a newly authored or rewritten bullet item with a full stop.
 
 ---
 
@@ -20,8 +20,8 @@ Use this scaffold with the Briefing Mode document, which holds the wider briefin
 
 Three worked examples instantiate this scaffold:
 
-- **Examples - Briefing - Full** shows two apps and a design system block with every optional section, every facet type and a Why facet
-- **Examples - Briefing - Single App** shows one app with no audience labels, every optional section except the Flows block, with the References and Related tasks blocks
+- **Examples - Briefing - Full** shows two apps and a design system block with every section, every facet type and a Why facet
+- **Examples - Briefing - Single App** shows one app with no audience labels and every section
 - **Examples - Briefing - Minimal** shows the smallest valid briefing, with the core sections and two facets
 
 ```markdown
@@ -29,9 +29,14 @@ Three worked examples instantiate this scaffold:
 
 ## About
 * * *
-{The problem, with its data and where the data comes from}
+#### **Problem**
+* * *
+{1-2 concise sentences explaining WHAT goes wrong today, WHO it affects and WHY it matters, with the data and its source when there is any}
 
-{The decision, in one or two sentences}
+#### **Suggested solution**
+* * *
+{1-2 concise sentences with the decision, or the answer the team suggests}
+##   
 
 ## Briefing
 * * *
@@ -39,71 +44,46 @@ Three worked examples instantiate this scaffold:
 *   {What changes or is dropped from that starting point, and why}
 *   {What is out of scope for design, and where it goes instead}
 
-#### **References**
+#### Open Questions
 * * *
-*   [{Current screen, flow or concept}](figma-url)
-*   `{Named concept or notification with no link}`
+*   {A decision that is still open, and who makes it}
 
-#### **Flows**
+#### Requirements
 * * *
-*   [{Board or flow name}](figjam-url)
+**{AUDIENCE}**
 
-#### **Related tasks**
-* * *
-*   `{Task or briefing title}`
-
-
-## Requirements
-* * *
-#### {AUDIENCE}
-* * *
 **Display**
 - [] {What the screen shows, written so a design review can fail it}
 
 **{Facet}**
 - [] {Requirement}
 
+**{NEXT AUDIENCE}**
 
-#### {NEXT AUDIENCE}
-* * *
 **{Facet}**
 - [] {Requirement}
 
-
-## Deliverables
+#### Deliverables
 * * *
 - [] {Frame or flow, with the states to hand over}
-
-
-## Copy
-* * *
-*   {Who writes which copy, placeholder from design or final from Copywriter}
-
-
-## Open Questions
-* * *
-*   {A decision that is still open, and who makes it}
-
-
-## Success Signal
-* * *
-*   {The change we expect to see, and where we will see it}
-
+##   
 
 ## Dev Handover
 * * *
-*   {Logic the dev story must carry that the design does not show}
+*   Maintain a changelog in case you change existing components
+*   Document UX or product logic the designs don't show
+*   Add Figma Dev annotations to relevant components or flows
 ```
 
 ### Notes For Use
 
 - The title is `Briefing - {App or Apps} - {Area} - {Detail}`. `Briefing` is the type lead and no team leads it. Join two apps with `&`, as in `Partner & Creator`. The apps are `Partner`, `Creator` and `Backoffice`. The area names the product area in full, such as `Barter Deals`, never `Deals`. A briefing that changes no app screen uses `Design System`. A design system block inside an app briefing does not enter the title
-- About, Briefing and Requirements are required. Every other section is optional and is removed whole when it does not apply, never left with a placeholder
-- About holds the problem and the decision. Give the data with its source and period, such as `Since July, about 3,000 deals`. Never write a number the source does not give
+- About, Briefing, Requirements and Dev Handover are required, and About always holds `#### **Problem**` and then `#### **Suggested solution**`. Every other section is optional and is removed whole when it does not apply, never left with a placeholder. About, Briefing and Dev Handover are H2. Open Questions, Requirements and Deliverables are H4, so they sit under Briefing. No section is added beyond these
+- Problem says in one or two concise sentences what goes wrong today, who it affects and why it matters. Suggested solution holds the decision, or the answer the team suggests while it is open, in one or two concise sentences. Problem may close on one `Core need:` line, its own paragraph, when the brief has one. Give the data with its source and period, such as `Since July, about 3,000 deals`. Never write a number the source does not give
 - Briefing holds the design direction: the starting point, what is reused and what is dropped with its reason. It also says what design leaves alone. It never restates the About decision or a requirement. A line a design review could tick belongs in Requirements
+- A supplied link, such as a Figma screen, a FigJam board or a related task, sits in the Briefing bullet it belongs to. A name with no link is written in backticks, never as a made-up URL
 - When Briefing marks something out of scope, its bullet names where it goes, such as `and is listed under Dev Handover`, and the items themselves sit only in that section
-- `#### **References**`, `#### **Flows**` and `#### **Related tasks**` hang under Briefing, in that order. Flows lists the FigJam boards or flows that go with the briefing, with the board name as link text. A name with no link is a backticked bullet, never a made-up URL
-- Under Requirements, add an ALL-CAPS audience heading, `#### PARTNER`, `#### CREATOR`, `#### BACKOFFICE` or `#### DESIGN SYSTEM`, only when the briefing has two or more audiences. A single audience starts straight on its first facet
+- Under Requirements, add a bold ALL-CAPS audience line, `**PARTNER**`, `**CREATOR**`, `**BACKOFFICE**` or `**DESIGN SYSTEM**`, with a blank line under it, only when the briefing has two or more audiences. A single audience starts straight on its first facet
 - Each facet is a bold lead line with `- []` items under it. No numbered groups, no prose under a facet and no User Story. Use the facet names below when one fits, in this order, and name a new facet for the thing it checks when none does
 - `**Display**` is what the screen shows and how it reads, and every audience with a screen has one
 - `**Validation**` is what blocks the user and how the error behaves, used when a field becomes required or gains limits
@@ -112,16 +92,14 @@ Three worked examples instantiate this scaffold:
 - `**Notification & Email**` covers messages the change sends, rewrites or retires. Name an existing notification by its catalog title in backticks
 - `**Visibility**` is when an element shows or hides, with the condition as a value
 - `**Contrast**` is readability over the backgrounds an element sits on, used for visual system changes
-- Under `#### DESIGN SYSTEM`, a facet may name a component group, such as `**Partner Form Components**`, and `**Cleanup**` lists layers or components to remove. A `**Why**` facet with `*   ` bullets may follow when the team needs the reason for a component trade-off beside it. It is the one facet without checkboxes
+- Under `**DESIGN SYSTEM**`, a facet may name a component group, such as `**Partner Form Components**`, and `**Cleanup**` lists layers or components to remove. A `**Why**` facet with `*   ` bullets may follow when the team needs the reason for a component trade-off beside it. It is the one facet without checkboxes
 - Deliverables lists the frames and states design hands over, such as empty, filled and error. Add it when the states are not plain from Requirements or when one change spans several screens. Never repeat a requirement there
-- Copy says who writes which copy. Copy rules, such as `never a limit`, stay in Requirements
-- Open Questions holds what is still undecided, and Briefing holds what is settled. Name who decides when it is not plain. Before adding a question, check that Requirements does not already answer it
-- Success Signal names the change we expect to see after release and where it shows. Add it when About carries data to compare against. Leave it out of a pure visual or design system change
-- Dev Handover lists the logic the dev story must carry that no frame shows, such as feed rules, thresholds and counts. It is for the PO writing that story, so it comes last
+- Open Questions sits directly below Briefing, before Requirements, and holds what is still undecided, and Briefing holds what is settled. Name who decides when it is not plain. Before adding a question, check that Requirements does not already answer it
+- Dev Handover comes last and opens with the three standard bullets in the scaffold. The changelog bullet always stays as written. Add a bullet, or change or drop either of the other two, when the task calls for it, such as logic the dev story must carry that no frame shows
 - Requirements and Deliverables use `- []`. Every other list uses `*   `
-- Spacing: one blank line separates About, Briefing, the link blocks and the facets. Two blank lines go before Requirements, before every audience heading after the first and before every section that follows Requirements, so the sections read apart in ClickUp
-- A `* * *` divider sits directly under every heading and nowhere else. A paragraph directly above `* * *` imports into ClickUp as a heading
-- The section headings, the ALL-CAPS audience headings and the Title Case facet labels are this shape's own labels. The briefing keeps them as written, and a heading case rule in another shape does not rename them. Human Voice Rules sentence case covers every other heading and label in the briefing
+- Spacing: one blank line separates every section, audience and facet. A `##   ` spacer line goes directly below the last line of Suggested solution and the last line above Dev Handover, so the three H2 sections read apart in ClickUp
+- A `* * *` divider sits directly under every heading and nowhere else, and never under a `##   ` spacer. A paragraph directly above `* * *` imports into ClickUp as a heading
+- The section headings, the ALL-CAPS audience lines and the Title Case facet labels are this shape's own labels. The briefing keeps them as written, and a heading case rule in another shape does not rename them. Human Voice Rules sentence case covers every other heading and label in the briefing
 - Write no markdown tables. A numbered title, if one is ever needed, is written `1\. **{Title}**`
 - Wrap every file name and every component or layer name in backticks, such as `Form | Location`, so ClickUp does not auto-link a file name and the name reads as a literal
 - Pushed to ClickUp, each `- []` is sent as `- [ ]` so it imports as a checkbox. The export keeps `- []`

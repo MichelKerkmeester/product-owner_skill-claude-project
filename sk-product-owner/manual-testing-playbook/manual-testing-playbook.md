@@ -423,7 +423,7 @@ Desired user-visible outcome: One evidence question saved as a clarification, th
 
 #### Description
 
-Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two ALL-CAPS H4 audience headings and leaves the undecided phone lists under Open Questions.
+Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
 
 #### Scenario contract
 
@@ -439,7 +439,7 @@ Desired user-visible outcome: One briefing question that collects the decision, 
 
 #### Description
 
-Verify that natural wording routes to Briefing Mode, asks only what the notes leave out and then exports a single app briefing with no audience headings whose copy values stay as the notes wrote them.
+Verify that natural wording routes to Briefing Mode, asks only what the notes leave out and then exports a single app briefing with no audience lines whose copy values stay as the notes wrote them.
 
 #### Scenario contract
 
@@ -1054,7 +1054,7 @@ Desired user-visible outcome: One evidence question rendered as a clarification 
 
 #### Description
 
-Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two ALL-CAPS H4 audience headings and leaves the undecided phone lists under Open Questions.
+Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
 
 #### Scenario contract
 
@@ -1070,7 +1070,7 @@ Desired user-visible outcome: One briefing question block that collects the deci
 
 #### Description
 
-Verify that natural wording routes to Briefing Mode, asks only what the notes leave out and then renders a single app briefing with no audience headings whose copy values stay as the notes wrote them.
+Verify that natural wording routes to Briefing Mode, asks only what the notes leave out and then renders a single app briefing with no audience lines whose copy values stay as the notes wrote them.
 
 #### Scenario contract
 

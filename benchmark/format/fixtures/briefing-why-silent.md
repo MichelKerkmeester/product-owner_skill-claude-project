@@ -8,7 +8,7 @@ The field is optional today and partners skip it.
 * * *
 *   The design starts from the current field
 
-## Requirements
+#### Requirements
 * * *
 **Display**
 - [] The field is marked as required
@@ -19,3 +19,7 @@ The field is optional today and partners skip it.
 
 **Validation**
 - [] Save is blocked until the field has a value
+
+#### Deliverables
+* * *
+*   The field in its required state

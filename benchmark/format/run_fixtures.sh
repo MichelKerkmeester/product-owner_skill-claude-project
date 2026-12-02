@@ -186,6 +186,12 @@ check "briefing: a plain bullet after the Why facet ends fires" 1 "briefing-why-
   "${FIXTURES}/briefing-why-violation.md"
 check "briefing: a Why facet outside a briefing still fires" 1 "briefing-why-outside-violation.md:10: a plain bullet inside Requirements" "" \
   "${FIXTURES}/briefing-why-outside-violation.md"
+check "briefing: a plain bullet in an H2 Requirements fires" 1 "briefing-h2-requirements-violation.md:15: a plain bullet inside Requirements" "" \
+  "${FIXTURES}/briefing-h2-requirements-violation.md"
+check "briefing: an H4 audience does not end Requirements" 1 "briefing-h4-audience-violation.md:17: a plain bullet inside Requirements" "" \
+  "${FIXTURES}/briefing-h4-audience-violation.md"
+check "briefing: quoted UI copy under an H4 Requirements is advised" 0 "distinct UI strings" "" \
+  "${FIXTURES}/briefing-design-copy-advisory.md"
 check "requirements layout: a Checklist label outside a numbered section fires" 1 "requirements-checklist-scope-violation.md:9: a \*\*Checklist\*\* label outside a numbered requirement section" "" \
   "${FIXTURES}/requirements-checklist-scope-violation.md"
 check "requirements layout: the scope finding is the whole report" 1 "failed with 1 error(s)" "" \

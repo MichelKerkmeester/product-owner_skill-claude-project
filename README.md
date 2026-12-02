@@ -94,7 +94,7 @@ A task takes one of five shapes: a standard task, a parent task that links one s
 
 What to design, and why.
 
-A design briefing is its own kind of artifact, never a task. It tells the Product Design team what to design and why, before a dev task exists. About holds the problem and the decision, Briefing holds the design direction and Requirements holds the checklist a design review can tick, grouped by audience and facet. Ask for one with `$briefing` or with plain words such as "write a design briefing for the reach pause".
+A design briefing is its own kind of artifact, never a task. It tells the Product Design team what to design and why, before a dev task exists. About holds a Problem and a Suggested solution, Briefing holds the design direction and Requirements holds the checklist a design review can tick, grouped by audience and facet. Open Questions sits below Briefing, and Dev Handover closes with three standard points. Ask for one with `$briefing` or with plain words such as "write a design briefing for the reach pause".
 
 ### Bug Reports
 
@@ -140,7 +140,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.39.0, `sk-product-owner` 1.2.23.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.25 |
+| Versions | Hub 1.0.40.0, `sk-product-owner` 1.2.24.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.25 |
 | License | MIT |
 
 &nbsp;
@@ -698,6 +698,6 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Release notes**
 
-- **[→ Hub v1.0.39.0](changelog/v1.0.39.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.23.0](sk-product-owner/changelog/v1.2.23.0.md)** - the latest backlog and doc packet release
+- **[→ Hub v1.0.40.0](changelog/v1.0.40.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.24.0](sk-product-owner/changelog/v1.2.24.0.md)** - the latest backlog and doc packet release
 - **[→ `sk-create-figjam` v1.0.22.0](sk-create-figjam/changelog/v1.0.22.0.md)** - the latest FigJam packet release

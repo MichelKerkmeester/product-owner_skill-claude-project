@@ -87,7 +87,7 @@ Capture the reply, the side-effect ledger, the clarification export path and its
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Line 84 clarification export, line 98 briefing file name, line 129 briefing title, line 340 explicit commands ask first |
 | [`briefing-mode.md`](../../references/briefing-mode.md) | Line 54 critical rules, line 102 title, lines 103 to 106 sections, audiences and facets, line 109 source wording, line 115 spacing, line 83 build work stays Task |
-| [`design-briefing-template.md`](../../assets/design-briefing-template.md) | Lines 46 to 115 briefing scaffold and its notes for use |
+| [`design-briefing-template.md`](../../assets/design-briefing-template.md) | Lines 46 to 95 briefing scaffold and its notes for use |
 | [`interactive-mode.md`](../../references/interactive-mode.md) | Line 299 Briefing Mode entry and flow |
 | [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Line 111 briefing context question |
 | [`routing.md`](../../references/routing.md) | Line 34 artifact framing without a command |

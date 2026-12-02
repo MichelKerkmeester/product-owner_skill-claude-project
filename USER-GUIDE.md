@@ -321,7 +321,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
    It reads a cached clone of the public repository, so no checkout of Skilled is needed. It prints a `rebuild:` line for any server whose source or dependencies moved, and those lines run before the gates. `--package NAME` limits the run to one entry and `--ref REF` reads another branch, tag or commit. [scripts/README.md](./scripts/README.md) Section 5 covers the rest, including how to vendor a new skill.
 3. If you use a Project, paste the new `claude project/Custom Instructions.md` into its instructions and re-upload every changed file in `claude project/knowledge/` under the same filename. A Project reads hand-written copies of the skill files, so a change to a template reaches it only after you upload its knowledge file. The live Project is a separate manual upload.
 4. Run the checks in Section 7 again.
-5. Read the newest release notes to see what changed: `changelog/v1.0.39.0.md` for the hub, `sk-product-owner/changelog/v1.2.23.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.22.0.md` for the FigJam packet.
+5. Read the newest release notes to see what changed: `changelog/v1.0.40.0.md` for the hub, `sk-product-owner/changelog/v1.2.24.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.22.0.md` for the FigJam packet.
 
 ---
 

@@ -10,7 +10,7 @@ trigger_phrases:
   - "$prd"
   - "$story"
   - "$epic"
-version: 1.2.23.0
+version: 1.2.24.0
 ---
 
 # sk-product-owner
@@ -172,10 +172,11 @@ A brief for the Product Design team that states WHAT to design and WHY, before a
 
 | Section | Use |
 |---|---|
-| About | The problem, with its data, and the decision |
-| Briefing | The design direction, what is reused and dropped, and the optional References, Flows and Related tasks blocks |
-| Requirements | Facets of `- []` items a design review can tick, under ALL-CAPS H4 audience headings when there are two or more audiences |
-| Optional sections | Deliverables, Copy, Open Questions, Success Signal and Dev Handover, removed whole when they do not apply |
+| About | A Problem, with its data, and a Suggested solution |
+| Briefing | The design direction, what is reused and dropped, with any supplied link in its bullet |
+| Requirements | Facets of `- []` items a design review can tick, under bold ALL-CAPS audience lines when there are two or more audiences |
+| Dev Handover | Three standard bullets. The changelog bullet always stays, and a task may add bullets or change or drop the other two |
+| Optional sections | Open Questions directly below Briefing, then Deliverables after Requirements, removed whole when they do not apply |
 
 The title is `Briefing - {App or Apps} - {Area} - {Detail}`, led by the type and never by a team. The export is `export/[###] - briefing-[description].md`.
 
@@ -414,8 +415,8 @@ An attention names the specific item in brackets. The verdict reports gate outco
 | `task/task-example-quick.md` | The compact shape with the unnumbered single requirement group |
 | `task/task-example-feedback.md` | One app's review round as a feedback ticket, grouped by screen, with a Code and Figma screenshot pair |
 | `task/task-example-ds-variables.md` | Parent plus one subtask per app for a design token release in the shipped ClickUp format, the change list stated once and each app's token file checks in its subtask |
-| `briefing/briefing-example-full.md` | A design briefing across two apps and a design system block, with every optional section, every link block including Flows and a Why facet |
-| `briefing/briefing-example-single.md` | A design briefing for one app with no audience headings and every optional section |
+| `briefing/briefing-example-full.md` | A design briefing across two apps and a design system block, with every section and a Why facet |
+| `briefing/briefing-example-single.md` | A design briefing for one app with no audience lines and every section |
 | `briefing/briefing-example-minimal.md` | A design briefing with the core sections and two facets |
 | `bug/bug-example-frontend-visual.md` | Visual defect with design-spec evidence |
 | `bug/bug-example-backend-api.md` | API defect with request and response evidence |
@@ -488,7 +489,7 @@ This README and `SKILL.md` both carry the four-part skill version in frontmatter
 | [`../sk-create-figjam/SKILL.md`](../sk-create-figjam/SKILL.md) | Flow Mode, its own packet: the workflow, the patterns and the pre-write check |
 | [`../SYNC.md`](../SYNC.md) | Hand-authored parity note and manual parity method for the Claude Project package |
 | [`references/task-mode.md`](references/task-mode.md) | Task, subtask, and parent-task workflow and structure rules |
-| [`references/briefing-mode.md`](references/briefing-mode.md) | Design briefing workflow, title form, section jobs, audience headings and facets |
+| [`references/briefing-mode.md`](references/briefing-mode.md) | Design briefing workflow, title form, section jobs, audience lines and facets |
 | [`references/bug-mode.md`](references/bug-mode.md) | Bug workflow, evidence handling, and QA checklist |
 | [`references/doc-mode.md`](references/doc-mode.md) | Doc creation, refinement, source-authority, and fidelity rules |
 | [`references/story-mode.md`](references/story-mode.md) | The shared house grammar, Story and Epic shape selection, the optional enrichments, and refinement fidelity |

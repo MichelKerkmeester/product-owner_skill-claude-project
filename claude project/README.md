@@ -63,7 +63,7 @@ claude project/
 
 ## Custom Instructions = Skill Kernel, Project-Adapted
 
-`Custom Instructions.md` v1.2.25 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.23.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
+`Custom Instructions.md` v1.2.25 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.24.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
 
 CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Block**, direct resource loading becomes Project Knowledge consultation, and the response reports an export-equivalent path. Refinements keep delivery metadata outside preserved content unless equivalent metadata already exists in the source.
 
@@ -179,7 +179,7 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 - A Doc refinement retains its original basename, structure, links, identifiers, tables, literal copy and status markers outside requested scope.
 - New Docs report `export/NNN - doc-[description].md`; refinements report `export/[original-source-filename].md`.
 - Task and Bug output keeps the shapes `Product Owner - Templates - Task Mode.md` and `Product Owner - Templates - Bug Mode.md` set out.
-- Briefing output keeps the shape `Product Owner - Templates - Briefing Mode.md` and `Product Owner - Assets - Design Briefing Template.md` set out: About, Briefing and Requirements as H2, ALL-CAPS H4 audience headings only for two or more audiences, bold facet lead lines with `- []` items, one blank line between sections and two before Requirements, before each later audience heading and before each section after Requirements.
+- Briefing output keeps the shape `Product Owner - Templates - Briefing Mode.md` and `Product Owner - Assets - Design Briefing Template.md` set out: About, Briefing and Dev Handover as H2, Open Questions and Requirements as H4 below Briefing, Problem and Suggested solution as H4 under About, bold ALL-CAPS audience lines only for two or more audiences, bold facet lead lines with `- []` items, one blank line between sections and a `##   ` spacer above Briefing and above Dev Handover.
 - New Docs balance heading depth: H2 stays a minority of headings and H3/H4 carry the rest, with no all-H2 wall.
 - Doc deliveries report their status in the chat reply beside the export-equivalent path, as the quality line and the `HVR self-scan:` line of the Delivery Reply Shape, and never as a footer or verdict block inside the deliverable.
 - `$story`, `$s`, `$prd` and `$p` select Story; `$stories`, `$prds`, `$sort` and embedded `$s` do not; `create a task to write a PRD` stays Task.

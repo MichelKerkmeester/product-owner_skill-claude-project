@@ -171,7 +171,7 @@ rule that belongs to one artifact shape is gated on the shape rather than on the
 system: the deal-export rules reach a deliverable only when it carries both
 `## HEADLINE OPTIONS` and `## ABOUT`, the Barter house shape rules reach one only
 when it carries a `* * *` divider, and the Requirements rules reach one only when
-it carries a `## Requirements` heading. A Product Owner deliverable therefore
+it carries `## Requirements`, or a briefing `#### Requirements`. A Product Owner deliverable therefore
 meets a sibling system's rules only by adopting that system's own section
 headings, and the rules a shape does not carry are never applied to it.
 

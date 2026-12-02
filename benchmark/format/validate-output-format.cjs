@@ -1441,6 +1441,7 @@ function titleShapeFindings(prose, lines) {
 // needs a reader.
 const DESIGN_COPY_THRESHOLD = 12;
 const DESIGN_COPY_SECTION = /^##\s+(?:Requirements|Acceptance criteria)\s*$/i;
+const BRIEFING_SECTION = /^####\s+(?![A-Z][A-Z &]*$)/;
 const ANY_H2_SECTION = /^##\s+(?!\*\*|\s*$)/;
 const INLINE_CODE_SPAN = /`([^`\n]+)`/g;
 const NOT_COPY_LEAD = /^[\d.,+-]|^[$/#]|\{/;
@@ -1457,6 +1458,7 @@ function copyLikeSpan(span) {
 
 function designCopyFindings(lines) {
   const strings = new Set();
+  const isBriefing = lines.some((line) => /^# Briefing - /.test(line));
   let first = -1;
   let inSection = false;
   let inFence = false;
@@ -1466,8 +1468,9 @@ function designCopyFindings(lines) {
       return;
     }
     if (inFence) return;
-    if (ANY_H2_SECTION.test(line)) {
-      inSection = DESIGN_COPY_SECTION.test(line.trim());
+    if (ANY_H2_SECTION.test(line) || (isBriefing && BRIEFING_SECTION.test(line))) {
+      inSection = DESIGN_COPY_SECTION.test(line.trim())
+        || (isBriefing && line.trim() === '#### Requirements');
       if (inSection && first < 0) first = index;
       return;
     }
@@ -1617,16 +1620,21 @@ function analyse(file, source) {
     // and zero across 67 in the worked examples, mirrors and numbered exports.
     // The wider "describes a screen" class is not mechanically separable, so
     // Requirements still needs a reader.
-    const requirementsIndex = lines.findIndex((line) => line.trim() === '## Requirements');
+    // A design briefing is read off its `# Briefing - ` title. Its Requirements
+    // may sit at H4 under Briefing, so there the next H4 section that is no ALL-CAPS audience ends it as well.
+    const isBriefing = lines.some((line) => /^# Briefing - /.test(line));
+    const requirementsIndex = lines.findIndex((line) => line.trim() === '## Requirements'
+      || (isBriefing && line.trim() === '#### Requirements'));
     if (requirementsIndex >= 0) {
-      const nextSection = lines.findIndex((line, i) => i > requirementsIndex && /^## (?!\*\*|\s*$)/.test(line));
+      const nestedInBriefing = lines[requirementsIndex].trim() === '#### Requirements';
+      const nextSection = lines.findIndex((line, i) => i > requirementsIndex
+        && (/^## (?!\*\*|\s*$)/.test(line) || (nestedInBriefing && /^#### (?![A-Z][A-Z &]*$)/.test(line))));
       const last = nextSection === -1 ? lines.length : nextSection;
       let inUserFlow = false;
       let inNumberedSection = false;
       // A design briefing is the one shape whose Requirements may carry a plain
       // bullet, and only under a **Why** facet: a reason is not a constraint a
-      // review can tick. The shape is read off its `# Briefing - ` title.
-      const isBriefing = lines.some((line) => /^# Briefing - /.test(line));
+      // review can tick.
       let inWhyFacet = false;
       for (let i = requirementsIndex + 1; i < last; i += 1) {
         const line = lines[i].trim();

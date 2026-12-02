@@ -1,6 +1,6 @@
 # Product Owner - Examples - Briefing - Single App
 
-Instantiates Design Briefing Template section 2. Shows one app with no audience labels, both link blocks and every closing section.
+Instantiates Design Briefing Template section 2. Shows one app with no audience labels, every section.
 
 ---
 
@@ -8,9 +8,14 @@ Instantiates Design Briefing Template section 2. Shows one app with no audience 
 
 ## About
 * * *
-Shoppers can only leave a star rating after an order. Merchants say the rating alone does not tell them what went well, and new shoppers say they do not trust a store with a few bare ratings. Since June, about 6,500 orders were rated and fewer than 5 percent carried any comment.
+#### **Problem**
+* * *
+Shoppers can only leave a star rating after an order, so merchants do not learn what went well and new shoppers do not trust a store with a few bare ratings. Since June, about 6,500 orders were rated and fewer than 5 percent carried any comment.
 
+#### **Suggested solution**
+* * *
 Shoppers can add a short text and photos to their rating. The review then shows on the store page.
+##   
 
 ## Briefing
 * * *
@@ -19,19 +24,12 @@ Shoppers can add a short text and photos to their rating. The review then shows 
 *   The reviews list on the store page is new and follows the existing store card style
 *   Replies from merchants are out of scope for design and are listed under Dev Handover
 
-#### **References**
+#### Open Questions
 * * *
-*   [Ordly order | Rate your order](https://www.figma.com/design/EXAMPLE/Ordly-Shopper?node-id=0-3)
-*   [Ordly store | Header](https://www.figma.com/design/EXAMPLE/Ordly-Shopper?node-id=0-4)
-*   `RV1 - Rate Your Order` notification concept
+*   Can a shopper edit a review after sending it, and for how long
+*   Who decides whether reviews with photos need a moderation step
 
-#### **Related tasks**
-* * *
-*   `Briefing - Shopper & Merchant - Returns - Return Requests & Refund Status`
-*   `Briefing - Merchant - Store Setup - Welcome Checklist`
-
-
-## Requirements
+#### Requirements
 * * *
 **Display**
 - [] The rating sheet keeps the stars first and adds a text field and a photo row beneath
@@ -59,32 +57,17 @@ Shoppers can add a short text and photos to their rating. The review then shows 
 **Contrast**
 - [] Review text stays readable over the photo row and over the card background
 
-
-## Deliverables
+#### Deliverables
 * * *
 - [] The rating sheet empty, filled and in error
 - [] The store page with the reviews list empty, with one review and with many
 - [] A review with and without photos, and the full size photo view
-
-
-## Copy
-* * *
-*   Design writes placeholder copy for the placeholder, the counter and the empty reviews list
-*   Copywriter writes the final copy for the notification and the email
-
-
-## Open Questions
-* * *
-*   Can a shopper edit a review after sending it, and for how long
-*   Who decides whether reviews with photos need a moderation step
-
-
-## Success Signal
-* * *
-*   More ratings carry text or photos
-
+##   
 
 ## Dev Handover
 * * *
+*   Maintain a changelog in case you change existing components
+*   Document UX or product logic the designs don't show
+*   Add Figma Dev annotations to relevant components or flows
 *   How the average rating is worked out and shown on the store page
 *   How a merchant reply attaches to a review

@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system/stories-and-epics/015-design-briefing-template"
-    last_updated_at: "2026-11-25T12:00:00Z"
+    last_updated_at: "2026-12-02T15:00:00Z"
     last_updated_by: "claude-code"
-    recent_action: "Built the design briefing template, rules, mirrors and gate exemption"
-    next_safe_action: "Upload kernel v1.2.24 and the changed knowledge files to the Claude Project"
+    recent_action: "Added the Problem headings, the Open Questions position and the Dev Handover bullets"
+    next_safe_action: "Commit the change, then upload the seven changed knowledge files to the Claude Project"
     blockers: []
     key_files:
       - "sk-product-owner/assets/task-templates.md"
@@ -64,9 +64,13 @@ Both validators accept a plain bullet under a `**Why**` facet in Requirements, o
 
 The kernel is v1.2.24 and names the briefing in its title rule, shape lists, file naming and example count. Three Examples - Task - Design Briefing mirrors and the Task Templates, Task Mode and Interactive Response Templates mirrors carry the change. `systems.py` declares the three new pairs and the resynced statements.
 
+### Problem and Suggested solution
+
+On 2026-12-02 Michel asked for a clear problem sub section. About now holds two H4 headings in the template, the mode reference, the examples and their mirrors. Open Questions moved directly below Briefing, and Dev Handover became a core section with three standard bullets. Michel's edited placeholder template then set the section levels, with Requirements at H4, and both validators read that form in a briefing. Michel then removed References, Flows, Related tasks, Copy and Success Signal and allowed one Core need line. All 18 gates, both fixture runners and residency passed on 2026-12-02, with parity held only by review records. The kernel names no briefing section layout, so it stays at v1.2.25.
+
 ### Release
 
-`sk-product-owner` is v1.2.22.0 inside the pending hub v1.0.38.0, and `leaf-manifest.json` was regenerated.
+`sk-product-owner` is v1.2.22.0 inside the pending hub v1.0.38.0, and `leaf-manifest.json` was regenerated. The 2026-12-02 change is `sk-product-owner` v1.2.24.0 inside hub v1.0.40.0.
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -101,6 +105,8 @@ The format fixtures gate and the in-tree reference parity fail on one peer file,
 
 | Decision | Reason |
 |----------|--------|
+| The skill keeps `- []` checkboxes | Michel's placeholder file uses `- [ ]`, and the house form from 2026-09-26 converts on a ClickUp push |
+| An audience is a bold ALL-CAPS line | An H4 audience would sit level with Requirements |
 | `#### **Related tasks**` keeps sentence case | It is the house label in every template and in Michel's own briefing |
 | The hub stays at the pending v1.0.38.0 | A peer's unshipped release holds that number, so this work folds into it |
 | `briefing` joins the task framing nouns | A request to write a design briefing fell to Interactive Mode, and two route fixtures now pin the Task route |

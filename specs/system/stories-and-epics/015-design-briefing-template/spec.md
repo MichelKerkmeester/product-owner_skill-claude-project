@@ -51,10 +51,13 @@ $ node "z — Claude Project Sync Loop/validate-output-format.cjs" --system prod
 
 ### In Scope
 - Title `Briefing - {App or Apps} - {Area} - {Detail}`, with the area named in full, such as `Barter Deals`
-- H2 sections, ALL-CAPS H4 audience headings with a divider, Title Case facet labels and section headings, and `- []` checkboxes
+- H2 and H4 sections, bold ALL-CAPS audience lines, Title Case facet labels and section headings, and `- []` checkboxes
 - `references/briefing-mode.md`, `assets/design-briefing-template.md`, three worked examples under `assets/examples/briefing/`, and the `AGENTS.md` title, file naming and command rules
 - The `BRIEFING` intent in the router contract, the route oracle, the differential gate, the route fixtures, the hub leaf map and its gate
 - The `$briefing` command, with no shortcut because `$b` is Bug
+- About in a briefing holds a Problem and a Suggested solution heading, added on 2026-12-02 in the template, the mode reference, the examples, their mirrors and the playbook
+- Open Questions sits directly below Briefing, and Dev Handover is required with three standard bullets. The changelog bullet always stays as written, and a task may add to, change or drop the rest
+- The section levels Michel set on 2026-12-02: Requirements, Open Questions and Deliverables at H4, with References, Flows, Related tasks, Copy and Success Signal removed, bold ALL-CAPS audience lines and a spacer above Briefing and Dev Handover, read by both validators
 - The Project kernel, five new knowledge mirrors, the edited mirrors and the Sync Loop declaration
 - A `**Why**` exemption in both validators, scoped to a document whose title starts `Briefing - `
 

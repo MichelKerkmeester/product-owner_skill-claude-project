@@ -14,7 +14,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-Each release gets one file named after its version. The folder holds 40 releases, from [`v1.0.0.0.md`](./v1.0.0.0.md) to [`v1.0.39.0.md`](./v1.0.39.0.md). The files follow `sk-create-changelog` in the Skilled repository: a short summary, a list of changes and an upgrade note.
+Each release gets one file named after its version. The folder holds 41 releases, from [`v1.0.0.0.md`](./v1.0.0.0.md) to [`v1.0.40.0.md`](./v1.0.40.0.md). The files follow `sk-create-changelog` in the Skilled repository: a short summary, a list of changes and an upgrade note.
 
 ---
 

@@ -1,19 +1,24 @@
 ---
 title: "Product Owner - Examples - Briefing - Full"
-description: "Instantiates Design Briefing Template section 2. Shows a briefing across two apps and a design system block, with every optional section, every facet type and a Why facet of plain bullets."
+description: "Instantiates Design Briefing Template section 2. Shows a briefing across two apps and a design system block, with every section, every facet type and a Why facet of plain bullets."
 contextType: general
 importance_tier: normal
 trigger_phrases: ["design briefing full example", "worked briefing example"]
-version: 0.17.0.1
+version: 0.17.0.2
 ---
 
 # Briefing - Shopper & Merchant - Returns - Return Requests & Refund Status
 
 ## About
 * * *
-Shoppers have no way to return an item inside the app. They write to support, and merchants then chase the details by email. Since September, about 1,900 return requests reached support by email or chat, and support says roughly a third of them had no order number or photo.
+#### **Problem**
+* * *
+Shoppers have no way to return an item inside the app, so they write to support and merchants then chase the details by email. Since September, about 1,900 return requests reached support by email or chat, and support says roughly a third of them had no order number or photo.
 
+#### **Suggested solution**
+* * *
 Shoppers start a return from a delivered order and follow the refund in the app. Merchants get the request in one place and answer it there.
+##   
 
 ## Briefing
 * * *
@@ -22,26 +27,15 @@ Shoppers start a return from a delivered order and follow the refund in the app.
 *   It drops the support email as the return channel, because the request now carries its own details
 *   The refund payout itself is out of scope for design and is listed under Dev Handover
 
-#### **References**
+#### Open Questions
 * * *
-*   [Ordly order | Detail](https://www.figma.com/design/EXAMPLE/Ordly-Shopper?node-id=0-1)
-*   [Ordly order | Merchant overview](https://www.figma.com/design/EXAMPLE/Ordly-Merchant?node-id=0-2)
-*   `RF2 - Refund Sent` notification concept
+*   Does a partial return of an order refund the delivery cost, and who decides
+*   Can a shopper cancel a return after sending it
 
-#### **Flows**
+#### Requirements
 * * *
-*   [Ordly returns | Return flow](https://www.figma.com/board/EXAMPLE/Ordly-Returns-Flow?node-id=0-1)
+**SHOPPER**
 
-#### **Related tasks**
-* * *
-*   `Briefing - Shopper - Order Reviews - Star Rating & Photo Reviews`
-*   `Briefing - Merchant - Store Setup - Welcome Checklist`
-
-
-## Requirements
-* * *
-#### SHOPPER
-* * *
 **Display**
 - [] The order detail screen shows a `Return an item` action under the delivery row
 - [] The return flow lists the items of the order and lets the shopper pick one or more
@@ -68,9 +62,8 @@ Shoppers start a return from a delivered order and follow the refund in the app.
 **Contrast**
 - [] The status chips stay readable over the order card, in light and dark mode
 
+**MERCHANT**
 
-#### MERCHANT
-* * *
 **Display**
 - [] A new returns list sits beside the open orders list, newest request first
 - [] Each request shows the order, the items, the reason and the shopper's photos
@@ -86,9 +79,8 @@ Shoppers start a return from a delivered order and follow the refund in the app.
 - [] `RF2 - Refund Sent` is rewritten so it names the item and the amount
 - [] Each email CTA opens the return itself, not the order list
 
+**DESIGN SYSTEM**
 
-#### DESIGN SYSTEM
-* * *
 **Return Components**
 - [] The reason picker, the photo grid and the return summary each get their own component
 - [] Each component keeps the same layers in both apps, like `Return | Reason` and `Return | Photos`
@@ -102,8 +94,7 @@ Shoppers start a return from a delivered order and follow the refund in the app.
 **Cleanup**
 - [] `Help | Contact Support` is removed from the order detail footer
 
-
-## Deliverables
+#### Deliverables
 * * *
 - [] Shopper return flow, with the picker empty, filled and in error
 - [] Shopper order detail with the action shown and hidden
@@ -111,28 +102,13 @@ Shoppers start a return from a delivered order and follow the refund in the app.
 - [] Merchant returns list and a single request, accepted and declined
 - [] The new notifications and their emails
 - [] The dedicated return components
-
-
-## Copy
-* * *
-*   Design writes placeholder copy for the flow, the chips and the merchant reply
-*   Copywriter writes the final copy for the notifications and the emails
-
-
-## Open Questions
-* * *
-*   Does a partial return of an order refund the delivery cost, and who decides
-*   Can a shopper cancel a return after sending it
-
-
-## Success Signal
-* * *
-*   Fewer return requests reach support by email or chat
-*   More requests arrive with an order number and a photo
-
+##   
 
 ## Dev Handover
 * * *
+*   Maintain a changelog in case you change existing components
+*   Document UX or product logic the designs don't show
+*   Add Figma Dev annotations to relevant components or flows
 *   The rule for which orders and items can still be returned
 *   How a refund amount is worked out and when it is sent
 *   Which statuses move a return from sent to refunded

@@ -182,7 +182,10 @@ benchmark/format/
 | `fixtures/catalog-entry-silent.md` | Carries a Catalog with its Index heading, two entry headings and two entry links, each with one dash between the stable ID and the entry name, so the narrow Catalog grant clears the gate (`catalog-entry-silent.md:1-31`) |
 | `fixtures/catalog-entry-violation.md` | Keeps the Index heading and puts the same dash on a title, a heading with no stable ID, prose, a second dash, an H2 and a link with trailing text, each of which still blocks (`catalog-entry-violation.md:1-27`) |
 | `fixtures/briefing-why-outside-violation.md` | Puts a Why facet with a plain bullet in a document whose title is not a briefing, so the one Requirements bullet still fires (`briefing-why-outside-violation.md:1-10`) |
-| `fixtures/briefing-why-silent.md` | Carries a Why facet with two plain bullets between two checklist facets in a briefing, so the Requirements bullet rule stays silent (`briefing-why-silent.md:1-21`) |
+| `fixtures/briefing-h2-requirements-violation.md` | Keeps `## Requirements` in a briefing, as a refinement may, so its plain bullet still fires (`briefing-h2-requirements-violation.md:1-15`) |
+| `fixtures/briefing-h4-audience-violation.md` | Writes an ALL-CAPS H4 audience under `#### Requirements`, which does not end it, so the plain bullet below still fires (`briefing-h4-audience-violation.md:1-17`) |
+| `fixtures/briefing-design-copy-advisory.md` | Quotes thirteen UI strings under `#### Requirements`, so the design copy advice fires (`briefing-design-copy-advisory.md:1-26`) |
+| `fixtures/briefing-why-silent.md` | Carries a Why facet with two plain bullets between two checklist facets in a briefing with `#### Requirements`, and a plain bullet under Deliverables after it, so the Requirements bullet rule stays silent (`briefing-why-silent.md:1-25`) |
 | `fixtures/briefing-why-violation.md` | Writes a plain bullet under a Display facet and another under Validation after the Why facet ends, one finding each (`briefing-why-violation.md:1-21`) |
 | `fixtures/catalog-entry-no-index.md` | Carries the entry heading and link shapes with no Index heading, so the grant earns nothing outside a Catalog (`catalog-entry-no-index.md:1-11`) |
 | `fixtures/checkbox-form-silent.md` | Writes every checkbox in the house `- []` form, so the checkbox rule stays silent on it |

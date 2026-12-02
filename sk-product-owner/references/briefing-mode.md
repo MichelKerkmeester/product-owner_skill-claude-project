@@ -9,7 +9,7 @@ trigger_phrases:
   - "design briefing"
   - "brief the product design team"
   - "briefing requirements facets"
-version: 0.17.0.1
+version: 0.17.0.2
 ---
 
 # Product Owner - Templates - Briefing Mode
@@ -47,7 +47,7 @@ Use Briefing Mode for:
 - **Output:** Markdown briefing artifact
 - **Thinking:** Rigor scales with the selected energy automatically
 - **Interactive Mode:** Ask one comprehensive question unless the request already contains enough direction. An explicit command routes the request and does not stand in for the direction, so `$briefing` still asks its context-specific question and waits. Only `$quick` may skip routine intake
-- **Key Feature:** Uses About, Briefing and Requirements as its core sections, with audience headings and facets inside Requirements
+- **Key Feature:** Uses About, Briefing, Requirements and Dev Handover as its core sections, with audience lines and facets inside Requirements
 
 `$briefings` and `$brief` are ordinary text, never commands.
 
@@ -69,7 +69,7 @@ Use Briefing Mode for:
   - Briefing Mode: the Product Design team, before a dev task exists
 - **Structure**
   - Task Mode: About and Requirements in numbered groups
-  - Briefing Mode: About, Briefing and Requirements, with audience headings and facets
+  - Briefing Mode: About, Briefing, Requirements and Dev Handover, with audience lines and facets
 - **Title**
   - Task Mode: `{Team} - {App} - {Area} - {Detail}`, led by the building team
   - Briefing Mode: `Briefing - {App or Apps} - {Area} - {Detail}`, led by the type and never by a team
@@ -100,19 +100,19 @@ A request for a build task from an approved design stays an ordinary task, so us
 
 - **Signal:** the request asks for a briefing, a design brief or a brief for the Product Design team, or hands over a decision and asks what design must cover
 - **Title:** `Briefing - {App or Apps} - {Area} - {Detail}`. `Briefing` is the type lead and no team leads it. Two apps are joined with `&`, the apps are `Partner`, `Creator` and `Backoffice`, and a briefing that changes no app screen uses `Design System`. The area is named in full, such as `Barter Deals`, never `Deals`
-- **Core sections:** `## About`, `## Briefing` and `## Requirements`, each written as H2. Every other section is optional and removed whole when it does not apply: `#### **References**`, `#### **Flows**` and `#### **Related tasks**` under Briefing, then `## Deliverables`, `## Copy`, `## Open Questions`, `## Success Signal` and `## Dev Handover`, in that order
-- **Section jobs:** About holds the problem and the decision. Briefing holds the design direction and never restates a requirement. A line a design review could tick belongs in Requirements
-- **Audiences:** under Requirements, `#### PARTNER`, `#### CREATOR`, `#### BACKOFFICE` and `#### DESIGN SYSTEM` are ALL-CAPS H4 headings with a `* * *` divider under each. Add them only when the briefing has two or more audiences, and a single audience starts straight on its first facet
+- **Core sections:** `## About`, `## Briefing` and `## Dev Handover` as H2, with `#### Requirements` as H4 under Briefing. About always holds `#### **Problem**` and then `#### **Suggested solution**`. Every other section is optional and removed whole when it does not apply: `#### Open Questions` directly below Briefing and `#### Deliverables` after Requirements. No other section is added, and a supplied link sits in the Briefing bullet it belongs to. Dev Handover comes last with three standard bullets. The changelog bullet always stays as written, and a task may add bullets or change or drop the other two: Maintain a changelog in case you change existing components, Document UX or product logic the designs don't show, Add Figma Dev annotations to relevant components or flows
+- **Section jobs:** Problem says in one or two concise sentences what goes wrong today, who it affects and why it matters. Suggested solution holds the decision, or the answer the team suggests while it is open, in one or two concise sentences. Problem may close on one `Core need:` line. Briefing holds the design direction and never restates a requirement. A line a design review could tick belongs in Requirements
+- **Audiences:** under Requirements, `**PARTNER**`, `**CREATOR**`, `**BACKOFFICE**` and `**DESIGN SYSTEM**` are bold ALL-CAPS lines with a blank line under each and no divider. Add them only when the briefing has two or more audiences, and a single audience starts straight on its first facet
 - **Facets:** each facet is a bold Title Case lead line such as `**Display**`, `**Validation**`, `**Existing Deals**`, `**Reach Paused**`, `**Notification & Email**`, `**Visibility**` or `**Contrast**`, with `- []` items under it. A facet is named for the thing it checks, and no prose or User Story sits under it
-- **Why facet:** under `#### DESIGN SYSTEM`, a `**Why**` facet gives the reason for a component trade-off in plain `*   ` bullets. It is the one facet without checkboxes, and the format gate accepts those bullets only under `**Why**` in a document whose title starts `Briefing - `
-- **Own labels:** the Title Case section headings (`Open Questions`, `Success Signal`, `Dev Handover`), the ALL-CAPS audience headings and the Title Case facet labels are the briefing's own labels, which no sentence case rule in another shape renames. The format gate reads none of them as a finding
+- **Why facet:** under `**DESIGN SYSTEM**`, a `**Why**` facet gives the reason for a component trade-off in plain `*   ` bullets. It is the one facet without checkboxes, and the format gate accepts those bullets only under `**Why**` in a document whose title starts `Briefing - `
+- **Own labels:** the Title Case section headings (`Open Questions`, `Dev Handover`), the ALL-CAPS audience lines and the Title Case facet labels are the briefing's own labels, which no sentence case rule in another shape renames. The format gate reads none of them as a finding
 - **Source wording:** a number, range or threshold the source gives travels as written, and a number the source does not give is never written. Name a notification by its catalog title in backticks
 - **Delivery:** `export/[###] - briefing-[description].md`. Pushed to ClickUp, each `- []` is sent as `- [ ]` so it imports as a checkbox
 
 ### Formatting standards
 
-- Use `* * *` directly under every heading and nowhere else
-- Leave one blank line between About, Briefing, the link blocks and the facets, and two blank lines before Requirements, before every audience heading after the first and before every section that follows Requirements
+- Use `* * *` directly under every heading and nowhere else, and never under a `##   ` spacer
+- Leave one blank line between every section, audience and facet, and put a `##   ` spacer line directly below the last line of Suggested solution and the last line above Dev Handover
 - Use `*   ` for bullets outside Requirements and Deliverables
 - Use `- []` for checklist items in Requirements and Deliverables, with no space between the brackets
 - Write no markdown tables and no table of contents
@@ -136,21 +136,22 @@ A request for a build task from an approved design stays an ordinary task, so us
 - [ ] Scope limited to the requested briefing?
 - [ ] Source material preserved when the briefing is a refinement?
 - [ ] Titled `Briefing - {App or Apps} - {Area} - {Detail}`, with the area named in full?
-- [ ] Supplied links in References, Flows and Related tasks resolve, with unresolvable ones written as backticked names rather than dead links?
+- [ ] Supplied links in Briefing resolve, with unresolvable ones written as backticked names rather than dead links?
 
 ### Structure validation
 
 - [ ] Title present as H1 and written as a label by the title rule?
-- [ ] `## About`, `## Briefing` and `## Requirements` present as H2?
-- [ ] Optional sections in the template order and removed whole when unused?
-- [ ] Audiences as ALL-CAPS H4 headings only when there are two or more?
-- [ ] A `**Why**` facet only in plain bullets under `#### DESIGN SYSTEM`?
-- [ ] A `* * *` divider directly under every heading and nowhere else?
+- [ ] `## About`, `## Briefing` and `## Dev Handover` present as H2 and `#### Requirements` as H4, with Problem and Suggested solution under About?
+- [ ] Optional sections in the template order, with Open Questions directly below Briefing, and removed whole when unused?
+- [ ] Audiences as bold ALL-CAPS lines only when there are two or more?
+- [ ] A `**Why**` facet only in plain bullets under `**DESIGN SYSTEM**`?
+- [ ] A `* * *` divider directly under every heading and nowhere else, and a `##   ` spacer above Briefing and Dev Handover?
 - [ ] No table anywhere?
+- [ ] Dev Handover last, opening with the changelog bullet as written?
 
 ### Content validation
 
-- [ ] About explains the problem and the decision, with data given with its source and period?
+- [ ] Problem states what goes wrong and Suggested solution the decision, with data given with its source and period?
 - [ ] Briefing holds the direction and never restates a requirement?
 - [ ] Requirements hold only lines a design review can tick, each facet named for the thing it checks?
 - [ ] Open Questions hold only what is undecided, and Requirements do not already answer them?
@@ -182,7 +183,7 @@ A request for a build task from an approved design stays an ordinary task, so us
 
 #### Plain bullets outside the Why facet
 
-**Fix:** Convert Requirements bullets to `- []` checklist items. Only the `**Why**` facet under `#### DESIGN SYSTEM` keeps plain bullets.
+**Fix:** Convert Requirements bullets to `- []` checklist items. Only the `**Why**` facet under `**DESIGN SYSTEM**` keeps plain bullets.
 
 #### Invented number
 
@@ -191,8 +192,8 @@ A request for a build task from an approved design stays an ordinary task, so us
 ### Prevention Rules
 
 1. Start from the source when one exists
-2. Keep the three core sections fixed and the optional sections flexible
-3. Add audience headings only for two or more audiences
+2. Keep the four core sections fixed and the optional sections flexible
+3. Add audience lines only for two or more audiences
 4. Use `- []` for every Requirements item
 5. Stay in WHAT and WHY, with Dev Handover as the one place for logic devs must carry
 
@@ -206,7 +207,7 @@ Templates: see **Assets - Design Briefing Template**.
 
 - ClickUp delivery offers and approval follow `SKILL.md` Section 7, ClickUp Handoff
 
-1. Keep About, Briefing and Requirements fixed
+1. Keep About, Briefing, Requirements and Dev Handover fixed
 2. Remove optional sections that do not apply, whole
 3. Keep every Requirements line tickable by a design review
 4. Use `- []` for actionable items

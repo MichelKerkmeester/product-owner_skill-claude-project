@@ -74,6 +74,17 @@ contextType: "general"
 
 ---
 
+<!-- ANCHOR:phase-5 -->
+## Phase 5: Problem and Suggested solution headings
+
+- [x] T017 Put Problem and Suggested solution under About in the template, the mode reference, the three examples, their mirrors and the playbook (`sk-product-owner/`, `claude project/knowledge/`). Verify: `rg -l 'Suggested solution' sk-product-owner/assets/examples/briefing | wc -l` prints 3
+- [x] T018 Release `sk-product-owner` 1.2.24.0 and hub 1.0.40.0 with both changelogs and the dated parity note (`sk-product-owner/changelog/v1.2.24.0.md`, `changelog/v1.0.40.0.md`, `SYNC.md`). Verify: `python3 benchmark/gates/check_hub.py` exits 0
+- [x] T019 Move Open Questions directly below Briefing and give Dev Handover three standard bullets in the template, the mode reference, the examples, their mirrors and the playbook (`sk-product-owner/`, `claude project/knowledge/`). Verify: `rg -l 'Add Figma Dev annotations' sk-product-owner/assets/examples/briefing | wc -l` prints 3
+- [x] T020 Carry Michel's section levels into the template, the mode reference, the examples, their mirrors and the playbook, and teach both validators `#### Requirements` in a briefing (`sk-product-owner/`, `claude project/knowledge/`, `V`, `SL/validate-output-format.cjs`). Verify: `bash benchmark/format/run_fixtures.sh` prints `PASSED all format-validator fixtures`
+<!-- /ANCHOR:phase-5 -->
+
+---
+
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 

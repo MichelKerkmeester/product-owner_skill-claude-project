@@ -210,7 +210,7 @@
     ],
     "causal_summary": "Michel writes briefings for the Product Design team by hand, such as `Briefing - Partner & Creator - Barter Deals - Desired Collab Amount & Reach Pause`",
     "created_at": "2026-11-25T13:59:30.031Z",
-    "last_save_at": "2026-11-25T14:40:04.912Z",
+    "last_save_at": "2026-12-02T16:35:22.873Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3fe9c48a22cc94945ac1173bfa7185a0297acacba7846423ceacf70d4a3855da",
+    "source_fingerprint": "sha256:c336149e146260650386fd7e6cf0ab3994face4dcf52bd08651372cb7be33c37",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6e8918db5287548468de8e9c66ec38b422a985b78748fa9c3181a7f7ab6a1339",
+      "spec.md": "3015a5e696d96fa442b95f4e7519b53e8e7418f742f7c35b576d2293c1887981",
       "plan.md": "13b521935c9ac3af06d97b9085c6626db260616bf746e88131ee75cde83dc1cb",
-      "tasks.md": "18130e158620b39ee37f16cb785c7e4a7d6a8e742aed42981f57c70c5c0e90f3",
-      "implementation-summary.md": "a4ba85402446c4a9c90cd027ee96b9805e040018b5fac42a76c8824a729d1206"
+      "tasks.md": "cac4c4406b199819e38df297e5233598554e69d2aa058b8612325f49e66f1da0",
+      "implementation-summary.md": "b2a1b12c4e99a3dcdc6d1ced3b506ccfcde4633343c6ba32afc89b4b2f7ef722"
     },
     "last_active_at": null
   }

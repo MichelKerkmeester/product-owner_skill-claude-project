@@ -303,7 +303,7 @@ conversation_flow:
 - **Operation:** Create or refine
 - **Energy level:** Standard unless Quick or Deep is selected independently
 - **Flow:** `start → briefing_context_question → processing → delivery → complete`
-- **Note:** See `briefing-mode.md` for the title form, section jobs, audience headings and facets
+- **Note:** See `briefing-mode.md` for the title form, section jobs, audience lines and facets
 
 ### Story Mode
 
