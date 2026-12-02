@@ -415,31 +415,31 @@ def label_results() -> list[tuple[str, bool, str]]:
          "Label: Editor with welcome tip may leave 'tip' alone"),
         ("a decision label FigJam strands at the traced diamond size is reported as leaving its word",
          "flowchart LR\n"
-             "    a([Order list]) --> d{Drop-off point or courier?}\n"
-             "    d -->|Drop-off| b([Drop-off booked])\n"
+         "    a([Order list]) --> d{Drop-off point or courier?}\n"
+         "    d -->|Drop-off| b([Drop-off booked])\n"
          "    d -->|Pickup| c([Pickup booked])\n"
-             "    style d fill:#FFC2EC,stroke:#F849C1\n"
-             "    %% focus: d because it is the step in question\n",
+         "    style d fill:#FFC2EC,stroke:#F849C1\n"
+         "    %% focus: d because it is the step in question\n",
          "Label: Drop-off point or courier? leaves 'courier?' alone"),
         ("a decision label of wide letters whose last word FigJam strands is reported though it is 26 characters",
          "flowchart LR\n    a([Order list]) --> d{New price compared to old?}\n    d -->|Higher| b([Pay difference])\n"
          "    d -->|Lower| c([Credit difference])\n"
-             "    style d fill:#FFC2EC,stroke:#F849C1\n"
-             "    %% focus: d because it is the step in question\n",
+         "    style d fill:#FFC2EC,stroke:#F849C1\n"
+         "    %% focus: d because it is the step in question\n",
          "Label: New price compared to old? leaves 'old?' alone"),
         ("a decision label that wraps clear at the glyph measure reports none though it is 27 characters",
          "flowchart LR\n    a([Order list]) --> d{Within 30 days of delivery?}\n    d -->|Yes| b([Return started])\n"
          "    d -->|No| c([Contact support])\n"
-             "    style d fill:#FFC2EC,stroke:#F849C1\n"
-             "    %% focus: d because it is the step in question\n",
+         "    style d fill:#FFC2EC,stroke:#F849C1\n"
+         "    %% focus: d because it is the step in question\n",
          None),
         ("a decision label that wraps clear at that width reports none",
          "flowchart LR\n"
-             "    a([Order list]) --> d{Drop-off or courier pickup?}\n"
-             "    d -->|Drop-off| b([Drop-off booked])\n"
+         "    a([Order list]) --> d{Drop-off or courier pickup?}\n"
+         "    d -->|Drop-off| b([Drop-off booked])\n"
          "    d -->|Pickup| c([Pickup booked])\n"
-             "    style d fill:#FFC2EC,stroke:#F849C1\n"
-             "    %% focus: d because it is the step in question\n",
+         "    style d fill:#FFC2EC,stroke:#F849C1\n"
+         "    %% focus: d because it is the step in question\n",
          None),
         ("a model with short labels reports none",
          "flowchart LR\n    a([Order placed]) --> b[Send the parcel]\n    b --> c([Parcel sent])\n"
@@ -472,10 +472,10 @@ def label_results() -> list[tuple[str, bool, str]]:
         # A node off the path that takes a column of its own between two row steps is read between them, and
         # the row line bends round it, until the node joins the next step's zone and its column.
         zoned = ("flowchart LR\n"
-            "    %% level: simplified\n"
-            "    %% zone: Find: a, d, x{extra}\n"
-            "    %% zone: Act: b{moved}, c\n"
-            "    %% zone: Done: e\n"
+                 "    %% level: simplified\n"
+                 "    %% zone: Find: a, d, x{extra}\n"
+                 "    %% zone: Act: b{moved}, c\n"
+                 "    %% zone: Done: e\n"
                  "    a([Order list]) --> d{{Within 30 days?}}\n    d -->|Yes| b[Start a return]\n"
                  "    d -->|No| x([Contact support])\n    b --> c[Pick a reason]\n    c --> e([Return confirmed])\n"
                  "    style d fill:#FFC2EC,stroke:#F849C1\n    %% focus: d because it is the step in question\n")
@@ -494,24 +494,24 @@ def label_results() -> list[tuple[str, bool, str]]:
         # A decision in the accent's lane is read in its column, after an entry to its left, and a decision joined
         # to the accent keeps its column place whether or not a node stands between them.
         path.write_text("%% type: process\n"
-            "flowchart LR\n"
-            "    subgraph customer [\"Customer\"]\n"
-            "        report([Damage reported])\n"
+                        "flowchart LR\n"
+                        "    subgraph customer [\"Customer\"]\n"
+                        "        report([Damage reported])\n"
                         "        photo[/Send the second photo/]\n    end\n    subgraph cs [\"CS agent\"]\n"
                         "        check{Damage clear in the photo?}\n"
-                            "        approve[Approve the claim]\n"
-                            "        log[(Claims table)]\n"
+                        "        approve[Approve the claim]\n"
+                        "        log[(Claims table)]\n"
                         "    end\n    subgraph warehouse [\"Warehouse\"]\n"
-                            "        pickup[Book a courier]\n"
-                            "        inspect[Inspect the item]\n"
+                        "        pickup[Book a courier]\n"
+                        "        inspect[Inspect the item]\n"
                         "        refund([Refund released])\n"
-                            "    end\n"
-                            "    report --> check\n"
-                            "    check -->|Unclear| photo\n"
+                        "    end\n"
+                        "    report --> check\n"
+                        "    check -->|Unclear| photo\n"
                         "    photo --> check\n    check -->|Clear| approve\n    approve -->|Claim queued| pickup\n"
                         "    approve -->|Logs| log\n    pickup --> inspect\n    inspect --> refund\n"
                         "    style approve fill:#FFE0C2,stroke:#FF9E42\n"
-                            "    %% focus: approve because it is the step in question\n", encoding="utf-8")
+                        "    %% focus: approve because it is the step in question\n", encoding="utf-8")
         code, output = run_quietly(path)
         results.append(("a decision in the accent's lane is read in its column, after an entry to its left",
                         code == 0 and "Glance: Approve the claim (accent) > Damage reported > "
@@ -523,40 +523,40 @@ def label_results() -> list[tuple[str, bool, str]]:
                         "    price -->|Higher| pay[Pay difference]\n    price -->|Lower| credit[Credit difference]\n"
                         "    price -->|Same| merge((.))\n    pay --> merge\n    credit --> merge\n"
                         "    merge --> updated([Updated booking])\n"
-                            "    style price fill:#FFC2EC,stroke:#F849C1\n"
-                            "    %% focus: price because it is the step in question\n", encoding="utf-8")
+                        "    style price fill:#FFC2EC,stroke:#F849C1\n"
+                        "    %% focus: price because it is the step in question\n", encoding="utf-8")
         code, output = run_quietly(path)
         results.append(("a decision joined to the accent keeps its column place",
                         code == 0 and "Glance: New price? (accent) > Booking page" in output, output))
         path.write_text("flowchart LR\n    a([Order list]) --> b[Pick the item]\n    b --> d{Within 30 days?}\n"
                         "    d -->|Yes| r[Start a return]\n"
-                            "    d -->|No| s([Contact support])\n"
-                            "    r --> e([Return confirmed])\n"
+                        "    d -->|No| s([Contact support])\n"
+                        "    r --> e([Return confirmed])\n"
                         "    style b fill:#FFC2EC,stroke:#F849C1\n"
-                            "    %% focus: b because it is the step in question\n"
-                            "    style d fill:#FFC2EC,stroke:#F849C1\n", encoding="utf-8")
+                        "    %% focus: b because it is the step in question\n"
+                        "    style d fill:#FFC2EC,stroke:#F849C1\n", encoding="utf-8")
         code, output = run_quietly(path)
         glance_line = next((line for line in output.splitlines() if line.startswith("Glance:")), "")
         results.append(("a second node in the accent fill joined to the first is named once",
                         code == 0 and glance_line.count("Within 30 days?") == 1, output))
         # A line that skips a step on its way to the next one bends on purpose, so it is never a broken row.
         path.write_text("flowchart LR\n"
-            "    %% level: simplified\n"
-            "    %% zone: Sign in: o, q, g\n"
-            "    %% zone: Shop: h, k, p\n"
+                        "    %% level: simplified\n"
+                        "    %% zone: Sign in: o, q, g\n"
+                        "    %% zone: Shop: h, k, p\n"
                         "    o([Open the app]) --> q{Logged in?}\n    q -->|No| g[Log in]\n    g --> h[Home screen]\n"
                         "    q -->|Yes| h\n"
-                            "    h --> k[Cart]\n"
-                            "    k --> p([Paid])\n"
-                            "    style q fill:#FFC2EC,stroke:#F849C1\n"
-                            "    %% focus: q because it is the step in question\n",
+                        "    h --> k[Cart]\n"
+                        "    k --> p([Paid])\n"
+                        "    style q fill:#FFC2EC,stroke:#F849C1\n"
+                        "    %% focus: q because it is the step in question\n",
                         encoding="utf-8")
         code, output = run_quietly(path)
         results.append(("a line that skips a step on the row is no bent row", code == 0 and "Glance:" in output
                         and "Row:" not in output, output))
         path.write_text("flowchart LR\n    %% goal: b\n    a([Start]) --> b[Pack it]\n    b --> c([Done])\n"
                         "    style b fill:#FFC2EC,stroke:#F849C1\n"
-                            "    %% focus: b because it is the step in question\n", encoding="utf-8")
+                        "    %% focus: b because it is the step in question\n", encoding="utf-8")
         code, output = run_quietly(path)
         results.append(("a goal line the composer refuses fails the check too", code == 1 and "is not an end" in output,
                         output))

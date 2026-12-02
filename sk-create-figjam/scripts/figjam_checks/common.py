@@ -124,7 +124,7 @@ def focus_line_problems(block_text: str) -> list[str]:
                 f"after because or drop because")
         elif len(reason) > FOCUS_REASON_MAX:
             problems.append(f"the focus reason runs to {len(reason)} characters, at most {FOCUS_REASON_MAX}, "
-                f"so the key's "
+                            f"so the key's "
                             f"In focus: <reason> fits 40")
     return problems
 

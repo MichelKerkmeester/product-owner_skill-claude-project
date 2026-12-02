@@ -23,8 +23,10 @@ One file per diagram type: `architecture.md`, `er.md`, `gantt.md`, `process.md`,
 Start a board from the pattern closest to the request. Run the packet checks after any edit:
 
 ```bash
-python3 sk-create-figjam/scripts/flow_check.py
+python3 sk-create-figjam/scripts/flow_check.py --self-test
 ```
+
+Expected output: a final line that ends in `self-test checks passed`.
 
 ---
 

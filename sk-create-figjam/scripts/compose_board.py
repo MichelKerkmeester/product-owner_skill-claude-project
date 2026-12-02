@@ -219,7 +219,7 @@ def focus_problems(model: dict, profile: str, target: str, lines: int, reason: s
         if lines > 1 or not (reason and styled):
             return [
                 "%% focus on a user flow or a process: mark the first glance with a "
-                "style line, and give its reason as "
+                    "style line, and give its reason as "
                     "%% focus: <styled id> because <reason>"]
         model["why"] = reason
         return []
@@ -882,7 +882,7 @@ def design_check() -> int:
             if board_design.hue(swatch[design["role"][role]][1])[1] > board_design.SATURATED}
     nearest = min(hues, key=hues.get)
     print(f"  accent: {accent['pair']}, stroke {contrast(stroke, CANVAS):.2f}:1 "
-        f"on white, {accent['node']} px on a node and "
+          f"on white, {accent['node']} px on a node and "
           f"{accent['message']} px on a message, nearest hue {nearest} at {hues[nearest]:.0f} degrees")
     tints = {t: board_design.apart(stroke, design["tint"][t]) for t in design["zone"]["cycle"]}
     print(f"  zone tints: {', '.join(design['zone']['cycle'])}, nearest the accent {min(tints, key=tints.get)} at "
@@ -892,7 +892,7 @@ def design_check() -> int:
                                                      ("title", "subtitle", "zone", "node", "label", "field", "small")))
     print(f"THEME {board_design.compact(sent)}")
     print(f"  the theme costs {len(board_design.compact(sent))} characters and leaves "
-        f"{room['graph']:,} for a graph model, "
+          f"{room['graph']:,} for a graph model, "
           f"{room['sequence']:,} for a sequence and {room['gantt']:,} for a gantt in one use_figma call")
     for note in notes:
         print(f"DESIGN {note}")
@@ -1230,7 +1230,7 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
     missed = board_design.floors(base)
     results.append((
         "the composer's built-in design keeps every floor: text, accent hue, "
-        "contrast and weight, kinds apart "
+                    "contrast and weight, kinds apart "
                     "and type bounds", not missed, "; ".join(problem for problem, _ in missed)))
     plain = copy.deepcopy(base)
     plain["outline"] = {kind: cue for kind, cue in base["outline"].items() if kind in ("final", "crit", "planned")}
@@ -1732,8 +1732,8 @@ def goal_line_checks() -> list[tuple[str, bool, str]]:
     """A goal line names the goal over the longest path's end, and the accent stays on the styled decision."""
     flow = ("flowchart LR\n{goal}    a([Start]) --> d{{Paid?}}\n    d -->|Yes| done([Order placed])\n"
             "    d -->|No| retry[Try another card]\n"
-                "    retry --> help[Contact support]\n"
-                "    help --> left([Left the shop])\n"
+            "    retry --> help[Contact support]\n"
+            "    help --> left([Left the shop])\n"
             "    style d fill:#FFC2EC,stroke:#F849C1\n    %% focus: d because a failed card ends here\n")
     kinds = {}
     for name, goal in (("plain", ""), ("named", "    %% goal: done\n")):
@@ -1750,11 +1750,11 @@ def diamond_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
     """A 26-character decision traces at the 336 by 216 diamond a live FigJam board drew for it, because the trace
     sets each line at a whole-pixel height, as FigJam does, and three lines at step 1.3 then fit."""
     flow = ("flowchart LR\n"
-        "    a([Order list]) --> d{Drop-off point or courier?}\n"
-        "    d -->|Drop-off| b([Drop-off booked])\n"
+            "    a([Order list]) --> d{Drop-off point or courier?}\n"
+            "    d -->|Drop-off| b([Drop-off booked])\n"
             "    d -->|Pickup| c([Pickup booked])\n"
-                "    style d fill:#FFC2EC,stroke:#F849C1\n"
-                "    %% focus: d because the choice sets the fee\n")
+            "    style d fill:#FFC2EC,stroke:#F849C1\n"
+            "    %% focus: d because the choice sets the fee\n")
     model, problems, _ = build_model(mermaid_extract.SourceBlock(1, flow, 1), 1)
     drawn = geometry.run_trace(fill_template(model, sent), work) if model and not problems else None
     box = next((n for n in (drawn or {}).get("nodes", []) if n["name"] == "node:d"), None)
@@ -1873,7 +1873,7 @@ def self_test() -> int:
                                          "sit in no zone"),
         "a goal line naming a step": ("flowchart LR\n    %% goal: b\n    a([Start]) --> b[Pay]\n    b --> c([Paid])\n"
                                       "    style b fill:#FFC2EC,stroke:#F849C1\n"
-                                          "    %% focus: b because payment fails here\n", "b is not an end"),
+                                      "    %% focus: b because payment fails here\n", "b is not an end"),
         "a notes line naming a missing node": (
             "flowchart LR\n    %% notes: ghost\n"
             "    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",

@@ -560,7 +560,7 @@ def check_kernel_surface_parity() -> List[str]:
         failures.append(
             "kernel surface parity commands: missing from contract "
             f"{sorted(commands - contract_commands)}, missing from kernel "
-                f"Section 4 {sorted(contract_commands - commands)}"
+            f"Section 4 {sorted(contract_commands - commands)}"
         )
 
     kernel_signals = set()

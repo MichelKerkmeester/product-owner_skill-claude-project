@@ -287,7 +287,7 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
     key_tint = design["tint"][design["key"]["tint"]]
     if hue(key_tint)[1] > SATURATED and apart(stroke, key_tint) < MIN_HUE_APART:
         found.append((f"the key's {design['key']['tint']} tint sits under {MIN_HUE_APART} "
-            f"degrees of hue from the accent, at "
+                      f"degrees of hue from the accent, at "
                       f"{apart(stroke, key_tint):.0f}", [("key", "tint"), ("accent", "pair")]))
     for name in ("color", "async", "lifeline"):
         colour = design["line"][name]
@@ -308,11 +308,11 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
                           [("kind", kind, "role"), ("role", role)]))
     if not RING_WEIGHT < accent["node"] <= 16:
         found.append((f"the accent outline is {accent['node']} px, "
-            f"and it must outweigh the {RING_WEIGHT} px ring and stay "
+                      f"and it must outweigh the {RING_WEIGHT} px ring and stay "
                       f"at 16 or under", [("accent", "node")]))
     if not design["line"]["weight"] < accent["message"] <= 8:
         found.append((f"the accent message is {accent['message']} px against "
-            f"{design['line']['weight']} px lines, and it "
+                      f"{design['line']['weight']} px lines, and it "
                       f"must be heavier and stay at 8 or under", [("accent", "message"), ("line", "weight")]))
     if not 1 <= design["line"]["weight"] <= 4:
         found.append((f"lines are {design['line']['weight']} px, outside 1 to 4", [("line", "weight")]))
@@ -335,7 +335,7 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
                 gap = abs(grey(design["swatch"][looks[0][2]][0]) - grey(design["swatch"][looks[1][2]][0]))
                 if looks[0][:2] == looks[1][:2] and looks[0][2] != looks[1][2] and gap < GREY_STEP:
                     found.append((f"{first} and {second} on {name} share a shape and an outline "
-                        f"and their fills sit {gap:.0f} "
+                                  f"and their fills sit {gap:.0f} "
                                   f"apart in greyscale, under {GREY_STEP}, so they differ only by colour",
                                   [("kind", first, "role"), ("kind", second, "role"),
                                    ("role", design["kind"][first]["role"]), ("role", design["kind"][second]["role"])]))
@@ -452,7 +452,7 @@ def read_design(text: str | None, base: dict) -> tuple[dict, list[str]]:
     name = meta.get("name") or "unnamed"
     if not isinstance(name, str) or not name.strip() or "\n" in name or len(name) > MAX_WORDS or not encodes(name):
         warnings.append(f"meta.name is empty, breaks its line, runs past {MAX_WORDS} "
-            f"characters or holds a character that "
+                        f"characters or holds a character that "
                         f"is not text, so the design is named unnamed")
         name = "unnamed"
     design["meta"] = {"name": name, "schemaVersion": SCHEMA_VERSION}

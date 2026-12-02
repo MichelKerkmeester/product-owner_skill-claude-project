@@ -25,6 +25,8 @@ Run every case from the repository root:
 bash benchmark/format/run_fixtures.sh
 ```
 
+Expected output: `PASSED all format-validator fixtures` on the last line.
+
 Add a fixture with the rule name and its outcome, then add its `check` line to `run_fixtures.sh`.
 
 ---

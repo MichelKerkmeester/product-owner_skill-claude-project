@@ -910,7 +910,7 @@ def tall_zones(drawn: dict, labels: list[str], mode: str, slack: int = ZONE_PAD,
             own, shared = min(b["y"] for b in inside) - head, top - head
             if min(abs(z["y"] - own), abs(z["y"] - shared)) > GRID_STEP or z["y"] + z["h"] > lowest + ZONE_PAD + slack:
                 tall.append(f"{z['name']} runs from {z['y']} to {z['y'] + z['h']} "
-                    f"around members reaching {lowest}, where its "
+                            f"around members reaching {lowest}, where its "
                             f"top is {shared} or {own} and its bottom at most {lowest + ZONE_PAD + slack}")
             continue
         stacked = sum(b["h"] for b in inside) + CROSS_GAP * (len(inside) - 1)

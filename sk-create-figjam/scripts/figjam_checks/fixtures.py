@@ -1411,7 +1411,7 @@ flowchart LR
 """, "is no detail level"),
     "a 19-node laned process with detail cards": ("%% type: process\nflowchart LR\n    %% level: faithful\n"
                                                   "    %% detail: n2 | Body\n"
-                                                      "    subgraph one [\"One\"]\n        n1([Start])\n"
+                                                  "    subgraph one [\"One\"]\n        n1([Start])\n"
                                                   + "".join(f"        n{i}[Step {i}]\n" for i in range(2, 10))
                                                   + "    end\n    subgraph two [\"Two\"]\n"
                                                   + "".join(f"        n{i}[Step {i}]\n" for i in range(10, 19))
