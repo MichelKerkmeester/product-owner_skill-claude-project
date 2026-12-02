@@ -54,7 +54,8 @@ GREY_STEP = 25
 # The kinds each type can draw on one board. Two of them never share a shape, a pair and an outline, so a
 # reader who cannot read the label still tells them apart.
 TYPE_KINDS = {
-    "a user flow": ("start", "screen", "decision", "success", "exit", "error", "merge", "datastore", "subprocess", "io"),
+    "a user flow": ("start", "screen", "decision", "success", "exit", "error", "merge",
+        "datastore", "subprocess", "io"),
     "a process": ("start", "step", "status", "decision", "success", "exit", "error", "merge", "datastore", "subprocess",
                   "io"),
     "an architecture": ("client", "gateway", "service", "queue", "datastore", "external"),
@@ -75,6 +76,7 @@ def js_literal(source: str, name: str) -> object:
     tokens = LITERAL.finditer(source, start)
 
     def value(token: re.Match) -> object:
+        """The plain value that starts at this token, reading nested arrays and objects."""
         kind, text = token.lastgroup, token.group(token.lastgroup)
         if kind == "other":
             raise ValueError(f"const {name} holds {text!r}, which is no plain literal")
@@ -139,6 +141,7 @@ def read_block(text: str) -> tuple[dict | None, str]:
 
 
 def dotted(path: tuple) -> str:
+    """The path written as dotted keys."""
     return ".".join(str(part) for part in path)
 
 
@@ -262,10 +265,12 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
             found.append((f"text on the {role} fill measures {contrast(text, fill):.2f}:1, under {TEXT_GATE}:1",
                           [("role", role)]))
         if design["role"][role] == accent["pair"]:
-            found.append((f"the {role} role draws {accent['pair']}, the accent's own pair", [("role", role), ("accent", "pair")]))
+            found.append((f"the {role} role draws {accent['pair']}, the accent's own pair",
+                [("role", role), ("accent", "pair")]))
         role_stroke = swatch[design["role"][role]][1]
         if hue(role_stroke)[1] > SATURATED and apart(stroke, role_stroke) < MIN_HUE_APART:
-            found.append((f"the accent sits under {MIN_HUE_APART} degrees of hue from the {role} role, at {apart(stroke, role_stroke):.0f}",
+            found.append((f"the accent sits under {MIN_HUE_APART} degrees of hue from the {role} role, at "
+                f"{apart(stroke, role_stroke):.0f}",
                           [("role", role), ("accent", "pair")]))
     if contrast(stroke, CANVAS) < MARK_GATE:
         found.append((f"the accent's stroke measures {contrast(stroke, CANVAS):.2f}:1 on white, under {MARK_GATE}:1",
@@ -273,18 +278,22 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
     for tint in design["zone"]["cycle"]:
         colour = design["tint"][tint]
         if hue(colour)[1] > SATURATED and apart(stroke, colour) < MIN_HUE_APART:
-            found.append((f"the {tint} zone tint sits under {MIN_HUE_APART} degrees of hue from the accent, at {apart(stroke, colour):.0f}",
+            found.append((f"the {tint} zone tint sits under {MIN_HUE_APART} degrees of hue from the accent, at "
+                f"{apart(stroke, colour):.0f}",
                           [("zone", "cycle"), ("accent", "pair")]))
     if design["key"]["tint"] in design["zone"]["cycle"]:
-        found.append((f"the zone cycle holds {design['key']['tint']}, the key's own tint", [("zone", "cycle"), ("key", "tint")]))
+        found.append((f"the zone cycle holds {design['key']['tint']}, the key's own tint",
+            [("zone", "cycle"), ("key", "tint")]))
     key_tint = design["tint"][design["key"]["tint"]]
     if hue(key_tint)[1] > SATURATED and apart(stroke, key_tint) < MIN_HUE_APART:
-        found.append((f"the key's {design['key']['tint']} tint sits under {MIN_HUE_APART} degrees of hue from the accent, at "
+        found.append((f"the key's {design['key']['tint']} tint sits under {MIN_HUE_APART} "
+            f"degrees of hue from the accent, at "
                       f"{apart(stroke, key_tint):.0f}", [("key", "tint"), ("accent", "pair")]))
     for name in ("color", "async", "lifeline"):
         colour = design["line"][name]
         if hue(colour)[1] > SATURATED and apart(stroke, colour) < MIN_HUE_APART:
-            found.append((f"line.{name} sits under {MIN_HUE_APART} degrees of hue from the accent, at {apart(stroke, colour):.0f}",
+            found.append((f"line.{name} sits under {MIN_HUE_APART} degrees of hue from the accent, at "
+                f"{apart(stroke, colour):.0f}",
                           [("line", name), ("accent", "pair")]))
         gate = MARK_GATE if name == "color" else SHOW_GATE
         if contrast(colour, CANVAS) < gate:
@@ -294,13 +303,16 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
         role = design["kind"][kind]["role"]
         fill = swatch[design["role"][role]][0]
         if contrast(fill, CANVAS) < MARK_GATE:
-            found.append((f"the {kind} dot draws the {role} fill at {contrast(fill, CANVAS):.2f}:1 on white, under {MARK_GATE:g}:1",
+            found.append((f"the {kind} dot draws the {role} fill at {contrast(fill, CANVAS):.2f}:1 on white, "
+                f"under {MARK_GATE:g}:1",
                           [("kind", kind, "role"), ("role", role)]))
     if not RING_WEIGHT < accent["node"] <= 16:
-        found.append((f"the accent outline is {accent['node']} px, and it must outweigh the {RING_WEIGHT} px ring and stay "
+        found.append((f"the accent outline is {accent['node']} px, "
+            f"and it must outweigh the {RING_WEIGHT} px ring and stay "
                       f"at 16 or under", [("accent", "node")]))
     if not design["line"]["weight"] < accent["message"] <= 8:
-        found.append((f"the accent message is {accent['message']} px against {design['line']['weight']} px lines, and it "
+        found.append((f"the accent message is {accent['message']} px against "
+            f"{design['line']['weight']} px lines, and it "
                       f"must be heavier and stay at 8 or under", [("accent", "message"), ("line", "weight")]))
     if not 1 <= design["line"]["weight"] <= 4:
         found.append((f"lines are {design['line']['weight']} px, outside 1 to 4", [("line", "weight")]))
@@ -322,23 +334,27 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
                           design["role"][design["kind"][k]["role"]]) for k in (first, second)]
                 gap = abs(grey(design["swatch"][looks[0][2]][0]) - grey(design["swatch"][looks[1][2]][0]))
                 if looks[0][:2] == looks[1][:2] and looks[0][2] != looks[1][2] and gap < GREY_STEP:
-                    found.append((f"{first} and {second} on {name} share a shape and an outline and their fills sit {gap:.0f} "
+                    found.append((f"{first} and {second} on {name} share a shape and an outline "
+                        f"and their fills sit {gap:.0f} "
                                   f"apart in greyscale, under {GREY_STEP}, so they differ only by colour",
                                   [("kind", first, "role"), ("kind", second, "role"),
                                    ("role", design["kind"][first]["role"]), ("role", design["kind"][second]["role"])]))
     size = design["type"]
     bounds = [
         (size["small"] >= 14, "small type is under 14 px", [("type", "small")]),
-        (size["small"] <= size["label"] <= size["node"], "label type is smaller than small type or larger than node type",
+        (size["small"] <= size["label"] <= size["node"], "label type is smaller than small type "
+            "or larger than node type",
          [("type", "label"), ("type", "small"), ("type", "node")]),
-        (size["small"] <= size["field"] <= size["node"], "field type is smaller than small type or larger than node type",
+        (size["small"] <= size["field"] <= size["node"], "field type is smaller than small type "
+            "or larger than node type",
          [("type", "field"), ("type", "small"), ("type", "node")]),
         (size["small"] <= size["body"] <= size["node"], "body type is smaller than small type or larger than node type",
          [("type", "body"), ("type", "small"), ("type", "node")]),
         (16 <= size["node"] <= ZONE_TYPE_MAX, f"node type is outside 16 to {ZONE_TYPE_MAX} px", [("type", "node")]),
         (size["node"] <= size["zone"] <= ZONE_TYPE_MAX,
          f"zone type is smaller than node type or over {ZONE_TYPE_MAX} px", [("type", "zone"), ("type", "node")]),
-        (size["zone"] <= size["subtitle"] <= size["title"], "the subtitle is smaller than zone type or larger than the title",
+        (size["zone"] <= size["subtitle"] <= size["title"], "the subtitle is smaller than zone type "
+            "or larger than the title",
          [("type", "subtitle"), ("type", "zone"), ("type", "title")]),
         (2 * size["node"] <= size["title"] <= 128, "the title is under twice node type or over 128 px",
          [("type", "title"), ("type", "node")]),
@@ -348,12 +364,14 @@ def floors(design: dict) -> list[tuple[str, list[tuple]]]:
 
 
 def get(design: dict, path: tuple) -> object:
+    """The value at the path in the design."""
     for part in path:
         design = design[part]
     return design
 
 
 def put(design: dict, path: tuple, value: object) -> None:
+    """Set a copy of the value at the path in the design."""
     for part in path[:-1]:
         design = design[part]
     design[path[-1]] = copy.deepcopy(value)
@@ -375,7 +393,8 @@ def resolve(text: str | None = None, base: dict | None = None) -> tuple[dict, li
         return read_design(text, base)
     except Exception as err:  # noqa: BLE001 - every failure is a design the board cannot use, and it must still draw
         return dict(copy.deepcopy(base), meta={"name": "built-in"}), [
-            f"{DESIGN_FILE.name} could not be read ({type(err).__name__}: {err}), so the board is drawn in the built-in design"]
+            f"{DESIGN_FILE.name} could not be read ({type(err).__name__}: {err}), "
+                f"so the board is drawn in the built-in design"]
 
 
 def read_design(text: str | None, base: dict) -> tuple[dict, list[str]]:
@@ -387,7 +406,8 @@ def read_design(text: str | None, base: dict) -> tuple[dict, list[str]]:
         text = DESIGN_FILE.read_text(encoding="utf-8")
     data, reason = read_block(text)
     if data is None:
-        return dict(copy.deepcopy(base), meta={"name": "built-in"}), [f"{reason}, so the board is drawn in the built-in design"]
+        return dict(copy.deepcopy(base), meta={"name": "built-in"}), [f"{reason}, so the board is drawn in the "
+            f"built-in design"]
     design = copy.deepcopy(base)
     warnings = []
     for group, value in data.items():
@@ -411,14 +431,16 @@ def read_design(text: str | None, base: dict) -> tuple[dict, list[str]]:
     wanted, reverted = copy.deepcopy(design), {}
     while True:
         missed = floors(design)
-        changed = [(problem, path) for problem, paths in missed for path in paths if get(design, path) != get(base, path)]
+        changed = [(problem, path) for problem, paths in missed for path in paths
+            if get(design, path) != get(base, path)]
         if not changed:
             warnings += [f"the built-in design misses a floor: {problem}" for problem, _ in missed]
             break
         problem, path = changed[0]
         reverted[path] = f"{dotted(path)} fell back to {json.dumps(get(base, path))}: {problem}"
         put(design, path, get(base, path))
-    # A token reverted early may stand once a later one is back, so each is tried again and kept where every floor holds.
+    # A token reverted early may stand once a later one is back, so each is tried again and kept where every
+    # floor holds.
     for path in list(reverted):
         trial = copy.deepcopy(design)
         put(trial, path, get(wanted, path))
@@ -429,7 +451,8 @@ def read_design(text: str | None, base: dict) -> tuple[dict, list[str]]:
     meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
     name = meta.get("name") or "unnamed"
     if not isinstance(name, str) or not name.strip() or "\n" in name or len(name) > MAX_WORDS or not encodes(name):
-        warnings.append(f"meta.name is empty, breaks its line, runs past {MAX_WORDS} characters or holds a character that "
+        warnings.append(f"meta.name is empty, breaks its line, runs past {MAX_WORDS} "
+            f"characters or holds a character that "
                         f"is not text, so the design is named unnamed")
         name = "unnamed"
     design["meta"] = {"name": name, "schemaVersion": SCHEMA_VERSION}

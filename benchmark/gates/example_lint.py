@@ -208,7 +208,12 @@ def scaffold_blocks(text: str) -> list[tuple[int, str]]:
         end = index + 1
         while end < len(lines):
             closer = FENCE.match(lines[end])
-            if closer and closer.group(1)[0] == mark[0] and len(closer.group(1)) >= len(mark) and not closer.group(2).strip():
+            if (
+                closer
+                and closer.group(1)[0] == mark[0]
+                and len(closer.group(1)) >= len(mark)
+                and not closer.group(2).strip()
+            ):
                 break
             end += 1
         language = info.split()[0].lower() if info else ""
@@ -244,7 +249,10 @@ def scaffold_findings() -> tuple[list[str], int]:
             if not match or not any(rule in match.group("message") for rule in SCAFFOLD_RULES):
                 continue
             relative, opened_at = staged[Path(match.group("path")).name]
-            findings.append(f"{relative}:{int(match.group('line')) + opened_at}: scaffold block, {match.group('message')}")
+            findings.append(
+                f"{relative}:{int(match.group('line')) + opened_at}: "
+                f"scaffold block, {match.group('message')}"
+            )
     return findings, len(staged)
 
 
@@ -382,7 +390,10 @@ def lint() -> int:
     if findings:
         for finding in findings:
             print(f"  {finding}")
-        print(f"FAILED {len(findings)} finding(s) across {count} example files, {blocks} scaffold blocks and the worked replies")
+        print(
+            f"FAILED {len(findings)} finding(s) across {count} example files, "
+            f"{blocks} scaffold blocks and the worked replies"
+        )
         return 1
     print(f"PASSED {count} example files, {blocks} scaffold blocks and the worked replies on both packagings")
     return 0
@@ -433,10 +444,19 @@ def scaffold_cases(tree: Path) -> list[tuple[str, bool]]:
     baseline, blocks = scaffold_findings()
     results = [
         ("the scaffold gate reads blocks in the skill and the mirror", blocks > 0),
-        ("a prose em dash in a scaffold fails", reported(source, f"A scaffold line {dash} with a dash", "prose em dash")),
+        (
+            "a prose em dash in a scaffold fails",
+            reported(source, f"A scaffold line {dash} with a dash", "prose em dash"),
+        ),
         ("a semicolon in a scaffold fails", reported(source, "A scaffold line; with a semicolon", "prose semicolon")),
-        ("a dash in the Project mirror of a scaffold fails", reported(mirror, f"A scaffold line {dash} with a dash", "prose em dash")),
-        ("the sanctioned bold-term definition adds no finding", adds_nothing(source, f"*   **Term** {dash} what it means")),
+        (
+            "a dash in the Project mirror of a scaffold fails",
+            reported(mirror, f"A scaffold line {dash} with a dash", "prose em dash"),
+        ),
+        (
+            "the sanctioned bold-term definition adds no finding",
+            adds_nothing(source, f"*   **Term** {dash} what it means"),
+        ),
     ]
     # A block fenced as text holds a literal such as a path, which no voice rule reads.
     source.write_text(untouched[source] + "\n```text\nexport/a; b\n```\n", encoding="utf-8")

@@ -144,7 +144,8 @@ def colour_problems(block_text: str, lanes: set[str], need_accent: bool = False)
             accents.add(PAIRED_FILL[stroke])
     if need_accent and not marked:
         problems.append("the model has no accent: the first glance needs one style line on the node it names, "
-                        "a decision, a failing end or the one step in focus, such as style pick fill:#FFC2EC,stroke:#F849C1")
+                        "a decision, a failing end or the one step in focus, "
+                        "such as style pick fill:#FFC2EC,stroke:#F849C1")
     if len(accents) > 1:
         problems.append(f"{len(accents)} accent colours ({', '.join(sorted(accents))}), at most 1: "
                         "colour marks the happy path, one decision or one handoff")
@@ -243,11 +244,15 @@ def status_problems(diagram: Diagram, block_text: str, profile: str, lane_ids: s
         return [f"{len(named)} %% status lines, at most 1: a record moves through one series of statuses"], set()
     lane = named[0]
     if lane not in lane_ids:
-        return [f"%% status: {lane or '(empty)'} names no lane: write the id of the lane that holds the statuses"], set()
+        return [
+            f"%% status: {lane or '(empty)'} names no lane: write the id of the lane that holds the statuses"
+        ], set()
     problems = []
     first = next(node.id for node in diagram.nodes if node.container)
     if first != lane:
-        problems.append(f"status lane {lane} is declared after lane {first}: declare it first, so the board draws it on top")
+        problems.append(
+            f"status lane {lane} is declared after lane {first}: declare it first, so the board draws it on top"
+        )
     states = {node.id for node in diagram.nodes if node.parent == lane and not node.container}
     for node in diagram.nodes:
         if node.id in states and node.shape != "rect":
@@ -281,7 +286,9 @@ def status_problems(diagram: Diagram, block_text: str, profile: str, lane_ids: s
     moved = {edge.target for edge in diagram.edges if edge.target in states and edge.source not in states}
     for state in walked[1:] if chained else []:
         if state not in moved:
-            problems.append(f"status {state} is never moved: draw -.-> into it from the step that moves the record there")
+            problems.append(
+                f"status {state} is never moved: draw -.-> into it from the step that moves the record there"
+            )
     for statement in statements(block_text):
         words = statement.split()
         if STYLE_STATEMENT.match(statement) and len(words) > 1 and words[1] in states:
@@ -307,10 +314,16 @@ def work_view(diagram: Diagram, states: set[str]) -> Diagram:
         return diagram
     lanes = {node.parent for node in diagram.nodes if node.id in states}
     return dataclasses.replace(diagram, nodes=[node for node in diagram.nodes if node.id not in states | lanes],
-                               edges=[edge for edge in diagram.edges if edge.source not in states and edge.target not in states])
+                               edges=[edge for edge in diagram.edges
+                                   if edge.source not in states and edge.target not in states])
 
 
-def detail_problems(diagram: Diagram, block_text: str, states: set[str], cards: set[str] | None = None) -> tuple[list[str], int]:
+def detail_problems(
+    diagram: Diagram,
+    block_text: str,
+    states: set[str],
+    cards: set[str] | None = None,
+) -> tuple[list[str], int]:
     """The problems with the bodies `%% detail:` lines give steps, and how many steps carry one.
 
     `cards` names the nodes that may carry a body, every plain step [Label] outside the status lane by default.
@@ -339,7 +352,9 @@ def detail_problems(diagram: Diagram, block_text: str, states: set[str], cards: 
         parts = [part.strip() for part in value.split("|")]
         node_id, body = parts[0], parts[1:]
         if node_id not in steps:
-            problems.append(f"%% detail: {node_id or '(empty)'} names no step: write %% detail: <step id> | line | line")
+            problems.append(
+                f"%% detail: {node_id or '(empty)'} names no step: write %% detail: <step id> | line | line"
+            )
             continue
         if node_id in seen:
             problems.append(f"node {node_id} has two %% detail lines: write its whole body on one")
@@ -461,6 +476,7 @@ def has_cycle(nodes: list[str], edges: list[tuple[str, str]]) -> bool:
     state = {}
 
     def visit(node: str) -> bool:
+        """Whether a loop is reached from this node in a depth-first walk."""
         state[node] = "open"
         for target in following.get(node, []):
             if state.get(target) == "open" or (target not in state and visit(target)):

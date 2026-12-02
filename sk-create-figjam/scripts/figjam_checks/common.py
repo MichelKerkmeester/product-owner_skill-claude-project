@@ -120,9 +120,11 @@ def focus_line_problems(block_text: str) -> list[str]:
             continue
         target, reason = focus_reason(value)
         if not reason:
-            problems.append(f"%% focus: {target} because names no reason: write the reason after because or drop because")
+            problems.append(f"%% focus: {target} because names no reason: write the reason "
+                f"after because or drop because")
         elif len(reason) > FOCUS_REASON_MAX:
-            problems.append(f"the focus reason runs to {len(reason)} characters, at most {FOCUS_REASON_MAX}, so the key's "
+            problems.append(f"the focus reason runs to {len(reason)} characters, at most {FOCUS_REASON_MAX}, "
+                f"so the key's "
                             f"In focus: <reason> fits 40")
     return problems
 

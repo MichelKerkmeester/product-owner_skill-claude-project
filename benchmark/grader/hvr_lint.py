@@ -217,7 +217,10 @@ def card_lists(card: Path = CARD) -> CardLists:
 
     def quoted(number: int) -> list[str]:
         """Every quoted term of one section, lower-cased, with a placeholder cut to its fixed prefix."""
-        terms = (span.lower().split("[")[0].strip() for line in card_section(lines, number) for span in QUOTED_SPAN.findall(line))
+        terms = (
+            span.lower().split("[")[0].strip()
+            for line in card_section(lines, number)
+            for span in QUOTED_SPAN.findall(line))
         return [term for term in terms if term]
 
     # The bullet ends on the fix, `Write "is" or "has"`, so only the first sentence names verbs to avoid.
@@ -413,15 +416,33 @@ def self_test() -> int:
             return {v["type"] for v in lint(text, "high", path)}
 
         base = card("base.md")
-        results.append(("a word in the card's Section 3 is flagged", "hard_blocker_word:alpha" in found("an alpha plan", base)))
+        results.append((
+            "a word in the card's Section 3 is flagged",
+            "hard_blocker_word:alpha" in found("an alpha plan", base)))
         results.append(("a word the card does not list is not", found("a gamma plan", base) == set()))
-        results.append(("a word added to the card is flagged", "hard_blocker_word:gamma" in found("a gamma plan", card("added.md", SYNTHETIC_CARD.replace("beta", "beta, gamma")))))
-        results.append(("a word removed from the card stops being flagged", "hard_blocker_word:beta" not in found("a beta plan", card("removed.md", SYNTHETIC_CARD.replace(", beta", "")))))
-        results.append(("a phrase and a metaphor of the card are flagged", {"hard_blocker_phrase:zz phrase", "metaphor:zz figure"} <= found("Zz phrase, then a zz figure", base)))
-        results.append(("a US spelling of a card word is flagged", "hard_blocker_word:revolutionize" in found("we revolutionize it", base)))
-        results.append(("a phrase with a placeholder keeps its fixed prefix", "hard_blocker_phrase:navigating the" in found("Navigating the rollout", base)))
+        results.append((
+            "a word added to the card is flagged",
+            "hard_blocker_word:gamma" in found(
+                "a gamma plan", card("added.md", SYNTHETIC_CARD.replace("beta", "beta, gamma")))))
+        results.append((
+            "a word removed from the card stops being flagged",
+            "hard_blocker_word:beta" not in found(
+                "a beta plan", card("removed.md", SYNTHETIC_CARD.replace(", beta", "")))))
+        results.append((
+            "a phrase and a metaphor of the card are flagged",
+            {"hard_blocker_phrase:zz phrase", "metaphor:zz figure"}
+            <= found("Zz phrase, then a zz figure", base)))
+        results.append((
+            "a US spelling of a card word is flagged",
+            "hard_blocker_word:revolutionize" in found("we revolutionize it", base)))
+        results.append((
+            "a phrase with a placeholder keeps its fixed prefix",
+            "hard_blocker_phrase:navigating the" in found("Navigating the rollout", base)))
         twice = found("a game-changer", base)
-        results.append(("a metaphor the word list already holds counts once", "hard_blocker_word:game-changer" in twice and "metaphor:game-changer" not in twice))
+        results.append((
+            "a metaphor the word list already holds counts once",
+            "hard_blocker_word:game-changer" in twice
+            and "metaphor:game-changer" not in twice))
         verbs = found("this is a guide that serves as a map, has two options, features a map and offers a choice", base)
         results.append(("the copula verbs are the card's minus the two ordinary ones", verbs == {"copula:serves as"}))
 

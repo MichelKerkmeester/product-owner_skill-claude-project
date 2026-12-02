@@ -187,7 +187,9 @@ def about_problems(block_text: str, zones: list[dict], required: bool) -> list[s
         target, *lines = [part.strip() for part in value.split("|")]
         zone = named.get(target.lower())
         if not zone:
-            problems.append(f"%% about: {target or '(empty)'} names no zone or lane: write %% about: <zone label> | line | line")
+            problems.append(
+                f"%% about: {target or '(empty)'} names no zone or lane: "
+                f"write %% about: <zone label> | line | line")
             continue
         if "about" in zone:
             problems.append(f"zone {zone['label']} has two %% about lines: write its notes on one")
@@ -215,7 +217,9 @@ def focus_problems(model: dict, profile: str, target: str, lines: int, reason: s
         # A flow marks its first glance with a style line, so its focus line only says why, and names that node.
         styled = [n for n in model["nodes"] if n["id"] == target and (n.get("accent") or n["kind"] == "focus")]
         if lines > 1 or not (reason and styled):
-            return ["%% focus on a user flow or a process: mark the first glance with a style line, and give its reason as "
+            return [
+                "%% focus on a user flow or a process: mark the first glance with a "
+                "style line, and give its reason as "
                     "%% focus: <styled id> because <reason>"]
         model["why"] = reason
         return []
@@ -430,13 +434,17 @@ def state_model(diagram: mermaid_extract.Diagram, block_text: str) -> tuple[dict
                       **({"body": bodies[node.id]} if bodies.get(node.id) else {})})
     edges = [{"from": e.source, "to": e.target, "label": e.label} for e in diagram.edges]
     model = {"type": "graph", "profile": "state", "direction": "TB" if diagram.direction in ("TD", "TB") else "LR",
-             "zoneMode": "group", "zones": zones, "nodes": nodes, "edges": edges, "edgeStyles": ["solid"] if edges else [],
+             "zoneMode": "group", "zones": zones, "nodes": nodes,
+                 "edges": edges, "edgeStyles": ["solid"] if edges else [],
              "expect": {"nodes": len(nodes), "connectors": len(edges)}}
     return model, []
 
 
 def er_model(block_text: str, zones: list[dict]) -> tuple[dict, list[str]]:
-    """The MODEL for an ER diagram, with each entity's fields and each relationship's cardinality in words and as end marks."""
+    """The MODEL for an ER diagram, with each entity's fields and each relationship's cardinality.
+
+    Each cardinality is given in words and as end marks.
+    """
     entities, fields, relationships, current, direction = {}, {}, [], None, "LR"
     for _, text in content_lines(block_text)[1:]:
         if current is not None:
@@ -511,7 +519,10 @@ def sequence_model(block_text: str) -> tuple[dict, list[str]]:
 
 
 def gantt_model(block_text: str) -> tuple[dict, list[str]]:
-    """The MODEL for a gantt chart, with each bar placed in days or minutes from the earliest start and its `after` ids."""
+    """The MODEL for a gantt chart, with each bar placed from the earliest start and its `after` ids.
+
+    A bar is placed in days or in minutes.
+    """
     date_format, section, tasks, ids = "", None, [], {}
     for number, text in content_lines(block_text)[1:]:
         first = text.split()[0]
@@ -551,6 +562,7 @@ def gantt_model(block_text: str) -> tuple[dict, list[str]]:
     unit = SECONDS_PER_DAY if date_format == "YYYY-MM-DD" else SECONDS_PER_MINUTE
 
     def offset(moment: datetime) -> float:
+        """How far a moment sits from the earliest start, in the chart's unit."""
         return round((moment - origin).total_seconds() / unit, 2)
 
     sections = []
@@ -749,7 +761,8 @@ def compact_template(kind: str | tuple[str, ...] | None = None) -> str:
     # JavaScript would not end anyway, so such lines are joined up to JOIN_WIDTH characters to leave the model room.
     joined: list[str] = []
     for line in lines:
-        if joined and (joined[-1][-1] in JOIN_AFTER or line[0] in JOIN_BEFORE) and len(joined[-1]) + len(line) <= JOIN_WIDTH:
+        if (joined and (joined[-1][-1] in JOIN_AFTER or line[0] in JOIN_BEFORE)
+            and len(joined[-1]) + len(line) <= JOIN_WIDTH):
             if line[0] == "}" and joined[-1][-1] in ";,":
                 joined[-1] = joined[-1][:-1]
             joined[-1] += line
@@ -766,7 +779,8 @@ def lean(value: object) -> object:
     """
     if isinstance(value, dict):
         return {key: lean(item) for key, item in value.items()
-                if item not in ("", None) and not (key == "style" and item == "solid") and not (key == "edgeStyles" and not item)}
+                if (item not in ("", None) and not (key == "style" and item == "solid")
+                    and not (key == "edgeStyles" and not item))}
     if isinstance(value, list):
         return [lean(item) for item in value]
     return value
@@ -811,7 +825,9 @@ def compose(path: Path, number: int, out: Path | None, model_only: bool) -> int:
     payload = json.dumps(model, ensure_ascii=False, indent=1) if model_only else fill_template(model, sent)
     if not model_only and len(payload) > MAX_CODE_CHARS:
         cost = f", and the design's THEME takes {len(board_design.compact(sent))} of them" if sent else ""
-        print(f"FAILED the code runs to {len(payload)} characters, over the {MAX_CODE_CHARS} one use_figma call takes{cost}",
+        print(
+            f"FAILED the code runs to {len(payload)} characters, over the {MAX_CODE_CHARS} "
+            f"one use_figma call takes{cost}",
               file=sys.stderr)
         return 1
     if out:
@@ -844,22 +860,29 @@ def design_check() -> int:
     flat = []
 
     def walk(value: object, path: tuple) -> None:
+        """Flatten the changed design into one line per changed value."""
         if isinstance(value, dict):
             for key, inner in value.items():
                 walk(inner, path + (key,))
         else:
-            flat.append(f"{board_design.dotted(path)} {json.dumps(value)} (built in {json.dumps(board_design.get(base, path))})")
+            flat.append(
+                f"{board_design.dotted(path)} {json.dumps(value)} "
+                f"(built in {json.dumps(board_design.get(base, path))})")
 
     walk(changed, ())
     print(f"DESIGN {board_design.DESIGN_FILE.name}: {design['meta']['name']}")
     print(f"  changes from the built-in design: {'; '.join(flat) if flat else 'none'}")
     for role, kinds in board_design.used_roles(design).items():
         fill, _, text = swatch[design["role"][role]]
-        print(f"  {role}: {design['role'][role]}, text {contrast(text, fill):.2f}:1 on its fill, drawn by {', '.join(kinds)}")
-    hues = {role: board_design.apart(stroke, swatch[design["role"][role]][1]) for role in board_design.used_roles(design)
+        print(
+            f"  {role}: {design['role'][role]}, text {contrast(text, fill):.2f}:1 "
+            f"on its fill, drawn by {', '.join(kinds)}")
+    hues = {role: board_design.apart(stroke, swatch[design["role"][role]][1])
+        for role in board_design.used_roles(design)
             if board_design.hue(swatch[design["role"][role]][1])[1] > board_design.SATURATED}
     nearest = min(hues, key=hues.get)
-    print(f"  accent: {accent['pair']}, stroke {contrast(stroke, CANVAS):.2f}:1 on white, {accent['node']} px on a node and "
+    print(f"  accent: {accent['pair']}, stroke {contrast(stroke, CANVAS):.2f}:1 "
+        f"on white, {accent['node']} px on a node and "
           f"{accent['message']} px on a message, nearest hue {nearest} at {hues[nearest]:.0f} degrees")
     tints = {t: board_design.apart(stroke, design["tint"][t]) for t in design["zone"]["cycle"]}
     print(f"  zone tints: {', '.join(design['zone']['cycle'])}, nearest the accent {min(tints, key=tints.get)} at "
@@ -868,7 +891,8 @@ def design_check() -> int:
     print(f"  type: {size['family']}, " + ", ".join(f"{step} {size[step]}" for step in
                                                      ("title", "subtitle", "zone", "node", "label", "field", "small")))
     print(f"THEME {board_design.compact(sent)}")
-    print(f"  the theme costs {len(board_design.compact(sent))} characters and leaves {room['graph']:,} for a graph model, "
+    print(f"  the theme costs {len(board_design.compact(sent))} characters and leaves "
+        f"{room['graph']:,} for a graph model, "
           f"{room['sequence']:,} for a sequence and {room['gantt']:,} for a gantt in one use_figma call")
     for note in notes:
         print(f"DESIGN {note}")
@@ -883,7 +907,9 @@ def design_check() -> int:
 def accent_ids(model: dict) -> set[str]:
     """The node or task ids a model plans the accent on: a focus node, a flagged node or a flagged task."""
     if model["type"] == "gantt":
-        return {f"{task['id'] or task['name']}" for section in model["sections"] for task in section["tasks"] if task.get("accent")}
+        return {f"{task['id'] or task['name']}"
+            for section in model["sections"]
+            for task in section["tasks"] if task.get("accent")}
     return {node["id"] for node in model["nodes"] if node.get("accent") or node["kind"] == "focus"}
 
 
@@ -908,19 +934,25 @@ def zone_tint_problems(drawn: dict, model: dict, design: dict) -> list[str]:
         tint = tints.get(geometry.hex_of(section["fill"]), "")
         hues = {board_design.family(fills.get(geometry.hex_of(n["fill"]), "")) for n in drawn["nodes"]
                 if n["parent"] == label and n["name"].startswith("node:")}
-        beside = [z for z in placed if z["x"] < section["x"] + section["w"] + reach and section["x"] < z["x"] + z["w"] + reach
+        beside = [z for z in placed if z["x"] < section["x"] + section["w"] + reach
+            and section["x"] < z["x"] + z["w"] + reach
                   and z["y"] < section["y"] + section["h"] + reach and section["y"] < z["y"] + z["h"] + reach]
-        facing = [z for z in placed if (z["x"] < section["x"] + section["w"] + reach and section["x"] < z["x"] + z["w"] + reach)
+        facing = [z for z in placed if (z["x"] < section["x"] + section["w"] + reach
+            and section["x"] < z["x"] + z["w"] + reach)
                   or (z["y"] < section["y"] + section["h"] + reach and section["y"] < z["y"] + z["h"] + reach)]
-        free = [t for t in design["zone"]["cycle"] if board_design.family(t) not in hues and t not in {z["tint"] for z in facing}]
+        free = [t for t in design["zone"]["cycle"]
+            if board_design.family(t) not in hues
+            and t not in {z["tint"] for z in facing}]
         if not tint:
             problems.append(f"zone {label} is drawn in {geometry.hex_of(section['fill'])}, which is no FigJam tint")
         elif board_design.family(tint) in hues:
             problems.append(f"zone {label} takes the {tint} tint, the hue of a node inside it")
         else:
-            problems += [f"zone {label} takes the {tint} tint of {z['name']} beside it" for z in beside if z["tint"] == tint]
+            problems += [f"zone {label} takes the {tint} tint of {z['name']} beside it"
+                for z in beside if z["tint"] == tint]
             if free:
-                problems += [f"zone {label} takes the {tint} tint of {z['name']}, which it faces, while {free[0]} is free"
+                problems += [f"zone {label} takes the {tint} tint of {z['name']}, "
+                    f"which it faces, while {free[0]} is free"
                              for z in facing if z["tint"] == tint and z not in beside]
         placed.append({**section, "tint": tint})
     return problems
@@ -946,6 +978,7 @@ def key_problems(drawn: dict, design: dict) -> list[str]:
     kinds = board_design.key_order(design)
 
     def place(name: str) -> int:
+        """The rank a key entry takes in the design's reading order."""
         if name == "focus":
             return 999
         if name in kinds:
@@ -992,9 +1025,13 @@ def title_gap_problems(drawn: dict) -> list[str]:
     points = [point for e in geometry.drawn_edges(drawn) for path in e["paths"] for point in path]
     problems = []
     if points and min(p[1] for p in points) < head + 48:
-        problems.append(f"a route climbs to {head + 48 - min(p[1] for p in points):.0f} px inside the gap under the title block")
+        problems.append(
+            f"a route climbs to {head + 48 - min(p[1] for p in points):.0f} px "
+            f"inside the gap under the title block")
     if points and min(p[0] for p in points) < board["x"] + 40:
-        problems.append(f"a route runs {board['x'] + 40 - min(p[0] for p in points):.0f} px into the board's left margin")
+        problems.append(
+            f"a route runs {board['x'] + 40 - min(p[0] for p in points):.0f} px "
+            f"into the board's left margin")
     return problems
 
 
@@ -1047,31 +1084,46 @@ def drawn_checks(name: str, model: dict, drawn: dict, design: dict) -> list[tupl
     if drawn["error"]:
         return results
     cues = outline_problems(drawn, design)
-    results.append((f"{name} draws each kind's own outline, so no two kinds differ by colour alone", not cues, "; ".join(cues)))
+    results.append((
+        f"{name} draws each kind's own outline, so no two kinds differ by colour alone",
+        not cues, "; ".join(cues)))
     keyed = key_problems(drawn, design)
-    results.append((f"{name} keys every mark in the design's order, as wide as the diagram", not keyed, "; ".join(keyed)))
+    results.append((
+        f"{name} keys every mark in the design's order, as wide as the diagram",
+        not keyed, "; ".join(keyed)))
     if model["type"] == "sequence":
         wrong = geometry.arrow_heads(drawn, model["messages"])
         results.append((f"{name} ends each message in the arrow its Mermaid form names", not wrong, "; ".join(wrong)))
         marked = geometry.message_accent_problems(drawn, model["messages"])
-        results.append((f"{name} draws the accent on the message the model plans and on no other", not marked, "; ".join(marked)))
+        results.append((
+            f"{name} draws the accent on the message the model plans and on no other",
+            not marked, "; ".join(marked)))
         pins = pin_problems(drawn, model)
-        results.append((f"{name} sets each step number beside the lifeline its message leaves", not pins, "; ".join(pins)))
+        results.append((
+            f"{name} sets each step number beside the lifeline its message leaves",
+            not pins, "; ".join(pins)))
     else:
         planned = accent_ids(model)
         marked = geometry.accent_problems(drawn, planned)
-        what = f"draws the accent on {', '.join(sorted(planned))}, in its own pair, outweighing every other mark" if planned \
+        what = (f"draws the accent on {', '.join(sorted(planned))}, in its own pair, "
+            f"outweighing every other mark") if planned \
             else "draws no accent the model does not plan"
         results.append((f"{name} {what}", not marked, "; ".join(marked)))
         tinted = zone_tint_problems(drawn, model, design)
-        results.append((f"{name} tints every zone apart from its members and its neighbour", not tinted, "; ".join(tinted)))
+        results.append((
+            f"{name} tints every zone apart from its members and its neighbour",
+            not tinted, "; ".join(tinted)))
     if model["type"] != "sequence":
         merged = geometry.shared_arrivals(drawn, model["type"] == "gantt")
-        results.append((f"{name} gives every edge into a node its own point, 24 px from the next where the side holds them",
+        results.append((
+            f"{name} gives every edge into a node its own point, "
+            f"24 px from the next where the side holds them",
                         not merged, "; ".join(merged)))
     if model["type"] == "gantt":
         ends = geometry.gantt_arrow_ends(drawn)
-        results.append((f"{name} runs each arrow from a bar's right end onto the next bar's left end", not ends, "; ".join(ends)))
+        results.append((
+            f"{name} runs each arrow from a bar's right end onto the next bar's left end",
+            not ends, "; ".join(ends)))
     if model["type"] == "gantt" or model.get("profile") == "er":
         ends = end_problems(drawn, model)
         what = "draws each dependency as one arrow from the bar it waits on" if model["type"] == "gantt" \
@@ -1080,7 +1132,9 @@ def drawn_checks(name: str, model: dict, drawn: dict, design: dict) -> list[tupl
     if model["type"] != "graph":
         return results
     clear = title_gap_problems(drawn)
-    results.append((f"{name} keeps every route clear of the title block and the board's margin", not clear, "; ".join(clear)))
+    results.append((
+        f"{name} keeps every route clear of the title block and the board's margin",
+        not clear, "; ".join(clear)))
     # Stage zones line up unless an edge skips a zone, which then keeps the way over or under it open.
     order = {z["id"]: i for i, z in enumerate(model["zones"])}
     zone_of = {n["id"]: n.get("zone") for n in model["nodes"]}
@@ -1106,7 +1160,9 @@ def drawn_checks(name: str, model: dict, drawn: dict, design: dict) -> list[tupl
     printed = geometry.labels_off_titles(drawn, labels)
     results.append((f"{name} prints no edge label on a zone title", not printed, "; ".join(printed)))
     tangled = geometry.labels_clear(drawn)
-    results.append((f"{name} keeps every label clear of a node, another edge and another label", not tangled, "; ".join(tangled)))
+    results.append((
+        f"{name} keeps every label clear of a node, another edge and another label",
+        not tangled, "; ".join(tangled)))
     hidden = geometry.labels_on_short_legs(drawn)
     results.append((f"{name} sets every label on a leg longer than the label", not hidden, "; ".join(hidden)))
     crossing = geometry.crossing_edges(drawn)
@@ -1141,7 +1197,8 @@ def defect_checks(work: Path, sent: dict, design: dict) -> list[tuple[str, bool,
             heavy = [n for n in drawn["nodes"] if n["name"] == "key:crit" and (n.get("weight") or 0) > 2]
             named = [n for n in drawn["nodes"] if n["type"] == "TEXT" and "heavy outline" in n["text"]]
             results.append((f"{name} marks the critical bar in words and a heavy outline, and the key says so",
-                            bool(critical) and all((n.get("weight") or 0) > 2 for n in critical) and bool(heavy and named),
+                            bool(critical) and all((n.get("weight") or 0) > 2 for n in critical)
+                                and bool(heavy and named),
                             f"{len(critical)} bars, {len(heavy)} key samples, {len(named)} key labels"))
         if name in NEEDS_STACKING:
             # Stacking is the one recovery for zones that clash, so with it removed the clash must stop the draw.
@@ -1171,12 +1228,15 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
     """The built-in design keeps every floor, the design file reads clean and a bad edit falls back by name."""
     results = []
     missed = board_design.floors(base)
-    results.append(("the composer's built-in design keeps every floor: text, accent hue, contrast and weight, kinds apart "
+    results.append((
+        "the composer's built-in design keeps every floor: text, accent hue, "
+        "contrast and weight, kinds apart "
                     "and type bounds", not missed, "; ".join(problem for problem, _ in missed)))
     plain = copy.deepcopy(base)
     plain["outline"] = {kind: cue for kind, cue in base["outline"].items() if kind in ("final", "crit", "planned")}
     grey = [problem for problem, _ in board_design.floors(plain) if "differ only by colour" in problem]
-    results.append(("without their outlines the flow's start, goal, exit and error differ only by colour, and the floor says so",
+    results.append(("without their outlines the flow's start, goal, exit and error differ only by colour, "
+        "and the floor says so",
                     all(any(f"{a} and {b} on a user flow" in p for p in grey) for a, b in
                         (("start", "success"), ("success", "exit"), ("exit", "error"))), "; ".join(grey[:3])))
     results.append((f"{board_design.DESIGN_FILE.name} reads as one json block with no token falling back", not notes,
@@ -1184,7 +1244,8 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
     data, reason = board_design.read_block(board_design.DESIGN_FILE.read_text(encoding="utf-8")) \
         if board_design.DESIGN_FILE.is_file() else (None, "is missing")
     data = data or {}
-    results.append((f"{board_design.DESIGN_FILE.name} lists FigJam's swatches and tints exactly as the composer draws them",
+    results.append((f"{board_design.DESIGN_FILE.name} lists FigJam's swatches and tints "
+        f"exactly as the composer draws them",
                     all(data.get(group) == base[group] for group in board_design.READ_ONLY), reason))
     shipped = leaf_paths({g: base[g] for g in board_design.EDITABLE})
     named = leaf_paths({g: data.get(g, {}) for g in board_design.EDITABLE})
@@ -1213,45 +1274,64 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
         ("a json block that does not parse", "```json\n{\"meta\": \n```\n", "does not parse", None),
         ("a design for another schema version", design_text({}, 2), "schemaVersion 2", None),
         ("a group the composer does not read", design_text({"colours": {}}), "colours is no group", None),
-        ("a token the composer does not read", design_text({"role": {"hero": "lightBlue"}}), "role.hero is no token", None),
-        ("a role that names no swatch", design_text({"role": {"goal": "neonGreen"}}), "names 'neonGreen'", ("role", "goal")),
+        ("a token the composer does not read", design_text({"role": {"hero": "lightBlue"}}),
+            "role.hero is no token", None),
+        ("a role that names no swatch", design_text({"role": {"goal": "neonGreen"}}),
+            "names 'neonGreen'", ("role", "goal")),
         ("a size written as text", design_text({"type": {"node": "20"}}), "type.node should be int", ("type", "node")),
-        ("pink back in the tint cycle", design_text({"zone": {"cycle": ["blue", "orange", "pink"]}}), "pink zone tint sits",
+        ("pink back in the tint cycle",
+            design_text({"zone": {"cycle": ["blue", "orange", "pink"]}}),
+            "pink zone tint sits",
          ("zone", "cycle")),
-        ("a start drawn in the step's pair", design_text({"role": {"entry": "white"}}), "start and screen draw one shape",
+        ("a start drawn in the step's pair",
+            design_text({"role": {"entry": "white"}}),
+            "start and screen draw one shape",
          ("role", "entry")),
-        ("a start as light as a step in greyscale", design_text({"role": {"entry": "lightTeal"}}), "differ only by colour",
+        ("a start as light as a step in greyscale",
+            design_text({"role": {"entry": "lightTeal"}}),
+            "differ only by colour",
          ("role", "entry")),
         ("a role drawn in the accent's pair", design_text({"role": {"goal": "lightPink"}}), "the accent's own pair",
          ("role", "goal")),
-        ("an accent outline no heavier than an end state's ring", design_text({"accent": {"node": 6}}), "outweigh the 6 px ring",
+        ("an accent outline no heavier than an end state's ring",
+            design_text({"accent": {"node": 6}}),
+            "outweigh the 6 px ring",
          ("accent", "node")),
-        ("small type under 14 px", design_text({"type": {"small": 10}}), "small type is under 14 px", ("type", "small")),
-        ("an edited FigJam swatch", design_text({"swatch": {**base["swatch"], "white": ["#FFFFFF", "#000000", "#1E1E1E"]}}),
+        ("small type under 14 px", design_text({"type": {"small": 10}}),
+            "small type is under 14 px", ("type", "small")),
+        ("an edited FigJam swatch",
+            design_text({"swatch": {**base["swatch"], "white": ["#FFFFFF", "#000000", "#1E1E1E"]}}),
          "never changes", None),
-        ("a tint cycle holding a list", design_text({"zone": {"cycle": [["blue"], "orange"]}}), "no FigJam section tints",
+        ("a tint cycle holding a list",
+            design_text({"zone": {"cycle": [["blue"], "orange"]}}),
+            "no FigJam section tints",
          ("zone", "cycle")),
         ("async messages drawn white", design_text({"line": {"async": "#FFFFFF"}}), "line.async measures 1.00:1",
          ("line", "async")),
         ("a key on the accent's hue", design_text({"key": {"tint": "pink"}}), "key's pink tint sits", ("key", "tint")),
         ("edge labels larger than node type", design_text({"type": {"label": 40}}), "larger than node type",
          ("type", "label")),
-        ("a start dot drawn white", design_text({"role": {"pseudo": "white"}}), "initial dot draws", ("role", "pseudo")),
+        ("a start dot drawn white", design_text({"role": {"pseudo": "white"}}),
+            "initial dot draws", ("role", "pseudo")),
         ("a design name past 40 characters", design_text({}, name="x" * 41), "named unnamed", None),
         ("zone names over 24 px", design_text({"type": {"zone": 28}}), "over 24 px", ("type", "zone")),
         ("the key's tint in the zone cycle", design_text({"zone": {"cycle": ["blue", "gray"]}}), "the key's own tint",
          ("zone", "cycle")),
-        ("a key title holding a lone surrogate", design_text({"key": {"title": "Key \ud800"}}), "not text", ("key", "title")),
+        ("a key title holding a lone surrogate",
+            design_text({"key": {"title": "Key \ud800"}}),
+            "not text", ("key", "title")),
     ]
     for name, text, message, path in broken:
         drawn_in, warned = board_design.resolve(text, base)
         kept = path is None or board_design.get(drawn_in, path) == board_design.get(base, path)
         results.append((f"{name} falls back with a warning that says '{message}'",
-                        any(message in w for w in warned) and kept and not board_design.floors(drawn_in), "; ".join(warned)))
+                        any(message in w for w in warned) and kept
+                            and not board_design.floors(drawn_in), "; ".join(warned)))
     every = board_design.resolve(design_text({"role": {role: "lightPink" for role in base["role"]}}), base)
     results.append(("every role on the accent's pair falls back, one warning each, until every floor holds",
                     not board_design.floors(every[0]) and not board_design.theme(every[0], base)
-                    and len(every[1]) == len(base["role"]), f"{len(every[1])} warnings, theme {board_design.theme(every[0], base)}"))
+                    and len(every[1]) == len(base["role"]),
+                        f"{len(every[1])} warnings, theme {board_design.theme(every[0], base)}"))
     pair = board_design.resolve(design_text({"accent": {"message": 3}, "line": {"weight": 3}}), base)[0]
     results.append(("two edits that miss one floor together keep the one that can stand",
                     pair["accent"]["message"] == base["accent"]["message"] and pair["line"]["weight"] == 3,
@@ -1263,7 +1343,9 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
                     f"{later[0]['line']['weight']}, {'; '.join(later[1])}"))
     shipped_text = board_design.DESIGN_FILE.read_text(encoding="utf-8") if board_design.DESIGN_FILE.is_file() else ""
     windows = board_design.resolve(shipped_text.replace("\n", "\r\n"), base)[1]
-    results.append((f"{board_design.DESIGN_FILE.name} saved with Windows line endings reads clean", not windows, "; ".join(windows)))
+    results.append((
+        f"{board_design.DESIGN_FILE.name} saved with Windows line endings reads clean",
+        not windows, "; ".join(windows)))
     unread = board_design.resolve(b"not text", base)
     results.append(("a design the reader cannot handle still draws the built-in design, with a warning",
                     not board_design.theme(unread[0], base) and any("could not be read" in w for w in unread[1]),
@@ -1273,7 +1355,8 @@ def design_checks(base: dict, design: dict, notes: list[str], sent: dict) -> lis
         line = PROJECT_THEME.search(mirror)
         results.append((f"{PROJECT_DESIGN.name} gives the THEME line the design check prints",
                         bool(line) and line.group(1) == board_design.compact(sent),
-                        f"carries {line.group(1) if line else 'no THEME line'}, the check prints {board_design.compact(sent)}"))
+                        f"carries {line.group(1) if line else 'no THEME line'}, "
+                            f"the check prints {board_design.compact(sent)}"))
         results.append((f"{PROJECT_DESIGN.name} carries the json block of {board_design.DESIGN_FILE.name}",
                         board_design.FENCE.findall(mirror) == board_design.FENCE.findall(shipped_text),
                         "copy the skill's json block into it"))
@@ -1288,17 +1371,22 @@ def restyle_checks(work: Path, base: dict) -> list[tuple[str, bool, str]]:
     sent = board_design.theme(design, base)
     results = [("a restyle reads with no token falling back and sends only its own tokens and its id",
                 not warned and set(sent) == {*tokens, "id"}, f"{'; '.join(warned)} sent {sorted(sent)}")]
-    model = next(m for m in DEFECT_MODELS.values() if m["type"] == "graph" and any(n["kind"] == "success" for n in m["nodes"])
+    model = next(m for m in DEFECT_MODELS.values()
+        if m["type"] == "graph"
+        and any(n["kind"] == "success" for n in m["nodes"])
                  and m.get("zones"))
     drawn = geometry.run_trace(fill_template(model, sent), work)
     goal = [n for n in drawn["nodes"] if n["name"].startswith("node:") and n["fill"]
             and geometry.hex_of(n["fill"]) == base["swatch"]["lightTeal"][0].lower()]
     titled = any(n["type"] == "TEXT" and n["parent"] == "Key" and n["text"] == "Legend" for n in drawn["nodes"])
     _, tints = board_design.colour_names(design)
-    zoned = {tints.get(geometry.hex_of(n["fill"])) for n in geometry.zone_sections(drawn, [z["label"] for z in model["zones"]])}
-    results.append(("a restyled board draws its goal in the new role's pair, titles its key Legend and tints from the new cycle",
+    zoned = {tints.get(geometry.hex_of(n["fill"]))
+        for n in geometry.zone_sections(drawn, [z["label"] for z in model["zones"]])}
+    results.append(("a restyled board draws its goal in the new role's pair, "
+        "titles its key Legend and tints from the new cycle",
                     drawn["error"] is None and bool(goal) and titled and zoned <= {"green", "yellow", "teal"},
-                    f"{drawn['error'] or ''} {len(goal)} goal shapes, key title {titled}, tints {sorted(map(str, zoned))}"))
+                    f"{drawn['error'] or ''} {len(goal)} goal shapes, "
+                        f"key title {titled}, tints {sorted(map(str, zoned))}"))
     return results
 
 
@@ -1306,15 +1394,19 @@ def extreme_checks(work: Path, base: dict, design: dict) -> list[tuple[str, bool
     """The planted models draw clean at the largest and the smallest sizes the floors allow, and a zone the tint
     cycle cannot fit repeats a cycle tint with a warning, never the key's gray."""
     results = []
-    for name, sizes in (("largest", {"node": 24, "zone": 24, "label": 24, "field": 24, "body": 24, "small": 24, "subtitle": 128, "title": 128}),
-                        ("smallest", {"node": 16, "zone": 16, "label": 14, "field": 14, "body": 14, "small": 14, "subtitle": 16, "title": 32})):
+    for name, sizes in (("largest", {"node": 24, "zone": 24, "label": 24, "field": 24,
+        "body": 24, "small": 24, "subtitle": 128, "title": 128}),
+                        ("smallest", {"node": 16, "zone": 16, "label": 14, "field": 14,
+                            "body": 14, "small": 14, "subtitle": 16, "title": 32})):
         tried, warned = board_design.resolve(design_text({"type": sizes}), base)
         geometry.use_design(tried)
         failed = []
         for label, model in DEFECT_MODELS.items():
             drawn = geometry.run_trace(fill_template(model, board_design.theme(tried, base)), work)
             failed += [check for check, ok, _ in drawn_checks(label, model, drawn, tried) if not ok]
-        results.append((f"the planted models draw clean at the {name} type sizes the floors allow", not warned and not failed,
+        results.append((
+            f"the planted models draw clean at the {name} type sizes the floors allow",
+            not warned and not failed,
                         "; ".join(warned + failed[:3])))
     geometry.use_design(design)
     model = copy.deepcopy(next(m for m in DEFECT_MODELS.values() if m["type"] == "graph" and m.get("zones")))
@@ -1364,7 +1456,9 @@ def font_checks(work: Path) -> list[tuple[str, bool, str]]:
         said = any(f"the font {family} did not load" in w for w in (drawn["result"] or {}).get("warnings", []))
         styles = {style for _, style in fonts}
         kept = {f for f, _ in fonts} == {face} and ("SemiBold" in styles if face == "Semi" else "Semi Bold" in styles)
-        results.append((f"a board in the {family} family is set in {face}" + (" and says why" if warns else " with no warning"),
+        results.append((
+            f"a board in the {family} family is set in {face}"
+            + (" and says why" if warns else " with no warning"),
                         drawn["error"] is None and kept and said == warns,
                         f"{drawn['error'] or ''} fonts {sorted(fonts)}, warned {said}"))
     return results
@@ -1378,7 +1472,10 @@ def cap_checks(work: Path) -> list[tuple[str, bool, str]]:
 
 
 def focus_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
-    """A `%% focus:` line marks one thing on each diagram that takes no style line, and is refused where it names nothing."""
+    """A `%% focus:` line marks one thing on each diagram that takes no style line.
+
+    It is refused where it names nothing.
+    """
     from figjam_checks.fixtures import GOOD as good
 
     # Each case writes its own focus line, so a reason the fixture already carries is taken out first.
@@ -1391,20 +1488,28 @@ def focus_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
                ("a user flow with one accent", "%% focus: pick", "mark the first glance with a style line")]
     results = []
     for kind, target in marked.items():
-        model, problems, _ = build_model(mermaid_extract.SourceBlock(1, f"{GOOD[kind]}\n%% focus: {target} because it is new\n", 1), 1)
+        model, problems, _ = build_model(
+            mermaid_extract.SourceBlock(1, f"{GOOD[kind]}\n%% focus: {target} because it is new\n", 1), 1)
         drawn = geometry.run_trace(fill_template(model, sent), work) if model else None
-        found = [] if not drawn else (geometry.message_accent_problems(drawn, model["messages"]) if model["type"] == "sequence"
+        found = [] if not drawn else (geometry.message_accent_problems(drawn, model["messages"])
+            if model["type"] == "sequence"
                                       else geometry.accent_problems(drawn, {target}))
-        results.append((f"%% focus: {target} marks the first glance of {kind}", model is not None and not problems and not found,
+        results.append((
+            f"%% focus: {target} marks the first glance of {kind}",
+            model is not None and not problems and not found,
                         "; ".join(problems + found)))
     for kind, lines, message in refused:
         _, problems, _ = build_model(mermaid_extract.SourceBlock(1, f"{GOOD[kind]}\n{lines}\n", 1), 1)
-        results.append((f"{lines.splitlines()[0]} on {kind} is refused with '{message}'", any(message in p for p in problems),
+        results.append((
+            f"{lines.splitlines()[0]} on {kind} is refused with '{message}'",
+            any(message in p for p in problems),
                         "; ".join(problems)))
     # A reason after `because` reaches the key as `In focus: <reason>`, on a flow's styled node too.
-    reasons = [("an architecture", "orders", "every order passes it"), ("a user flow with one accent", "saved", "the save decides it")]
+    reasons = [("an architecture", "orders", "every order passes it"),
+        ("a user flow with one accent", "saved", "the save decides it")]
     for kind, target, reason in reasons:
-        model, problems, _ = build_model(mermaid_extract.SourceBlock(1, f"{GOOD[kind]}\n%% focus: {target} because {reason}\n", 1), 1)
+        model, problems, _ = build_model(
+            mermaid_extract.SourceBlock(1, f"{GOOD[kind]}\n%% focus: {target} because {reason}\n", 1), 1)
         drawn = geometry.run_trace(fill_template(model, sent), work) if model and not problems else None
         texts = [n["text"] for n in drawn["nodes"] if n["parent"] == "Key" and n["type"] == "TEXT"] if drawn else []
         results.append((f"%% focus: {target} because {reason} on {kind} keys the focus as In focus: {reason}",
@@ -1428,7 +1533,8 @@ def composite_exit_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]
     return [(f"{name} sets every label on a leg longer than the label", not hidden, "; ".join(hidden)),
             (f"{name} crosses no edge", open_crossing, "; ".join(crossing)),
             (f"{name} keeps every label 8 px clear of every node", not pressed, "; ".join(pressed)),
-            (f"{name} keys its focus with the reason the model gives", "In focus: guests set it most" in texts, ", ".join(texts))]
+            (f"{name} keys its focus with the reason the model gives",
+                "In focus: guests set it most" in texts, ", ".join(texts))]
 
 
 def composite_labels_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
@@ -1437,8 +1543,10 @@ def composite_labels_checks(work: Path, sent: dict) -> list[tuple[str, bool, str
     first, section = geometry.boxes_of(drawn)["Pending"], geometry.zone_sections(drawn, ["Confirmed"])[0]
     middle = first["y"] + first["h"] / 2
     ok = first["x"] < section["x"] and section["y"] <= middle <= section["y"] + section["h"]
-    return [("a state machine that declares a label line before its transitions draws its first state left of its composite",
-             ok, f"node:Pending {first['x']}, {first['y']} {first['w']}x{first['h']} and Confirmed section {section['x']}, "
+    return [("a state machine that declares a label line before its transitions "
+        "draws its first state left of its composite",
+             ok, f"node:Pending {first['x']}, {first['y']} {first['w']}x{first['h']} "
+                 f"and Confirmed section {section['x']}, "
                  f"{section['y']} {section['w']}x{section['h']}")]
 
 
@@ -1449,7 +1557,9 @@ def key_line_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
                            ("gantt-loomlist-offline.md", True), ("er-roamstay-stays.md", False)):
         model, problems, _ = build_model(mermaid_extract.load_blocks(PACKET / "assets" / "examples" / example)[0], 1)
         entries = key_entries(geometry.run_trace(fill_template(model, sent), work)) if model else []
-        results.append((f"{example} {'keys' if keyed else 'leaves out'} the plain connector", ("solid" in entries) == keyed,
+        results.append((
+            f"{example} {'keys' if keyed else 'leaves out'} the plain connector",
+            ("solid" in entries) == keyed,
                         ", ".join(entries) or "; ".join(problems)))
     return results
 
@@ -1514,14 +1624,19 @@ def planted_board(zone: tuple[float, float, float, float] | None, edges: list[di
                      else {"endpointNodeId": anchors[i]["id"], "position": {"x": 8, "y": 8}})
             end = ({"endpointNodeId": "n1", "magnet": edge["to"]} if last and edge.get("to")
                    else {"endpointNodeId": anchors[i + 1]["id"], "position": {"x": 8, "y": 8}})
-            connectors.append({"name": f"edge:{edge['name']}" if last else f"leg:{edge['name']}:{i + 1}", "start": start,
+            connectors.append({
+                "name": f"edge:{edge['name']}" if last else f"leg:{edge['name']}:{i + 1}",
+                "start": start,
                                "end": end, "label": edge.get("label", "") if i == 0 else "", "line": "STRAIGHT",
                                "startCap": "NONE", "endCap": "NONE", "dash": [], "stroke": [], "weight": 2})
     return {"result": {}, "error": None, "nodes": nodes, "connectors": connectors}
 
 
 def fan_in_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
-    """Four sockets on a gateway of four magnets: the last one arrives beside another instead of looping to a free magnet."""
+    """Four sockets on a gateway of four magnets.
+
+    The last one arrives beside another instead of looping to a free magnet.
+    """
     name = "an architecture with four clients on one gateway"
     drawn = geometry.run_trace(fill_template(DEFECT_MODELS[name], sent), work)
     into = [e for e in geometry.drawn_edges(drawn) if e["name"].endswith("->api")]
@@ -1529,7 +1644,9 @@ def fan_in_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
     merged = any({x for x in e["ports"] if x[2] == "in"} & {x for x in o["ports"] if x[2] == "in"}
                  for e in into for o in into if e is not o)
     apart = not [p for p in geometry.shared_arrivals(drawn) if "->api" in p]
-    return [(f"{name} runs every edge into the gateway within twice the gap between its boxes", len(into) == 4 and not long,
+    return [(
+        f"{name} runs every edge into the gateway within twice the gap between its boxes",
+        len(into) == 4 and not long,
              "; ".join(long)),
             (f"{name} lets two sockets arrive at one side of the gateway, each at its own point", merged and apart, "")]
 
@@ -1541,11 +1658,14 @@ def checker_checks() -> list[tuple[str, bool, str]]:
     trunk = lambda gap: geometry.shared_stretches(planted_board(None, [
         {"name": "x", "pts": [(0, 100), (200, 100)]}, {"name": "y", "pts": [(0, 100 + gap), (200, 100 + gap)]}]))
     ports = lambda first, second: geometry.shared_ports(planted_board(None, [
-        {"name": "x", "pts": [(112, 96), (112, 150)], "from": first}, {"name": "y", "pts": [(112, 96), (300, 96)], "from": second}]))
+        {"name": "x", "pts": [(112, 96), (112, 150)], "from": first},
+            {"name": "y", "pts": [(112, 96), (300, 96)], "from": second}]))
     arrive = lambda a, b: geometry.shared_ports(planted_board(None, [
-        {"name": "x", "pts": [(112, 300), (112, 96)], "to": a}, {"name": "y", "pts": [(112, 400), (112, 96)], "to": b}]))
+        {"name": "x", "pts": [(112, 300), (112, 96)], "to": a},
+            {"name": "y", "pts": [(112, 400), (112, 96)], "to": b}]))
     merge = lambda run: geometry.shared_stretches(planted_board(None, [
-        {"name": "x", "pts": [(-run, 48), (0, 48)], "to": "LEFT"}, {"name": "y", "pts": [(-run, 48), (0, 48)], "to": "LEFT"}]))
+        {"name": "x", "pts": [(-run, 48), (0, 48)], "to": "LEFT"},
+            {"name": "y", "pts": [(-run, 48), (0, 48)], "to": "LEFT"}]))
     parallel = lambda gap: geometry.edges_side_by_side(planted_board(None, [
         {"name": "x", "pts": [(0, 100), (200, 100)]}, {"name": "y", "pts": [(0, 100 + gap), (200, 100 + gap)]}]))
     spread = lambda xs, width=224, gantt=False: geometry.shared_arrivals({"nodes": [
@@ -1558,7 +1678,8 @@ def checker_checks() -> list[tuple[str, bool, str]]:
     return [
         ("a run on a zone's bottom border is along it", bool(along([(40, 300), (200, 300)])), ""),
         ("a run 10 px outside a zone's border is along it", bool(along([(40, 310), (200, 310)])), ""),
-        ("a run 24 px outside a zone's border, in the gap between zones, is clear", not along([(40, 324), (200, 324)]), ""),
+        ("a run 24 px outside a zone's border, in the gap between zones, is clear",
+            not along([(40, 324), (200, 324)]), ""),
         ("a run 30 px inside a zone's border is along it", bool(along([(40, 270), (200, 270)])), ""),
         ("a run 48 px inside a zone's border is clear", not along([(40, 252), (200, 252)]), ""),
         ("a run that crosses a zone's border at a right angle is clear", not along([(200, 150), (200, 400)]), ""),
@@ -1585,13 +1706,17 @@ def note_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
     """A zone's notes sit under its title, inside it and above its nodes, and the key keeps to one compact band."""
     from figjam_checks.fixtures import GOOD
 
-    model, problems, _ = build_model(mermaid_extract.SourceBlock(1, GOOD["a zoned user flow with notes on every zone"], 1), 1)
+    model, problems, _ = build_model(
+        mermaid_extract.SourceBlock(1, GOOD["a zoned user flow with notes on every zone"], 1), 1)
     drawn = geometry.run_trace(fill_template(model, sent), work) if model and not problems else {"nodes": []}
     nodes = drawn["nodes"]
     results = []
     for zone in (model or {}).get("zones", []):
         frame = next((n for n in nodes if n["type"] == "SECTION" and n["name"] == zone["label"]), None)
-        note = next((n for n in nodes if n["type"] == "TEXT" and n["parent"] == zone["label"] and "\n".join(zone["about"]) == n["text"]), None)
+        note = next((n for n in nodes
+            if n["type"] == "TEXT"
+            and n["parent"] == zone["label"]
+            and "\n".join(zone["about"]) == n["text"]), None)
         members = [n for n in nodes if n["parent"] == zone["label"] and n["name"].startswith("node:")]
         inside = bool(frame and note and members) and note["x"] + note["w"] <= frame["x"] + frame["w"] \
             and note["y"] + note["h"] <= min(n["y"] for n in members) - 16
@@ -1606,7 +1731,9 @@ def note_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
 def goal_line_checks() -> list[tuple[str, bool, str]]:
     """A goal line names the goal over the longest path's end, and the accent stays on the styled decision."""
     flow = ("flowchart LR\n{goal}    a([Start]) --> d{{Paid?}}\n    d -->|Yes| done([Order placed])\n"
-            "    d -->|No| retry[Try another card]\n    retry --> help[Contact support]\n    help --> left([Left the shop])\n"
+            "    d -->|No| retry[Try another card]\n"
+                "    retry --> help[Contact support]\n"
+                "    help --> left([Left the shop])\n"
             "    style d fill:#FFC2EC,stroke:#F849C1\n    %% focus: d because a failed card ends here\n")
     kinds = {}
     for name, goal in (("plain", ""), ("named", "    %% goal: done\n")):
@@ -1622,8 +1749,12 @@ def goal_line_checks() -> list[tuple[str, bool, str]]:
 def diamond_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
     """A 26-character decision traces at the 336 by 216 diamond a live FigJam board drew for it, because the trace
     sets each line at a whole-pixel height, as FigJam does, and three lines at step 1.3 then fit."""
-    flow = ("flowchart LR\n    a([Order list]) --> d{Drop-off point or courier?}\n    d -->|Drop-off| b([Drop-off booked])\n"
-            "    d -->|Pickup| c([Pickup booked])\n    style d fill:#FFC2EC,stroke:#F849C1\n    %% focus: d because the choice sets the fee\n")
+    flow = ("flowchart LR\n"
+        "    a([Order list]) --> d{Drop-off point or courier?}\n"
+        "    d -->|Drop-off| b([Drop-off booked])\n"
+            "    d -->|Pickup| c([Pickup booked])\n"
+                "    style d fill:#FFC2EC,stroke:#F849C1\n"
+                "    %% focus: d because the choice sets the fee\n")
     model, problems, _ = build_model(mermaid_extract.SourceBlock(1, flow, 1), 1)
     drawn = geometry.run_trace(fill_template(model, sent), work) if model and not problems else None
     box = next((n for n in (drawn or {}).get("nodes", []) if n["name"] == "node:d"), None)
@@ -1633,7 +1764,10 @@ def diamond_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
 
 
 def status_and_detail_checks(work: Path, sent: dict) -> list[tuple[str, bool, str]]:
-    """A status lane draws its states as chevrons moved by dotted gray lines, and a detail card sets its label over its body."""
+    """A status lane draws its states as chevrons moved by dotted gray lines.
+
+    A detail card sets its label over its body.
+    """
     from figjam_checks.fixtures import GOOD as good
     hexed = lambda paint: "#" + "".join(f"{round(paint[0]['color'][c] * 255):02X}" for c in "rgb") if paint else ""
     results = []
@@ -1649,14 +1783,18 @@ def status_and_detail_checks(work: Path, sent: dict) -> list[tuple[str, bool, st
             results.append(("a status move is a dotted line in the lifeline gray",
                             move.get("dash") == [2, 8] and hexed(move.get("stroke")) == "#B3B3B3",
                             f"drew {move.get('dash')} {hexed(move.get('stroke'))}"))
-            results.append(("the key names the status move", any(n["text"] == "Moves the status" for n in drawn.get("nodes", [])),
+            results.append((
+                "the key names the status move",
+                any(n["text"] == "Moves the status" for n in drawn.get("nodes", [])),
                             "no key entry"))
         else:
             card = nodes.get("node:check", {})
             results.append(("a detail card sets its label, a spacer line and its body",
                             card.get("text") == "Check the order\n\nReads the order form\nChecks the size and the wood",
                             repr(card.get("text"))))
-            results.append(("a detail card grows past a one-line step", card.get("h", 0) > nodes.get("node:ask", {}).get("h", 0),
+            results.append((
+                "a detail card grows past a one-line step",
+                card.get("h", 0) > nodes.get("node:ask", {}).get("h", 0),
                             f"card {card.get('h')}, step {nodes.get('node:ask', {}).get('h')}"))
     return results
 
@@ -1721,21 +1859,32 @@ def self_test() -> int:
                 with tempfile.TemporaryDirectory() as work:
                     results += drawn_checks(name, model, geometry.run_trace(code, Path(work)), design)
     planted = {
-        "a zone naming a missing node": ("flowchart LR\n    %% zone: One: a, ghost\n    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
+        "a zone naming a missing node": (
+            "flowchart LR\n    %% zone: One: a, ghost\n"
+            "    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
                                          "ghost, which is no node"),
-        "a node in two zones": ("flowchart LR\n    %% zone: One: a, b\n    %% zone: Two: b\n    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
+        "a node in two zones": (
+            "flowchart LR\n    %% zone: One: a, b\n    %% zone: Two: b\n"
+            "    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
                                 "one zone each"),
-        "a node left out of the zones": ("flowchart LR\n    %% zone: One: a\n    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
+        "a node left out of the zones": (
+            "flowchart LR\n    %% zone: One: a\n"
+            "    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
                                          "sit in no zone"),
         "a goal line naming a step": ("flowchart LR\n    %% goal: b\n    a([Start]) --> b[Pay]\n    b --> c([Paid])\n"
-                                      "    style b fill:#FFC2EC,stroke:#F849C1\n    %% focus: b because payment fails here\n", "b is not an end"),
-        "a notes line naming a missing node": ("flowchart LR\n    %% notes: ghost\n    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
+                                      "    style b fill:#FFC2EC,stroke:#F849C1\n"
+                                          "    %% focus: b because payment fails here\n", "b is not an end"),
+        "a notes line naming a missing node": (
+            "flowchart LR\n    %% notes: ghost\n"
+            "    a([Start]) --> b([End])\n    style b fill:#CDF4D3\n",
                                                "ghost names no node"),
     }
     for name, (text, message) in planted.items():
         block = mermaid_extract.SourceBlock(1, text, 1)
         _, problems, _ = build_model(block, 1)
-        results.append((f"{name} is refused with '{message}'", any(message in p for p in problems), "; ".join(problems)))
+        results.append((
+            f"{name} is refused with '{message}'",
+            any(message in p for p in problems), "; ".join(problems)))
     results += goal_line_checks()
     results += checker_checks()
     results += sequence_order_checks()
@@ -1761,7 +1910,8 @@ def self_test() -> int:
         blocks = PROJECT_FENCE.findall(PROJECT_COPY.read_text(encoding="utf-8"))
         results.append((f"{PROJECT_COPY.name} carries the current compact code",
                         blocks == [compact_template(part) for part in PROJECT_PARTS],
-                        "rebuild its two code blocks from compose_board.py --template graph and --template sequence,gantt"))
+                        "rebuild its two code blocks from compose_board.py --template graph "
+                            "and --template sequence,gantt"))
     if not node:
         print("SKIP  node is not on PATH, so the filled code was not syntax-checked")
     for name, ok, detail in results:

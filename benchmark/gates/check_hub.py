@@ -281,7 +281,9 @@ def check_hub() -> list[str]:
     problems.extend(stage_one_order_problems(router))
     hub_stage_one = read_text(hub() / "SKILL.md")
     if STAGE_ONE_POINTER not in hub_stage_one or STAGE_ONE_FIRST_MATCH not in hub_stage_one:
-        problems.append("hub SKILL.md Stage One Rules must point to hub-router.json and state that the first matching rule wins")
+        problems.append(
+            "hub SKILL.md Stage One Rules must point to hub-router.json and state that the first matching rule wins"
+        )
     default = policy.get("defaultMode")
     if default not in names:
         problems.append(f"hub-router.json defaultMode {default} is not a registry mode")

@@ -7,8 +7,9 @@
 
 `compose-trace.mjs` runs the filled composer code and reports every box and every
 connector end. The checks here read that report: whether a line crosses a box it
-does not belong to, whether two edges share a magnet while another is free, whether an edge rides a zone's border, whether zones lie on
-one another, whether a card holds its lines, whether a lane stays as tall as
+does not belong to, whether two edges share a magnet while another is free,
+whether an edge rides a zone's border, whether zones lie on one another,
+whether a card holds its lines, whether a lane stays as tall as
 its content, whether a line or a label meets a zone's title, whether edges
 cross, share a stretch long enough to carry a label, or sit under another
 edge's label, and whether a sequence message ends in the arrow its Mermaid form
@@ -130,6 +131,7 @@ def _side(shape: dict, end: dict) -> str:
 
 
 def _point(drawn_by_id: dict, end: dict) -> tuple[tuple[float, float], tuple[int, int] | None]:
+    """Where a connector end meets its shape, and the way it faces there."""
     shape = drawn_by_id[end["endpointNodeId"]]
     if "position" in end:
         x, y = end["position"]["x"], end["position"]["y"]
@@ -187,6 +189,7 @@ def candidate_paths(p: tuple[float, float], v: tuple[int, int] | None, q: tuple[
 
 
 def _cuts(path: list[tuple[float, float]], box: dict) -> bool:
+    """Whether any leg of the path runs through the inside of the box."""
     return any(min(a[0], b[0]) < box["x"] + box["w"] - 1 and max(a[0], b[0]) > box["x"] + 1
                and min(a[1], b[1]) < box["y"] + box["h"] - 1 and max(a[1], b[1]) > box["y"] + 1
                for a, b in zip(path, path[1:]))
@@ -209,7 +212,8 @@ def lines_through_boxes(drawn: dict) -> list[str]:
         ends = [shapes[c[side]["endpointNodeId"]] for side in ("start", "end")]
         own = {e["name"] for e in ends}
         paths = candidate_paths(p, v, q, w) if c["line"] == "ELBOWED" else [[p, q]]
-        # A line through either end, or through the inside of a composite it leaves or enters, is not one a router draws.
+        # A line through either end, or through the inside of a composite it leaves
+        # or enters, is not one a router draws.
         paths = [path for path in paths if not any(_cuts(path, b) for b in boxes if b["name"] in own)
                  and not any(_cuts(path, e) for e in ends if e["type"] == "SECTION")]
         crossed = {b["name"] for path in paths for b in boxes if b["name"] not in own and _cuts(path, b)}
@@ -239,7 +243,8 @@ def shared_ports(drawn: dict) -> list[str]:
             who = [w for m, w, _ in ends if m in crowded]
             if not crowded:
                 continue
-            problems.append(f"{name} {'/'.join(crowded)} holds {len(who)} edges while a magnet is free: {'; '.join(who)}")
+            problems.append(f"{name} {'/'.join(crowded)} holds {len(who)} edges while a magnet is free: "
+                f"{'; '.join(who)}")
     return problems
 
 
@@ -271,7 +276,8 @@ def lines_through_other_zones(drawn: dict, labels: list[str]) -> list[str]:
     leave a laned process out. Every other zone is a block an edge can go round.
     """
     zones = zone_sections(drawn, labels)
-    return [f"{e['who']} passes through the zone {z['name']} it does not join" for e in drawn_edges(drawn) for z in zones
+    return [f"{e['who']} passes through the zone {z['name']} it does not join"
+        for e in drawn_edges(drawn) for z in zones
             if z["name"] not in e["homes"] and any(_cuts(path, z) for path in e["paths"])]
 
 
@@ -316,7 +322,9 @@ def drawn_edges(drawn: dict) -> list[dict]:
 
 
 def shared_arrivals(drawn: dict, gantt: bool = False) -> list[str]:
-    """The edges that arrive at one point of one node, or closer than SPREAD along one side, which read as one arrowhead.
+    """The edges that arrive at one point of one node, or closer than SPREAD along one side.
+
+    Such edges read as one arrowhead.
 
     A dot, a choice and a milestone are where paths join, so edges may meet on them, as the composer leaves them.
     Every other node gives each arrival its own point, SPREAD from the next where the side holds them all. A gantt
@@ -355,7 +363,9 @@ def shared_arrivals(drawn: dict, gantt: bool = False) -> list[str]:
 
 
 def gantt_arrow_ends(drawn: dict) -> list[str]:
-    """The gantt arrows that leave a bar anywhere but its right end, or land anywhere but the top of the next bar's left end.
+    """The gantt arrows that leave a bar anywhere but its right end.
+
+    It also returns those that land anywhere but the top of the next bar's left end.
 
     A milestone is one moment, so an arrow leaves it from its foot and reaches it at its top.
     """
@@ -371,7 +381,8 @@ def gantt_arrow_ends(drawn: dict) -> list[str]:
         lands = x1 == target["x"] + target["w"] / 2 if target.get("shape") == "DIAMOND" \
             else target["x"] < x1 <= target["x"] + min(GANTT_LANDING, target["w"])
         if not (leaves and lands and y1 == target["y"]):
-            problems.append(f"{c['name']} leaves {source['name']} at x {x0:g} and lands on {target['name']} at {x1:g}, {y1:g}")
+            problems.append(f"{c['name']} leaves {source['name']} at x {x0:g} and lands on {target['name']} "
+                f"at {x1:g}, {y1:g}")
     return problems
 
 
@@ -414,6 +425,7 @@ def _overlap(a: dict, b: dict) -> bool:
 
 
 def _grown(box: dict, gap: float) -> dict:
+    """The box widened by the gap on every side."""
     return {"x": box["x"] - gap, "y": box["y"] - gap, "w": box["w"] + 2 * gap, "h": box["h"] + 2 * gap}
 
 
@@ -433,7 +445,8 @@ def labels_off_titles(drawn: dict, labels: list[str]) -> list[str]:
     """The edges whose label would print on a zone's title."""
     titles = title_boxes(drawn, labels)
     return [f"{e['who']} prints on the title {t['text']}" for e in drawn_edges(drawn) if e["label"]
-            for t in titles if any(_overlap(_label_box(e["label"], path), _grown(t, TITLE_GAP // 2)) for path in e["label_paths"])]
+            for t in titles if any(_overlap(_label_box(e["label"], path), _grown(t, TITLE_GAP // 2))
+                for path in e["label_paths"])]
 
 
 def labels_clear(drawn: dict) -> list[str]:
@@ -493,6 +506,7 @@ def _meets(p: list[tuple[float, float]], q: list[tuple[float, float]]) -> bool:
     they merge along.
     """
     def on(run: tuple[bool, float, float, float], point: tuple[float, float]) -> bool:
+        """Whether the point lies on the straight run."""
         x, y = point
         return y == run[1] and run[2] <= x <= run[3] if run[0] else x == run[1] and run[2] <= y <= run[3]
 
@@ -529,7 +543,8 @@ def shared_stretches(drawn: dict) -> list[str]:
     for i, e in enumerate(edges):
         for o in edges[i + 1:]:
             longest = max((min(a[3], b[3]) - max(a[2], b[2]) for p in e["paths"] for q in o["paths"]
-                           for a in _runs(p) for b in _runs(q) if a[0] == b[0] and abs(a[1] - b[1]) < CORRIDOR), default=0)
+                           for a in _runs(p) for b in _runs(q)
+                               if a[0] == b[0] and abs(a[1] - b[1]) < CORRIDOR), default=0)
             merging = {x for x in e["ports"] if x[2] == "in"} & {x for x in o["ports"] if x[2] == "in"}
             if longest > (MERGE_MAX if merging else SHARE_MAX):
                 found.append(f"{e['who']} and {o['who']} share {longest:g} px of one line")
@@ -682,7 +697,8 @@ def sticky_sides(drawn: dict, ids: list[str]) -> list[tuple[str, str, str | None
                       for yy, align in ((y, "top aligned"), (y + h / 2 - STICKY / 2, "centred"))],
             "left": [(x - STICKY_GAP - STICKY, x - STICKY_GAP - STICKY, yy, align)
                      for yy, align in ((y, "top aligned"), (y + h / 2 - STICKY / 2, "centred"))],
-            "below": [(xx, xx, y + h, align) for xx, align in ((x, "left aligned"), (x + w / 2 - STICKY / 2, "centred"))],
+            "below": [(xx, xx, y + h, align)
+                for xx, align in ((x, "left aligned"), (x + w / 2 - STICKY / 2, "centred"))],
             "above": [(xx, xx, y - STICKY_GAP - STICKY, align)
                       for xx, align in ((x, "left aligned"), (x + w / 2 - STICKY / 2, "centred"))],
         }
@@ -785,6 +801,7 @@ def row_breaks(drawn: dict, model: dict) -> list[tuple[str, str, list[str]]]:
         following.setdefault(edge["from"], set()).add(edge["to"])
 
     def reaches(start: str, goal: str) -> bool:
+        """Whether a chain of edges leads from start to goal."""
         seen, todo = set(), [start]
         while todo:
             node = todo.pop()
@@ -834,7 +851,8 @@ def arrow_heads(drawn: dict, messages: list[dict]) -> list[str]:
             continue
         head, dashed = wanted[m["arrow"]]
         blue = bool(c["stroke"]) and abs(c["stroke"][0]["color"]["b"] - 1) < 0.01 and c["stroke"][0]["color"]["r"] < 0.3
-        if c["endCap"] != head or bool(c["dash"]) != dashed or blue != (m["arrow"].startswith("async") and not m.get("accent")):
+        if (c["endCap"] != head or bool(c["dash"]) != dashed
+                or blue != (m["arrow"].startswith("async") and not m.get("accent"))):
             problems.append(f"message {k} {m['arrow']} ends in {c['endCap']}, "
                             f"{'dashed' if c['dash'] else 'solid'}, {'blue' if blue else 'not blue'}; "
                             f"wants {head}, {'dashed' if dashed else 'solid'}")
@@ -850,7 +868,8 @@ def overlapping_zones(drawn: dict, labels: list[str]) -> list[str]:
     """Zones drawn on one another, and nodes drawn inside a zone they do not belong to."""
     zones = zone_sections(drawn, labels)
     clash = [f"{a['name']} and {b['name']}" for i, a in enumerate(zones) for b in zones[i + 1:]
-             if a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"] and a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]]
+             if a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
+                 and a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]]
     boxes = boxes_of(drawn)
     return clash + [f"{name} sits inside {z['name']}" for z in zones for name, b in boxes.items()
                     if b["parent"] != z["name"] and z["x"] < b["x"] + b["w"] and b["x"] < z["x"] + z["w"]
@@ -890,7 +909,8 @@ def tall_zones(drawn: dict, labels: list[str], mode: str, slack: int = ZONE_PAD,
         if mode == "stage":
             own, shared = min(b["y"] for b in inside) - head, top - head
             if min(abs(z["y"] - own), abs(z["y"] - shared)) > GRID_STEP or z["y"] + z["h"] > lowest + ZONE_PAD + slack:
-                tall.append(f"{z['name']} runs from {z['y']} to {z['y'] + z['h']} around members reaching {lowest}, where its "
+                tall.append(f"{z['name']} runs from {z['y']} to {z['y'] + z['h']} "
+                    f"around members reaching {lowest}, where its "
                             f"top is {shared} or {own} and its bottom at most {lowest + ZONE_PAD + slack}")
             continue
         stacked = sum(b["h"] for b in inside) + CROSS_GAP * (len(inside) - 1)
@@ -905,6 +925,7 @@ ACCENT_WEIGHT, ACCENT_LINE, ACCENT_STROKE, OUTWEIGH = 8, 4, "#f849c1", 1.5
 
 
 def _hex(paint: list | None) -> str:
+    """The first fill colour as a hex string, black when there is none."""
     colour = (paint or [{"color": {"r": 0, "g": 0, "b": 0}}])[0]["color"]
     return "#" + "".join(f"{round(colour[c] * 255):02x}" for c in "rgb")
 
@@ -929,7 +950,8 @@ def accent_problems(drawn: dict, planned: set[str]) -> list[str]:
     heavy = {name for name, n in marks.items() if (n.get("weight") or 0) >= ACCENT_WEIGHT}
     problems = []
     if heavy != planned:
-        problems.append(f"the accent is drawn on {sorted(heavy) or 'nothing'}, the model plans it on {sorted(planned) or 'nothing'}")
+        problems.append(f"the accent is drawn on {sorted(heavy) or 'nothing'}, the model plans it on "
+            f"{sorted(planned) or 'nothing'}")
     others = max((ink(n) for name, n in marks.items() if name not in planned), default=0)
     for name in sorted(planned & set(marks)):
         if _hex(marks[name].get("stroke")) != ACCENT_STROKE:

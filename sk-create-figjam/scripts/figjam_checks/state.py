@@ -52,6 +52,7 @@ def check_state(diagram: Diagram, block_text: str) -> list[str]:
     if diagram.direction not in DIRECTIONS:
         problems.append(f"direction {diagram.direction}: a state machine runs LR or TB, and TD is another name for TB")
     def kind(node: Node) -> str:
+        """The node's stereotype, or its shape when it has none."""
         return stereotypes.get(node.id, node.shape)
     named = [node for node in diagram.nodes if kind(node) not in PSEUDO]
     cards = {node.id for node in named if not node.container}
@@ -90,7 +91,10 @@ def check_state(diagram: Diagram, block_text: str) -> list[str]:
             for named in re.split(r",|\bor\b", guard.group(1)):
                 guarded = by_id.get(named.strip())
                 if guarded and guarded.label != guarded.id:
-                    problems.append(f"{name} guards on the id {guarded.id}: name the state by its label, {guarded.label}")
+                    problems.append(
+                        f"{name} guards on the id {guarded.id}: "
+                        f"name the state by its label, {guarded.label}"
+                    )
     for node in diagram.nodes:
         if kind(node) != "choice":
             continue

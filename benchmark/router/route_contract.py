@@ -147,7 +147,9 @@ SHAPE_FRAMES: Dict[str, List[str]] = {
     "EPIC": [
         rf"\b(write|create|draft|make) (an? )?{FRAME_MODIFIER}epic\b",
         r"\bepic (for|about|covering)\b",
-        rf"\bturn (this|these|it|that|(?:the |our |my |[\w-]+'s )(?:[\w-]+ ){{0,4}}?(?:notes?|threads?|messages?|transcripts?)) into (an? )?{FRAME_MODIFIER}epic\b",
+        rf"\bturn (this|these|it|that|(?:the |our |my |[\w-]+'s )"
+            rf"(?:[\w-]+ ){{0,4}}?(?:notes?|threads?|messages?|transcripts?)) into (an? )?"
+            rf"{FRAME_MODIFIER}epic\b",
         r"\b(refine|update|edit) (this |the |an? )?epic\b",
         # An initiative can be named by its scale instead of the word "epic":
         # "whole dashboard thing", "the whole creator verification programme"
@@ -170,7 +172,9 @@ SHAPE_FRAMES: Dict[str, List[str]] = {
         rf"\b(write|create|draft|make) (a |an )?{FRAME_MODIFIER}(user )?stor(y|ies)\b",
         r"\buser story\b",
         r"\bstory (for|about|covering)\b",
-        rf"\bturn (this|these|it|that|(?:the |our |my |[\w-]+'s )(?:[\w-]+ ){{0,4}}?(?:notes?|threads?|messages?|transcripts?)) into (a |an )?{FRAME_MODIFIER}(prd|stor(y|ies))\b",
+        rf"\bturn (this|these|it|that|(?:the |our |my |[\w-]+'s )"
+            rf"(?:[\w-]+ ){{0,4}}?(?:notes?|threads?|messages?|transcripts?)) into (a |an )?"
+            rf"{FRAME_MODIFIER}(prd|stor(y|ies))\b",
         r"\b(refine|update|edit) (this |the |an? )?(prd|(user )?story)\b",
         # "Creators cannot X, we should let them" is a capability request with
         # no PRD noun anywhere in it: the denial names the gap and "let them"
@@ -246,7 +250,8 @@ DOC_AUTHOR_VERBS = r"(write|create|draft|put together|pull together|prepare|asse
 
 # Converting something already in hand into an artifact is the same request as
 # writing one, with the pronoun standing for the source.
-TURN_INTO = r"\bturn (?:(?:this|these|it|that|(?:the |our |my |[\w-]+'s )(?:[\w-]+ ){0,4}?(?:notes?|threads?|messages?|transcripts?)) )?into (?:a |an )?"
+TURN_INTO = (r"\bturn (?:(?:this|these|it|that|(?:the |our |my |[\w-]+'s )"
+    r"(?:[\w-]+ ){0,4}?(?:notes?|threads?|messages?|transcripts?)) )?into (?:a |an )?")
 
 # Artifact framing (word/phrase patterns, not exact tokens). Framing beats
 # subject nouns and semantic scoring but loses to an explicit command.
@@ -362,7 +367,8 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         r"\bdocument how\b",
         r"^(please )?document\b",
         r"\b(can you|could you|please) document\b",
-        rf"{TURN_INTO}(?:(?:product|engineering|technical|system) )?(?:documentation|docs?|documents?|guides?|runbooks?)\b",
+        rf"{TURN_INTO}(?:(?:product|engineering|technical|system) )?"
+            rf"(?:documentation|docs?|documents?|guides?|runbooks?)\b",
         # The short form is how the request is usually typed. "write a doc
         # about the rollout" asks for the same document as the long form.
         rf"\b{DOC_AUTHOR_VERBS} (an? )?(product |engineering |technical |system )?"
@@ -851,7 +857,8 @@ def _route(intent: str, energy: str, source: str, confidence: Optional[float],
     shape = resolve_shape(intent, text)
     # The paired output rides on the route instead of the intent, so the
     # artifact keeps its lane and gains one named follow-up.
-    second_output = intent in {"TASK", "BRIEFING", "BUG", "DOC", "STORY"} and bool(FIGJAM_SECOND_OUTPUT_RE.search(text.lower()))
+    second_output = (intent in {"TASK", "BRIEFING", "BUG", "DOC", "STORY"}
+        and bool(FIGJAM_SECOND_OUTPUT_RE.search(text.lower())))
     return {
         "intent": intent,
         "energy": energy,
@@ -1033,7 +1040,8 @@ SELF_CHECK_SAMPLES = [
     ("add notes to the figjam board", {"intent": "FLOW", "source": "framing", "then": None}),
     # A board link is a FigJam file by construction, where a design link is not.
     ("add notes to https://www.figma.com/board/abc123/Returns", {"intent": "FLOW", "source": "framing"}),
-    ("figma says the padding is off https://www.figma.com/design/abc123/Returns", {"intent": "TASK", "source": "semantic"}),
+    ("figma says the padding is off "
+        "https://www.figma.com/design/abc123/Returns", {"intent": "TASK", "source": "semantic"}),
 ]
 
 

@@ -77,7 +77,8 @@ NOT_COMMANDS = (
     "$epics", "$email", "$e.md", "$flowchart", "$briefings", "$brief",
 )
 # Command shapes that must keep scoring, one per way a command can be written.
-COMMANDS = {"$d,": "DOC", "$s": "STORY", "$e": "EPIC", "$briefing": "BRIEFING", "$task --subtask": "TASK", "$flow": "FLOW"}
+COMMANDS = {"$d,": "DOC", "$s": "STORY", "$e": "EPIC", "$briefing": "BRIEFING",
+    "$task --subtask": "TASK", "$flow": "FLOW"}
 # The shared replay keeps every intent within this many points of the top score.
 AMBIGUITY_DELTA = 1
 CASES = Path("benchmark/hub-routing-cases.json")
@@ -249,7 +250,8 @@ def main() -> int:
             fail(f"{lane} could not be compared with its packet: {error}", errors)
             continue
         if resource_map.get(lane) != wanted:
-            fail(f"{lane} loads {resource_map.get(lane)}, but the {LANE_TO_PACKET[lane]} {intent} intent loads {wanted}", errors)
+            fail(f"{lane} loads {resource_map.get(lane)}, but the {LANE_TO_PACKET[lane]} "
+                f"{intent} intent loads {wanted}", errors)
 
     if errors:
         print(f"FAILED leaf map parity: {len(errors)} finding(s)")

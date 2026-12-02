@@ -301,12 +301,22 @@ def self_test() -> int:
     for rule in RULE_NAMES:
         results.append((f"{rule} flags its value", scan_text(f"see {values[rule]} here") == [(1, rule)]))
     results.append(("a near miss or placeholder passes", all(scan_text(value) == [] for value in near_misses())))
-    results.append(("a second line is reported on its own line", scan_text("clean\n" + values["figma-team-id"]) == [(2, "figma-team-id")]))
+    results.append((
+        "a second line is reported on its own line",
+        scan_text("clean\n" + values["figma-team-id"]) == [(2, "figma-team-id")],
+        ))
 
     many = Scan([(f"f{index}.md", 1, "home-path") for index in range(FINDING_LIMIT + 5)], 30, 0, 0)
     capped = report_lines(many, show_all=False)
-    results.append(("the default lists a capped number per rule and says how many it left out", sum(line.startswith("  f") for line in capped) == FINDING_LIMIT and any("5 more home-path" in line for line in capped)))
-    results.append(("--all lists every finding", sum(line.startswith("  f") for line in report_lines(many, show_all=True)) == FINDING_LIMIT + 5))
+    results.append((
+        "the default lists a capped number per rule and says how many it left out",
+        sum(line.startswith("  f") for line in capped) == FINDING_LIMIT
+        and any("5 more home-path" in line for line in capped),
+        ))
+    results.append((
+        "--all lists every finding",
+        sum(line.startswith("  f") for line in report_lines(many, show_all=True)) == FINDING_LIMIT + 5,
+        ))
 
     with tempfile.TemporaryDirectory(prefix="po-identifier-scan-") as scratch:
         base = Path(scratch)

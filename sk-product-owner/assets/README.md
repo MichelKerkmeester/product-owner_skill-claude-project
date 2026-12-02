@@ -1,0 +1,43 @@
+---
+title: "sk-product-owner Assets"
+description: "The templates every Product Owner artifact is built from, and the worked examples."
+trigger_phrases:
+  - "sk-product-owner assets"
+version: 1.0.0.0
+---
+
+# Assets
+
+> The templates every Product Owner artifact is built from, and the worked examples.
+
+---
+
+## 1. OVERVIEW
+
+Each artifact the skill writes starts from a template here.
+
+| File | What it holds |
+| --- | --- |
+| `task-templates.md` | Standalone tasks, parent tasks, subtasks, quick tasks and feedback tickets |
+| `story-template.md` | The Story scaffold |
+| `epic-template.md` | The Epic scaffold |
+| `bug-report-template.md` | Bug reports with evidence, reproduction and QA handoff |
+| `design-briefing-template.md` | Design briefings for the Product Design team |
+| `doc-templates.md` | Guides, catalogs, behavior references and proposals |
+| `interactive-response-templates.md` | Intake questions and the delivery reply |
+| `examples/` | Worked examples per artifact kind |
+
+---
+
+## 2. USAGE
+
+The router loads a template by name for the artifact a request asks for. `benchmark/gates/example_lint.py` lints every template and example, and their Claude Project mirrors must match them.
+
+---
+
+## 3. RELATED RESOURCES
+
+| Resource | What it is |
+| --- | --- |
+| [`../references/README.md`](../references/README.md) | The mode workflows |
+| [`../SKILL.md`](../SKILL.md) | The skill entry point |
