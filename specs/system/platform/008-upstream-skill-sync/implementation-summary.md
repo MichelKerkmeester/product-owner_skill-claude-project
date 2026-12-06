@@ -105,6 +105,7 @@ DeepSeek V4.1 Flash at max effort wrote the change through one Vibe build run, a
 | `run_gates.sh` after removing the hub identity files and fixing the two red gates | All 18 gates pass. The Sync Loop core is byte-identical to the reference again, and the identifier scan reads 12,604 tracked files clean |
 | `bash scripts/update-vendored.sh --remote` | 2 of 19 gates fail, the identifier scan and skilled packet contract that failed before |
 | `update-vendored.sh --package mermaid-extract` in a fresh clone with no Skilled checkout and an empty cache | Vendor sync gate ok, 1 of 19 fails (the identifier scan), exit 1. Before the fix the vendor sync gate failed on a clone that held only the selected package |
+| `update-vendored.sh --local-upstream` on 2026-12-06, after Skilled `main` moved to `e46037c9361` | `mcp-browser-use` pulled 82 files and `mcp-code-mode` 2, the other four entries in step, all 18 gates pass, exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -56,6 +56,7 @@ contextType: "general"
 - [x] T011 Check out every entry on a one-package remote run, and exit 1 for any sync or gate failure (`scripts/vendor-sync.py`, `scripts/update-vendored.sh`, `scripts/README.md`). Verify: `update-vendored.sh --package mermaid-extract` in a clone with no Skilled checkout prints `vendor sync ok`, and `Ran 42 tests` and `OK`.
 - [x] T012 Delete the 20 tracked skill-format JSONs no code, gate, CI or advisor reads, and fix the doc lines naming them (Copywriter README, Prompt Improver README, Moneybird `SKILL.md`). Verify: each system's checks give the same result before and after. HolyArrs' 4 untracked files were deleted on the operator's answer, with no backup, and its README tree updated.
 - [x] T013 Remove the hub's `description.json` and `graph-metadata.json`, drop the skilled hub contract gate, add `sk-create-figjam/assets/README.md` to the Sync Loop `systems.cjs` list, and replace the home path in 32 review receipts. Verify: `run_gates.sh` prints `all 18 gates pass`.
+- [x] T014 Pull the two entries that trailed Skilled on 2026-12-06 with the one-command update: `mcp-browser-use` to `e46037c9361`, which carries the Aside 2.0 alignment and the hub order Aside, Bladebro, Chrome DevTools, and `mcp-code-mode` to `cb750930c71` (`vendor.json`, 82 and 2 files). Verify: `update-vendored.sh --local-upstream` prints `all 18 gates pass`, and `vendor-sync.py status` names no entry out of step.
 - [x] T009 Validate this packet (`validate.sh --strict`). Verify: `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
