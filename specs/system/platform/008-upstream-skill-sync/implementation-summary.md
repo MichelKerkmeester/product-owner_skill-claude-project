@@ -107,6 +107,7 @@ DeepSeek V4.1 Flash at max effort wrote the change through one Vibe build run, a
 | `update-vendored.sh --package mermaid-extract` in a fresh clone with no Skilled checkout and an empty cache | Vendor sync gate ok, 1 of 19 fails (the identifier scan), exit 1. Before the fix the vendor sync gate failed on a clone that held only the selected package |
 | `update-vendored.sh --local-upstream` on 2026-12-06, after Skilled `main` moved to `e46037c9361` | `mcp-browser-use` pulled 82 files and `mcp-code-mode` 2, the other four entries in step, all 18 gates pass, exit 0 |
 | `update-vendored.sh --local-upstream` on 2026-12-06, after Skilled `main` moved to `bc1718dd1cb` | `mcp-browser-use` pulled 61 files, `mcp-figma` 5, `mcp-click-up` 3 and `mcp-code-mode` 2, the other two entries in step, all 18 gates pass, exit 0 |
+| `update-vendored.sh --local-upstream` on 2026-12-06, after Skilled `main` moved to `9e09abb1e48` | `mcp-browser-use` pulled 11 files and `mcp-figma`, `mcp-click-up` and `mcp-code-mode` 2 each, the other two entries in step, all 18 gates pass, exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---
