@@ -4,24 +4,26 @@ description: "Instantiates Task Templates section 5, Quick Task. Shows exact cop
 contextType: general
 importance_tier: normal
 trigger_phrases: ["quick task example", "worked task example"]
-version: 0.17.0.2
+version: 0.17.0.3
 ---
 
 # FE - Ledgerly - Pricing Page - Trial-Expiry Banner Copy
 
 ## About
 
----
+* * *
 
 The current trial-expiry banner on the Ledgerly pricing page warns users about losing access without saying what stays available or what locks. Replace the warning with a precise countdown, the post-trial limits and one next step so users can choose a plan without fearing that Ledgerly will delete their data.
 
-### Requirements
+##   
 
----
+## Requirements
 
-**Replace the banner headline, body and button copy**
+* * *
 
----
+1\. **Replace the banner headline, body and button copy**
+
+* * *
 
 Users must see the same remaining time in the banner and the existing pricing-page countdown. Keep this a copy-only update.
 

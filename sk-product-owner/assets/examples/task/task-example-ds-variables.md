@@ -4,7 +4,7 @@ description: "Instantiates Task Templates sections 3 and 4 in the ClickUp format
 contextType: general
 importance_tier: normal
 trigger_phrases: ["ds variables task example", "worked task example"]
-version: 0.17.0.2
+version: 0.17.0.3
 ---
 
 # DS - Variables - v1.0.7 - Size Variables & Disabled States
@@ -26,15 +26,15 @@ Each app lands v1.0.7 in its own subtask, the tables below are the full change l
 
 [barter-ds-variables--v1.0.7.css](clickup-attachment-url)
 
-###   
+##   
 
-### Requirements
+## Requirements
 * * *
-**1\. Partner App integration**
+1\. **Partner App integration**
 * * *
 - [] Integrate `barter-ds-variables--v1.0.7.css` in the Partner app
 
-**2\. Creator App integration**
+2\. **Creator App integration**
 * * *
 - [] Integrate `barter-ds-variables--v1.0.7.ts` in the Creator app
 ###   
@@ -100,13 +100,14 @@ This subtask lands v1.0.7 there. The parent task lists every changed value.
 
 [barter-ds-variables--v1.0.7.css](clickup-attachment-url)
 
-### Requirements
+##   
+
+## Requirements
 * * *
-**Update the CSS token file**
+1\. **Update the CSS token file**
 * * *
 Size values change in place, so Partner components pick them up with no reference changes.
-The rename is the exception:
-*   A Partner style that still reads `--states-border-disabled` gets no value once the old name is gone
+The rename is the exception: a Partner style that still reads `--states-border-disabled` gets no value once the old name is gone.
 
 **Checklist**
 - [] `barter-ds-variables.css` carries the 34 v1.0.7 values
@@ -129,13 +130,14 @@ This subtask lands v1.0.7 there. The parent task lists every changed value.
 
 [barter-ds-variables--v1.0.7.ts](clickup-attachment-url)
 
-### Requirements
+##   
+
+## Requirements
 * * *
-**Update the TS token file**
+1\. **Update the TS token file**
 * * *
 Size values change in place, so Creator components pick them up with no reference changes.
-The rename is the exception:
-*   Creator code that still reads `STATES.Border.Disabled` or `--states-border-disabled` breaks once the old name is gone
+The rename is the exception: Creator code that still reads `STATES.Border.Disabled` or `--states-border-disabled` breaks once the old name is gone.
 
 **Checklist**
 - [] `barter-ds-variables.ts` carries the 34 v1.0.7 values

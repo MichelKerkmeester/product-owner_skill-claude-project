@@ -4,39 +4,37 @@ description: "Instantiates Task Templates section 4, Subtask. Shows zero-result 
 contextType: general
 importance_tier: normal
 trigger_phrases: ["subtask example", "worked task example"]
-version: 0.17.0.2
+version: 0.17.0.3
 ---
 
 # FE - Corsair - Search Overhaul - Results Panel: Empty & Error States
 
 ## About
 
----
+* * *
 
 This subtask covers the empty and error states for the global search results panel in Corsair, part of the parent task `Corsair - Search Overhaul - Results Panel`. The panel currently shows the same blank area after a successful zero-result search and after a failed request, so users cannot tell whether to change the query or retry it.
 
 Design and write the copy for two states: no results found and search request failed. Both states need a supporting action so users can recover without leaving the search panel.
 
-**References**
+#### **References**
 
----
+* * *
 
 Components
 
 - [Search results empty state](figma-url)
 - [Search results error state](figma-url)
 
-### Requirements
+##   
 
----
+## Requirements
 
-### **No results found**
-
----
+* * *
 
 1\. **Design and write the zero-results state**
 
----
+* * *
 
 Users need this state only when the request succeeds and returns no records they are allowed to see. It confirms that search worked and points back to the query. It does not imply a service failure.
 
@@ -56,15 +54,9 @@ Users need this state only when the request succeeds and returns no records they
 - **When:** the search request completes
 - **Then:** the panel shows the zero-results state with the user's query in the headline and a way to clear it
 
----
-
-### **Search failed**
-
----
-
 2\. **Design and write the request-failed state**
 
----
+* * *
 
 Users need a retry state when Corsair cannot obtain a result set. This state must never appear for a successful request with zero visible records.
 
@@ -78,15 +70,9 @@ Users need a retry state when Corsair cannot obtain a result set. This state mus
 - [] Preserve the user's typed query in the search field so retrying does not require retyping
 - [] Log the failure reason for the search service without showing raw error text to the user
 
----
-
-### **Loading and permissions**
-
----
-
 3\. **Cover loading and permission edge cases**
 
----
+* * *
 
 Loading and access filtering happen before Corsair chooses either state. The panel must not reveal that inaccessible records matched the query.
 

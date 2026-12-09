@@ -1,22 +1,16 @@
-# Product Owner - Examples - Task - UI Refinement
-
-Instantiates Task Templates section 2, Canonical Task. Shows design-parity work scoped with no functional change and cross-device accessibility verification.
-
----
-
 # FE - Meridian - Settings Screen - Design Reference v3 Alignment
 
 ## About
 
----
+* * *
 
 A design audit of the Meridian mobile app found that the shipped settings screen has drifted from design reference v3. The screen still uses the earlier 12pt section gap, full-width dividers and 20x20 leading icons while newer settings surfaces use the current tokens.
 
 Match design reference v3 on iOS and Android. Keep every label, row, navigation target, toggle, permission rule and analytics event unchanged.
 
-**References**
+#### **References**
 
----
+* * *
 
 Page
 
@@ -27,17 +21,15 @@ Components
 - [Settings row component](figma-url)
 - [Settings section header component](figma-url)
 
-### Requirements
+##   
 
----
+## Requirements
 
-### **Spacing**
+* * *
 
----
+### **Settings - Rows - Spacing**
 
-1\. **Match section and row spacing to the design tokens**
-
----
+* * *
 
 Replace the earlier spacing values with the exact measurements in design reference v3. Rows may grow for wrapped labels but must never shrink below the specified height.
 
@@ -49,15 +41,9 @@ Replace the earlier spacing values with the exact measurements in design referen
 - [] Align each leading icon to the 16pt row margin and each label to 52pt from the row edge (`16pt + 24pt + 12pt`)
 - [] Apply the same spacing values on both iOS and Android builds
 
----
+### **Settings - Rows - Dividers**
 
-### **Dividers**
-
----
-
-2\. **Update divider style and placement**
-
----
+* * *
 
 Dividers currently run full width between every row, including after the last row in a group. Reference v3 uses one inset divider between adjacent rows only.
 
@@ -68,15 +54,9 @@ Dividers currently run full width between every row, including after the last ro
 - [] Remove the divider after the last row in each grouped section
 - [] Remove the divider between a section header and its first row
 
----
+### **Settings - Rows - Icons**
 
-### **Icons**
-
----
-
-3\. **Resize leading icons to match the spec**
-
----
+* * *
 
 Leading row icons still use the retired 20x20 size. Reference v3 uses 24x24 icons with one color token across both themes.
 
@@ -87,15 +67,9 @@ Leading row icons still use the retired 20x20 size. Reference v3 uses 24x24 icon
 - [] Use `icon-secondary` for enabled icons in light and dark mode
 - [] Use `opacity-disabled` (40%) for rows disabled by account permissions
 
----
+### **Settings - Screen - Parity Check**
 
-### **Verification**
-
----
-
-4\. **Confirm parity across devices and accessibility settings**
-
----
+* * *
 
 The parity check must cover Meridian's 320pt and 430pt width boundaries in addition to the 390pt reference frame.
 

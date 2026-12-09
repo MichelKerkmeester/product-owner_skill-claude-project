@@ -416,7 +416,7 @@ export/[###] - Story-[description]/
 - A split the request names is authoritative, one task per named part. With none named, the one consolidated Story question asks for it, with the team that builds each task when the source names none, and nothing is drafted until the user answers. Quick energy may skip routine intake, and it still writes the whole bundle
 - A clarification asked first keeps the Story lane at the top of `export/`, as `export/[###] - Story-[description]-clarification.md`. The folder takes the next number, and the clarification stays outside it, untouched
 - The Story lists its tasks in a `#### **Tasks**` block inside `## Solution`, after `#### **References**`, one bullet per task in `n` order, each linking the sibling task file. It never uses `## Scope` for this, because `## Scope` marks the Epic kind
-- Each task uses the Canonical Task template from `assets/task-templates.md`, read under the skill's ON_DEMAND allowance for one template asset, so the one-scaffold rule still governs the Story. Each task names its Story in a `**Story**` block between `**Epic**` and `**Parent task**`, and carries no `**Parent task**` block for it, because a Story is not a task. Its title leads with its team, as the title rule sets out
+- Each task uses the Canonical Task template from `assets/task-templates.md`, read under the skill's ON_DEMAND allowance for one template asset, so the one-scaffold rule still governs the Story. Each task names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`, and carries no `#### **Parent task**` block for it, because a Story is not a task. Its title leads with its team, as the title rule sets out
 
 ```markdown
 #### **Tasks**

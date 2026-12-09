@@ -1,0 +1,12 @@
+{
+  "level": "1",
+  "specFolder": "system/stories-and-epics/016-task-template-house-format",
+  "description": "Michel wants Product Owner tasks in the house shape of three Creator chat tasks: star dividers, H2 Requirements, H4 context blocks and numbered or area sections",
+  "keywords": ["task", "template", "house", "format", "requirements", "divider", "sections", "checklist", "gate", "creator"],
+  "lastUpdated": "2026-12-09T16:00:00.000Z",
+  "specId": "016",
+  "folderSlug": "task-template-house-format",
+  "parentChain": ["system", "stories-and-epics"],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

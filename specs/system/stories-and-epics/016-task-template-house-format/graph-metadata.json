@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "packet_id": "system/stories-and-epics/016-task-template-house-format",
+  "spec_folder": "system/stories-and-epics/016-task-template-house-format",
+  "parent_id": "system/stories-and-epics",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": [
+      {
+        "packet_id": "system/stories-and-epics/015-design-briefing-template",
+        "reason": "Same task template and format gate",
+        "source": "manual"
+      }
+    ]
+  },
+  "derived": {
+    "trigger_phrases": [
+      "task template house format",
+      "task template house format plan",
+      "task template house format tasks",
+      "task template house format implementation summary"
+    ],
+    "key_topics": [
+      "task",
+      "template",
+      "house",
+      "format",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "michel",
+      "writes",
+      "creator",
+      "chat"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "benchmark/format/run_fixtures.sh",
+      "benchmark/format/validate-output-format.cjs",
+      "sk-product-owner/assets/task-templates.md",
+      "sk-product-owner/SKILL.md",
+      "sk-product-owner/references/task-mode.md",
+      "claude project/Custom Instructions.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "run_fixtures.sh",
+        "kind": "script",
+        "path": "benchmark/format/run_fixtures.sh",
+        "source": "derived"
+      },
+      {
+        "name": "validate-output-format.cjs",
+        "kind": "file",
+        "path": "benchmark/format/validate-output-format.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "task-templates.md",
+        "kind": "doc",
+        "path": "sk-product-owner/assets/task-templates.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": "sk-product-owner/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "task-mode.md",
+        "kind": "doc",
+        "path": "sk-product-owner/references/task-mode.md",
+        "source": "derived"
+      },
+      {
+        "name": "Custom Instructions.md",
+        "kind": "doc",
+        "path": "claude project/Custom Instructions.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Product Owner",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement Michel",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Header Changes",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pin Multiple Messages",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Mode",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Project",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Sync Loop",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Project Sync Loop",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Michel writes Creator chat tasks by hand in a shape the task template does not produce, such as `FE - Creator - Chat - Header Changes`, `FE - Creator - Chat - Pin Multiple Messages` and `FE - Creator - Chat - Translation`",
+    "created_at": "2026-12-09T14:34:00.000Z",
+    "last_save_at": "2026-12-09T13:54:31.448Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:ad87a0535008a5484b7f52e0a312276bc1c7d20e25444d53201f56372b5de2b9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d8c25dead24250afcff3c18d335903e732596450335674d68993fb205d477da1",
+      "plan.md": "983d29023cc7c09216ddbc562c8414e2cf86130740dfe594c777949a8cba3a00",
+      "tasks.md": "e0fd0072c685aed24d89e8260770a0c57d7b4d6b3416558b93bd9d578cbc48aa",
+      "implementation-summary.md": "67ae0fb1f104d7cf06d63eba26a6de5cfc5f38a145ffa2bd635faffd2b54fa91"
+    },
+    "last_active_at": null
+  }
+}

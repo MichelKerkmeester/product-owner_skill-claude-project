@@ -126,10 +126,10 @@ Outcome-focused backlog artifacts that state WHAT should change and WHY it matte
 
 | Template | Use |
 |---|---|
-| Canonical task | Full shape: About, References, Epic, Requirements in numbered groups with checklists |
+| Canonical task | Full shape: About, context blocks such as References and Epic, Requirements in numbered or area sections with checklists |
 | Parent task | Coordinates subtasks, each requirement linking one child |
 | Subtask | Bounded child scope inside a parent |
-| Quick task | Compact About plus one requirement group for small explicit changes |
+| Quick task | Compact About plus one numbered requirement section for small explicit changes |
 
 The canonical shape at a glance:
 
@@ -138,17 +138,25 @@ The canonical shape at a glance:
 
 ## About
 
----
+* * *
 
 What should change, why it matters and the outcome it creates.
 
-### Requirements
+#### **References**
 
----
+* * *
 
-1\. **First requirement group**
+- [Flow name](figma-url)
 
----
+##   
+
+## Requirements
+
+* * *
+
+1\. **First requirement section**
+
+* * *
 
 Short outcome description.
 
@@ -164,7 +172,7 @@ Short outcome description.
 - **Then:** outcome
 ```
 
-Structure rules that matter day to day: `## About` at H2 and `### Requirements` at H3 with `---` dividers, requirement groups numbered only when there are two or more (a single group keeps its bold title unnumbered), every group carrying a `**Checklist**` of literal `- []` items a QA engineer can verify, and optional Given/When/Then user-story blocks where value needs spelling out. Checklist items never end with a period, assumptions never appear as bracketed tags and out-of-scope platform behavior gets an honest carve-out instead of silence. Refining an existing task keeps its structure, naming and quirks.
+Structure rules that matter day to day: `## About` and `## Requirements` at H2 with `* * *` dividers and a `##   ` spacer above Requirements, context blocks such as References and Open questions as `#### **{Name}**` headings, each requirement section opening on a numbered bold title `1\. **{Title}**` for a behavior sequence or a `### **{Area} - {Surface} - {Part}**` heading for a component surface, with no divider between sections, every section carrying a `**Checklist**` of literal `- []` items a QA engineer can verify, or a bold state label per part with plain-text sub-labels above each checklist, and optional Given/When/Then user-story blocks where value needs spelling out. Checklist items never end with a period, assumptions never appear as bracketed tags and out-of-scope platform behavior gets an honest carve-out instead of silence. Refining an existing task keeps its structure, naming and quirks.
 
 ### Briefing Mode (`$briefing`)
 

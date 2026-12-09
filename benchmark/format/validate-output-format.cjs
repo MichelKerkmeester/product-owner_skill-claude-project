@@ -1623,6 +1623,11 @@ function analyse(file, source) {
     // A design briefing is read off its `# Briefing - ` title. Its Requirements
     // may sit at H4 under Briefing, so there the next H4 section that is no ALL-CAPS audience ends it as well.
     const isBriefing = lines.some((line) => /^# Briefing - /.test(line));
+    // A task is read off its team lead, as in `# FE - `. Its Requirements open a
+    // group on a numbered bold title line, `1\. **Title**`, or on a bold area
+    // heading, `### **Chat - Header - Search**`, and its Checklist label sits
+    // straight above the items, because the divider belongs under the group title.
+    const isTask = lines.some((line) => /^# (?:FE|BE|FS|DATA|DS) - /.test(line));
     const requirementsIndex = lines.findIndex((line) => line.trim() === '## Requirements'
       || (isBriefing && line.trim() === '#### Requirements'));
     if (requirementsIndex >= 0) {
@@ -1638,7 +1643,8 @@ function analyse(file, source) {
       let inWhyFacet = false;
       for (let i = requirementsIndex + 1; i < last; i += 1) {
         const line = lines[i].trim();
-        if (line.startsWith('#')) inNumberedSection = /^### \d+\\?\. /.test(line);
+        if (line.startsWith('#')) inNumberedSection = /^### \d+\\?\. /.test(line) || (isTask && /^### \*\*/.test(line));
+        if (isTask && /^\d+\\?\. \*\*/.test(line)) inNumberedSection = true;
         if (line.startsWith('#')) inWhyFacet = false;
         if (isBriefing && line === '**Why**') {
           inWhyFacet = true;
@@ -1651,7 +1657,7 @@ function analyse(file, source) {
             errors.push(`${relative}:${i + 1}: a **Checklist** label outside a numbered requirement section`);
           }
           const under = contentNeighbour(lines, i, 1);
-          if (under < 0 || lines[under].trim() !== '* * *') {
+          if (!isTask && (under < 0 || lines[under].trim() !== '* * *')) {
             errors.push(`${relative}:${i + 1}: a **Checklist** label inside Requirements with no divider under it`);
           }
           continue;

@@ -9,12 +9,12 @@ trigger_phrases:
   - "subtask parent task"
   - "source task sync"
   - "requirements checklist"
-version: 0.17.0.24
+version: 0.17.0.25
 ---
 
 # Product Owner - Templates - Task Mode
 
-Task-mode guidance aligned to the current Product Owner task corpus. This version prioritizes a flexible context block, numbered requirement groups, an H2 About and H3 section headings under it.
+Task-mode guidance aligned to the current Product Owner task corpus. This version prioritizes a flexible context block of H4 headings, an H2 About and an H2 Requirements split into numbered or area sections, with `* * *` as the divider.
 
 - **Loading Condition:** ON-DEMAND
 - **Purpose:** Provides task-mode workflow, standards and structure rules for `$task` and `$t` requests
@@ -79,19 +79,22 @@ Every task must include:
 
 1. Title
 2. `## About`
-3. `### Requirements`
+3. A `##   ` spacer heading
+4. `## Requirements`
 
-A feedback ticket replaces `### Requirements` with `## Feedback`, as Section 3 Feedback Tickets sets out.
+A feedback ticket replaces `## Requirements` with `## Feedback`, as Section 3 Feedback Tickets sets out.
 
 ### Optional Context Sections
 
 Use only when they add value or already exist in the source task:
 
-- `**References**`
-- `**Epic**`
-- `**Parent task**`
-- `**Related tasks**`
-- `**Related tickets**`
+- `#### **Open questions**`
+- `#### **References**`
+- `#### **Epic**`
+- `#### **Story**`
+- `#### **Parent task**`
+- `#### **Related tasks**`
+- `#### **Related tickets**`
 - `**Ticket:** TBD`
 - `Flows`
 - `Page`
@@ -102,20 +105,20 @@ Use only when they add value or already exist in the source task:
 
 - The task corpus contains both newer clean tasks and older legacy tasks
 - The template must support either a minimal context block or a richer context block
-- Category headings inside Requirements are optional but recommended for larger tasks
-- Category headings may be bold or plain when matching existing source material
+- A requirement section opens on a numbered bold title or on a bold area heading, as Section 3 Requirement Section Patterns sets out
+- Headings may be bold or plain when matching existing source material
 
 ### Requirement Item Standard
 
-Each numbered requirement group should follow this pattern unless the source task must be mirrored more literally:
+Each requirement section should follow this pattern unless the source task must be mirrored more literally:
 
-1. Numbered item title, written `1\. **{Title}**` with the full stop escaped
+1. A section title, either `1\. **{Title}**` with the full stop escaped or `### **{Area} - {Surface} - {Part}**`, with a `* * *` divider under it
 2. One or more short paragraphs that explain the outcome and context
-3. `**Checklist**`
+3. `**Checklist**` with no divider, or one bold state label per part with a divider and a plain-text sub-label above each checklist
 4. `- []` checklist items for literal, actionable requirements
 5. Checklist and bullet items must not end with `.`
 
-Number requirement groups only when the task carries two or more. A single group keeps its bold title without a number. The moment a second group appears, number them `1\. **{Title}**`, `2\. **{Title}**` in order. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every group at 1 because the dividers between groups end the list.
+Number every section that opens on a bold title, a single section included, written `1\. **{Title}**`, `2\. **{Title}**` in order. The numbered title is what opens the section, so an unnumbered bold title leaves its checklist outside any section. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
 
 ### Assumptions
 
@@ -129,10 +132,11 @@ Number requirement groups only when the task carries two or more. A single group
 
 ### Section Hierarchy
 
-- **Core sections:** `## About` at H2, `### Requirements` at H3
-- **Requirement category headings:** `### **{Group Name}**` or `### {Group Name}` when matching an existing task
-- **Bold sub-label:** `**Checklist**`
-- **Optional bold labels:** `**References**`, `**Epic**`, `**Parent task**`, `**Related tickets**`
+- **Core sections:** `## About` and `## Requirements` at H2, with a `##   ` spacer heading on the line above `## Requirements`
+- **Context blocks:** `#### **{Name}**` at H4, such as `#### **References**`, `#### **Open questions**`, `#### **Epic**`, `#### **Parent task**` and `#### **Related tickets**`
+- **Requirement sections:** `1\. **{Title}**` or `### **{Area} - {Surface} - {Part}**`, or `### {Group Name}` when matching an existing task
+- **Bold sub-labels:** `**Checklist**` for a section with one part, or a bold state label per part, such as `**Collapsed State**`
+- **Plain-text sub-labels:** a part name above its checklist, such as `Header`, `Chat Info` or `Usage`
 
 ### Naming a parent or related work with no link
 
@@ -140,14 +144,19 @@ A parent task, related task, ticket or epic is often named before it exists as a
 
 ### Divider Rules
 
-- Use `---` after `## About`
-- Use `---` after `### Requirements`
-- Use `---` after each category heading
-- Use `---` after each numbered item title
+A task uses `* * *` as its divider, never `---`.
+
+- Use `* * *` after `## About` and after `## Requirements`
+- Use `* * *` after each `#### **{Name}**` context heading
+- Use `* * *` after each section title, numbered or area
+- Use `* * *` after each bold state label inside a section
+- Never put a divider between two requirement sections, under `**Checklist**` or under a plain-text sub-label
+
+A Bug report keeps `---`, as Bug Mode sets out.
 
 ### References Block
 
-The references block is flexible. Use only the subsections that matter.
+The references block is a `#### **References**` heading with a `* * *` divider under it, and it is flexible. Use only the subsections that matter. The other context blocks, such as `#### **Open questions**`, `#### **Epic**` and `#### **Parent task**`, take the same heading and divider.
 
 Allowed reference labels include:
 
@@ -160,18 +169,45 @@ Allowed reference labels include:
 
 These labels may be bold or plain when syncing an existing task. Do not auto-normalize them unless the user asks.
 
-### Requirement Group Variants
+### Requirement Section Patterns
 
 The active template supports three valid patterns:
 
-#### Pattern A: Flat numbered groups
+#### Pattern A: Numbered sections
 
-Use when the task is small.
+Use for a behavior sequence, such as pin a message, view the pins and unpin one.
 
 ```markdown
 1\. **{Item Title}**
 
----
+* * *
+
+{Short description.}
+
+**Checklist**
+
+- [] {Requirement}
+- [] {Requirement}
+
+2\. **{Next Item Title}**
+
+* * *
+
+{Short description.}
+
+**Checklist**
+
+- [] {Requirement}
+```
+
+#### Pattern B: Area sections
+
+Use for a task built around component surfaces. The heading names the area, the surface and the part, joined with ` - `.
+
+```markdown
+### **{Area} - {Surface} - {Part}**
+
+* * *
 
 {Short description.}
 
@@ -181,47 +217,39 @@ Use when the task is small.
 - [] {Requirement}
 ```
 
-#### Pattern B: Category heading plus numbered groups
+#### Pattern C: Parts inside a section
 
-Use when the task spans multiple areas.
+Use when one section has more than one state or part. Each part takes a bold label with a divider in place of `**Checklist**`, and a plain-text sub-label sits above each checklist. It works inside a Pattern A or a Pattern B section.
 
 ```markdown
-### **{Category Name}**
+### **{Area} - {Surface} - {Part}**
 
----
-
-1\. **{Item Title}**
-
----
+* * *
 
 {Short description.}
 
-**Checklist**
+**Collapsed State**
+
+* * *
+
+Header
 
 - [] {Requirement}
-- [] {Requirement}
-```
 
-#### Pattern C: Nested sub-blocks inside a numbered group
-
-Use when one numbered requirement needs several sub-areas.
-
-```markdown
-1\. **{Item Title}**
-
----
-
-{Short description.}
-
-**Sub-area A**
+Usage
 
 - [] {Requirement}
-- [] {Requirement}
 
-**Sub-area B**
+**Expanded State**
+
+* * *
+
+Menu
 
 - [] {Requirement}
 ```
+
+Keep one of Pattern A or Pattern B per task.
 
 ### User Story Usage
 
@@ -239,7 +267,7 @@ Use when one numbered requirement needs several sub-areas.
 - **Then:** {outcome}
 ```
 
-The labels carry a colon and the block takes no `---` divider under `**User Story**`, which is what the task corpus writes and what [task-templates.md](../assets/task-templates.md) shows. The divider rules above cover `## About`, `### Requirements`, category headings and numbered item titles, and the bold sub-labels inside a requirement (`**Checklist**`, `**User Story**`) are not among them. A refinement keeps whatever the source task already uses.
+The labels carry a colon and the block takes no divider under `**User Story**`, which is what the task corpus writes and what [task-templates.md](../assets/task-templates.md) shows. The divider rules above cover `## About`, `## Requirements`, context headings, section titles and bold state labels, and `**Checklist**` and `**User Story**` are not among them. A refinement keeps whatever the source task already uses.
 
 ### Feedback Tickets
 
@@ -281,10 +309,13 @@ Use a table when every row shares the same fields, such as token or property val
 
 - [ ] Title present as H1 and written as a label by the title rule?
 - [ ] About uses `## About`?
-- [ ] Requirements uses `### Requirements`?
-- [ ] Numbered requirement groups use clear titles?
+- [ ] Context blocks use `#### **{Name}**` headings?
+- [ ] A `##   ` spacer sits above `## Requirements`?
+- [ ] Requirements uses `## Requirements`?
+- [ ] Every section opens on a numbered bold title or a `### **{Area} - {Surface} - {Part}**` heading, one pattern per task?
+- [ ] A section with more than one part uses bold state labels and plain-text sub-labels in place of `**Checklist**`?
 - [ ] Actionable requirement items use `- []`, with no space between the brackets?
-- [ ] `---` dividers used consistently?
+- [ ] `* * *` dividers under headings, section titles and state labels only, none between sections and no `---`?
 - [ ] Every table at most 4 columns, with Size leftmost when values vary by size?
 
 ### Content Validation
@@ -316,6 +347,10 @@ Use a table when every row shares the same fields, such as token or property val
 #### Plain bullets used for actionable requirements
 
 **Fix:** Convert requirement bullets to `- []` checklists.
+
+#### Old divider or heading shape in a new task
+
+**Fix:** Replace `---` with `* * *`, move `### Requirements` to `## Requirements` with a `##   ` spacer above it, turn bold context labels into `#### **{Name}**` headings and remove the divider between requirement sections.
 
 #### Source task was standardized when it should have been synced
 
@@ -349,7 +384,7 @@ Templates: see [task-templates.md](../assets/task-templates.md).
 
 1. Keep the core structure fixed and the context block flexible
 2. Preserve source structure when syncing an existing task
-3. Use category headings when they make the task easier to scan
+3. Pick the numbered or the area pattern by the shape of the work
 4. Use `- []` for actionable requirement items
 5. Stay in WHAT and WHY, not HOW
 6. Deliver only the requested task scope

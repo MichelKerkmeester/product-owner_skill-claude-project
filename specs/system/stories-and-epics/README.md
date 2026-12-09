@@ -32,6 +32,7 @@ Each numbered folder is one piece of work, with its spec, plan, tasks and summar
 | [`013-design-copy-pointer-requirements/`](./013-design-copy-pointer-requirements/) | Design copy as one pointer |
 | [`014-story-criteria-and-checklist-layout/`](./014-story-criteria-and-checklist-layout/) | The criteria and checklist layout |
 | [`015-design-briefing-template/`](./015-design-briefing-template/) | The design briefing |
+| [`016-task-template-house-format/`](./016-task-template-house-format/) | The task house shape |
 
 ---
 

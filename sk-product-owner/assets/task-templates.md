@@ -10,7 +10,7 @@ trigger_phrases:
   - "subtask template"
   - "quick task template"
   - "feedback ticket template"
-version: 0.17.0.10
+version: 0.17.0.11
 ---
 
 # Product Owner Task Templates
@@ -19,7 +19,7 @@ Copy/apply templates for Product Owner task deliverables.
 
 - **Loading Condition:** CONDITIONAL, with `references/task-mode.md` whenever Task intent is selected
 - **Purpose:** Provides the canonical task, parent task, subtask, quick task and feedback ticket scaffolds a new task artifact is copied from
-- **Scope:** The five task shapes, the sections each one requires and the numbered requirement-group grammar
+- **Scope:** The five task shapes, the sections each one requires and the two requirement-section patterns
 - **Output Path:** `export/[###] - task-[description].md`, or the existing task filename on a source sync
 
 ---
@@ -45,13 +45,19 @@ Worked example: [`examples/task/task-example-ui-refinement.md`](examples/task/ta
 
 ## About
 
----
+* * *
 
 {1-3 short paragraphs describing the task, why it matters and what outcome it should create.}
 
-**References**
+#### **Open questions**
 
----
+* * *
+
+- {Question the task leaves open}
+
+#### **References**
+
+* * *
 
 Flows
 
@@ -65,47 +71,45 @@ Components
 
 - [{Component name}](figma-url)
 
-**Epic**
+#### **Epic**
 
----
+* * *
 
 - `{Epic name}`
 
-**Story**
+#### **Story**
 
----
+* * *
 
 - [{Story H1}](<[###] - Story-[description].md>)
 
-**Parent task**
+#### **Parent task**
 
----
+* * *
 
 - [{Parent task title}](url)
 
-**Related tasks**
+#### **Related tasks**
 
----
+* * *
 
 - [{Related task title}](url)
 
-**Related tickets**
+#### **Related tickets**
 
----
+* * *
 
 - [{Related ticket}](url)
 
-### Requirements
+##   
 
----
+## Requirements
 
-### **{Category Name}**
-
----
+* * *
 
 1\. **{Item Title}**
 
----
+* * *
 
 {1-2 short paragraphs describing the expected outcome and why it matters.}
 
@@ -120,34 +124,69 @@ Components
 - **When:** {action}
 - **Then:** {outcome}
 
----
-
 2\. **{Item Title}**
 
----
+* * *
 
 {1-2 short paragraphs describing the expected outcome and why it matters.}
 
+**{State} State**
+
+* * *
+
+{Part}
+
+- [] {Actionable requirement}
+- [] {Actionable requirement}
+
+{Part}
+
+- [] {Actionable requirement}
+
+**{Next State} State**
+
+* * *
+
+{Part}
+
+- [] {Actionable requirement}
+
+```
+
+A task built around component surfaces opens each section on a bold area heading in place of a numbered title. The rest of the section keeps the same shape:
+
+```markdown
+## Requirements
+
+* * *
+
+### **{Area} - {Surface} - {Part}**
+
+* * *
+
+{Short description of the surface and what it does.}
+
 **Checklist**
 
 - [] {Actionable requirement}
 - [] {Actionable requirement}
 
----
+### **{Area} - {Surface} - {Next Part}**
 
-### **{Next Category Name}**
-
----
-
-3\. **{Item Title}**
-
----
+* * *
 
 {Short description.}
 
-**Checklist**
+**{Part}**
+
+* * *
+
+{Sub-part}
 
 - [] {Actionable requirement}
+
+{Sub-part}
+
 - [] {Actionable requirement}
 
 ```
@@ -155,11 +194,15 @@ Components
 ### Notes For Use
 
 - Title the task by the rule in `AGENTS.md` Section 2, Artifact Titles. A task or subtask leads with its team and a parent task with its app. A team the source does not name is asked for or left out
-- Remove any optional section that does not apply
+- The task uses `* * *` as its divider, never `---`. A divider goes under `## About`, under `## Requirements`, under each context heading, under each section title and under each bold state label, and nowhere else. No divider separates one requirement section from the next
+- Context blocks are `#### **{Name}**` headings, each with a divider. Remove any block that does not apply. `Open questions` holds what the task leaves open, one question per bullet
+- A `##   ` spacer heading always sits on the line above `## Requirements`, so the context blocks and the requirements read apart in ClickUp
+- Open each requirement section in one of two ways. A numbered bold title, `1\. **{Title}**`, suits a behavior sequence, such as pin, view and unpin. A bold area heading, `### **{Area} - {Surface} - {Part}**` with ` - ` between the parts, suits a task built around component surfaces, such as a header in its collapsed and expanded states. Keep one way per task
+- A section with one part sets its items under `**Checklist**`. A section with more than one part replaces that label with a bold label per state or part, such as `**Collapsed State**` and `**Expanded State**`, each with a divider, and a plain-text sub-label above each checklist, such as `Header`, `Chat Info` or `Usage`
 - If the user provides source content, preserve it and only normalize what the user asked to normalize
 - When the task shares behavior with sibling tasks, add `Related tasks`
-- A parent task, related task, ticket or epic that was named but not linked keeps its own bullet as backticked plain text, `` - `{Task title}` ``, the same shape `**Epic**` uses above. Never fabricate a URL to complete the link, and never move a named parent into About prose because no link was supplied
-- A Task in a Story bundle follows the task path and Story-link contract in Story Mode Section 7. Omit `**Story**` for a task that belongs to no Story
+- A parent task, related task, ticket or epic that was named but not linked keeps its own bullet as backticked plain text, `` - `{Task title}` ``, the same shape `#### **Epic**` uses above. Never fabricate a URL to complete the link, and never move a named parent into About prose because no link was supplied
+- A Task in a Story bundle follows the task path and Story-link contract in Story Mode Section 7. Omit `#### **Story**` for a task that belongs to no Story
 - Do not end a newly authored or rewritten bullet item with a full stop
 
 ---
@@ -175,37 +218,39 @@ Worked example: [`examples/task/task-example-standard-feature.md`](examples/task
 
 ## About
 
----
+* * *
 
 {Short overview of the initiative and why the subtasks exist.}
 
-**References**
+#### **References**
 
----
+* * *
 
 Flows
 
 - [{Flow name}](figma-url)
 
-### Requirements
+##   
 
----
+## Requirements
+
+* * *
 
 1\. **{Subtask Name}**
 
----
+* * *
 
 [{Subtask Title}](url)
 
 2\. **{Subtask Name}**
 
----
+* * *
 
 [{Subtask Title}](url)
 
 3\. **{Subtask Name}**
 
----
+* * *
 
 [{Subtask Title}](url)
 
@@ -224,29 +269,27 @@ Worked example: [`examples/task/task-example-subtask.md`](examples/task/task-exa
 
 ## About
 
----
+* * *
 
 {1-2 short paragraphs describing this subtask's scope within the parent task.}
 
-**References**
+#### **References**
 
----
+* * *
 
 Components
 
 - [{Component name}](figma-url)
 
-### Requirements
+##   
 
----
+## Requirements
 
-### **{Area Name}**
-
----
+* * *
 
 1\. **{Item Title}**
 
----
+* * *
 
 {Short description.}
 
@@ -270,17 +313,19 @@ Worked example: [`examples/task/task-example-quick.md`](examples/task/task-examp
 
 ## About
 
----
+* * *
 
 {Brief explanation of the change and why it matters.}
 
-### Requirements
+##   
 
----
+## Requirements
 
-**{Item Title}**
+* * *
 
----
+1\. **{Item Title}**
+
+* * *
 
 {Short description.}
 
@@ -291,7 +336,8 @@ Worked example: [`examples/task/task-example-quick.md`](examples/task/task-examp
 
 ```
 
-Number requirement groups only when the task carries two or more. A single group keeps its bold title without a number, as above. The moment a second group appears, number them `1\. **{Title}**`, `2\. **{Title}**` in order. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every group at 1 because the dividers between groups end the list.
+Number every requirement section that opens on a bold title, a single section included, written `1\. **{Title}**`, `2\. **{Title}**` in order. The numbered title is what opens the section, so an unnumbered bold title leaves its checklist outside any section. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
+
 
 ---
 

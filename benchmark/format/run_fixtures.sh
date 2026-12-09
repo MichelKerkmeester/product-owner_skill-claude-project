@@ -196,6 +196,12 @@ check "requirements layout: a Checklist label outside a numbered section fires" 
   "${FIXTURES}/requirements-checklist-scope-violation.md"
 check "requirements layout: the scope finding is the whole report" 1 "failed with 1 error(s)" "" \
   "${FIXTURES}/requirements-checklist-scope-violation.md"
+check "task layout: numbered titles, area headings and undivided Checklist labels stay silent" 0 "validation passed" "Checklist" \
+  "${FIXTURES}/task-requirements-silent.md"
+check "task layout: a Checklist label outside any task group fires" 1 "task-checklist-scope-violation.md:13: a \*\*Checklist\*\* label outside a numbered requirement section" "" \
+  "${FIXTURES}/task-checklist-scope-violation.md"
+check "task layout: the scope finding is the whole report" 1 "failed with 1 error(s)" "" \
+  "${FIXTURES}/task-checklist-scope-violation.md"
 check "mark-as-done: an empty line and a spacer before Delivery stay silent" 0 "validation passed" "Mark-as-done checkbox" \
   "${FIXTURES}/markasdone-delivery-silent.md"
 

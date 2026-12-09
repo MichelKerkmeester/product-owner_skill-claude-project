@@ -140,7 +140,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.40.0, `sk-product-owner` 1.2.24.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.25 |
+| Versions | Hub 1.0.40.0, `sk-product-owner` 1.2.24.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.26 |
 | License | MIT |
 
 &nbsp;
@@ -509,7 +509,7 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.25, and the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.2.26, and the routing authority inside the Project
 - `knowledge/` holds the 73 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
