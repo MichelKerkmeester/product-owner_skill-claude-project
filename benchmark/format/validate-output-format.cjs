@@ -871,6 +871,16 @@ const DEAL_TITLE_OPTIONS_HEADING = /^###\s+(?:Title options|Titelopties|Titelopt
 const DEAL_TITLE_OPTION_ITEM = /^\d+[.)]\s+(\S.*?)\s*$/;
 const DEAL_CARD_HEADING = /^###\s+(?:Company info|Bedrijfsgegevens|Unternehmensangaben|Infos entreprise)\s*$/;
 const DEAL_TITLE_OPTION_FLOOR = 5;
+// From export template v0.122 the team dropped the creator-fit block from About
+// and the Content ideas section from the reply, so About ends on the value line
+// and the sections after the deal start at Hashtags. An export stamped earlier
+// keeps both, as the shape it was written under.
+const DEAL_NO_FIT_OR_IDEAS_FROM = [0, 122];
+const DEAL_CREATOR_FIT_LINE = /^(?:\*\*)?(?:(?:Perfect|Ideal|Great|Made) for|Perfect voor|Ideaal voor|Perfekt für|Ideal für|Parfait pour|Idéal pour)\s*:?(?:\*\*)?\s*:?$/i;
+const DEAL_CONTENT_IDEAS_SECTION = /^(?:#{1,6}\s+(?:Content ideas|Contentideeën|Content-Ideen|Idées de contenu|Ideas|Ideeën|Ideen|Idées)(?![\p{L}-])|(?:\*\*)?(?:Content ideas|Contentideeën|Content-Ideen|Idées de contenu)\s*:?(?:\*\*)?\s*:?$)/iu;
+function dealDropsFitAndIdeas(prose) {
+  return dealStampAtLeast(prose, DEAL_NO_FIT_OR_IDEAS_FROM);
+}
 function dealStampAtLeast(prose, [fromMajor, fromMinor]) {
   const header = prose.find(({ raw }) => raw.includes('<!--') && DEAL_TEMPLATE_STAMP.test(raw));
   if (!header) return true;
@@ -1157,6 +1167,27 @@ function singleListingFindings(rows) {
     findings.push({
       index: rows[requirements].index,
       message: `Requirements carries ${obligations} bullet lines, where a deal requires ${floor} to ${DEAL_OBLIGATION_CEILING}`,
+    });
+  }
+
+  // The v0.122 shape carries neither the creator-fit block nor Content ideas,
+  // so either one anywhere in the reply is a section the team removed.
+  if (dealDropsFitAndIdeas(rows)) {
+    // The value line closes About, with any cash or budget line above it, so a
+    // line below it is a block the deal no longer has, whatever its label says.
+    if (valueLines.length === 1) {
+      const closing = aboutEnd === -1 ? rows.length : aboutEnd;
+      const after = rows.slice(rows.indexOf(valueLines[0]) + 1, closing).find(({ text }) => text !== '');
+      if (after) {
+        findings.push({ index: after.index, message: 'a line below the value line, where About ends on it and any cash or budget line sits above it' });
+      }
+    }
+    rows.forEach(({ index, text }) => {
+      if (DEAL_CREATOR_FIT_LINE.test(text)) {
+        findings.push({ index, message: `creator-fit block ${text}, which the deal no longer carries from Template v0.122` });
+      } else if (DEAL_CONTENT_IDEAS_SECTION.test(text)) {
+        findings.push({ index, message: `Content ideas section ${text}, which the reply no longer carries from Template v0.122` });
+      }
     });
   }
 
