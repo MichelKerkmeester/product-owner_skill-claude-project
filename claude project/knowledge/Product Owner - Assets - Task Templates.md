@@ -191,7 +191,7 @@ A task built around component surfaces opens each section on a bold area heading
 
 Use this when one parent task coordinates several subtasks.
 
-Worked example: **Examples - Task - Standard Feature** shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release with one subtask per app lives in **Examples - Task - DS Variables**: the full change list stated once in the parent, in the ClickUp format the team ships.
+Worked example: **Examples - Task - Standard Feature** shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release ships as one ticket per app instead, shown in **Examples - Task - DS Variables** in the ClickUp format the team ships.
 
 ```markdown
 # {App} - {Initiative} - {Area}
@@ -316,7 +316,7 @@ Worked example: **Examples - Task - Quick Task** shows exact replacement copy, a
 
 ```
 
-Number every requirement section that opens on a bold title, a single section included, written `1\. **{Title}**`, `2\. **{Title}**` in order. The numbered title is what opens the section, so an unnumbered bold title leaves its checklist outside any section. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
+Number the requirement sections that open on a bold title when there are two or more, written `1\. **{Title}**`, `2\. **{Title}**` in order. A single section takes no number: it opens on its bold title alone, `**{Title}**`, with the divider under it as usual, because a lone `1.` reads as the start of a list that never continues. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
 
 
 ---

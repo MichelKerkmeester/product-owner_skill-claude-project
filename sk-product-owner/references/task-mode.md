@@ -9,7 +9,7 @@ trigger_phrases:
   - "subtask parent task"
   - "source task sync"
   - "requirements checklist"
-version: 0.17.0.25
+version: 0.17.0.26
 ---
 
 # Product Owner - Templates - Task Mode
@@ -105,7 +105,7 @@ Use only when they add value or already exist in the source task:
 
 - The task corpus contains both newer clean tasks and older legacy tasks
 - The template must support either a minimal context block or a richer context block
-- A requirement section opens on a numbered bold title or on a bold area heading, as Section 3 Requirement Section Patterns sets out
+- A requirement section opens on a numbered bold title, or on its bold title alone when it is the only one, or on a bold area heading, as Section 3 Requirement Section Patterns sets out
 - Headings may be bold or plain when matching existing source material
 
 ### Requirement Item Standard
@@ -118,7 +118,7 @@ Each requirement section should follow this pattern unless the source task must 
 4. `- []` checklist items for literal, actionable requirements
 5. Checklist and bullet items must not end with `.`
 
-Number every section that opens on a bold title, a single section included, written `1\. **{Title}**`, `2\. **{Title}**` in order. The numbered title is what opens the section, so an unnumbered bold title leaves its checklist outside any section. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
+Number the sections that open on a bold title when there are two or more, written `1\. **{Title}**`, `2\. **{Title}**` in order. A single section takes no number: it opens on its bold title alone, `**{Title}**`, with the divider under it as usual, because a lone `1.` reads as the start of a list that never continues. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
 
 ### Assumptions
 
@@ -289,7 +289,7 @@ Use a table when every row shares the same fields, such as token or property val
 - A table carries at most 4 columns. When the columns would pass that, split them across more tables that each repeat the first column
 - A table of values that vary by size puts Size in the leftmost column with one row per size. Each token or property gets its own column, though tokens that share every value may share one
 
-[`examples/task/task-example-ds-variables.md`](../assets/examples/task/task-example-ds-variables.md) shows both rules on a design token release.
+A design token release is the exception: it lists values per size as bold size lines with bullets, as [`examples/task/task-example-ds-variables.md`](../assets/examples/task/task-example-ds-variables.md) shows.
 
 ---
 
@@ -312,7 +312,7 @@ Use a table when every row shares the same fields, such as token or property val
 - [ ] Context blocks use `#### **{Name}**` headings?
 - [ ] A `##   ` spacer sits above `## Requirements`?
 - [ ] Requirements uses `## Requirements`?
-- [ ] Every section opens on a numbered bold title or a `### **{Area} - {Surface} - {Part}**` heading, one pattern per task?
+- [ ] Every section opens on a numbered bold title, a lone section on its unnumbered bold title, or a `### **{Area} - {Surface} - {Part}**` heading, one pattern per task?
 - [ ] A section with more than one part uses bold state labels and plain-text sub-labels in place of `**Checklist**`?
 - [ ] Actionable requirement items use `- []`, with no space between the brackets?
 - [ ] `* * *` dividers under headings, section titles and state labels only, none between sections and no `---`?

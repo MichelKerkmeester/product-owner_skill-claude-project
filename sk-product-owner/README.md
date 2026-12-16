@@ -10,7 +10,7 @@ trigger_phrases:
   - "$prd"
   - "$story"
   - "$epic"
-version: 1.2.24.0
+version: 1.2.25.0
 ---
 
 # sk-product-owner
@@ -385,7 +385,7 @@ The plain `description` field stores markdown as literal text: visible `###` and
 
 - The artifact's H1 becomes the ClickUp task or doc name and drops out of the body
 - Internal HTML comments and processing metadata never enter ClickUp
-- Everything else travels verbatim, dividers, bullets, checklists and tables included
+- Everything else travels verbatim, dividers, bullets, checklists and tables included, except that an empty checkbox goes out as `- [ ]` and a numbered bold title as `2\. **Header**`
 - After a push, the task is read back with markdown enabled to confirm the formatting survived
 
 ---
@@ -422,7 +422,7 @@ An attention names the specific item in brackets. The verdict reports gate outco
 | `task/task-example-subtask.md` | Bounded child scope that does not leak sibling state |
 | `task/task-example-quick.md` | The compact shape with the unnumbered single requirement group |
 | `task/task-example-feedback.md` | One app's review round as a feedback ticket, grouped by screen, with a Code and Figma screenshot pair |
-| `task/task-example-ds-variables.md` | Parent plus one subtask per app for a design token release in the shipped ClickUp format, the change list stated once and each app's token file checks in its subtask |
+| `task/task-example-ds-variables.md` | One app's ticket for a design token release in the shipped ClickUp format, with NEW and UPDATED changelog labels and grouped token lines |
 | `briefing/briefing-example-full.md` | A design briefing across two apps and a design system block, with every section and a Why facet |
 | `briefing/briefing-example-single.md` | A design briefing for one app with no audience lines and every section |
 | `briefing/briefing-example-minimal.md` | A design briefing with the core sections and two facets |

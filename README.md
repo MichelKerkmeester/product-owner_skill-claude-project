@@ -140,7 +140,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.40.0, `sk-product-owner` 1.2.24.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.26 |
+| Versions | Hub 1.0.41.0, `sk-product-owner` 1.2.25.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.26 |
 | License | MIT |
 
 &nbsp;
@@ -384,7 +384,7 @@ Copy `claude project/templates/Product Owner - Local - Push Targets.md` into `cl
 
 - **Only after a yes.** The export never asks permission. A ClickUp create, update or delete always does, as an explicit yes in the current conversation. An earlier yes never carries forward
 - **Formatting that survives.** A task is pushed with `markdown_description` and a doc page with `content_format: "text/md"`, so headings, bold text and checkboxes render as formatting rather than as `###` or `**`
-- **A clean body.** The artifact's H1 becomes the ClickUp name and leaves the body. HTML comments and process metadata are stripped, and everything else travels verbatim
+- **A clean body.** The artifact's H1 becomes the ClickUp name and leaves the body. HTML comments and process metadata are stripped, and everything else travels verbatim, except that an empty checkbox goes out as `- [ ]` and a numbered bold title as `2\. **Header**`
 - **Read back.** After a push the task is read back with markdown enabled to confirm the formatting survived
 
 [`mcp-click-up/SKILL.md`](mcp-click-up/SKILL.md) owns the parameter contract.
@@ -698,6 +698,6 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Release notes**
 
-- **[→ Hub v1.0.40.0](changelog/v1.0.40.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.24.0](sk-product-owner/changelog/v1.2.24.0.md)** - the latest backlog and doc packet release
+- **[→ Hub v1.0.41.0](changelog/v1.0.41.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.25.0](sk-product-owner/changelog/v1.2.25.0.md)** - the latest backlog and doc packet release
 - **[→ `sk-create-figjam` v1.0.22.0](sk-create-figjam/changelog/v1.0.22.0.md)** - the latest FigJam packet release

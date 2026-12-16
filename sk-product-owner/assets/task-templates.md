@@ -10,7 +10,7 @@ trigger_phrases:
   - "subtask template"
   - "quick task template"
   - "feedback ticket template"
-version: 0.17.0.11
+version: 0.17.0.12
 ---
 
 # Product Owner Task Templates
@@ -211,7 +211,7 @@ A task built around component surfaces opens each section on a bold area heading
 
 Use this when one parent task coordinates several subtasks.
 
-Worked example: [`examples/task/task-example-standard-feature.md`](examples/task/task-example-standard-feature.md) shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release with one subtask per app lives in [`examples/task/task-example-ds-variables.md`](examples/task/task-example-ds-variables.md): the full change list stated once in the parent, in the ClickUp format the team ships.
+Worked example: [`examples/task/task-example-standard-feature.md`](examples/task/task-example-standard-feature.md) shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release ships as one ticket per app instead, shown in [`examples/task/task-example-ds-variables.md`](examples/task/task-example-ds-variables.md) in the ClickUp format the team ships.
 
 ```markdown
 # {App} - {Initiative} - {Area}
@@ -336,7 +336,7 @@ Worked example: [`examples/task/task-example-quick.md`](examples/task/task-examp
 
 ```
 
-Number every requirement section that opens on a bold title, a single section included, written `1\. **{Title}**`, `2\. **{Title}**` in order. The numbered title is what opens the section, so an unnumbered bold title leaves its checklist outside any section. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
+Number the requirement sections that open on a bold title when there are two or more, written `1\. **{Title}**`, `2\. **{Title}**` in order. A single section takes no number: it opens on its bold title alone, `**{Title}**`, with the divider under it as usual, because a lone `1.` reads as the start of a list that never continues. The backslash before the full stop keeps ClickUp from reading each title as a new numbered list, which restarts every section at 1 because the divider under each title ends the list.
 
 
 ---
