@@ -688,12 +688,12 @@
         "mcp-server/README.md",
         "graph-metadata.json"
       ],
-      "base_commit": "bcd41c47a83b7031334433cd8eb5fa3dbcd845c1",
+      "base_commit": "35811564a87f7ecf3fd15c544eacc05b610e4d1c",
       "files": {
-        "INSTALL-GUIDE.md": "8f079b2d2df802d9928461eee16c843dbcc43395d5b975975c3eed108887d107",
+        "INSTALL-GUIDE.md": "9e982af1549e6eaf44feb76b877b69ab1761e3f447abc818292c5d994a024cfb",
         "README.md": "8cbe4011f3d7514b0d559a2936f94266f9345082e3b2385d389f3b538c80b7c3",
         "ROUTER.md": "95af82120484e10bfdb25def54012ff44682d346f1c424d7d42c3b982aee3b6e",
-        "SKILL.md": "ad220b87a0250f0747087553885ed4fdcc3831df8172a19fc40446d8bf1f259a",
+        "SKILL.md": "df2000fe69099c780cbfa433b39fd02455bb9b5de53e3683e83293595bc55cce",
         "leaf-aliases.json": "a6ac018e8dc18866620083ea8fccceb7d70d6d303cdcc817708f3f2b55278434",
         "leaf-manifest.config.json": "e6d8f2cf0e7fa946f0ecec08fbff91bfae20facaa1a0f1483004153935d591cd",
         "leaf-manifest.json": "10a03037054fae19cba5c8f94c6d5df2b6cc4bf6562e48f9f93eb0d179bfe46a",
@@ -716,6 +716,7 @@
         "changelog/v1.0.20.0.md": "5937208eef8d65d367fc5c667fbab4c2c0794031b94b6258aab8c97ac160d8b7",
         "changelog/v1.0.21.0.md": "58ca450fea70d27560ecd5e914addbab617495600a1085ecfc08042eb43dabe2",
         "changelog/v1.0.22.0.md": "ed71a9d1bce44afc8f7a0378bbd519b3c50ad50980ad9708426a90e3c5217831",
+        "changelog/v1.0.23.0.md": "9ed912195b8d6165ccc2c68b9242511fd5f556f29b3d6d424f501096b805de8b",
         "changelog/v1.0.3.0.md": "3a384f18fb2443f63d29ec44545becd415c0a0a6499c49bfb0078fbebf699120",
         "changelog/v1.0.4.0.md": "b1ff66b50f5dcd5e7ebff97faec906302b3fd75d8d705963930a6d748e55b71c",
         "changelog/v1.0.5.0.md": "27b9910e250e43cd2d7c962dc21a69a85c229aa4cc0fe00810254e4b1c5609d1",
