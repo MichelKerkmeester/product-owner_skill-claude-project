@@ -140,7 +140,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.41.0, `sk-product-owner` 1.2.25.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.26 |
+| Versions | Hub 1.0.41.0, `sk-product-owner` 1.2.25.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.27 |
 | License | MIT |
 
 &nbsp;
