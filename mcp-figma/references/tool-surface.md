@@ -9,7 +9,7 @@ trigger_phrases:
   - "figma eval raw run rule"
 importance_tier: "normal"
 contextType: "implementation"
-version: 1.0.2.0
+version: 1.0.4.0
 ---
 
 # Figma CLI Tool Surface
@@ -37,7 +37,7 @@ Surface read-only commands freely, gate every mutating verb behind confirmation 
 ### Key Sources
 
 - [figma-cli-reference.md](figma-cli-reference.md) - the binary identity, connect modes, daemon model, and command examples.
-- [mcp-wiring.md](mcp-wiring.md) - the optional Framelink Figma MCP via Code Mode (a separate, opt-in surface, not part of this CLI gating).
+- [mcp-wiring.md](mcp-wiring.md) - the opt-in MCP routes (official server natively, `figma-console-mcp` via Code Mode). Their write tools follow the same MUTATING and DESTRUCTIVE gates as the CLI verbs here.
 
 Claims here are tagged **READ-ONLY**, **MUTATING**, **DESTRUCTIVE**, or **ARBITRARY** as defined in Section 2, and were read from a source scan of the silships figma-cli during the skill's build research. They are **source-verified for repo `main`**, not live-verified against an installed binary.
 
@@ -78,7 +78,7 @@ Source-verified against repo `main` `src/commands/*.js`, `REFERENCE.md`, and `CL
 | Daemon | `daemon stop` | MUTATING | Stops daemon. App-level. |
 | Daemon | `daemon restart` | MUTATING | Restarts daemon, regenerates token. App-level. |
 | Daemon | `daemon reconnect` | MUTATING | Reconnects daemon to Figma. App-level. |
-| Agent setup | `init-agent [--tool claude\|cursor\|both] [--force]` | MUTATING | Writes `AGENTS.md` and/or `.cursor/rules/figma-cli.mdc` into the **working repo**. Not default-run. |
+| Agent setup | `init-agent [--tool <agent>] [--force]` | MUTATING | Writes `AGENTS.md` and/or an editor rules file into the **working repo**. Not default-run. |
 | Design I/O | `extract [output] [--pages] [--sections] [--selection] [--split\|--no-split]` | READ-ONLY | Writes `DESIGN.md`; auto-splits large structure into `DESIGN-structure/`. Explicit output path; no overwrite. |
 | Design I/O | `spec <component> [-f file] [--check nodeId] [--tolerance px]` | READ-ONLY | Reads `DESIGN.md` spec; `--check` measures a built node, non-zero exit on mismatch. |
 | Design I/O | `import <source> [-c] [--save] [--type ...] [--print-context]` | MUTATING | Imports DESIGN.md / Tailwind / CSS / tokens.json / Storybook into variables. |
@@ -184,7 +184,7 @@ Call these without ceremony, with one constraint: any read that **writes a local
 
 Before any of these, state the effect and a one-line rollback, name the explicit target node/file/collection, and stop for confirmation:
 
-- **App-level:** `connect` (yolo patch, rollback `figma-ds-cli unpatch`), `unpatch`, `daemon start\|stop\|restart\|reconnect`, `config set`, `plugins install\|setup`, `api setup`, and **`init-agent`** (writes `AGENTS.md` / `.cursor/rules` into the working repo, never default-run).
+- **App-level:** `connect` (yolo patch, rollback `figma-ds-cli unpatch`), `unpatch`, `daemon start\|stop\|restart\|reconnect`, `config set`, `plugins install\|setup`, `api setup`, and **`init-agent`** (writes `AGENTS.md` and an editor rules file into the working repo, never default-run).
 - **Doc-level authoring:** all `create*` / `render*` / primitive aliases, `tokens *` writes, `var create\|create-batch\|bind-batch\|set-batch\|rename-batch\|visualize`, `bind *`, `set *`, layout verbs (`sizing\|padding\|gap\|align\|set autolayout\|set pin\|unstack`), `duplicate`, `use\|theme`, `node to-component`, `slot` writes, `sizes\|variants\|combos`, `shadcn add`, `blocks create`, `component prop add\|combine`, `dev link\|edit`, `section create\|add`, `grid set`, `annotate add`, `import`, `lint --fix`, `screenshot-url`, `recreate-url`, `remove-bg`, `gradient extract --apply-to`, `gradient mesh`, and `fj` write verbs.
 
 ### OMIT from the default path (destructive + arbitrary, explicit request only)
@@ -273,6 +273,6 @@ The command surface drifts between `REFERENCE.md`, `CLAUDE.md`, and the actual `
 ## 10. REFERENCES
 
 - [figma-cli-reference.md](figma-cli-reference.md) - binary identity, connect modes, daemon model, command examples.
-- [mcp-wiring.md](mcp-wiring.md) - the optional Framelink Figma MCP via Code Mode (separate, opt-in surface).
+- [mcp-wiring.md](mcp-wiring.md) - the opt-in MCP routes, whose writes follow these same gates.
 - [troubleshooting.md](troubleshooting.md) - failure modes and fixes.
 - [SKILL.md](../SKILL.md) - the skill contract this reference supports.

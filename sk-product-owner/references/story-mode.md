@@ -166,7 +166,7 @@ These apply to every Story and every Epic:
 
 ### The H1 title
 
-The title follows the shared rule in `AGENTS.md` Section 2, Artifact Titles. It is the plain, hyphen-joined path to the work, led by the app, with no `PRD -` prefix and no team lead (`FE`, `BE`, `FS`, `DATA`, `DS`), which only build tasks carry:
+The title follows the shared rule in `AGENTS.md`, Artifact Titles. It is the plain, hyphen-joined path to the work, led by the app, with no `PRD -` prefix and no team lead (`FE`, `BE`, `FS`, `DATA`, `DS`), which only build tasks carry:
 
 - **Story:** `# {Persona or platform} - {Area or initiative} - {Feature}`
 - **Epic:** `# Epic - {Persona or platform} - {Area or initiative}`
@@ -375,7 +375,7 @@ Use it for an app-store review, a partner integration, a legal, security or comp
 - One complete house-format markdown artifact per request, except the Story with nested Tasks bundle and the per-platform sibling Stories below
 - No ticket header blocks, story points or INVEST notes anywhere
 - Acceptance-criteria steps carry observable outcomes. Internal state belongs in a requirement's prose or an optional Rule block
-- The H1 is the plain hyphen-joined path: a Story is `{Persona or platform} - {Area or initiative} - {Feature}`. An Epic is `Epic - {Persona or platform} - {Area or initiative}`. No `PRD -` prefix and no team lead. The shared title rule is `AGENTS.md` Section 2, Artifact Titles
+- The H1 is the plain hyphen-joined path: a Story is `{Persona or platform} - {Area or initiative} - {Feature}`. An Epic is `Epic - {Persona or platform} - {Area or initiative}`. No `PRD -` prefix and no team lead. The shared title rule is `AGENTS.md`, Artifact Titles
 
 ### Export Contract
 

@@ -90,7 +90,7 @@ Deliverables are markdown artifacts saved before any response.
 
 - New task: `export/[###] - task-[description].md`. New briefing: `export/[###] - briefing-[description].md`. New bug: `export/[###] - bug-[description].md`. New Doc: `export/[###] - doc-[description].md`. New Story: `export/[###] - Story-[description].md`. New Epic: `export/[###] - Epic-[description].md`. A new Story asked for with its task breakdown follows the bundle contract in `references/story-mode.md` Section 7
 - Every `[description]` is a short lowercase slug of letters, digits and hyphens, never a slash, a dot or a space, so a path built from the user's wording stays inside `export/`
-- Every H1 is a label that follows the title rule in `AGENTS.md` Section 2, Artifact Titles. A title never reaches a file name as written, since the slug rule builds it
+- Every H1 is a label that follows the title rule in `AGENTS.md`, Artifact Titles. A title never reaches a file name as written, since the slug rule builds it
 - A clarification is exported too, in the routed lane, as `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`, using `intake` in place of the artifact word when no artifact was resolved. It holds the question and nothing else: no draft, no partial artifact, no answer. On reply, the artifact takes the next number in that lane and the clarification file stays untouched
 - Refinement of an existing task, briefing, Doc, Story or Epic: keep the original source basename and never overwrite the supplied source
 

@@ -193,7 +193,7 @@ A task built around component surfaces opens each section on a bold area heading
 
 ### Notes For Use
 
-- Title the task by the rule in `AGENTS.md` Section 2, Artifact Titles. A task or subtask leads with its team and a parent task with its app. A team the source does not name is asked for or left out
+- Title the task by the rule in `AGENTS.md`, Artifact Titles. A task or subtask leads with its team and a parent task with its app. A team the source does not name is asked for or left out
 - The task uses `* * *` as its divider, never `---`. A divider goes under `## About`, under `## Requirements`, under each context heading, under each section title and under each bold state label, and nowhere else. No divider separates one requirement section from the next
 - Context blocks are `#### **{Name}**` headings, each with a divider. Remove any block that does not apply. `Open questions` holds what the task leaves open, one question per bullet
 - A `##   ` spacer heading always sits on the line above `## Requirements`, so the context blocks and the requirements read apart in ClickUp

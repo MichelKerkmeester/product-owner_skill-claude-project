@@ -57,7 +57,7 @@ Use Briefing Mode for:
 - The first question asks for anything the request leaves out among the apps, the area and whether a design system block belongs in the briefing. A detail the source already gives is not asked again
 - Stopping to ask still produces a file. Export the question as `export/[###] - briefing-[description]-clarification.md`, holding the question and nothing else
 - Deliver only the requested briefing
-- Title the briefing `Briefing - {App or Apps} - {Area} - {Detail}` by the rule in `AGENTS.md` Section 2, Artifact Titles
+- Title the briefing `Briefing - {App or Apps} - {Area} - {Detail}` by the rule in `AGENTS.md`, Artifact Titles
 - When refining an existing briefing, preserve its section names, section order and wording unless the user asks to standardize them, and save under the source filename
 - Never write a number, range or threshold the source does not give
 - Stay in WHAT and WHY, not HOW. The one HOW a briefing carries is the logic the Dev Handover section passes on

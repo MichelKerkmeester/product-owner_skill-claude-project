@@ -31,7 +31,7 @@ Provides a reusable markdown scaffold for briefing the Product Design team on wh
 
 ### Usage
 
-Load this asset with Briefing Mode. Title the briefing by the rule in `AGENTS.md` Section 2, Artifact Titles. Copy the template, remove optional sections that do not apply and keep the section headings, audience lines and facet labels as written. Do not end a newly authored or rewritten bullet item with a full stop.
+Load this asset with Briefing Mode. Title the briefing by the rule in `AGENTS.md`, Artifact Titles. Copy the template, remove optional sections that do not apply and keep the section headings, audience lines and facet labels as written. Do not end a newly authored or rewritten bullet item with a full stop.
 
 ---
 

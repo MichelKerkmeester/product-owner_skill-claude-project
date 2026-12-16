@@ -355,7 +355,7 @@ One idea per paragraph with the takeaway first. Links sit at the end of the clai
 
 ### Task and Bug House Format
 
-Task, Bug and Interactive artifacts keep their own format: an H2 About with H3 section headings under it, `---` dividers, plain `- []` checklists. The ClickUp doc grammar never leaks into them. Their H1 is a label that leads with the team, as `AGENTS.md` Section 2, Artifact Titles sets out.
+Task, Bug and Interactive artifacts keep their own format: an H2 About with H3 section headings under it, `---` dividers, plain `- []` checklists. The ClickUp doc grammar never leaks into them. Their H1 is a label that leads with the team, as `AGENTS.md`, Artifact Titles sets out.
 
 ---
 

@@ -61,7 +61,7 @@ A Bug report covers one isolated defect. Requests to group bugs, consolidate bug
 - Stopping to ask still produces a file. Export the question as `export/[###] - bug-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions. The artifact takes the next number in the lane once the user answers
 - Do not include a table of contents in generated bug reports
 - Keep each Bug report to one isolated defect. Group requests follow the Bug-to-Task Routing Contract above
-- Title the report `{Team} - {App} - {Area} - {What}` by the rule in `AGENTS.md` Section 2, Artifact Titles. The one question asks for the team lead when the source names none
+- Title the report `{Team} - {App} - {Area} - {What}` by the rule in `AGENTS.md`, Artifact Titles. The one question asks for the team lead when the source names none
 - Preserve the fixed template order
 - Capture screenshots, screen recordings, logs and references where they fit the reported bug
 - For a paired FigJam output, use the template’s `References` > `Flows` group only after the board read-back matches the model, as Flow Mode Section 8 states
