@@ -1676,6 +1676,13 @@ function analyse(file, source) {
         const line = lines[i].trim();
         if (line.startsWith('#')) inNumberedSection = /^### \d+\\?\. /.test(line) || (isTask && /^### \*\*/.test(line));
         if (isTask && /^\d+\\?\. \*\*/.test(line)) inNumberedSection = true;
+        // A task with one requirement section opens it on its bold title alone,
+        // with the divider under it, because a lone `1.` reads as a list that
+        // never continues.
+        if (isTask && /^\*\*(?!Checklist\*\*)[^*]+\*\*$/.test(line)) {
+          const below = contentNeighbour(lines, i, 1);
+          if (below >= 0 && lines[below].trim() === '* * *') inNumberedSection = true;
+        }
         if (line.startsWith('#')) inWhyFacet = false;
         if (isBriefing && line === '**Why**') {
           inWhyFacet = true;

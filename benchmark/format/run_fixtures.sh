@@ -168,6 +168,8 @@ check "mark-as-done: the four findings are the whole report" 1 "failed with 4 er
   "${FIXTURES}/markasdone-divider-violation.md"
 check "mark-as-done: a divider above and an empty line below stays silent" 0 "validation passed" "Mark-as-done checkbox" \
   "${FIXTURES}/markasdone-divider-silent.md"
+check "requirements layout: a lone task section opens on its bold title" 0 "validation passed" "outside a numbered" \
+  "${FIXTURES}/task-lone-section.md"
 check "requirements layout: a one-line User flow fires" 1 "requirements-layout-violation.md:17: a User flow written on one line" "" \
   "${FIXTURES}/requirements-layout-violation.md"
 check "requirements layout: a Checklist label with no divider fires" 1 "requirements-layout-violation.md:19: a \*\*Checklist\*\* label inside Requirements with no divider under it" "" \
