@@ -509,7 +509,7 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.26, and the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.2.27, and the routing authority inside the Project
 - `knowledge/` holds the 73 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
