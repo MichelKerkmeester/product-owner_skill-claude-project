@@ -121,7 +121,7 @@ QUICK_TOKENS = {"$quick", "$q"}
 ENERGY_SIGNAL_VOCABULARY = {
     "QUICK": ["quick", "fast", "no questions", "just do it"],
     "RAW": ["skip depth"],
-    "DEEP": ["deep", "think longer", "full depth", "complex multi-source work"],
+    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work"],
 }
 # "quick" and "fast" set energy only when they frame the request itself. As
 # subject matter ("crashes when scrolling fast") they must not skip an intake

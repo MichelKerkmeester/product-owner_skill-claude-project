@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Each release gets one file named after its version. The folder holds 23 releases, from [`v1.0.0.0.md`](./v1.0.0.0.md) to [`v1.0.22.0.md`](./v1.0.22.0.md). The files follow `sk-create-changelog` in the Skilled repository: a short summary, a list of changes and an upgrade note.
+Each release gets one file named after its version. The folder holds 24 releases, from [`v1.0.0.0.md`](./v1.0.0.0.md) to [`v1.0.23.0.md`](./v1.0.23.0.md). The files follow `sk-create-changelog` in the Skilled repository: a short summary, a list of changes and an upgrade note.
 
 ---
 

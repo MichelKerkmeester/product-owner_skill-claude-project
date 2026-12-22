@@ -12,7 +12,7 @@ The current trial-expiry banner on the Ledgerly pricing page warns users about l
 
 * * *
 
-1\. **Replace the banner headline, body and button copy**
+**Replace the banner headline, body and button copy**
 
 * * *
 

@@ -4,7 +4,7 @@ description: "Instantiates Task Templates section 5, Quick Task. Shows exact cop
 contextType: general
 importance_tier: normal
 trigger_phrases: ["quick task example", "worked task example"]
-version: 0.17.0.3
+version: 0.17.0.4
 ---
 
 # FE - Ledgerly - Pricing Page - Trial-Expiry Banner Copy
@@ -21,7 +21,7 @@ The current trial-expiry banner on the Ledgerly pricing page warns users about l
 
 * * *
 
-1\. **Replace the banner headline, body and button copy**
+**Replace the banner headline, body and button copy**
 
 * * *
 

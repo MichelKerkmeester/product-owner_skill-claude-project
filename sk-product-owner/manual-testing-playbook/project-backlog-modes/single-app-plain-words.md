@@ -1,7 +1,7 @@
 ---
 title: "PBR-002 -- Single app in plain words"
 description: "Validates that a plain-words briefing request routes to Briefing Mode, asks only the gap and renders a single app briefing."
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # PBR-002 -- Single app in plain words
@@ -87,7 +87,7 @@ Capture both replies, both rendered blocks and both export-equivalent labels, th
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
-| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Line 92 briefing route, line 83 explicit commands ask first, line 69 title rule, line 259 clarification label, line 253 briefing label |
+| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Line 92 briefing route, line 83 a command neither adds nor removes a question, line 69 title rule, line 259 clarification label, line 253 briefing label |
 | [`Product Owner - Templates - Briefing Mode.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Briefing%20Mode.md) | Line 34 critical rules, line 82 title, lines 85 and 86 audiences and facets, line 89 source wording, line 95 spacing, line 63 build work stays Task |
 | [`Product Owner - Assets - Design Briefing Template.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Assets%20-%20Design%20Briefing%20Template.md) | Lines 27 to 76 briefing scaffold and its notes for use |
 | [`Product Owner - System - Interactive Mode.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20System%20-%20Interactive%20Mode.md) | Line 276 Briefing Mode entry and flow |

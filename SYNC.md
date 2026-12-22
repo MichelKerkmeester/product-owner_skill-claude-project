@@ -15,7 +15,65 @@ The AI System Sync Compiler is retired. Nothing regenerates the Claude Project p
 No manifest, lock file or checksum ledger is kept. The old `claude-project.sync.json`, `package-lock.json` and the generated regions were archived when the compiler retired.
 
 - Bump the version in the `Custom Instructions.md` H1 in the same change that edits it. That number is what a Project reader sees, and a kernel whose rules moved while its version stood still is a kernel nobody can date. A kernel change is a patch bump, whether a rule or a wording moved.
-- The two version fields are independent on purpose. `Custom Instructions.md` carries the kernel's own H1 version, currently v1.2.27, and it moves when the kernel's rules move. `sk-product-owner/SKILL.md` frontmatter carries the skill version, currently 1.2.25.0, and it moves when the skill's rules move. The changelog under `sk-product-owner/changelog/` carries the four-part release stamp, which is a third scheme and belongs to the release rather than to either file. A skill number lower than a kernel number is not drift
+- The two version fields are independent on purpose. `Custom Instructions.md` carries the kernel's own H1 version, currently v1.2.28, and it moves when the kernel's rules move. `sk-product-owner/SKILL.md` frontmatter carries the skill version, currently 1.2.26.0, and it moves when the skill's rules move. The changelog under `sk-product-owner/changelog/` carries the four-part release stamp, which is a third scheme and belongs to the release rather than to either file. A skill number lower than a kernel number is not drift
+
+## Pending upload
+
+No upload receipt exists in this file, so the list starts at the first entry that waits on Michel, dated 2026-11-05, and holds everything changed since. Tick an item once it is in the live Project, and empty the list after a full upload.
+
+- [ ] The kernel: paste `Custom Instructions.md` v1.2.28 into the Project instructions
+
+Replace or add these 43 knowledge files, each named `Product Owner - {name}.md`:
+
+- [ ] Assets - Bug Report Template
+- [ ] Assets - Design Briefing Template
+- [ ] Assets - Doc Templates
+- [ ] Assets - Epic Template
+- [ ] Assets - Flow Board Composer
+- [ ] Assets - Flow Board Design
+- [ ] Assets - Interactive Response Templates
+- [ ] Assets - Story Template
+- [ ] Assets - Task Templates
+- [ ] Examples - Briefing - Full
+- [ ] Examples - Briefing - Minimal
+- [ ] Examples - Briefing - Single App
+- [ ] Examples - Bug - Backend API
+- [ ] Examples - Bug - Frontend Visual
+- [ ] Examples - Bug - Mobile Crash
+- [ ] Examples - Bug - Quick Bug
+- [ ] Examples - Story - Complete Reference
+- [ ] Examples - Story - Complex Tier
+- [ ] Examples - Story - Epic
+- [ ] Examples - Story - Medium Tier
+- [ ] Examples - Story - Sectioned Shape
+- [ ] Examples - Story - Simple Tier
+- [ ] Examples - Task - DS Variables
+- [ ] Examples - Task - Feedback Ticket
+- [ ] Examples - Task - Quick Task
+- [ ] Examples - Task - Standard Feature
+- [ ] Examples - Task - Subtask
+- [ ] Examples - Task - UI Refinement
+- [ ] Reference - Connector Setup
+- [ ] Rules - Conciseness
+- [ ] Rules - Conciseness - On Demand Rationale
+- [ ] Rules - Flow Quality Rubric
+- [ ] Rules - Flow Style Guide
+- [ ] Rules - Human Voice Core
+- [ ] Rules - Quality Scoring
+- [ ] System - Interactive Mode
+- [ ] Templates - Briefing Mode
+- [ ] Templates - Bug Mode
+- [ ] Templates - Doc Mode
+- [ ] Templates - Flow Hybrid Workflow
+- [ ] Templates - Flow Mode
+- [ ] Templates - Story Mode
+- [ ] Templates - Task Mode
+
+Remove these files, which no longer exist here. The Examples - Briefing files replace them:
+
+- [ ] Examples - Task - Design Briefing
+- [ ] Examples - Task - Design Briefing Minimal
+- [ ] Examples - Task - Design Briefing Single App
 
 ## Review notes
 
@@ -158,3 +216,4 @@ No manifest, lock file or checksum ledger is kept. The old `claude-project.sync.
 - 2026-12-16 Claude Code, on Michel's request to refresh the stale Code Mode install guide table, re-pinned `mcp-code-mode` to Skilled `35811564a87`. Code Mode moves to 1.0.23.0, and its INSTALL-GUIDE now lists all 16 manuals with a counted total of 548 tools. Listed against the Project, no kernel line or knowledge file carries Code Mode material, so no Project-facing change is needed. The kernel stays at v1.2.27. This is a maintenance record, not a review.
 - 2026-12-16 Claude Code, on Michel's request to fix the open Code Mode items, re-pinned `mcp-code-mode` to Skilled `e76878f4760`. Code Mode moves to 1.0.24.0, and its CM-018 scenario now lists sites through the shipped `webflow` manual instead of a placeholder that no config defines. The copy also carries the two saved manual inventory runs. Listed against the Project, no kernel line or knowledge file carries Code Mode material, so no Project-facing change is needed. The kernel stays at v1.2.27. This is a maintenance record, not a review.
 - 2026-12-16 Claude Code, on Michel's request to retire the obsidian and webflow Code Mode manuals, re-pinned `mcp-code-mode` to Skilled `511995353f8`. Code Mode moves to 1.0.25.0, its install guide lists 14 manuals with 493 tools, CM-018 now searches sites through the `refero` manual, and a new CM-030 lists `mobbin` collections. Listed against the Project, no kernel line or knowledge file names Code Mode, Obsidian, Webflow, Refero or Mobbin, so no Project-facing change is needed. The kernel stays at v1.2.27. This is a maintenance record, not a review.
+- 2026-12-22 Claude Code, on Michel's request to review the system and build the improvements, in packet 008 of the reviews track, moved the hub to v1.0.42.0, `sk-product-owner` to v1.2.26.0, `sk-create-figjam` to v1.0.23.0 and the kernel to v1.2.28. This reverses the first decision of the 2026-09-25 entry above and packet `stories-and-epics/011-story-turn-one-gate`: an explicit command no longer always asks first. It picks the artifact and neither adds nor removes a question, so a complete request drafts in the first reply with its defaults under Open items, and it still asks when scope is missing, a promised source has not arrived or a decision is unsettled. Michel settled two follow-up cases the same day. A task split only a source names counts as settled, drafts whole and is the first open item, and a later cut renders or saves the whole bundle again. A Doc on where something stands that names no reader asks first, while a reference, a procedure or a runbook for one topic drafts. The shared voice card gained one Title Case exception for backlog titles, in all seven copies. The router needs "go deep" or a like phrase for Deep energy, and a named plan for a gantt. Listed against their Project counterparts, every changed reference and asset carries the same change in its mirror, and the kernel states the command rule, the reader rule and the voice blockers. The kernel keeps its router code, because a run of 48 requests each way routed 48 right with it and 44 without it. Project change: replace the kernel and the files under Pending upload, which waits on Michel. This is a maintenance record, not a review.

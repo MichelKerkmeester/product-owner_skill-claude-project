@@ -94,6 +94,12 @@
       ]
     },
     {
+      "request": "draw the checkout sequence in FigJam in our Product plan",
+      "types": [
+        "sequence"
+      ]
+    },
+    {
       "request": "draw a pie chart of revenue in FigJam",
       "types": []
     }

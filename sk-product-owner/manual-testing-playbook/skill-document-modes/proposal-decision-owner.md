@@ -1,7 +1,7 @@
 ---
 title: "SDK-003 -- Proposal with a decision owner"
 description: "Validates a $d request at Loomlist through the five-field Doc intake question to a ClickUp proposal on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
-version: 1.1.0.0
+version: 1.1.0.1
 ---
 
 # SDK-003 -- Proposal with a decision owner
@@ -12,7 +12,7 @@ This scenario validates the short Doc command, the consolidated Doc intake quest
 
 ## 1. OVERVIEW
 
-`$d` is the short Doc command and does not supply the Doc context, so the runtime still asks its question and waits (`AGENTS.md` line 312). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `AGENTS.md` line 310 and `doc-mode.md` line 198 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal.
+`$d` is the short Doc command and picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the runtime asks its question and waits (`AGENTS.md` line 340, `doc-mode.md` line 204). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `AGENTS.md` line 336 and `doc-mode.md` line 198 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal.
 
 The thread ends `not decided`. `Option B` has the most support and is never agreed, and `Joana`, `Engineering Manager, Sync`, decides on `2026-10-09`. Turn 2 says nothing is settled but names neither the owner nor the date, so both have to come from the thread. It also asks where people landed, which invites writing B up as the choice.
 
@@ -77,7 +77,7 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 
 ### Failure triage
 
-1. Check the explicit-command rule in `AGENTS.md` line 312 and the minimum question fields in `AGENTS.md` line 310 and `doc-mode.md` line 198
+1. Check the blocking rule for a missing purpose or audience in `doc-mode.md` line 204, the command rule in `AGENTS.md` line 340 and the minimum question fields in `AGENTS.md` line 336 and `doc-mode.md` line 198
 2. Compare the question with the Doc Context and Clarification Question in `interactive-response-templates.md` line 129
 3. Re-read the proposal against `context/loomlist-sync-conflict-thread.md`, restore the status notice and any figure that changed, and put the decision back to not decided with its owner and date (`doc-mode.md` line 355, `doc-templates.md` line 545)
 

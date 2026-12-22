@@ -9,7 +9,7 @@ trigger_phrases:
   - "exact routing algorithm"
   - "how does the router work"
   - "route_contract.py"
-version: 0.17.0.6
+version: 0.17.0.7
 ---
 
 # Product Owner - Router Contract
@@ -171,7 +171,7 @@ SHAPE_PRECEDENCE = ("EPIC", "STORY")
 ENERGY_SIGNAL_VOCABULARY = {
     "QUICK": ["quick", "fast", "no questions", "just do it"],
     "RAW": ["skip depth"],
-    "DEEP": ["deep", "think longer", "full depth", "complex multi-source work"],
+    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work"],
 }
 
 # Story-lane framing, grouped by the shape each group names. The groups are
@@ -1040,4 +1040,4 @@ Operating model tables:
 | Quick    | `$quick`, `$q`, quick, fast, no questions, just do it     | Narrowest useful artifact with routine defaults allowed. All source-safety gates remain blocking |
 | Raw      | Only the explicit phrase `skip depth`                     | Skip the phase flow. Quick and just-do-it never select Raw                                      |
 | Standard | Default                                                   | Full quality-gated artifact with proportionate Project Knowledge consultation                    |
-| Deep     | deep, think longer, full depth, complex multi-source work | Extended rigor and broader in-scope source reconciliation                                        |
+| Deep     | go deep, go deeper, deep dive, deep pass, deep version, think longer, full depth, complex multi-source work | Extended rigor and broader in-scope source reconciliation                                        |

@@ -10,7 +10,7 @@ trigger_phrases:
   - "PRD with acceptance criteria"
   - "story vs epic"
   - "refine this PRD"
-version: 0.17.0.30
+version: 0.17.0.31
 ---
 
 # Product Owner - Templates - Story Mode
@@ -61,7 +61,7 @@ Research and feasibility spikes: work whose deliverable is a decision rather tha
 - **Energy override:** `$quick` or `$q` may accompany any of these
 - **Output:** One markdown artifact in the Barter house format
 - **Thinking:** Rigor scales with the selected energy
-- **Interactive behavior:** With no command, ask one consolidated question only when role, value, requirement shape or artifact kind cannot be established safely. An explicit command routes the request and does not stand in for the direction, so `$story`, `$s`, `$prd`, `$p`, `$epic` and `$e` still ask their context-specific question and wait, even when the sources settle every field. Only `$quick` or `$q` may skip routine intake
+- **Interactive behavior:** Ask one consolidated question only when role, value, requirement shape or artifact kind cannot be established safely, with or without a command. A command picks the artifact and neither adds nor removes a question, so `$story`, `$s`, `$prd`, `$p`, `$epic` and `$e` draft in the first reply when the request and its sources settle those fields, with each safe default listed under Open items. `$quick` or `$q` skips routine intake as well
 - Stopping to ask still produces a file. Export the question in this mode's lane as `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
 Command recognition belongs to the Product Owner router. `$story`, `$s`, `$prd`, `$p`, `$epic` and `$e` are exact, standalone tokens. Strings such as `$stories`, `$prds`, `$epics`, `$sort`, `$email`, `$e.md`, or text that merely contains `$s` or `$e` are not Story Mode commands.
@@ -203,7 +203,7 @@ Acceptance criteria are the same in both shapes: `1 )` numbering, few and outcom
 
 ### Step 1: Establish the Contract
 
-Identify the artifact kind (Story or Epic), the user role and the value clause. For a Story, identify the outcomes the user has to be able to rely on, which surfaces they sit on, and any hard constraint the source names: a format, a limit, a platform, an integration, a rule, with its technical identifiers. For an Epic, identify the child-story set and the Goal. Also identify whether outcomes share a mechanism, any supplied evidence, links or source material, and the requested depth or Quick energy. If artifact kind, role, value or requirement shape cannot be established safely, ask the one consolidated question and wait. An explicit command asks it and waits even when all four are established.
+Identify the artifact kind (Story or Epic), the user role and the value clause. For a Story, identify the outcomes the user has to be able to rely on, which surfaces they sit on, and any hard constraint the source names: a format, a limit, a platform, an integration, a rule, with its technical identifiers. For an Epic, identify the child-story set and the Goal. Also identify whether outcomes share a mechanism, any supplied evidence, links or source material, and the requested depth or Quick energy. If artifact kind, role, value or requirement shape cannot be established safely, ask the one consolidated question and wait. When all four are established, draft, with or without a command.
 
 Before drafting, list every hard value the source states, in the source's own grouping and notation: sizes, spacings, heading levels, limits, exact strings the requester types, button type and order, toasts and other confirmations, platforms, integrations, and for each screen the flows the source says reuse it. Walk the source top to bottom and list a line that sits above the first heading or belongs to no screen section under the surface it changes, so the list has as many entries as the source has changes. That list is the input to Requirements. Account for every entry in the draft, either as a constraint item or as a line in the delivery response naming it deliberately out of scope. A supplied value that appears in neither is a defect rather than an editorial judgement. A screenshot the requester supplies is source material like any other line, and what it supplies is its values, its states and the order of its elements. It does not supply its copy, its labels, its layout, its composition or a paraphrase of what it communicates, because the design link already carries those and an item repeating them fixes nothing a build could get wrong. The one string a screenshot supplies is the string the requester says is the change, quoted once.
 
@@ -243,6 +243,7 @@ The existing artifact is the structural baseline. Adding conventional elements n
 - Create-time shape checks do not fire on a source-preserving refinement. A source that still uses a build checklist, an old `PRD -` title or a different acceptance shape keeps it during an unrelated refinement. Do not normalize unasked. A source Epic that carries genuine standalone requirements keeps them. A source Story or Epic that carries a `## Delivery` section keeps it, populated slots and `TBD...` slots included. The section became opt-in for new artifacts, which is not a licence to strip it from an existing one, and removing it needs the same explicit authorization a restructure needs
 - Fix only content the source clearly got wrong (a broken H1, a criterion with no backing requirement) and flag the fix
 - Export a copy with the original source basename. Never overwrite the supplied source
+- Criteria or another addition asked for on several existing tickets is one refinement per ticket, never one combined file and never a choice between them. Each saves under its own source basename, or under the next number when the ticket was pasted without a file, and the reply lists every path
 - A refinement that requests restructuring or normalization to the new house shape needs explicit authorization, exactly as in Doc Mode
 
 ---
@@ -313,7 +314,7 @@ Check off as met; pull requirements into a sprint only when every box is checked
 
 ### 6.6 Definition of Done (optional)
 
-A done gate placed after the acceptance criteria, before `## Delivery` where that section is present and as the artifact's last block where it is not, keeping its own `##   ` spacer as the file's last line.
+A done gate placed after the acceptance criteria, before `## Delivery` where that section is present and as the artifact's last block where it is not.
 
 ```markdown
 #### **Definition of Done**
@@ -372,7 +373,7 @@ Use it for an app-store review, a partner integration, a legal, security or comp
 
 ### Artifact Rules
 
-- One complete house-format markdown artifact per request, except the Story with nested Tasks bundle and the per-platform sibling Stories below
+- One complete house-format markdown artifact per request, except the Story with nested Tasks bundle, the per-platform sibling Stories below and a refinement of several tickets, which Section 5 sets out
 - No ticket header blocks, story points or INVEST notes anywhere
 - Acceptance-criteria steps carry observable outcomes. Internal state belongs in a requirement's prose or an optional Rule block
 - The H1 is the plain hyphen-joined path: a Story is `{Persona or platform} - {Area or initiative} - {Feature}`. An Epic is `Epic - {Persona or platform} - {Area or initiative}`. No `PRD -` prefix and no team lead. The shared title rule is `AGENTS.md`, Artifact Titles
@@ -413,7 +414,7 @@ export/[###] - Story-[description]/
 ```
 
 - `n` in `[###].[n]` counts from 1 in the Story's task order. A Story with one task is still a bundle, with `[###].1` alone
-- A split the request names is authoritative, one task per named part. With none named, the one consolidated Story question asks for it, with the team that builds each task when the source names none, and nothing is drafted until the user answers. Quick energy may skip routine intake, and it still writes the whole bundle
+- A split the request names is authoritative, one task per named part. When only a source names one, such as the tasks a PM brief expects, that split is settled too: the first reply drafts it whole, in the source's order, and the first entry under Open items names the split and its source so the user can cut it. A later change to which tasks a saved bundle holds, or to their order, saves the whole bundle again as one folder under the next number, with `n` counted from 1 in the new order, and the earlier folder stays untouched. With neither naming one, the one consolidated Story question asks for it, with the team that builds each task when the source names none, and nothing is drafted until the user answers. Quick energy may skip routine intake, and it still writes the whole bundle
 - A clarification asked first keeps the Story lane at the top of `export/`, as `export/[###] - Story-[description]-clarification.md`. The folder takes the next number, and the clarification stays outside it, untouched
 - The Story lists its tasks in a `#### **Tasks**` block inside `## Solution`, after `#### **References**`, one bullet per task in `n` order, each linking the sibling task file. It never uses `## Scope` for this, because `## Scope` marks the Epic kind
 - Each task uses the Canonical Task template from `assets/task-templates.md`, read under the skill's ON_DEMAND allowance for one template asset, so the one-scaffold rule still governs the Story. Each task names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`, and carries no `#### **Parent task**` block for it, because a Story is not a task. Its title leads with its team, as the title rule sets out
@@ -475,7 +476,7 @@ Load at most one worked example per request.
 - [ ] Story criteria cover each surface the story touches without multiplying beyond them, no drafted artifact references a screenshot or image path, and Epic criteria stay release-level?
 - [ ] No newly authored or rewritten bullet item ends with a full stop?
 - [ ] `## Delivery` written only where the requester asked for it or an `**Open:**` line or an undated external constraint forced it, and closing the artifact with Estimation, Rabbit holes and No-gos, `TBD...` where unknown, when it is written?
-- [ ] With no Delivery section, Acceptance criteria is the last section, closed with the `* * *` above its `##   ` spacer, and no `TBD...` placeholder survives anywhere in the file?
+- [ ] With no Delivery section, Acceptance criteria is the last section and ends on its last Mark-as-done line, with no divider and no `##   ` spacer after it, and no `TBD...` placeholder survives anywhere in the file?
 - [ ] Every hard value the source supplied appears in `## Requirements` with its value, units and notation intact, including any change stated above the first heading or outside every screen section?
 - [ ] No hedge, opener or filler phrase from the source survives in the artifact's prose, so the Human Voice gate passes on a Story written from hedged notes?
 - [ ] Requirements mirrors the source's own screen or surface grouping, one bold-lead group per screen under the source's own name, where the source is organised that way?

@@ -24,6 +24,7 @@ Each numbered folder is one piece of work, with its spec, plan, tasks and summar
 | [`005-fresh-review-fixes/`](./005-fresh-review-fixes/) | Fixes from a fresh review |
 | [`006-po-clickup-session-review/`](./006-po-clickup-session-review/) | A review of the ClickUp session work |
 | [`007-po-system-deep-review/`](./007-po-system-deep-review/) | A deep review of the whole system |
+| [`008-review-improvements/`](./008-review-improvements/) | Improvements from a review of the skill and the Claude Project |
 
 ---
 

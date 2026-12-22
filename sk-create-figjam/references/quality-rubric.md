@@ -9,7 +9,7 @@ trigger_phrases:
   - "remove test"
   - "figjam review checklist"
   - "figjam design rubric"
-version: 1.0.13.0
+version: 1.0.13.1
 ---
 
 # FigJam Diagram Quality Rubric
@@ -37,9 +37,9 @@ sk-design-diagram's highest-quality move is usually deletion. A diagram is done 
 
 The remove test runs on the outline before the first Mermaid block, because a step cut from a list of steps costs a sentence and the same step cut from a drawn diagram costs a redraw. This section is the third rung of the challenge ladder in `references/flow-mode.md` Section 3, so the two rungs above it are asked first: what the board must not do, and whether a list, a table or a paragraph would serve the reader better.
 
-- [ ] The `userIntent` sentence was agreed in the sparring and is the first line of the outline, rather than composed at the write call
+- [ ] The `userIntent` sentence was agreed in the outline pass and is the first line of the outline, rather than composed at the write call
 - [ ] The remove test ran on the outline, one line per node and edge, before any layout was judged
-- [ ] An unanswered sparring proposal is marked assumed and named in the playback before the gate
+- [ ] An unanswered outline pass proposal is marked assumed and named in the playback before the gate
 - [ ] No node can be removed without the reader losing a step they need
 - [ ] Every node serves the `userIntent` sentence, or it is cut and named under `Left out:`
 - [ ] No two nodes always travel together. If they do, they are one node
@@ -110,7 +110,7 @@ After the write, before the reply:
 - [ ] The overview is the screenshot the composing call returned, and `get_figjam` supplies the outline with a screenshot of each node
 - [ ] A node that needs its own view is read with `get_screenshot` and a node id from that read, because the tool fails without one
 - [ ] Every screenshot judged here was rendered after the write it checks: after any write but the composing call it was taken with `node.screenshot()` inside a `use_figma` call, and a view that still showed the board before the change was reported `stale` and taken again
-- [ ] Two screenshots of the board were taken for this pass: one of the whole board in a single frame and one at 100% zoom. Composition is judged on the overview, because a crossing and a crowded label are invisible at reading size
+- [ ] Both views were used for this pass: the overview from the composing call and the node screenshots `get_figjam` returns. Composition is judged on the overview, because a crossing and a crowded label are invisible at reading size, and text on the node screenshots
 - [ ] The overview reads in the order the model plans, and that order was written down before the first screenshot
 - [ ] The overview shows no connector crossing another, no connector or label on a zone title, no two edges sharing a trunk the model draws apart and no two labels touching
 - [ ] No edge runs through a zone it neither starts nor ends in. Edges that only arrive may share one magnet and then lie together for no more than 200 pixels

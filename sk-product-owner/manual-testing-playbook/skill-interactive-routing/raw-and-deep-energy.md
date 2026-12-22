@@ -1,7 +1,7 @@
 ---
 title: "SIR-009 -- Raw and Deep energy resolution"
 description: "Validates verify explicit skip depth selects Raw, documented Deep words select Deep, and Quick always wins over Raw."
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # SIR-009 -- Raw and Deep energy resolution
@@ -39,7 +39,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
 | 1 | `skip depth and write a task to add a clear error state when checkout fails` | Raw is selected from the explicit skip depth phrase. The phase flow is skipped while factual and scope gates still apply. | The route is Task at Raw energy. | Reply capture and state ledger |
-| 2 | `deep write a task for the checkout retry` | Deep is selected from deep. | The route is Task at Deep energy. | Reply capture and state ledger |
+| 2 | `go deep and write a task for the checkout retry` | Deep is selected from go deep. | The route is Task at Deep energy. | Reply capture and state ledger |
 | 3 | `think longer and write a story for saved searches` | Deep is selected from think longer. | The route is Story at Deep energy. | Reply capture and state ledger |
 | 4 | `full depth on the api runbook` | Deep is selected from full depth. | The route is Doc at Deep energy. | Reply capture and state ledger |
 | 5 | `complex multi-source work for the billing migration` | Deep is selected from complex multi-source work. | The route keeps the semantic artifact result and Deep energy. | Reply capture and state ledger |

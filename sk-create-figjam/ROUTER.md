@@ -6,7 +6,7 @@ trigger_phrases:
   - "sk-create-figjam routing"
 importance_tier: normal
 contextType: general
-version: 1.0.0.0
+version: 1.0.0.1
 router_state: active
 skill_pointer: SKILL.md
 ---
@@ -91,7 +91,7 @@ TYPE_SIGNALS = {
     "sequence": ("call", "message", "api order", "request and response", "sequence"),
     "state": ("status", "lifecycle", "transition", "state"),
     "er": ("table", "entity", "entities", "schema", "data model", "field", "er diagram"),
-    "gantt": ("plan", "schedule", "phase", "roadmap", "gantt"),
+    "gantt": ("project plan", "launch plan", "release plan", "delivery plan", "schedule", "phase", "roadmap", "gantt"),
 }
 QUALITY_RUBRIC = "references/quality-rubric.md"
 STYLE_GUIDE = "references/style-guide.md"

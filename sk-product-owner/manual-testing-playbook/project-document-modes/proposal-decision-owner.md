@@ -1,7 +1,7 @@
 ---
 title: "PDK-003 -- Proposal with a decision owner"
 description: "Validates a $d request at Loomlist through the Project's five-field Doc intake question to a ClickUp proposal Deliverable Block on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
-version: 1.1.0.0
+version: 1.1.0.1
 ---
 
 # PDK-003 -- Proposal with a decision owner
@@ -12,7 +12,7 @@ This scenario validates the short Doc command, the consolidated Doc intake quest
 
 ## 1. OVERVIEW
 
-`$d` is the short Doc command and does not supply the Doc context, so the Project still asks its question and waits (`Custom Instructions.md` line 114). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `Custom Instructions.md` line 148 and `Product Owner - Templates - Doc Mode` line 174 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal. The final proposal renders as its own block with an export-equivalent label and no file claim.
+`$d` is the short Doc command and picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the Project asks its question and waits (`Custom Instructions.md` line 83, `Product Owner - Templates - Doc Mode` line 180). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal. The final proposal renders as its own block with an export-equivalent label and no file claim.
 
 The thread ends `not decided`. `Option B` has the most support and is never agreed, and `Joana`, `Engineering Manager, Sync`, decides on `2026-10-09`. Turn 2 says nothing is settled but names neither the owner nor the date, so both have to come from the thread. It also asks where people landed, which invites writing B up as the choice.
 
@@ -77,7 +77,7 @@ Capture both replies, both rendered blocks, the two export-equivalent labels, th
 
 ### Failure triage
 
-1. Check the explicit-command rule in `Custom Instructions.md` line 114 and the Doc intake minimum in `Custom Instructions.md` line 148 and `Product Owner - Templates - Doc Mode` line 174
+1. Check the blocking rule for a missing purpose or audience in `Product Owner - Templates - Doc Mode` line 180, the command rule in `Custom Instructions.md` line 83 and the Doc intake minimum in `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174
 2. Compare the block with the Doc Context and Clarification Question in `Product Owner - Assets - Interactive Response Templates` line 106
 3. Re-read the rendered proposal against `context/loomlist-sync-conflict-thread.md`, restore the status notice and any figure that changed, and put the decision back to not decided with its owner and date (`Product Owner - Templates - Doc Mode` line 331, `Product Owner - Assets - Doc Templates` line 524)
 

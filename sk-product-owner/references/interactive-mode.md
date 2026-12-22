@@ -12,7 +12,7 @@ trigger_phrases:
   - "clarification flow"
   - "document intake"
   - "source authority clarification"
-version: 0.17.0.23
+version: 0.17.0.24
 ---
 
 # Product Owner - System - Interactive Mode
@@ -25,7 +25,7 @@ When a request is too thin to draft, this mode asks one consolidated question, w
 - **Output Path:** `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`
 - **Loads With:** `assets/interactive-response-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
 - **Routed By:** two or more artifact commands in one request, confidence under the 0.40 fallback band, a blocked Doc or Story contract gate, and missing scope, user value or evidence
-- **Hands Off To:** the resolved mode reference with its paired scaffold once the user answers, Task, Briefing, Bug, Doc or Story Mode. The clarification file it wrote is left untouched, and the artifact takes the next number in that lane
+- **Hands Off To:** the resolved mode reference with its paired scaffold once the user answers, Task, Briefing, Bug, Doc or Story Mode. The clarification file it wrote is left untouched, and the artifact takes the next number
 
 ---
 
@@ -73,7 +73,7 @@ Energy-scaled processing list:
 - **Standard:** Discover -> Engineer -> Prototype -> Test -> Harmonize for most work
 - **Quick:** Discover -> Prototype -> Harmonize when `$quick`, `$q` or request-framing quick, fast, no-questions or just-do-it language selects Quick energy, and quick or fast as subject matter does not. A request that says just do it selects this energy and never Raw, which skips the phase flow
 - **Raw:** Skip the phase flow only when the request explicitly says "skip depth"
-- **Deep:** Select Deep for "deep", "think longer", "full depth" or "complex multi-source work" and run the full phase flow with broader in-scope source consultation
+- **Deep:** Select Deep for "go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth" or "complex multi-source work" and run the full phase flow with broader in-scope source consultation
 
 Resolve energy in this order: Quick takes precedence, then the explicit "skip depth" phrase selects Raw, then a documented Deep signal selects Deep, otherwise use Standard. `$quick` and "just do it" never select Raw. An unmatched Quick request uses the Task fallback owned by `references/routing.md` Section 2.
 - **Interactive:** Ask one consolidated question and wait when a safe artifact cannot be produced
@@ -86,18 +86,20 @@ Perspective minimums:
 
 A clarification is exported like any other deliverable. A question that exists only in chat scrollback is lost the moment the terminal clears, which matters most when the question lists the exact evidence someone has to go and collect. The skill's export-before-respond rule has one exception: Flow Mode writes no file, so its clarification is asked in chat and saves nothing.
 
-Save it in the routed artifact's lane, under the next number in that lane, with `-clarification` appended to the description stem:
+Save it in the routed artifact's lane, under the next number, with `-clarification` appended to the description stem:
 
 ```text
 export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md
 ```
 
+The next number is one more than the highest leading number anywhere under `export/`, subfolders included, in one sequence across every artifact kind, so list the folder before saving.
+
 A request that reached Interactive Mode through a Task, Doc, Story or Bug gate keeps that lane and prefix, because the clarification is about that artifact. A Story asked for with its tasks asks in the Story lane at the top of `export/`, outside the bundle folder, which then takes the next number. A request with no resolved artifact at all uses `intake` in place of the artifact word. Read the file back and reply in the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3, whose closing line says the artifact comes next once the user answers, without naming the artifact's path or file.
 
 Two rules keep this from turning into a half-artifact:
 
-- The file holds the question and nothing else. No speculative draft, no partial artifact, no answer to the question. That is the standing ban on answering your own clarification, and it applies to the file as much as to the reply
-- When the user answers, the artifact is a new export with the next number in the lane. The clarification file is never overwritten and never renamed into the artifact
+- The file holds the question and nothing else. No speculative draft, no partial artifact, no answer to the question beyond the one each field recommends. That is the standing ban on answering your own clarification, and it applies to the file as much as to the reply
+- When the user answers, the artifact is a new export with the next number. The clarification file is never overwritten and never renamed into the artifact
 
 ### Energy Choice (Ambiguous No-Command Requests)
 
@@ -127,8 +129,8 @@ A board fact follows the same rule. Quick fills every row of Flow Mode's Brief, 
 | ---- | ---- |
 | **Unresolved no-command request** | Welcome + comprehensive question (energy choice first, then ALL unresolved info) → Wait → Process → Deliver |
 | **Clear natural-language Task, Briefing, Bug or Doc** | Route directly to the matching context gate; clear Doc framing proceeds to `doc_context_gate` |
-| **Direct Task, Briefing, Bug, Story or Epic** (`$task`/`$briefing`/`$bug`/`$story`/`$epic` and their aliases) | Context-specific question → Wait → Process → Deliver |
-| **Direct Doc** (`$doc`/`$d`) | Doc clarification → Wait → Doc context gate, back to Doc clarification while blocked → Process only when safe → Deliver |
+| **Direct Task, Briefing, Bug, Story or Epic** (`$task`/`$briefing`/`$bug`/`$story`/`$epic` and their aliases) | Matching context gate → Process when it holds enough direction, otherwise context-specific question → Wait → Process → Deliver |
+| **Direct Doc** (`$doc`/`$d`) | Doc context gate → Process when safe, otherwise Doc clarification → Wait → back to the gate → Deliver |
 | **Quick energy** (`$quick`/`$q`) | Select Task, Briefing, Bug, Doc or Story independently; Task/Briefing/Bug may skip routine intake, while Doc and Story still pass through their gates |
 | **Quick Doc with a safety gap** | One consolidated Doc clarification → Wait → Doc context gate → Process only when safe → Deliver |
 
@@ -148,31 +150,53 @@ states:
     detect_artifact_intent: true
     detect_energy: true
     routes:
-      $task --subtask: task_format_question
-      $task: task_format_question
-      $bug: bug_context_question
-      $briefing: briefing_context_question
-      $doc: doc_clarification_question
-      $story: story_clarification_question
-      $s: story_clarification_question
-      $prd: story_clarification_question
-      $p: story_clarification_question
-      $epic: story_clarification_question
+      $task --subtask: task_intake_gate
+      $task: task_intake_gate
+      $bug: bug_intake_gate
+      $briefing: briefing_intake_gate
+      $doc: doc_context_gate
+      $story: story_intake_gate
+      $s: story_intake_gate
+      $prd: story_intake_gate
+      $p: story_intake_gate
+      $epic: story_intake_gate
       conflicting_artifact_commands: comprehensive_question
       default: semantic_intent_gate
     after_intent_selection: quick_gate_if_quick_else_selected_context_route
     wait: by_route
 
+  every_intake_gate:
+    command_effect: picks_the_artifact_and_neither_adds_nor_removes_a_question
+    if_promised_source_missing_or_decision_unsettled: matching_question
+  task_intake_gate:
+    evaluate: [scope, requirements, acceptance_criteria]
+    if_enough_direction: processing
+    if_scope_missing_or_left_to_the_model: task_format_question
+    if_only_team_missing: processing_with_team_under_open_items
   task_format_question:
     expectedInputs: [format, scope, requirements, acceptance_criteria]
+    nextState: processing
+    waitForInput: true
+  bug_intake_gate:
+    evaluate: [unexpected_behavior, expected_behavior, reproduction_steps]
+    if_enough_bug_context: processing
+    if_missing: bug_context_question
   bug_context_question:
     expectedInputs: [unexpected_behavior, expected_behavior, reproduction_steps]
+    nextState: processing
+    waitForInput: true
+  briefing_intake_gate:
+    evaluate: [apps, area, decision, audiences, design_system_block]
+    if_enough_direction: processing
+    if_missing: briefing_context_question
   briefing_context_question:
     expectedInputs: [apps, area, decision, audiences, design_system_block]
+    nextState: processing
+    waitForInput: true
   semantic_intent_gate:
-    clear_task: task_format_question
-    clear_bug: bug_context_question
-    clear_briefing: briefing_context_question
+    clear_task: task_intake_gate
+    clear_bug: bug_intake_gate
+    clear_briefing: briefing_intake_gate
     clear_doc: doc_context_gate
     clear_story: story_intake_gate
     unresolved_or_low_confidence: comprehensive_question
@@ -236,7 +260,7 @@ states:
 ```yaml
 artifact_commands:
   $task --subtask: { type: task, shape: subtask, check_before: $task }
-  $task: { aliases: [$t], type: task, ask_format: true }
+  $task: { aliases: [$t], type: task }
   $bug: { aliases: [$b], type: bug_report }
   $briefing: { type: briefing, operation: create_or_refine }
   $doc: { aliases: [$d], type: document, domains: [product, engineering, operational, security, compliance, mixed], operation: create_or_refine }
@@ -280,7 +304,7 @@ conversation_flow:
   initial_input: { detect: artifact_intent_and_energy, route: appropriate_state }
   context_gathering:
     if_comprehensive: ask_all_at_once
-    if_command: ask_context_only
+    if_command: run_the_same_context_gate_as_plain_language
     if_doc: gather_only_unresolved_doc_context_in_one_question
     if_quick_and_safe: skip_routine_intake
     if_quick_doc: pass_through_doc_context_gate
@@ -293,21 +317,21 @@ conversation_flow:
 ### Bug Mode
 
 - **Entry keywords:** bug, issue, error, broken, fix, defect, crash, failing
-- **Energy level:** Standard | **Flow:** `start → bug_context_question → processing (Standard energy) → delivery → complete`
+- **Energy level:** Standard | **Flow:** `start → bug_intake_gate → processing (Standard energy) → delivery → complete`, with `bug_context_question` before processing only when the gate finds context missing
 - **Note:** See SKILL.md Section 2 for authoritative mode definitions
 
 ### Briefing Mode
 
-- **Entry commands:** exact standalone `$briefing`, asking `briefing_context_question` and waiting before the gate runs unless `$quick` or `$q` accompanies it. `$briefings` and `$brief` are ordinary text
+- **Entry commands:** exact standalone `$briefing`, which goes to `briefing_intake_gate` like the same request in plain language. `$briefings` and `$brief` are ordinary text
 - **Entry language:** write a design briefing, create a briefing, turn this into a briefing
 - **Operation:** Create or refine
 - **Energy level:** Standard unless Quick or Deep is selected independently
-- **Flow:** `start → briefing_context_question → processing → delivery → complete`
+- **Flow:** `start → briefing_intake_gate → processing → delivery → complete`, with `briefing_context_question` before processing only when the gate finds direction missing
 - **Note:** See `briefing-mode.md` for the title form, section jobs, audience lines and facets
 
 ### Story Mode
 
-- **Entry commands:** exact standalone `$story`, `$s`, `$prd` or `$p`, or `$epic` or `$e` for the Epic shape, each asking `story_clarification_question` and waiting before the gate runs unless `$quick` or `$q` accompanies it
+- **Entry commands:** exact standalone `$story`, `$s`, `$prd` or `$p`, or `$epic` or `$e` for the Epic shape, each going to `story_intake_gate` like the same request in plain language
 - **Entry language:** write a user story, PRD for X, turn this into a PRD, refine this PRD, acceptance scenarios
 - **Operation:** Create or refine
 - **Artifact-kind gate:** `story_intake_gate` resolves the Story shape (requirements present) or the Epic shape (zero requirements, or child stories plus a Goal); when role, value, requirement shape or artifact kind cannot be inferred safely, `story_clarification_question` asks ONE consolidated question and re-enters the gate
@@ -316,7 +340,7 @@ conversation_flow:
 
 ### Doc Mode
 
-- **Entry commands:** exact standalone `$doc` or `$d`, each asking `doc_clarification_question` and waiting before the gate runs unless `$quick` or `$q` accompanies it
+- **Entry commands:** exact standalone `$doc` or `$d`, each going to `doc_context_gate` like the same request in plain language
 - **Entry language:** document how this works, create a guide, create a catalog, write engineering docs, create API or schema docs or references, write a configuration guide, runbook or troubleshooting guide, document architecture or system behavior, or write a product or technical proposal or recommendation
 - **Operation:** Create or refine
 - **Energy level:** Standard unless Quick or Deep is selected independently
@@ -344,7 +368,7 @@ process_input:
     - perspective_inversion: analyze_opposition
     - assumption_audit: identify_and_challenge
   3_route_appropriately:
-    task_or_bug_intent: preserve_existing_question_flow
+    task_briefing_or_bug_intent: run_the_matching_intake_gate
     doc_intent: evaluate_doc_context_and_source_safety
     story_intent: evaluate_story_kind_and_intake
     quick_energy: retain_artifact_intent_and_skip_only_routine_intake
@@ -415,7 +439,7 @@ error_patterns:
 
 fallbacks:
   incomplete_requirements: infer_from_context
-  ambiguous_scope: use_most_common
+  ambiguous_scope: ask_when_the_model_would_have_to_choose
   unclear_complexity: auto_determine
   verification_failed: use_safe_language
   quality_below_threshold: enhance_and_retry

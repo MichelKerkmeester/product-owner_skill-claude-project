@@ -11,7 +11,7 @@ trigger_phrases:
   - "product proposal template"
   - "engineering documentation template"
   - "ClickUp document layout"
-version: 0.17.0.10
+version: 0.17.0.11
 ---
 
 # Product Owner - Assets - Doc Templates
@@ -611,7 +611,7 @@ Worked example: [`examples/doc/doc-example-readme.md`](examples/doc/doc-example-
 > {Status notice when the material is not wholly verified current behavior. Omit when it is.}
 * * *
 
-{Two to four paragraphs of real prose: what this is, why it exists, who it serves and
+{One or two paragraphs of real prose: what this is, why it exists, who it serves and
 where things stand right now. A reader with no context should understand the situation
 from this opening alone. Exact identifiers, filenames and values stay in backticks.}
 ##   

@@ -9,7 +9,7 @@ trigger_phrases:
   - "Story house format"
   - "write a user story"
   - "story requirements section"
-version: 0.17.0.11
+version: 0.17.0.12
 ---
 
 # Product Owner - Assets - Story Template
@@ -65,6 +65,7 @@ Flows
 *   [{Flow}]({url})
 Lifecycle
 *   [{link}]({url})
+* * *
 ##   
 
 ## Requirements

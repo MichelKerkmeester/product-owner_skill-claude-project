@@ -27,7 +27,7 @@ Worked example: **Examples - Task - UI Refinement** shows the full task shape ap
 
 * * *
 
-{1-3 short paragraphs describing the task, why it matters and what outcome it should create.}
+{One or two short paragraphs describing the task, why it matters and what outcome it should create.}
 
 #### **Open questions**
 
@@ -175,7 +175,7 @@ A task built around component surfaces opens each section on a bold area heading
 
 - Title the task by the title rule in the Custom Instructions Rules section. A task or subtask leads with its team and a parent task with its app. A team the source does not name is asked for or left out
 - The task uses `* * *` as its divider, never `---`. A divider goes under `## About`, under `## Requirements`, under each context heading, under each section title and under each bold state label, and nowhere else. No divider separates one requirement section from the next
-- Context blocks are `#### **{Name}**` headings, each with a divider. Remove any block that does not apply. `Open questions` holds what the task leaves open, one question per bullet
+- Context blocks are `#### **{Name}**` headings, each with a divider. Remove any block that does not apply. `Open questions` holds what the task leaves open, one question per bullet, and names who decides when it is not plain
 - A `##   ` spacer heading always sits on the line above `## Requirements`, so the context blocks and the requirements read apart in ClickUp
 - Open each requirement section in one of two ways. A numbered bold title, `1\. **{Title}**`, suits a behavior sequence, such as pin, view and unpin. A bold area heading, `### **{Area} - {Surface} - {Part}**` with ` - ` between the parts, suits a task built around component surfaces, such as a header in its collapsed and expanded states. Keep one way per task
 - A section with one part sets its items under `**Checklist**`. A section with more than one part replaces that label with a bold label per state or part, such as `**Collapsed State**` and `**Expanded State**`, each with a divider, and a plain-text sub-label above each checklist, such as `Header`, `Chat Info` or `Usage`
@@ -267,7 +267,7 @@ Components
 
 * * *
 
-1\. **{Item Title}**
+**{Item Title}**
 
 * * *
 
@@ -303,7 +303,7 @@ Worked example: **Examples - Task - Quick Task** shows exact replacement copy, a
 
 * * *
 
-1\. **{Item Title}**
+**{Item Title}**
 
 * * *
 

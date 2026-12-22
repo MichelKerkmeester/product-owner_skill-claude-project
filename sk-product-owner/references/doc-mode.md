@@ -13,7 +13,7 @@ trigger_phrases:
   - "refine product documentation"
   - "refine technical documentation"
   - "source authority conflict"
-version: 0.17.0.13
+version: 0.17.0.14
 ---
 
 # Product Owner - Templates - Doc Mode
@@ -64,7 +64,7 @@ Use another mode when the requested artifact is different:
 - **Energy override:** `$quick` or `$q` may accompany either Doc command
 - **Output:** One markdown product or engineering documentation artifact
 - **Thinking:** Rigor scales with the selected energy
-- **Interactive behavior:** With no command, ask one consolidated question only when purpose, audience, source authority, scope, or source classification cannot be established safely. An explicit command routes the request and does not stand in for the direction, so `$doc` and `$d` still ask their context-specific question and wait. Only `$quick` or `$q` may skip routine intake, and only as far as Quick Energy below allows
+- **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, with or without a command. A command picks the artifact and neither adds nor removes a question, so `$doc` and `$d` draft in the first reply when the request and its sources settle those fields. `$quick` or `$q` skips routine intake as well, and only as far as Quick Energy below allows
 - Stopping to ask still produces a file. Export the question in this mode's lane as `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
 Command recognition belongs to the Product Owner router. `$doc` and `$d` are exact, standalone tokens. Strings such as `$document`, `$docs`, `$debug`, or text that merely contains `$d` are not Doc commands.
@@ -201,7 +201,7 @@ A promised source does not defer the question. When the request says the notes o
 
 Clarification is mandatory when:
 
-- Purpose or audience materially changes what belongs in the document
+- Purpose or audience materially changes what belongs in the document. A Doc on where something stands, such as a status write-up or an open decision, that names no reader always meets this, because a status note for Support and a proposal for engineers are different documents. A reference, a procedure or a runbook for one named behavior or failure takes its reader from the subject and drafts, naming that reader under Open items
 - The selected source set contains incompatible claims and no scoped authority resolves them
 - The request asks the document to make a claim about a subject no supplied source covers. Purpose, audience, source set, authority, conflict review and scope can all be settled while the sources say nothing about the thing being claimed, and a comparison request is where that hides best: it names two subjects, the sources commonly cover one, and the uncovered half would have to be invented. Name the uncovered subject in the same consolidated question and ask for a source or for the subject to be dropped from scope
 - An existing duplicate has no declared authoritative version

@@ -140,7 +140,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.41.0, `sk-product-owner` 1.2.25.0, `sk-create-figjam` 1.0.22.0, Project kernel v1.2.27 |
+| Versions | Hub 1.0.42.0, `sk-product-owner` 1.2.26.0, `sk-create-figjam` 1.0.23.0, Project kernel v1.2.28 |
 | License | MIT |
 
 &nbsp;
@@ -209,7 +209,7 @@ nvm install 24                            # or any manager, as long as a Node 24
 cd mcp-code-mode/mcp-server && nvm exec 24 npm ci && nvm exec 24 npm run build && cd ../..
 ```
 
-Restart the agent CLI so it reads `.mcp.json` or `opencode.json`. The first ClickUp call opens a ClickUp sign-in in the browser, since `mcp-remote` authenticates with OAuth and needs no key. FigJam boards draw through Figma's hosted MCP when your agent CLI connects it. To tell the ClickUp offer where your work goes, fill in your push targets as Section 8 describes.
+Restart the agent CLI so it reads its file: Claude Code reads `.mcp.json` and OpenCode reads `opencode.json`. Codex reads neither, so register `node scripts/code-mode.cjs` there as an MCP server named `code_mode`, run from the repository folder with `UTCP_CONFIG_FILE=.utcp_config.json`. The first ClickUp call opens a ClickUp sign-in in the browser, since `mcp-remote` authenticates with OAuth and needs no key. FigJam boards draw through Figma's hosted MCP when your agent CLI connects it. To tell the ClickUp offer where your work goes, fill in your push targets as Section 8 describes.
 
 ### Draw Through Figma Desktop
 
@@ -275,7 +275,7 @@ Product Owner asks before it guesses, and it asks once. For Doc work a second ch
 #### One Question, Once
 
 - **Every missing fact goes into one consolidated question.** After your answer the next reply drafts, and each gap with a safe default is listed under Open items for you to confirm or strike
-- **A command picks the artifact and does not supply the scope.** `$task` with only a feature name still gets its context question. Adding `$quick` is the one way to skip routine intake and accept smart defaults
+- **A command picks the artifact and never adds a question.** A complete `$task` request is drafted in the first reply, with every default listed under Open items. `$task` with only a feature name still gets its question, because the scope is missing. Adding `$quick` accepts smart defaults instead
 - **The question is saved like any artifact,** with `-clarification` added to its name, so it survives a cleared terminal
 
 #### Five Source Classes
@@ -509,7 +509,7 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.27, and the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.2.28, and the routing authority inside the Project
 - `knowledge/` holds the 73 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
@@ -590,7 +590,7 @@ No. It writes backlog and documentation artifacts and draws diagrams. A Doc may 
 
 ### Why did `$task` ask me a question instead of drafting?
 
-A command picks the artifact and does not supply the scope. `$task` with only a feature name still gets its context question. Adding `$quick` is the one way to skip routine intake and accept smart defaults.
+Something the draft needs was missing. A command picks the artifact and does not supply the scope, so `$task` with only a feature name gets one question, and so does a promised source that has not arrived or a decision you call unsettled. A complete request is drafted at once. Add `$quick` to skip routine questions and accept smart defaults.
 
 ### What does `$quick` skip?
 
@@ -630,7 +630,7 @@ Yes. Edit the token block in `sk-create-figjam/assets/figjam-design.md`, which s
 
 ### `$task` or `$bug` replies with a question
 
-The command routed the request, but the scope is missing. Answer in one reply, or resend with `$quick` to accept smart defaults.
+The command picked the artifact, but the scope, a promised source or a decision is missing. Answer in one reply, or resend with `$quick` to accept smart defaults. `$quick` never skips a promised source or an unsettled decision.
 
 ### A Doc request stops before drafting
 
@@ -698,6 +698,6 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Release notes**
 
-- **[→ Hub v1.0.41.0](changelog/v1.0.41.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.25.0](sk-product-owner/changelog/v1.2.25.0.md)** - the latest backlog and doc packet release
-- **[→ `sk-create-figjam` v1.0.22.0](sk-create-figjam/changelog/v1.0.22.0.md)** - the latest FigJam packet release
+- **[→ Hub v1.0.42.0](changelog/v1.0.42.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.26.0](sk-product-owner/changelog/v1.2.26.0.md)** - the latest backlog and doc packet release
+- **[→ `sk-create-figjam` v1.0.23.0](sk-create-figjam/changelog/v1.0.23.0.md)** - the latest FigJam packet release

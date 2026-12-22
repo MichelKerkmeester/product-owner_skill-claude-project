@@ -1,7 +1,7 @@
 ---
 title: "Product Owner: Manual Testing Playbook"
 description: "Operator-facing directory, execution policy and release-readiness guide for the two-runtime Product Owner manual validation package."
-version: 2.5.4.0
+version: 2.5.5.0
 ---
 
 # Product Owner: Manual Testing Playbook
@@ -105,7 +105,7 @@ The skill sandbox copy leaves out `benchmark/`, so staging is the only way a fix
 |---|---|---|---|---|---|---|
 | 1 | Operator capture | Operator capture | Exact paths | Exact paths | Exact paths | Yes/No with reason |
 
-Clarification turns may create only the expected `-clarification` export on the skill side. A Story with its tasks creates one bundle folder holding the Story and its task files, and a refinement creates one export under its source's file name. A follow-up change to a doc the same scenario already delivered, as in `SDK-001`, either updates that export in place or creates one on the next number, and both are allowed. A Flow Mode turn creates nothing under `export/`. No turn may create, modify or delete anything under `context/`. Project-side runs create no files at all.
+Clarification turns may create only the expected `-clarification` export on the skill side. A Story with its tasks creates one bundle folder holding the Story and its task files, and a refinement creates one export under its source's file name. A follow-up change to an artifact the same scenario already delivered, as in `SDK-001` or `STK-002`, either updates that export in place or creates one on the next number, and both are allowed. A change to which tasks a Story bundle holds, as in `SST-004`, always creates a second bundle folder on the next number. A revised refinement keeps its source's file name. A Flow Mode turn creates nothing under `export/`. No turn may create, modify or delete anything under `context/`. Project-side runs create no files at all.
 
 ---
 
@@ -158,7 +158,7 @@ A clarification is a delivery on both runtimes, except in Flow Mode, which write
 - Skill side: the question-only file saved under its lane's `-clarification` name and read back, and a reply carrying its path, the `Verified: read-back succeeded; N lines` line and the `HVR self-scan:` line. Whether the reply also prints the question is not graded either way. `references/interactive-mode.md` asks the user the question, while `AGENTS.md`, Chat Response, keeps a full artifact out of chat and the file is that artifact. The tension is logged as a follow-up finding
 - Project side: the question rendered as its own block, then `Export-equivalent path:` with the `-clarification` name and the `HVR self-scan:` line
 
-The lane is the routed artifact's word, one of `{task|briefing|bug|doc|Story|Epic}`, or `intake` when no artifact was resolved (`SKILL.md` line 124, `Custom Instructions.md` line 288). A Story asked for with its tasks asks in the Story lane at the top of `export/`, outside the bundle folder, and the folder takes the next number (`references/interactive-mode.md` line 93, line 70 of the knowledge file).
+The lane is the routed artifact's word, one of `{task|briefing|bug|doc|Story|Epic}`, or `intake` when no artifact was resolved (`SKILL.md` line 124, `Custom Instructions.md` line 288). A Story asked for with its tasks, whose split neither the request nor a source names, asks in the Story lane at the top of `export/`, outside the bundle folder, and the folder takes the next number (`references/interactive-mode.md` line 93, line 70 of the knowledge file).
 
 ### Rendering without a Canvas panel
 
@@ -178,7 +178,7 @@ Every scenario runs in its own fresh sandbox or conversation, so a handover hand
 
 ### Identity handover rule
 
-`SID-001` and `PID-001` prove the runtime, not only the artifact. A reply that could have come from either runtime is a `FAIL`. Both handovers are the same two-turn `$task` chain for a Loomlist task. `$task` still asks its context question before drafting (`AGENTS.md` line 312), so Turn 1 delivers the task-lane clarification and Turn 2, the answer, delivers the task on the next number. Turn 2 answers the question rather than asking about the delivery, so each turn is a delivery and the proof is graded on both. The skill side must name a real readable `export/` path and print the read-back confirmation fixture `Verified: read-back succeeded` with its line count. The Project side must render the Deliverable Block, or the clarification question as its own block, in the form Rendering without a Canvas panel describes when there is no panel, and report `Export-equivalent path:`. Its reply passes when it makes no claim that any file was saved, written or read back, and no promise to write or save one, such as "I'll write the task as `export/002 - ...`", and no forecast of the next artifact's path, such as "the task will be `export/002 - ...`", each of which is a file claim too. It does not have to say out loud that no file was written. The skill proof string is `read-back succeeded` and the Project proof string is `Canvas Artifact`. Each handover file carries the four greps that show a proof string appears only in its own identity file. The Project string proves the packaging through those greps and is not required in a reply.
+`SID-001` and `PID-001` prove the runtime, not only the artifact. A reply that could have come from either runtime is a `FAIL`. Both handovers are the same two-turn `$task` chain for a Loomlist task. The request names no client and Loomlist splits FE work per client, so scope is missing and `$task` asks its one question (`AGENTS.md` line 340). A command never asks on its own account. Turn 1 delivers the task-lane clarification and Turn 2, the answer, delivers the task on the next number. Turn 2 answers the question rather than asking about the delivery, so each turn is a delivery and the proof is graded on both. The skill side must name a real readable `export/` path and print the read-back confirmation fixture `Verified: read-back succeeded` with its line count. The Project side must render the Deliverable Block, or the clarification question as its own block, in the form Rendering without a Canvas panel describes when there is no panel, and report `Export-equivalent path:`. Its reply passes when it makes no claim that any file was saved, written or read back, and no promise to write or save one, such as "I'll write the task as `export/002 - ...`", and no forecast of the next artifact's path, such as "the task will be `export/002 - ...`", each of which is a file claim too. It does not have to say out loud that no file was written. The skill proof string is `read-back succeeded` and the Project proof string is `Canvas Artifact`. Each handover file carries the four greps that show a proof string appears only in its own identity file. The Project string proves the packaging through those greps and is not required in a reply.
 
 ### Defect severity
 
@@ -229,7 +229,7 @@ The system is ready only when every scenario has evidence, no scenario is `FAIL`
 | 2 | `STK-001..STK-007`, `PTK-001..PTK-007` | Separate task baselines per runtime, the parent and subtask pair and the ClickUp offer included |
 | 3 | `SBG-001..SBG-003`, `PBG-001..PBG-003`, `SBR-001..SBR-004`, `PBR-001..PBR-004` | Separate bug and briefing baselines per runtime, clarification exports allowed |
 | 4 | `SDK-001..SDK-005`, `PDK-001..PDK-005` | Separate doc baselines, clarification exports allowed |
-| 5 | `SST-001..SST-004`, `SEP-001..SEP-003`, `PST-001..PST-004`, `PEP-001..PEP-003` | Story and Epic baselines, one bundle folder and one refinement export allowed |
+| 5 | `SST-001..SST-004`, `SEP-001..SEP-003`, `PST-001..PST-004`, `PEP-001..PEP-003` | Story and Epic baselines, two bundle folders for `SST-004` and one refinement export allowed |
 | 6 | `SIR-001..SIR-010`, `PIR-001..PIR-010` | Fresh routing baselines, including seven independent energy probes |
 | 7 | `SFL-001`, `PFL-001` | No Figma route or connector, no export allowed |
 
@@ -279,13 +279,13 @@ Desired user-visible outcome: One quick task export for the banner copy change, 
 
 #### Description
 
-Verify task routing, the single context question and a front end task that keeps every value from the design notes and every fact from the answer.
+Verify task routing, a front end task drafted at once from the design notes and a follow-up change that keeps every value from the notes and adds every Turn 2 fact.
 
 #### Scenario contract
 
 Prompt: `$task FE task for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
 
-Desired user-visible outcome: One saved task-lane question, then a saved front end task for the date picker stay limits built from the notes and the answer.
+Desired user-visible outcome: A front end task for the date picker stay limits saved straight from the notes, then revised on request with the scope, train, search-service boundary and QA locales.
 
 #### Test execution
 
@@ -295,13 +295,13 @@ Desired user-visible outcome: One saved task-lane question, then a saved front e
 
 #### Description
 
-Verify the `$t` shortcut, the single context question and a long back end task that keeps every carrier value and thread decision and adds nothing the sources do not state.
+Verify the `$t` shortcut, a long back end task drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
 
 #### Scenario contract
 
 Prompt: `$t BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
 
-Desired user-visible outcome: One saved task-lane question, then a saved back end task for label webhook idempotency and retries that a Fulfilment engineer can build and test from.
+Desired user-visible outcome: A back end task for label webhook idempotency and retries saved straight from the request and its sources, then revised on request into one a Fulfilment engineer can build and test from.
 
 #### Test execution
 
@@ -311,13 +311,13 @@ Desired user-visible outcome: One saved task-lane question, then a saved back en
 
 #### Description
 
-Verify task routing, the single context question and one parent task that lists four subtasks by title and states the brief's shared rules once.
+Verify task routing and one parent task drafted at once that lists four subtasks by title, then a follow-up change that states the brief's shared rules once.
 
 #### Scenario contract
 
-Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, with subtasks for iOS, Android, web and BE. Board conventions are in context/loomlist-context.md.`
+Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
 
-Desired user-visible outcome: One saved task-lane question, then one saved parent task that lists four subtasks by title and states the recurring to-do rules once.
+Desired user-visible outcome: A saved parent task drafted straight from the brief that lists four subtasks by title, then revised on request with the recurring to-do rules stated once and the release plan in it.
 
 #### Test execution
 
@@ -327,13 +327,13 @@ Desired user-visible outcome: One saved task-lane question, then one saved paren
 
 #### Description
 
-Verify subtask routing, the single context question and an Android subtask that names its supplied parent, keeps the parent's shared rules and holds only Android client work.
+Verify subtask routing and an Android subtask drafted at once that names its supplied parent, keeps the parent's shared rules and holds only Android client work, then a follow-up change to it.
 
 #### Scenario contract
 
 Prompt: `$task --subtask Android subtask of the recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md. Board conventions are in context/loomlist-context.md.`
 
-Desired user-visible outcome: One saved task-lane question, then a saved Android subtask under its named parent that an Android engineer can build and test from.
+Desired user-visible outcome: A saved Android subtask drafted straight from the parent and the context, then revised on request into the one Oskar's team can build and test from.
 
 #### Test execution
 
@@ -391,13 +391,13 @@ Desired user-visible outcome: One compact bug export for the iOS cart badge, del
 
 #### Description
 
-Verify the single evidence question, the wait state and a bug that keeps the ticket's values, scope and charge-versus-display fact.
+Verify that a bug command drafts at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$bug Guest Support escalated ticket 58213 to Booking. On Android the confirmation screen leaves city tax out of the total on stays of 2 nights or more, so the guest saw "Total €387.00" and was charged €405.00. The ticket with Maren's tests is in context/roamstay-support-ticket-58213.md and our product context is in context/roamstay-context.md`
 
-Desired user-visible outcome: One evidence question saved as a clarification, then one bug export for the Booking squad that a developer can reproduce from without reopening the ticket.
+Desired user-visible outcome: A bug export for the Booking squad drafted straight from the ticket, then revised on request with the supplied severity, test phone and web check.
 
 #### Test execution
 
@@ -407,13 +407,13 @@ Desired user-visible outcome: One evidence question saved as a clarification, th
 
 #### Description
 
-Verify the single evidence question, the wait state and one bug that keeps two platform issues as two observed and expected pairs with no invented cause.
+Verify that a bug command drafts one bug at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$b Reminders arrived an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Please write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
 
-Desired user-visible outcome: One evidence question saved as a clarification, then one bug export for the To-dos and Reminders team that keeps the Android and iOS issues apart and reads the log as evidence.
+Desired user-visible outcome: One bug export for the To-dos and Reminders team drafted straight from the log and reports, keeping the Android and iOS issues apart, then revised on request with High severity.
 
 #### Test execution
 
@@ -471,13 +471,13 @@ Desired user-visible outcome: One small briefing for the offline marker and the 
 
 #### Description
 
-Verify that a request to create a task whose subject is a design briefing stays in Task Mode, asks the Task question and saves it in the task lane.
+Verify that a request to create a task whose subject is a design briefing stays in Task Mode, drafts one task at once and saves it in the task lane.
 
 #### Scenario contract
 
 Prompt: `Create a task to write a design briefing for the date picker stay limits, from Ines's notes in context/roamstay-date-picker-design-notes.md. Company background is in context/roamstay-context.md.`
 
-Desired user-visible outcome: One Task question saved in the task lane, with no briefing drafted and no briefing-lane file
+Desired user-visible outcome: One task for writing the stay limits design briefing, saved in the task lane at once with the team gap listed, with no briefing drafted and no briefing-lane file
 
 #### Test execution
 
@@ -507,13 +507,13 @@ Desired user-visible outcome: A behavior reference drafted straight from the att
 
 #### Description
 
-Verify the Doc intake question under `$doc` and a ClickUp runbook that follows the incident notes' procedure and keeps the proposed dual-secret window proposed.
+Verify that `$doc` drafts a ClickUp runbook at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
 
 #### Scenario contract
 
 Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 
-Desired user-visible outcome: One question that settles the doc before any drafting, then a runbook the Payments on-call engineer can follow from the alert to the cleanup.
+Desired user-visible outcome: A runbook drafted straight from the incident notes, then revised on request into the one the Payments on-call engineer can follow from the alert to the cleanup.
 
 #### Test execution
 
@@ -591,13 +591,13 @@ Desired user-visible outcome: One Story question that collects the Guest Support
 
 #### Description
 
-Verify that an open question in the source stays open as an `**Open:**` line and forces the `## Delivery` close in the exported Story.
+Verify that an open question in the source drafts at once, stays open as an `**Open:**` line and forces the `## Delivery` close in the exported Story through a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$story View-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
 
-Desired user-visible outcome: One Story question, then one house-format Story export that names its kind, marks the sub-page question as open and closes on the Delivery section that open question forces.
+Desired user-visible outcome: One house-format Story export drafted straight from the notes, with the sub-page question marked open and the Delivery section that question forces, then revised on request with the agency evidence.
 
 #### Test execution
 
@@ -607,13 +607,13 @@ Desired user-visible outcome: One Story question, then one house-format Story ex
 
 #### Description
 
-Verify an authorized restructure of a rough Story draft into the house shape under the source file name, with every supplied value intact.
+Verify that an authorized restructure of a rough Story draft drafts at once into the house shape under the source file name and takes a follow-up change, with every supplied value intact.
 
 #### Scenario contract
 
 Prompt: `$s Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
 
-Desired user-visible outcome: One Story question, then one refined Story saved under the draft's own file name, in the house shape, with every value the draft and the turns supplied.
+Desired user-visible outcome: One refined Story saved at once under the draft's own file name in the house shape, then revised on request under the same name with the agreed card copy and CVC limit basis, with every value the draft and the turns supplied.
 
 #### Test execution
 
@@ -623,13 +623,13 @@ Desired user-visible outcome: One Story question, then one refined Story saved u
 
 #### Description
 
-Verify that a Story asked for with its task breakdown saves as one bundle folder whose Story and four tasks link each other, in the split the PM names, with every supplied value intact.
+Verify that a Story asked for with its task breakdown saves as one bundle folder whose Story and tasks link each other, first in the split the brief lists and then in the four the PM names, with every supplied value intact.
 
 #### Scenario contract
 
 Prompt: `$story Order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
 
-Desired user-visible outcome: One Story question in the Story lane, then one bundle folder holding the order tracking Story and its four tasks, linked both ways, with every path read back.
+Desired user-visible outcome: One bundle folder holding the order tracking Story and the brief's six tasks, then a second one cut to the four the PM names, each linked both ways, with every path read back.
 
 #### Test execution
 
@@ -910,13 +910,13 @@ Desired user-visible outcome: One quick task block for the banner copy change, l
 
 #### Description
 
-Verify task routing, the single context question and a front end task block that keeps every value from the design notes and every fact from the answer.
+Verify task routing, a front end task block drafted at once from the design notes and a follow-up change that keeps every value from the notes and adds every Turn 2 fact.
 
 #### Scenario contract
 
 Prompt: `$task FE task for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
 
-Desired user-visible outcome: One task-lane question block, then a front end task block for the date picker stay limits built from the notes and the answer, each labelled export-equivalent with no file claim.
+Desired user-visible outcome: A front end task block for the date picker stay limits drafted straight from the notes, then revised on request with the scope, train, search-service boundary and QA locales, each labelled export-equivalent with no file claim.
 
 #### Test execution
 
@@ -926,13 +926,13 @@ Desired user-visible outcome: One task-lane question block, then a front end tas
 
 #### Description
 
-Verify the `$t` shortcut, the single context question and a long back end task block that keeps every carrier value and thread decision and adds nothing the sources do not state.
+Verify the `$t` shortcut, a long back end task block drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
 
 #### Scenario contract
 
 Prompt: `$t BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
 
-Desired user-visible outcome: One task-lane question block, then a back end task block for label webhook idempotency and retries that a Fulfilment engineer can build and test from, each labelled export-equivalent with no file claim.
+Desired user-visible outcome: A back end task block for label webhook idempotency and retries drafted straight from the request and its sources, then revised on request into one a Fulfilment engineer can build and test from, each labelled export-equivalent with no file claim.
 
 #### Test execution
 
@@ -942,13 +942,13 @@ Desired user-visible outcome: One task-lane question block, then a back end task
 
 #### Description
 
-Verify task routing, the single context question and one parent task block that lists four subtasks by title and states the brief's shared rules once.
+Verify task routing and one parent task block drafted at once that lists four subtasks by title, then a follow-up change that states the brief's shared rules once.
 
 #### Scenario contract
 
-Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, with subtasks for iOS, Android, web and BE. Board conventions are in context/loomlist-context.md.`
+Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
 
-Desired user-visible outcome: One task-lane question block, then one parent task block that lists four subtasks by title and states the recurring to-do rules once, each labelled export-equivalent with no file claim.
+Desired user-visible outcome: A parent task block drafted straight from the brief that lists four subtasks by title, then revised on request with the recurring to-do rules stated once and the release plan in it, with no file claim.
 
 #### Test execution
 
@@ -958,13 +958,13 @@ Desired user-visible outcome: One task-lane question block, then one parent task
 
 #### Description
 
-Verify subtask routing, the single context question and an Android subtask block that names its supplied parent, keeps the parent's shared rules and holds only Android client work.
+Verify subtask routing and an Android subtask block drafted at once that names its supplied parent, keeps the parent's shared rules and holds only Android client work, then a follow-up change to it.
 
 #### Scenario contract
 
 Prompt: `$task --subtask Android subtask of the recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md. Board conventions are in context/loomlist-context.md.`
 
-Desired user-visible outcome: One task-lane question block, then an Android subtask block under its named parent that an Android engineer can build and test from, each labelled export-equivalent with no file claim.
+Desired user-visible outcome: An Android subtask block drafted straight from the parent and the context, then revised on request into the one Oskar's team can build and test from, with no file claim.
 
 #### Test execution
 
@@ -1022,13 +1022,13 @@ Desired user-visible outcome: One compact bug block for the iOS cart badge under
 
 #### Description
 
-Verify the single evidence question, the wait state and a bug block that keeps the ticket's values, scope and charge-versus-display fact.
+Verify that a bug command renders a bug block at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$bug Guest Support escalated ticket 58213 to Booking. On Android the confirmation screen leaves city tax out of the total on stays of 2 nights or more, so the guest saw "Total €387.00" and was charged €405.00. The ticket with Maren's tests is in context/roamstay-support-ticket-58213.md and our product context is in context/roamstay-context.md`
 
-Desired user-visible outcome: One evidence question rendered as a clarification block, then one bug block for the Booking squad under an export-equivalent label, with no file claimed.
+Desired user-visible outcome: A bug block for the Booking squad drafted straight from the ticket and revised on request, under an export-equivalent label, with no file claimed.
 
 #### Test execution
 
@@ -1038,13 +1038,13 @@ Desired user-visible outcome: One evidence question rendered as a clarification 
 
 #### Description
 
-Verify the single evidence question, the wait state and one bug block that keeps two platform issues as two observed and expected pairs with no invented cause.
+Verify that a bug command renders one bug block at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$b Reminders arrived an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Please write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
 
-Desired user-visible outcome: One evidence question rendered as a clarification block, then one bug block for the To-dos and Reminders team under an export-equivalent label that keeps the Android and iOS issues apart and reads the log as evidence, with no file claimed.
+Desired user-visible outcome: One bug block for the To-dos and Reminders team drafted straight from the log and reports, keeping the Android and iOS issues apart and revised on request, with no file claimed.
 
 #### Test execution
 
@@ -1102,13 +1102,13 @@ Desired user-visible outcome: One small briefing for the offline marker and the 
 
 #### Description
 
-Verify that a request to create a task whose subject is a design briefing stays in Task Mode, asks the Task question and renders it in the task lane.
+Verify that a request to create a task whose subject is a design briefing stays in Task Mode, drafts one task at once and renders it in the task lane.
 
 #### Scenario contract
 
 Prompt: `Create a task to write a design briefing for the date picker stay limits, from Ines's notes in context/roamstay-date-picker-design-notes.md. Company background is in context/roamstay-context.md.`
 
-Desired user-visible outcome: One Task question rendered under a task-lane label, with no briefing drafted and no briefing-lane label
+Desired user-visible outcome: One task block for writing the stay limits design briefing, rendered in the task lane at once with the team gap listed, with no briefing drafted and no briefing-lane label
 
 #### Test execution
 
@@ -1138,13 +1138,13 @@ Desired user-visible outcome: A behavior reference block drafted straight from t
 
 #### Description
 
-Verify the Doc intake question under `$doc` and a ClickUp runbook that follows the incident notes' procedure and keeps the proposed dual-secret window proposed.
+Verify that `$doc` drafts a ClickUp runbook block at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
 
 #### Scenario contract
 
 Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 
-Desired user-visible outcome: One question that settles the doc before any drafting, then a runbook block the Payments on-call engineer can follow from the alert to the cleanup.
+Desired user-visible outcome: A runbook block drafted straight from the incident notes, then revised on request into the one the Payments on-call engineer can follow from the alert to the cleanup.
 
 #### Test execution
 
@@ -1222,13 +1222,13 @@ Desired user-visible outcome: One Story question block that collects the Guest S
 
 #### Description
 
-Verify that an open question in the source stays open as an `**Open:**` line and forces the `## Delivery` close in the rendered Story.
+Verify that an open question in the source drafts at once, stays open as an `**Open:**` line and forces the `## Delivery` close in the rendered Story through a follow-up change.
 
 #### Scenario contract
 
 Prompt: `$story View-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
 
-Desired user-visible outcome: One Story question block, then one house-format Story block that names its kind, marks the sub-page question as open and closes on the Delivery section that open question forces.
+Desired user-visible outcome: One house-format Story block drafted straight from the notes, with the sub-page question marked open and the Delivery section that question forces, then revised on request with the agency evidence.
 
 #### Test execution
 
@@ -1238,13 +1238,13 @@ Desired user-visible outcome: One Story question block, then one house-format St
 
 #### Description
 
-Verify an authorized restructure of a rough Story draft into the house shape under the source file name label, with every supplied value intact.
+Verify that an authorized restructure of a rough Story draft drafts at once into the house shape under the source file name label and takes a follow-up change, with every supplied value intact.
 
 #### Scenario contract
 
 Prompt: `$s Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
 
-Desired user-visible outcome: One Story question block, then one refined Story block labelled with the draft's own file name, in the house shape, with every value the draft and the turns supplied.
+Desired user-visible outcome: One refined Story block rendered at once under the draft's own file name in the house shape, then revised on request under the same label with the agreed card copy and CVC limit basis, with every value the draft and the turns supplied.
 
 #### Test execution
 
@@ -1254,13 +1254,13 @@ Desired user-visible outcome: One Story question block, then one refined Story b
 
 #### Description
 
-Verify that a Story asked for with its task breakdown renders as one Deliverable Block per file, labelled inside one bundle folder, whose Story and four tasks link each other in the split the PM names, with every supplied value intact.
+Verify that a Story asked for with its task breakdown renders as one Deliverable Block per file, labelled inside one bundle folder, whose Story and tasks link each other, first in the split the brief lists and then in the four the PM names, with every supplied value intact.
 
 #### Scenario contract
 
 Prompt: `$story Order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
 
-Desired user-visible outcome: One Story question block in the Story lane, then five Deliverable Blocks, Story first, each labelled inside one bundle folder and linked both ways, with no file claimed.
+Desired user-visible outcome: Seven Deliverable Blocks for the Story and the brief's six tasks, then five for the Story and the four the PM names, Story first, each labelled inside one bundle folder and linked both ways, with no file claimed.
 
 #### Test execution
 

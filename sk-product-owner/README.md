@@ -10,7 +10,7 @@ trigger_phrases:
   - "$prd"
   - "$story"
   - "$epic"
-version: 1.2.25.0
+version: 1.2.26.0
 ---
 
 # sk-product-owner

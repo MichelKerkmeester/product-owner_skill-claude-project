@@ -40,7 +40,7 @@ Optional. The user copies the template `Product Owner - Local - Push Targets.md`
 ## 5. CHECK THAT IT WORKS
 
 - **ClickUp:** in a new chat, `$quick $task Add a "Copy link" button to the share sheet` ends on `Where in ClickUp should this go? Send a list link, or I'll upload it as a private doc, which I recommend for now.` After the user names a target and approves, the reply names what it created and confirms the read-back body matches
-- **Figma:** `$quick $flow` with a short password-reset flow gets one proposed Brief, then a playback of the reading, and a `Yes` to either writes nothing. The gate is a separate reply that names the Figma plan, the new file, the calls and the rollback. After `Yes` to the gate, the reply gives the board URL and a `Read-back:` line counting what landed
+- **Figma:** `$quick $flow` with a short password-reset flow gets one playback, a proposed Brief with the rows it assumed and an offer to draw, and a `Yes` to it writes nothing. The gate is a separate reply that names the Figma plan, the new file, the calls and the rollback. After `Yes` to the gate, the reply gives the board URL and a `Read-back:` line counting what landed
 
 ---
 

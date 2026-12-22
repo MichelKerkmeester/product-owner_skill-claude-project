@@ -38,12 +38,12 @@ Symptom wording that names no defect noun still belongs here when the report des
 
 ### Critical rules
 
-- Do not create an artifact until the user responds to the comprehensive question unless the request carries no command and contains enough bug context to proceed. An explicit command routes the request and does not stand in for the direction, so `$bug` and `$b` still ask their context-specific question and wait. Only `$quick` or `$q` may skip routine intake
+- Do not create an artifact until the user responds to the comprehensive question unless the request contains enough bug context to proceed. A command picks the artifact and neither adds nor removes a question, so a complete `$bug` or `$b` request drafts in the first reply with its safe defaults under Open items. `$quick` or `$q` skips routine intake as well
 - Do not answer your own questions when clarification is required
-- Stopping to ask still produces a deliverable. Render the question as its own Deliverable Block, labelled `export/[###] - bug-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions. The artifact takes the next number in the lane once the user answers
+- Stopping to ask still produces a deliverable. Render the question as its own Deliverable Block, labelled `export/[###] - bug-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions. The artifact takes the next number once the user answers
 - Do not include a table of contents in generated bug reports
 - Keep each Bug report to one isolated defect. Group requests follow the Bug-to-Task Routing Contract above
-- Title the report `{Team} - {App} - {Area} - {What}` by the title rule in the Custom Instructions Rules section. The one question asks for the team lead when the source names none
+- Title the report `{Team} - {App} - {Area} - {What}` by the title rule in the Custom Instructions Rules section. A question that goes out asks for the team lead when the source names none, and a missing team alone never holds a draft: the title leaves it out and Open items lists it
 - Preserve the fixed template order
 - Capture screenshots, screen recordings, logs and references where they fit the reported bug
 - For a paired FigJam output, use the template’s `References` > `Flows` group only after the board read-back matches the model, as Templates - Flow Mode Section 8 states

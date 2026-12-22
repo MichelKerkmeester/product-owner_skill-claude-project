@@ -1,7 +1,7 @@
 ---
 title: "SBR-002 -- Single app in plain words"
 description: "Validates that a plain-words briefing request routes to Briefing Mode, asks only the gap and delivers a single app briefing."
-version: 1.0.0.0
+version: 1.0.0.1
 ---
 
 # SBR-002 -- Single app in plain words
@@ -87,7 +87,7 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
-| [`AGENTS.md`](../../../AGENTS.md) | Line 84 clarification export, line 98 briefing file name, line 129 briefing title, line 340 explicit commands ask first |
+| [`AGENTS.md`](../../../AGENTS.md) | Line 84 clarification export, line 98 briefing file name, line 129 briefing title, line 340 a command neither adds nor removes a question |
 | [`briefing-mode.md`](../../references/briefing-mode.md) | Line 54 critical rules, line 102 title, lines 103 to 106 sections, audiences and facets, line 109 source wording, line 115 spacing, line 83 build work stays Task |
 | [`design-briefing-template.md`](../../assets/design-briefing-template.md) | Lines 46 to 95 briefing scaffold and its notes for use |
 | [`interactive-mode.md`](../../references/interactive-mode.md) | Line 299 Briefing Mode entry and flow |

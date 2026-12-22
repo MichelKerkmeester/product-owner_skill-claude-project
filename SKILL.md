@@ -2,7 +2,7 @@
 name: product-owner
 description: "Product Owner hub: routes backlog, doc and FigJam diagram requests and two vendored tool packets via mode-registry.json."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, mcp__code_mode__call_tool_chain]
-version: 1.0.41.0
+version: 1.0.42.0
 ---
 
 <!-- Keywords: product-owner, sk-product-owner, sk-create-figjam, mcp-click-up, mcp-figma, backlog, task, design briefing, bug report, user story, epic, prd, product documentation, figjam, user flow, clickup -->
@@ -62,7 +62,7 @@ Product Owner/            the repository root is the hub
   mcp-code-mode/           the vendored Code Mode server, a repository file and no packet
   mcp-browser-use/         the vendored browser hub, whose Aside and Chrome DevTools modes
                            the ClickUp page routines drive, with no mode here
-  AGENTS.md  SYNC.md  vendor.json  opencode.json  LICENSE  Favicon.jpg
+  AGENTS.md  SYNC.md  vendor.json  opencode.json  LICENSE
   specs/  export/  context/  claude project/  scripts/
                            repository files, declared in the repo-root-hub extension
 ```

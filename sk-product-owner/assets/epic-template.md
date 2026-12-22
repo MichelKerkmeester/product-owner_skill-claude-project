@@ -9,7 +9,7 @@ trigger_phrases:
   - "write an epic"
   - "epic scope section"
   - "release-level acceptance criteria"
-version: 0.17.0.7
+version: 0.17.0.8
 ---
 
 # Product Owner - Assets - Epic Template
@@ -76,6 +76,8 @@ Components
 *   [{link}]({url})
 Flows
 *   [{link}]({url})
+* * *
+##   
 
 ## Scope
 * * *

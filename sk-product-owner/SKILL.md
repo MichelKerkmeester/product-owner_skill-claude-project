@@ -2,7 +2,7 @@
 name: sk-product-owner
 description: "Writes Barter tasks, briefings, bug reports, Stories, Epics and source-safe product or engineering docs as ClickUp-ready markdown."
 allowed-tools: [Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
-version: 1.2.25.0
+version: 1.2.26.0
 ---
 
 <!-- Keywords: product-owner, backlog, task, subtask, parent task, bug report, acceptance criteria, story mode, user story, prd, product requirements document, epic, doc mode, product documentation, engineering documentation, ClickUp, $task, $bug, $doc, $story, $prd, $epic, $quick -->
@@ -91,7 +91,8 @@ Deliverables are markdown artifacts saved before any response.
 - New task: `export/[###] - task-[description].md`. New briefing: `export/[###] - briefing-[description].md`. New bug: `export/[###] - bug-[description].md`. New Doc: `export/[###] - doc-[description].md`. New Story: `export/[###] - Story-[description].md`. New Epic: `export/[###] - Epic-[description].md`. A new Story asked for with its task breakdown follows the bundle contract in `references/story-mode.md` Section 7
 - Every `[description]` is a short lowercase slug of letters, digits and hyphens, never a slash, a dot or a space, so a path built from the user's wording stays inside `export/`
 - Every H1 is a label that follows the title rule in `AGENTS.md`, Artifact Titles. A title never reaches a file name as written, since the slug rule builds it
-- A clarification is exported too, in the routed lane, as `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`, using `intake` in place of the artifact word when no artifact was resolved. It holds the question and nothing else: no draft, no partial artifact, no answer. On reply, the artifact takes the next number in that lane and the clarification file stays untouched
+- A clarification is exported too, in the routed lane, as `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`, using `intake` in place of the artifact word when no artifact was resolved. It holds the question and nothing else: no draft, no partial artifact, no answer. On reply, the artifact takes the next number and the clarification file stays untouched
+- The next number is one above the highest anywhere under `export/`, across every artifact kind, so list the folder before saving
 - Refinement of an existing task, briefing, Doc, Story or Epic: keep the original source basename and never overwrite the supplied source
 
 After saving, Read the exact export path and require non-empty returned content. A path string, planned write, or Write result alone does not pass verification. Use the final line number Read returns as `N`. If read-back fails, retry the save once. If it still fails, do not print a `Path:` line or claim delivery, and report that export is blocked. Never paste the full deliverable in chat after filesystem export.
@@ -118,7 +119,11 @@ A new Doc follows the ClickUp Output Contract in `references/doc-mode.md` Sectio
 
 ### Clarification Protocol
 
-Ask one comprehensive question and wait when required information is missing. An explicit artifact command routes the request and does not supply the direction, so `$task`, `$briefing`, `$bug`, `$doc`, `$story` and `$epic` and their aliases still ask their mode's question, Validation field included, and wait, however complete the sources look. For an ambiguous no-command request, open that single question with the energy choice (quick lean pass with smart defaults, or deeper read with full rigor). For Doc work, the question consolidates the fields `references/doc-mode.md` Section 4 lists and no draft starts until the answer makes definitive claims safe. For Story work, it consolidates the fields in `references/story-mode.md` Section 4 Step 1, plus the task split when a Story asked for with its tasks names none. `$quick` / `$q` may skip routine questions and use safe defaults. It cannot skip artifact-command conflicts or Doc authority, contradiction and lifecycle gates. For every artifact kind, with or without a command, a source the user promised but has not sent, and a decision the user calls unsettled, each make the first reply one consolidated question with no draft, and `$quick` or `$q` skips routine intake but never a promised source or an unsettled decision. Once the user answers, the next reply drafts, with each safe default listed under Open items. Only a source conflict with no authority winner, a missing promised source or an unsettled decision may hold the draft again, and that question asks about those alone.
+An explicit artifact command picks the artifact and neither adds nor removes a question. Draft in the first reply when the request and its sources settle what the mode needs, listing safe defaults under Open items. Ask first, without drafting, when scope is missing, a promised source has not arrived or the user calls a decision unsettled. A scope the model would have to choose counts as missing, so does the reader of a Doc on where something stands, and a missing team alone holds no draft. The Validation field joins a needed question and never causes one.
+
+An ambiguous no-command request opens that question with the energy choice, a quick pass with smart defaults or a deeper read. For Doc work, the question consolidates the fields `references/doc-mode.md` Section 4 lists and no draft starts until the answer makes definitive claims safe. For Story work, it consolidates the fields in `references/story-mode.md` Section 4 Step 1, plus a bundle's task split when neither request nor sources name one. `$quick` / `$q` skips routine questions and uses safe defaults. It never skips a promised source, an unsettled decision, an artifact-command conflict or Doc authority, contradiction and lifecycle gates.
+
+The reply after the answer drafts. Only a source conflict with no authority winner, a missing promised source or an unsettled decision may hold it again, with a question about those alone.
 
 ---
 

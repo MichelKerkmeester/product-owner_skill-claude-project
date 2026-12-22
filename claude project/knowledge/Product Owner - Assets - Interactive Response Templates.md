@@ -12,7 +12,7 @@ Provides reusable multi-line markdown prompts for default intake, task-specific 
 
 ### Usage
 
-Copy the appropriate question template, keep the multi-line markdown structure and ask one consolidated question before waiting for the user. For Doc requests, populate only unresolved fields and list every known source conflict in the same question. When artifact commands conflict, include artifact selection and any conditional Doc fields together so one response can resolve routing and Doc context. Do not end a newly authored or rewritten bullet item with a full stop.
+Copy the appropriate question template, keep the multi-line markdown structure and ask one consolidated question before waiting for the user. In every block, ask only the fields the request and its sources leave open, and give each one a `- Recommended: {answer}, because {reason}` bullet of 25 words or fewer. The **Validation** field asks for a correction, so it takes none. For Doc requests, list every known source conflict in the same question. When artifact commands conflict, include artifact selection and any conditional Doc fields together so one response can resolve routing and Doc context. Do not end a newly authored or rewritten bullet item with a full stop.
 
 ---
 
@@ -111,7 +111,7 @@ I'll create your bug report. Quick questions:
 
 ### Story Context Question
 
-Use this when an explicit Story or Epic command selects Story intent, or when Story intent is selected but role, value, requirement shape or artifact kind (Story or Epic) cannot be inferred safely. Populate only unresolved fields and wait once. Its **Validation** field is never settled by the sources, so the question an explicit command asks always carries it and still waits when every other field is settled.
+Use this when Story intent is selected, with or without a command, and role, value, requirement shape or artifact kind (Story or Epic) cannot be inferred safely. Populate only unresolved fields and wait once. Its **Validation** field goes out with a question another field needs and never causes one.
 
 ```markdown
 I'll create or refine your Story or Epic. Before drafting, I need the unresolved decisions below in one response:
@@ -126,7 +126,7 @@ I'll create or refine your Story or Epic. Before drafting, I need the unresolved
 
 ### Doc Context and Clarification Question
 
-Use this single pattern for new-document intake, refinement intake, missing source authority, source-status ambiguity and contradictory sources. Include only unresolved items, state known conflicts explicitly, then wait once for the complete response. Its **Validation** field is never settled by the sources, so the question an explicit command asks always carries it and still waits when every other field is settled.
+Use this single pattern for new-document intake, refinement intake, missing source authority, source-status ambiguity and contradictory sources. Include only unresolved items, state known conflicts explicitly, then wait once for the complete response. Its **Validation** field goes out with a question another field needs and never causes one.
 
 ```markdown
 I'll create or refine the product or engineering document. Before drafting, I need the unresolved decisions below in one response:

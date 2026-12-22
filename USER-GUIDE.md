@@ -91,7 +91,7 @@ nvm install 24                            # or any manager, as long as a Node 24
 cd mcp-code-mode/mcp-server && nvm exec 24 npm ci && nvm exec 24 npm run build && cd ../..
 ```
 
-Restart the agent CLI so it reads `.mcp.json` or `opencode.json`. The first ClickUp call opens a ClickUp sign-in in the browser, since `mcp-remote` authenticates with OAuth and needs no key. FigJam boards draw through Figma's hosted MCP when your agent CLI connects it.
+Restart the agent CLI so it reads its file: Claude Code reads `.mcp.json` and OpenCode reads `opencode.json`. Codex reads neither, so register `node scripts/code-mode.cjs` there as an MCP server named `code_mode`, run from the repository folder with `UTCP_CONFIG_FILE=.utcp_config.json`. The first ClickUp call opens a ClickUp sign-in in the browser, since `mcp-remote` authenticates with OAuth and needs no key. FigJam boards draw through Figma's hosted MCP when your agent CLI connects it.
 
 ### Draw through Figma Desktop
 
@@ -112,8 +112,8 @@ Then import the bridge plugin once in Figma Desktop and run `figma-ds-cli connec
 
 Start a message with a command, or describe what you want in plain words. "Write a bug for the login loop" and "document how payouts work" route just as well as `$bug` and `$doc`. A few more you can send as written:
 
-- `$task I need a task for the creator payout pause feature.` starts with one question about scope
-- `$quick $task Add a "Copy link" button to the share sheet` skips the question and drafts at once
+- `$task I need a task for the creator payout pause feature.` starts with one question, because a feature name alone gives no scope. Say what should change and for whom, and it drafts at once
+- `$quick $task Add a "Copy link" button to the share sheet` accepts smart defaults and drafts at once
 - `write a Story for saved searches and break it into tasks` returns a Story and its tasks together
 - `turn this QA feedback on the booking flow into tickets` returns feedback tickets
 - `put the launch plan on a FigJam gantt chart` draws a board, as Section 4 shows
@@ -160,7 +160,7 @@ The default is a Standard pass, which weighs the work from at least three angles
 | --- | --- | --- |
 | `$quick`, "quick" or "just do it" | Quick | Skips routine questions and fills safe defaults. Never skips a promised source or an unsettled decision |
 | Nothing | Standard | The full pass, with one question when something is missing |
-| "deep", "think longer" or "full depth" | Deep | Weighs all five angles: user, business, technical, risk and delivery. Consults your sources more broadly |
+| "go deep", "think longer" or "full depth" | Deep | Weighs all five angles: user, business, technical, risk and delivery. Consults your sources more broadly |
 | "skip depth" | Raw | Skips the thinking pass and goes straight to the draft |
 
 ---
@@ -292,10 +292,9 @@ When more than one list could fit, the offer names them and asks which.
 
 **Figma.** Ask `$quick $flow Draw a user flow for resetting a password: the sign-in page, a forgot-password link, an email with a reset link and a new-password page.`
 
-1. The first reply is one proposed Brief with the rows it assumed. Answer `Yes`. Nothing is written yet.
-2. The next reply is the playback. Answer `Yes`. Still nothing is written.
-3. The gate follows as its own reply and names your Figma plan. Answer `Yes` and allow the Figma tools if Claude asks.
-4. The reply gives the board URL and a `Read-back:` line, such as `Read-back: 6 of 6 nodes, 6 of 6 connectors`. Open the URL to see the board.
+1. The first reply is the playback: one proposed Brief with the rows it assumed and an offer to draw. Answer `Yes`. Nothing is written yet.
+2. The gate follows as its own reply and names your Figma plan. Answer `Yes` and allow the Figma tools if Claude asks.
+3. The reply gives the board URL and a `Read-back:` line, such as `Read-back: 6 of 6 nodes, 6 of 6 connectors`. Open the URL to see the board.
 
 A Mermaid block with a note that there is no Figma connector means the connector is off in this chat. Section 9 has the fix.
 
@@ -321,7 +320,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
    It reads a cached clone of the public repository, so no checkout of Skilled is needed. It prints a `rebuild:` line for any server whose source or dependencies moved, and those lines run before the gates. `--package NAME` limits the run to one entry and `--ref REF` reads another branch, tag or commit. [scripts/README.md](./scripts/README.md) Section 5 covers the rest, including how to vendor a new skill.
 3. If you use a Project, paste the new `claude project/Custom Instructions.md` into its instructions and re-upload every changed file in `claude project/knowledge/` under the same filename. A Project reads hand-written copies of the skill files, so a change to a template reaches it only after you upload its knowledge file. The live Project is a separate manual upload.
 4. Run the checks in Section 7 again.
-5. Read the newest release notes to see what changed: `changelog/v1.0.41.0.md` for the hub, `sk-product-owner/changelog/v1.2.25.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.22.0.md` for the FigJam packet.
+5. Read the newest release notes to see what changed: `changelog/v1.0.42.0.md` for the hub, `sk-product-owner/changelog/v1.2.26.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.23.0.md` for the FigJam packet.
 
 ---
 
@@ -339,7 +338,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
 | A sign-in loop or an access error | The connector's sign-in expired or lacks workspace access | Remove and add the connector again under **Settings > Connectors** |
 | It mentions `figma-ds-cli` or Figma Desktop | That is the terminal route, which a Project cannot run | Add the Figma connector, as Section 2 shows. `README.md` sets up the desktop route for terminal agents |
 | A ClickUp tool error that names a parameter | ClickUp changed its tool fields | It reads tool names from the connector at run time. Report the error with the tool name |
-| `$task` or `$bug` replies with a question | The command routed the request, but the scope is missing | Answer in one reply, or resend with `$quick` to accept smart defaults |
+| `$task` or `$bug` replies with a question | The scope, a promised source or a decision is missing | Answer in one reply, or resend with `$quick` to accept smart defaults for the scope |
 | The request routed to the wrong artifact | A token is not an exact command, or framing outranked a topic word | Use one exact command. In a terminal, check it with `python3 benchmark/router/route_contract.py --request "<request>"` |
 | No `Path:` or `Verified:` line in a terminal reply | The read-back failed twice | Treat the artifact as undelivered and rerun the request |
 
