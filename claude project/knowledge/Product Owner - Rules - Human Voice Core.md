@@ -7,7 +7,7 @@ trigger_phrases:
   - "human voice card"
   - "hard blockers"
   - "hvr self-scan"
-version: 0.100.3.1
+version: 0.100.3.0
 ---
 
 # Rules - Human Voice Core
