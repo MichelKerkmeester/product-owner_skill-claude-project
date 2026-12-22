@@ -19,61 +19,11 @@ No manifest, lock file or checksum ledger is kept. The old `claude-project.sync.
 
 ## Pending upload
 
-No upload receipt exists in this file, so the list starts at the first entry that waits on Michel, dated 2026-11-05, and holds everything changed since. Tick an item once it is in the live Project, and empty the list after a full upload.
+Nothing is waiting. On 2026-12-22 the kernel v1.2.28 and every knowledge file were read back from the live Project and match this package. 15 of the 43 listed files differed from the live copies and were replaced. The other 28 were already identical. The three `Examples - Task - Design Briefing` files were already gone. `Product Owner - Local - Push Targets.md` is live but is not part of this package, so it was left in place.
 
-- [ ] The kernel: paste `Custom Instructions.md` v1.2.28 into the Project instructions
+After a later change, list each changed file here as an unticked item. Tick it once it is in the live Project, and empty the list after a full upload. The site keeps the old copy when a file with the same name is uploaded, so remove that old copy by hand.
 
-Replace or add these 43 knowledge files, each named `Product Owner - {name}.md`:
-
-- [ ] Assets - Bug Report Template
-- [ ] Assets - Design Briefing Template
-- [ ] Assets - Doc Templates
-- [ ] Assets - Epic Template
-- [ ] Assets - Flow Board Composer
-- [ ] Assets - Flow Board Design
-- [ ] Assets - Interactive Response Templates
-- [ ] Assets - Story Template
-- [ ] Assets - Task Templates
-- [ ] Examples - Briefing - Full
-- [ ] Examples - Briefing - Minimal
-- [ ] Examples - Briefing - Single App
-- [ ] Examples - Bug - Backend API
-- [ ] Examples - Bug - Frontend Visual
-- [ ] Examples - Bug - Mobile Crash
-- [ ] Examples - Bug - Quick Bug
-- [ ] Examples - Story - Complete Reference
-- [ ] Examples - Story - Complex Tier
-- [ ] Examples - Story - Epic
-- [ ] Examples - Story - Medium Tier
-- [ ] Examples - Story - Sectioned Shape
-- [ ] Examples - Story - Simple Tier
-- [ ] Examples - Task - DS Variables
-- [ ] Examples - Task - Feedback Ticket
-- [ ] Examples - Task - Quick Task
-- [ ] Examples - Task - Standard Feature
-- [ ] Examples - Task - Subtask
-- [ ] Examples - Task - UI Refinement
-- [ ] Reference - Connector Setup
-- [ ] Rules - Conciseness
-- [ ] Rules - Conciseness - On Demand Rationale
-- [ ] Rules - Flow Quality Rubric
-- [ ] Rules - Flow Style Guide
-- [ ] Rules - Human Voice Core
-- [ ] Rules - Quality Scoring
-- [ ] System - Interactive Mode
-- [ ] Templates - Briefing Mode
-- [ ] Templates - Bug Mode
-- [ ] Templates - Doc Mode
-- [ ] Templates - Flow Hybrid Workflow
-- [ ] Templates - Flow Mode
-- [ ] Templates - Story Mode
-- [ ] Templates - Task Mode
-
-Remove these files, which no longer exist here. The Examples - Briefing files replace them:
-
-- [ ] Examples - Task - Design Briefing
-- [ ] Examples - Task - Design Briefing Minimal
-- [ ] Examples - Task - Design Briefing Single App
+Then record the upload from the system folder with `python3 "../z — Claude Project Sync Loop/write_receipt.py" . --append`.
 
 ## Review notes
 
@@ -217,3 +167,4 @@ Remove these files, which no longer exist here. The Examples - Briefing files re
 - 2026-12-16 Claude Code, on Michel's request to fix the open Code Mode items, re-pinned `mcp-code-mode` to Skilled `e76878f4760`. Code Mode moves to 1.0.24.0, and its CM-018 scenario now lists sites through the shipped `webflow` manual instead of a placeholder that no config defines. The copy also carries the two saved manual inventory runs. Listed against the Project, no kernel line or knowledge file carries Code Mode material, so no Project-facing change is needed. The kernel stays at v1.2.27. This is a maintenance record, not a review.
 - 2026-12-16 Claude Code, on Michel's request to retire the obsidian and webflow Code Mode manuals, re-pinned `mcp-code-mode` to Skilled `511995353f8`. Code Mode moves to 1.0.25.0, its install guide lists 14 manuals with 493 tools, CM-018 now searches sites through the `refero` manual, and a new CM-030 lists `mobbin` collections. Listed against the Project, no kernel line or knowledge file names Code Mode, Obsidian, Webflow, Refero or Mobbin, so no Project-facing change is needed. The kernel stays at v1.2.27. This is a maintenance record, not a review.
 - 2026-12-22 Claude Code, on Michel's request to review the system and build the improvements, in packet 008 of the reviews track, moved the hub to v1.0.42.0, `sk-product-owner` to v1.2.26.0, `sk-create-figjam` to v1.0.23.0 and the kernel to v1.2.28. This reverses the first decision of the 2026-09-25 entry above and packet `stories-and-epics/011-story-turn-one-gate`: an explicit command no longer always asks first. It picks the artifact and neither adds nor removes a question, so a complete request drafts in the first reply with its defaults under Open items, and it still asks when scope is missing, a promised source has not arrived or a decision is unsettled. Michel settled two follow-up cases the same day. A task split only a source names counts as settled, drafts whole and is the first open item, and a later cut renders or saves the whole bundle again. A Doc on where something stands that names no reader asks first, while a reference, a procedure or a runbook for one topic drafts. The shared voice card gained one Title Case exception for backlog titles, in all seven copies. The router needs "go deep" or a like phrase for Deep energy, and a named plan for a gantt. Listed against their Project counterparts, every changed reference and asset carries the same change in its mirror, and the kernel states the command rule, the reader rule and the voice blockers. The kernel keeps its router code, because a run of 48 requests each way routed 48 right with it and 44 without it. Project change: replace the kernel and the files under Pending upload, which waits on Michel. This is a maintenance record, not a review.
+- 2026-12-22 upload receipt: kernel H1 v1.2.28 key sha256:39d9375bad51375f7acf8c3475233d520bebda05d120c6ce253588c66c0f71f6 | uploaded 73 files key sha256:8e7d572781ae685e7865ca0507ca4a34b3066f92123ede89a709a1e3073474e1 names: Product Owner - Assets - Bug Report Template.md, Product Owner - Assets - Design Briefing Template.md, Product Owner - Assets - Doc Templates.md, Product Owner - Assets - Epic Template.md, Product Owner - Assets - Flow Board Composer.md, Product Owner - Assets - Flow Board Design.md, Product Owner - Assets - Flow Templates - Architecture.md, Product Owner - Assets - Flow Templates - ER.md, Product Owner - Assets - Flow Templates - Gantt.md, Product Owner - Assets - Flow Templates - Process.md, Product Owner - Assets - Flow Templates - Sequence.md, Product Owner - Assets - Flow Templates - State.md, Product Owner - Assets - Flow Templates.md, Product Owner - Assets - Interactive Response Templates.md, Product Owner - Assets - Story Template.md, Product Owner - Assets - Task Templates.md, Product Owner - Examples - Briefing - Full.md, Product Owner - Examples - Briefing - Minimal.md, Product Owner - Examples - Briefing - Single App.md, Product Owner - Examples - Bug - Backend API.md, Product Owner - Examples - Bug - Frontend Visual.md, Product Owner - Examples - Bug - Mobile Crash.md, Product Owner - Examples - Bug - Quick Bug.md, Product Owner - Examples - Doc - Behavior Reference.md, Product Owner - Examples - Doc - Catalog.md, Product Owner - Examples - Doc - Guide.md, Product Owner - Examples - Doc - How It Works.md, Product Owner - Examples - Doc - Proposal.md, Product Owner - Examples - Doc - Quick.md, Product Owner - Examples - Doc - README.md, Product Owner - Examples - Flow - Architecture.md, Product Owner - Examples - Flow - ER.md, Product Owner - Examples - Flow - Gantt.md, Product Owner - Examples - Flow - Process Commission.md, Product Owner - Examples - Flow - Process.md, Product Owner - Examples - Flow - Sequence.md, Product Owner - Examples - Flow - State.md, Product Owner - Examples - Flow - User Flow.md, Product Owner - Examples - Story - Complete Reference.md, Product Owner - Examples - Story - Complex Tier.md, Product Owner - Examples - Story - Epic.md, Product Owner - Examples - Story - Medium Tier.md, Product Owner - Examples - Story - Sectioned Shape.md, Product Owner - Examples - Story - Simple Tier.md, Product Owner - Examples - Task - DS Variables.md, Product Owner - Examples - Task - Feedback Ticket.md, Product Owner - Examples - Task - Quick Task.md, Product Owner - Examples - Task - Standard Feature.md, Product Owner - Examples - Task - Subtask.md, Product Owner - Examples - Task - UI Refinement.md, Product Owner - Reference - Connector Setup.md, Product Owner - Rules - Conciseness - On Demand Rationale.md, Product Owner - Rules - Conciseness.md, Product Owner - Rules - Flow Quality Rubric.md, Product Owner - Rules - Flow Style Guide.md, Product Owner - Rules - Human Voice - EN.md, Product Owner - Rules - Human Voice Core.md, Product Owner - Rules - Quality Scoring.md, Product Owner - System - Interactive Mode.md, Product Owner - Templates - Briefing Mode.md, Product Owner - Templates - Bug Mode.md, Product Owner - Templates - Doc Mode.md, Product Owner - Templates - Flow Hybrid Workflow.md, Product Owner - Templates - Flow Mode.md, Product Owner - Templates - Flow Type - Architecture.md, Product Owner - Templates - Flow Type - ER.md, Product Owner - Templates - Flow Type - Gantt.md, Product Owner - Templates - Flow Type - Process.md, Product Owner - Templates - Flow Type - Sequence.md, Product Owner - Templates - Flow Type - State.md, Product Owner - Templates - Flow Type - User Flow.md, Product Owner - Templates - Story Mode.md, Product Owner - Templates - Task Mode.md | deleted 0 files key sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 names: none
