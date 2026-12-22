@@ -10,7 +10,8 @@
     "system/reviews/004-doc-alignment-follow-up",
     "system/reviews/005-fresh-review-fixes",
     "system/reviews/006-po-clickup-session-review",
-    "system/reviews/007-po-system-deep-review"
+    "system/reviews/007-po-system-deep-review",
+    "system/reviews/008-review-improvements"
   ],
   "manual": {
     "depends_on": [],

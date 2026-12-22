@@ -19,7 +19,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 1 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-22 |
 | **Branch** | `main` |
 <!-- /ANCHOR:metadata -->
@@ -56,6 +56,8 @@ run_gates.sh before any edit: 17 of 18 pass, vendor sync red on 4 entries behind
 - Story, Epic and Task scaffold repairs, the paragraph cap, the export number rule, owners on open questions and one refinement file per ticket
 - One Title Case exception for backlog ticket titles in the shared voice card, in all seven copies, on Michel's choice
 - Two router vocabulary fixes, each with a fixture
+- A task split only a source names is settled, on Michel's choice "Draft the brief's list", and a later change to that split saves the bundle again
+- A Doc on where something stands asks who reads it when no reader is named, on Michel's choice "Ask first"
 - The FigJam rubric wording, the stale file entry, the Figma check steps and the agent CLI setup lines
 - The Claude Project: the mirrors, the voice blocker list in the kernel, a router code measurement, one pending upload list and two kernel wording repairs
 
@@ -129,7 +131,7 @@ run_gates.sh before any edit: 17 of 18 pass, vendor sync red on 4 entries behind
 <!-- ANCHOR:questions -->
 ## 7. OPEN QUESTIONS
 
-- When was the Claude Project last uploaded? The pending upload list starts from the oldest unconfirmed release until Michel names one.
+None block this packet. The date of the last Claude Project upload is unknown, so the pending upload list in `SYNC.md` starts at the oldest unconfirmed release, 2026-11-05. Michel can shorten it by naming a later upload.
 <!-- /ANCHOR:questions -->
 
 ---

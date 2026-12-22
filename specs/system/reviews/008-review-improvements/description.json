@@ -1,0 +1,30 @@
+{
+  "specFolder": "system/reviews/008-review-improvements",
+  "description": "A review of the whole system on 2026-12-22 read the skill, the hub, the FigJam packet and the Claude Project, and ran three trial requests",
+  "keywords": [
+    "review",
+    "whole",
+    "system",
+    "read",
+    "skill",
+    "hub",
+    "figjam",
+    "packet",
+    "claude",
+    "project",
+    "ran",
+    "three",
+    "trial",
+    "requests"
+  ],
+  "lastUpdated": "2026-12-22T12:52:13.854Z",
+  "specId": "008",
+  "folderSlug": "review-improvements",
+  "parentChain": [
+    "system",
+    "reviews"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "1"
+}
