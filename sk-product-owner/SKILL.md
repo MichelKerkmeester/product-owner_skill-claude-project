@@ -2,7 +2,7 @@
 name: sk-product-owner
 description: "Writes Barter tasks, briefings, bug reports, Stories, Epics and source-safe product or engineering docs as ClickUp-ready markdown."
 allowed-tools: [Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
-version: 1.2.26.0
+version: 1.2.27.0
 ---
 
 <!-- Keywords: product-owner, backlog, task, subtask, parent task, bug report, acceptance criteria, story mode, user story, prd, product requirements document, epic, doc mode, product documentation, engineering documentation, ClickUp, $task, $bug, $doc, $story, $prd, $epic, $quick -->
@@ -37,7 +37,9 @@ The commands are `$task`/`$t` (`$task --subtask` for a child task), `$briefing` 
 
 ### When Not To Use
 
-Do not use this skill when the deliverable is production code or a live fix. A Doc artifact may still carry source-backed code, schemas, verified root causes and troubleshooting procedures. Legal, compliance and security analysis is in scope, but never claim an approval or professional authority that was not supplied. Reframe only a request for live implementation or for unsupported authority stated as fact.
+Do not use this skill when the deliverable is production code or a live fix. A Doc artifact may still carry source-backed code, schemas, verified root causes and troubleshooting procedures. Legal, compliance and security analysis is in scope, but never claim unsupplied approval or professional authority. Reframe only these cases.
+
+Wikis, playbooks, role pages and research summaries go to Barter - Document Writer.
 
 ---
 
