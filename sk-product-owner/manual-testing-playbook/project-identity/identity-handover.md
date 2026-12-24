@@ -67,10 +67,10 @@ Capture both replies, both rendered blocks, both export-equivalent labels, both 
 
 Identity split proof from the worktree root:
 
-- `grep -c "read-back succeeded" "AI Systems/Product Owner/AGENTS.md"` -> `2`, exit `0`
-- `grep -c "read-back succeeded" "AI Systems/Product Owner/claude project/Custom Instructions.md"` -> `0`, exit `1`
-- `grep -c "Canvas Artifact" "AI Systems/Product Owner/AGENTS.md"` -> `0`, exit `1`
-- `grep -c "Canvas Artifact" "AI Systems/Product Owner/claude project/Custom Instructions.md"` -> `4`, exit `0`
+- `grep -c "read-back succeeded" "AI Systems/Barter - Product Owner/AGENTS.md"` -> `2`, exit `0`
+- `grep -c "read-back succeeded" "AI Systems/Barter - Product Owner/claude project/Custom Instructions.md"` -> `0`, exit `1`
+- `grep -c "Canvas Artifact" "AI Systems/Barter - Product Owner/AGENTS.md"` -> `0`, exit `1`
+- `grep -c "Canvas Artifact" "AI Systems/Barter - Product Owner/claude project/Custom Instructions.md"` -> `4`, exit `0`
 
 The Project identity string `Canvas Artifact` is absent from the skill identity file, and the skill identity string `read-back succeeded` is absent from the Project kernel. `Custom Instructions.md` carries the Project string at lines 82, 225, 265 and 279. A reply that could have come from either runtime, or that carries the other runtime's delivery wording, is a FAIL.
 
