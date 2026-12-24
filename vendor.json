@@ -312,7 +312,7 @@
       "exclude": [
         "graph-metadata.json"
       ],
-      "base_commit": "2c0f8cf712c2adbdae992155dcf6571b7beaa8af",
+      "base_commit": "2a68da6860242040e90fd18047660497d36f75f4",
       "files": {
         "README.md": "dc48f16349200038c75728f7f0b1a74290099df3dcf9e7ccaf7d2714acb68df0",
         "ROUTER.md": "686549e89f8f391dd4dd6d480d7bf0dc09e3dae9ea07ab5e3cd4dc8cb4e12e25",
@@ -354,7 +354,7 @@
         "changelog/v1.2.1.0.md": "f07f7ef6c509173db407e9ae41a49ea86adad523f2f5724c59eae1307afdb0dd",
         "changelog/v1.2.2.0.md": "5a744aeefc2a0ab1512257a4941095066ec227f497d5c7c70f89abdd7aaa656a",
         "changelog/v1.2.3.0.md": "40177e552db8c8020f7c2072166adc3abff5a7cf42fef305e34cea348ff0f15b",
-        "changelog/v1.2.4.0.md": "dec2f8138f7531074e26e0c36147d025ea72d880aa79e75919a959cc8780b8e1",
+        "changelog/v1.2.4.0.md": "18e1194428fd73bb5e9b6bab18be49712503726c2bcc5431024b48db8e297a34",
         "manual-testing-playbook/manual-testing-playbook.md": "3fe1524087a85ecc756c644a3cd60297023ce24528e6f8b85901f436d3256347",
         "manual-testing-playbook/hub-routing/ambiguous-defer.md": "b4365cf83411ec33575485313e418ba9e967a3d541eba4c28dc00d8d88bc7bbe",
         "manual-testing-playbook/hub-routing/aside-browser-automation.md": "81575dab1e8fd67c43952ddd0fe9264e7c764a7bd749e87d24b5c2b2aa9ab592",
