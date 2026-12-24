@@ -15,7 +15,7 @@ The AI System Sync Compiler is retired. Nothing regenerates the Claude Project p
 No manifest, lock file or checksum ledger is kept. The old `claude-project.sync.json`, `package-lock.json` and the generated regions were archived when the compiler retired.
 
 - Bump the version in the `Custom Instructions.md` H1 in the same change that edits it. That number is what a Project reader sees, and a kernel whose rules moved while its version stood still is a kernel nobody can date. A kernel change is a patch bump, whether a rule or a wording moved.
-- The two version fields are independent on purpose. `Custom Instructions.md` carries the kernel's own H1 version, currently v1.2.28, and it moves when the kernel's rules move. `sk-product-owner/SKILL.md` frontmatter carries the skill version, currently 1.2.26.0, and it moves when the skill's rules move. The changelog under `sk-product-owner/changelog/` carries the four-part release stamp, which is a third scheme and belongs to the release rather than to either file. A skill number lower than a kernel number is not drift
+- The two version fields are independent on purpose. `Custom Instructions.md` carries the kernel's own H1 version, currently v1.2.29, and it moves when the kernel's rules move. `sk-product-owner/SKILL.md` frontmatter carries the skill version, currently 1.2.27.0, and it moves when the skill's rules move. The changelog under `sk-product-owner/changelog/` carries the four-part release stamp, which is a third scheme and belongs to the release rather than to either file. A skill number lower than a kernel number is not drift
 
 ## Pending upload
 
