@@ -9,7 +9,7 @@ trigger_phrases:
   - "pre-publish checklist"
 importance_tier: critical
 contextType: general
-version: 0.210.0.0
+version: 0.210.1.0
 ---
 
 # Rules - Human Voice - EN
@@ -47,7 +47,7 @@ voice_directives:
 
   direct_address:
     directive: "Address the reader directly using 'you' and 'your'."
-    example: { wrong: "Users will find that the platform saves time.", right: "You'll find the platform saves time." }
+    example: { wrong: "Users will find that the platform saves time.", right: "You'll save time." }
 
   conciseness:
     directive: "Be direct. Cut fluff. Say it in fewer words."

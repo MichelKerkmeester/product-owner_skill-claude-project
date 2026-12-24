@@ -8,7 +8,7 @@ trigger_phrases:
   - "reconstruction test"
   - "concise not robotic"
   - "over-compression"
-version: 0.100.2.0
+version: 0.100.3.0
 ---
 
 # Rules - Conciseness
@@ -72,7 +72,7 @@ Both resolve without judgement, so the validator blocks on them in a deliverable
 
 **Importance assertion.** A sentence of twelve words or fewer carrying one of "important", "critical", "essential", "crucial", "vital", "matters", "significant", "noteworthy" or "fundamental", and carrying no content word of its own beyond that marker and generic filler. A sentence that names what matters and why is left alone.
 
-**Effort reporting.** A sentence opening on "I" or "We" that reaches one of "analysed", "analyzed", "reviewed", "checked", "scored", "scanned", "verified", "examined", "evaluated", "assessed", "investigated" or "audited" within the next few words. A quoted mention is left alone, and so is a sentence whose subject is the process the artifact documents rather than the author. State what the work found, since the work itself is not the deliverable.
+**Effort reporting.** A sentence opening on "I" or "We" that reaches one of "analysed", "analyzed", "reviewed", "checked", "scored", "scanned", "verified", "examined", "evaluated", "assessed", "investigated" or "audited" within the next few words. A quoted mention is left alone, and so is a sentence whose subject is the process the artifact documents rather than the author. App copy where the app reports its own action, such as "I checked your profile", is left alone too, because that action is the news. State what the work found, since the work itself is not the deliverable.
 
 ---
 

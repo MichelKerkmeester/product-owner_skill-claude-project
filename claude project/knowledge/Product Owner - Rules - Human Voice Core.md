@@ -7,7 +7,7 @@ trigger_phrases:
   - "human voice card"
   - "hard blockers"
   - "hvr self-scan"
-version: 0.100.3.0
+version: 0.100.4.0
 ---
 
 # Rules - Human Voice Core
@@ -18,7 +18,7 @@ Keep this card in view while writing. It lists what fails a piece outright and t
 - **Purpose:** Carries the Human Voice hard blockers inline so the banned terms are in view on every request, without loading the full standard
 - **Scope:** Punctuation, hard blocker words and phrases, banned metaphors and cliches, setup language, generalisation fixes, output warnings, structural bans, always-cut modifiers and the before-delivery self-scan report line
 - **Output Path:** None. The card governs the wording of an artifact another file writes, and produces none of its own
-- **Authority:** `Rules - Human Voice - EN` is the full standard, symlinked into every consuming system as its own human-voice reference. Carried here: punctuation, hard blocker words and phrases, banned metaphors, setup phrases, generalisation fixes, output warnings, structural bans, always-cut modifiers. Left there: soft deductions, context-dependent flags, voice directives, the precedence hierarchy and the point scoring. Load the standard ON_DEMAND to settle a borderline term or run a scored pass
+- **Authority:** `Rules - Human Voice - EN` is the full standard. The Copywriter and Deal Templates link to it. The Product Owner holds a copy that is updated by hand. Carried here: punctuation, hard blocker words and phrases, banned metaphors, setup phrases, generalisation fixes, output warnings, structural bans, always-cut modifiers. Left there: soft deductions, context-dependent flags, voice directives, the precedence hierarchy and the point scoring. Load the standard ON_DEMAND to settle a borderline term or run a scored pass
 
 ---
 
@@ -49,6 +49,7 @@ A consuming system may grant a narrow exemption where a target format fixes a sh
 - Product Owner grants Title Case in the H1 title of a backlog artifact, a Task, Subtask, Bug, Briefing, Story, Epic, Feedback or DS ticket, because the backlog writes its titles that way. A Doc title and every heading below an H1 stay in sentence case
 - Product Owner Story Mode grants the literal placeholder `TBD...` in the three `## Delivery` slots, Estimation, Rabbit holes and No-gos. It is a fixed token rather than a prose ellipsis, so it never counts against the one-ellipsis cap
 - Barter Deal Templates grants at most one opening and one closing emoji per headline, one trailing emoji at the end of each offer and value bullet line and one leading emoji at the start of each requirement bullet line in deal copy. No other emoji may lead a line or sit in About prose, and every other piece that system writes keeps the one-emoji cap
+- `Voice - Creator App and Partner App` grants creator app copy one casual filler word per screen (just, really, literally or actually) and free use of contractions. The hard blocker words and phrases stay blocked there, and partner app copy gets no exemption
 
 ---
 
