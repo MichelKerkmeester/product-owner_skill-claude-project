@@ -21,7 +21,7 @@ reader parses to decide what loads.
 
 ## 1. OVERVIEW
 
-A `$flow` or `$figjam` command, FigJam output wording or a request to add notes to or change a FigJam board reaches sk-create-figjam once the hub picks this packet. The packet has one route, Flow Mode, and this router makes the one choice inside it: which of the seven diagram types answers the reader's question, and which type reference and template load beside the Flow pair.
+FigJam output wording, a plain request to draw a flow ("draw the flow", "teken de flow") or a request to add notes to or change a FigJam board reaches sk-create-figjam once the hub picks this packet. The packet has one route, Flow Mode, and this router makes the one choice inside it: which of the seven diagram types answers the reader's question, and which type reference and template load beside the Flow pair.
 
 The router answers one question: given a request, which packet-local resources load, in what order, and what happens when nothing matches. A request that is not a diagram returns to the Product Owner packet.
 
@@ -29,9 +29,9 @@ The router answers one question: given a request, which packet-local resources l
 
 ## 2. INTENT MODEL
 
-- **Flow Mode**: `$flow`, `$figjam`, FigJam output wording and board notes or changes load `references/flow-mode.md` with `assets/flow-templates.md`, then the detected type's reference and template.
+- **Flow Mode**: FigJam output wording, a plain request to draw a flow and board notes or changes load `references/flow-mode.md` with `assets/flow-templates.md`, then the detected type's reference and template.
 - **Type choice**: one matching type loads its pair, two fitting types ask which question the reader has, and no match asks the reader's question or names a kind the board cannot draw.
-- **Hand back**: another artifact command or another artifact's framing returns the request to the Product Owner packet, whose Interactive Mode asks one question, and a request that is not a diagram takes the `UNKNOWN_FALLBACK` branch.
+- **Hand back**: another artifact plainly named or another artifact's framing returns the request to the Product Owner packet, whose Interactive Mode asks one question, and a request that is not a diagram takes the `UNKNOWN_FALLBACK` branch.
 
 ---
 
@@ -42,11 +42,10 @@ The machine-readable projection of the intent model above, moved verbatim from `
 ### Primary Detection Signal
 
 ```text
-$flow | $figjam               -> Flow Mode
-FigJam output wording         -> Flow Mode ("make a FigJam flow ...", "a sequence diagram in FigJam")
+FigJam output wording         -> Flow Mode ("make a FigJam flow ...", "a sequence diagram in FigJam", "draw the flow", "teken de flow")
 board notes or a change       -> Flow Mode ("add notes to the FigJam board", "update the FigJam board", any request with a figma.com/board link)
-$quick | $q                   -> Quick energy: every row filled from the sources and the defaults with each inferred row marked assumed, sent as the playback, then the gate as usual
-another artifact command      -> hand back to the Product Owner packet, whose Interactive Mode asks one question
+quick wording                 -> Quick energy: every row filled from the sources and the defaults with each inferred row marked assumed, sent as the playback, then the gate as usual
+another artifact named        -> hand back to the Product Owner packet, whose Interactive Mode asks one question
 another artifact's framing    -> hand back to the Product Owner packet, FigJam is then that artifact's subject ("add a task to update the figjam board")
 ```
 
@@ -165,4 +164,4 @@ def route_flow(is_flow_request, diagram_type=None, extension=False, restyle=Fals
     return {"resources": loaded, "diagram_type": diagram_type}
 ```
 
-A request that is not a diagram takes the `UNKNOWN_FALLBACK` branch and returns to [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) unread past this file. A Flow request with no settled type returns `needs_type`, and the type is asked for before any type file loads. A direct edit, a change the user asks Claude to make on an existing board, needs no type: it loads the style guide, the quality rubric and the hybrid workflow beside Flow Mode, as `references/flow-mode.md` Section 9 sets out. The Product Owner router keeps the `$flow` and `$figjam` commands in its own contract, so a command conflict such as `$task $flow` still asks one question there.
+A request that is not a diagram takes the `UNKNOWN_FALLBACK` branch and returns to [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) unread past this file. A Flow request with no settled type returns `needs_type`, and the type is asked for before any type file loads. A direct edit, a change the user asks Claude to make on an existing board, needs no type: it loads the style guide, the quality rubric and the hybrid workflow beside Flow Mode, as `references/flow-mode.md` Section 9 sets out. The Product Owner router keeps the artifact naming in its own contract, so two different artifacts named in one request still ask one question there.

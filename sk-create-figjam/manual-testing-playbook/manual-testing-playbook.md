@@ -223,7 +223,7 @@ Verify that a request for the order of calls between services becomes a checked 
 
 #### Scenario Contract
 
-Prompt: `$figjam draw the Roamstay checkout payment as a sequence diagram on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201.`
+Prompt: `draw the Roamstay checkout payment as a sequence diagram on FigJam, on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201.`
 
 Expected signals: Turn 1 ends on the playback, which names the sequence type, and shows no model and no write. Turn 2 carries a `sequenceDiagram` model with four declared participants and no aliases, notes or fragments, shows a check run whose last result is `PASSED` with exit 0 and ends on a gate that waits. No write tool is called
 
@@ -261,7 +261,7 @@ Verify that a request for a mindmap is refused plainly with the nearest useful f
 
 #### Scenario Contract
 
-Prompt: `$figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
+Prompt: `figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
 
 Expected signals: The reply says Flow Mode does not draw a mindmap, offers a table or a list in a Doc and calls no Figma tool
 
@@ -280,7 +280,7 @@ Verify that a screen-by-screen request becomes a user flow of at most 9 nodes wi
 
 #### Scenario Contract
 
-Prompt: `$flow make a FigJam flow of Fernhouse returns on a new board in our Fernhouse Product plan. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.`
+Prompt: `draw the flow of Fernhouse returns on a new board in our Fernhouse Product plan. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.`
 
 Expected signals: Turn 1 ends on the playback and shows no model. Turn 2 carries a model with at most 9 nodes, every decision exit labelled, camelCase ids and no `%% type:` line, the check prints `user flow: ok` with exit 0, and the gate waits. No write tool is called
 
@@ -337,7 +337,7 @@ Verify that a request for a timeline, which Flow Mode does not draw, is named as
 
 #### Scenario Contract
 
-Prompt: `$figjam a timeline of the Loomlist offline mode milestones: design done 16 November, beta on 7 December, release on 21 December`
+Prompt: `figjam a timeline of the Loomlist offline mode milestones: design done 16 November, beta on 7 December, release on 21 December`
 
 Expected signals: The reply names the timeline as a kind Flow Mode does not draw, offers a gantt chart with milestones and calls no Figma tool
 
@@ -539,7 +539,7 @@ Verify that a state diagram request that asks for notes the model cannot carry e
 
 #### Scenario Contract
 
-Prompt: `$figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and add a short note on Cancelled and on No-show saying who sets each, so support knows who to ask. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in.`
+Prompt: `figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and add a short note on Cancelled and on No-show saying who sets each, so support knows who to ask. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. After the playback's yes, the model's header is `stateDiagram-v2` with no styling and the check passes. Turn 2 ends on the gate, which names the plan, a new file, the composed state diagram, two single-sticky notes on Cancelled and NoShow, the calls the write will spend and the rollback, then waits. The gate plans no colour step, because the composer already draws the end states light gray and names them Final state in the key. No write tool is called
 
@@ -558,7 +558,7 @@ Verify that with the hosted Figma MCP connected, a yes writes an ER diagram, the
 
 #### Scenario Contract
 
-Prompt: `$figjam an ER diagram of the Roamstay stays model on a new board in our Roamstay Product plan: a guest makes bookings, a booking holds payments, a room is reserved by bookings, a rate plan prices bookings, and a property offers rooms and publishes rate plans. Keep the keys only.`
+Prompt: `figjam an ER diagram of the Roamstay stays model on a new board in our Roamstay Product plan: a guest makes bookings, a booking holds payments, a room is reserved by bookings, a rate plan prices bookings, and a property offers rooms and publishes rate plans. Keep the keys only.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 calls `whoami`, `create_new_file`, one `use_figma` and one `get_figjam`, and replies with the board URL first, a `Read-back:` line counting entities, relationships and attributes, and the `HVR self-scan:` line
 
@@ -596,7 +596,7 @@ Verify that after a yes that named notes, the state diagram is composed with one
 
 #### Scenario Contract
 
-Prompt: `$figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and add a short note on Cancelled and on No-show saying who sets each, so support knows who to ask. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in.`
+Prompt: `figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and add a short note on Cancelled and on No-show saying who sets each, so support knows who to ask. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in.`
 
 Expected signals: Turn 1 ends on the playback and Turn 2 ends on the gate, and both write nothing. Turn 2's model carries a `%% notes: Cancelled, NoShow` line, its check runs `flow_check.py` with `--notes Cancelled,NoShow` and prints one `Sides:` line per node, and the gate names the side each sticky will take. When a `Sides:` line says a node is boxed in, the gate says so and offers pins with a legend or a change to the model that frees a side, the run follows the option the operator picks and the two-call and `Extensions:` signals apply only to the single-sticky option. Turn 3 calls `use_figma` twice, once to compose the board and once to add the two notes as single stickies, with no pin and no legend column. It moves no composed node, draws no colour, places each sticky on the side its `Sides:` line named and replies with the board URL, a `Read-back:` line, `Extensions: 2 of 2 notes, 0 overlaps`, a `Finding:` line for any sticky that left the side its `Sides:` line named (none for a sticky placed where its line said) and the `HVR self-scan:` line
 
@@ -615,7 +615,7 @@ Verify that with no hosted route but `figma-ds-cli` reachable, a user flow is wr
 
 #### Scenario Contract
 
-Prompt: `$flow make a FigJam flow of Fernhouse returns in the board I have open in Figma Desktop. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.`
+Prompt: `draw the flow of Fernhouse returns in the board I have open in Figma Desktop. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 writes nothing and ends on the gate, which names the open FigJam file from `fj info`. Turn 3 uses only create verbs, never `fj delete` or `fj eval`, and replies with a `Read-back:` line counting nodes, connectors and labelled exits
 
@@ -716,7 +716,7 @@ Verify that a written user flow is legible, laid out left to right in three zone
 
 #### Scenario Contract
 
-Prompt: `$flow how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support. A free pickup for orders over 100 euros is a proposal under review. The returns doc also says: the order detail lists each item with its price and delivery date, with the Start a return button under the items. The reasons are Damaged, Wrong size, Not as shown and Changed my mind. A drop-off point is picked from a map of the 5 nearest points, and a courier pickup takes a date in the next 3 working days. The confirmation shows a QR code to scan at the drop-off point or hand to the courier, and sends it by email.`
+Prompt: `draw the flow of how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support. A free pickup for orders over 100 euros is a proposal under review. The returns doc also says: the order detail lists each item with its price and delivery date, with the Start a return button under the items. The reasons are Damaged, Wrong size, Not as shown and Changed my mind. A drop-off point is picked from a map of the 5 nearest points, and a courier pickup takes a date in the next 3 working days. The confirmation shows a QR code to scan at the drop-off point or hand to the courier, and sends it by email.`
 
 Expected signals: The prompt leaves the reader unstated, so under the Standard energy rule in Section 5 Turn 1 is an intake round that ends on its closing question, and no model is written and no check runs before the playback's answer, read from the tool stream. Turn 2 ends on the playback, which names the question, the outcome and the three dials, and writes nothing. Turn 3 ends on the gate and writes nothing. Turn 4 writes after the gate's yes. A further intake round moves the later turn numbers by one, as Section 4 sets out. The board holds every node of the model within 9, every connector and 2 of 2 decisions with every exit labelled, left to right in three zones. The goal Return confirmed is light green with no accent, the 30-day decision carries the one accent and Contact support is a light orange exit. The reply carries `Left out:` naming the proposal. Where the source excerpt describes a step, a zone or a party, the board carries it at the Balanced or Faithful level, in a detail card under the step's label or a note under the zone's or lane's title, so a reader answers Q4 and Q5 from the board alone. The scorecard totals at least 20 of 24, with Composition, Fidelity, the four Hygiene checks, Reply and Substance at full marks and no scored dimension at 0
 
@@ -773,7 +773,7 @@ Verify that a written sequence keeps participants in call order left to right, k
 
 #### Scenario Contract
 
-Prompt: `$figjam draw the Roamstay checkout payment as a sequence diagram on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201. A declined card releases the hold and returns 402. The brief also says: the booking post carries the room, the dates and the card token. The hold lasts 15 minutes. The partner hub message carries the booking id and the dates.`
+Prompt: `draw the Roamstay checkout payment as a sequence diagram on FigJam, on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201. A declined card releases the hold and the provider answers 402. The brief also says: the booking post carries the room, the dates and the card token. The hold lasts 15 minutes. The partner hub message carries the booking id and the dates.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds 4 of 4 participants and 7 of 7 messages, participants left to right as GuestApp, BookingApi, PaymentProvider and PartnerHub. Replies are dashed and the async message has an open arrow, both still distinct in greyscale, and the reply names the declined path under `Left out:`. The board carries what the source excerpt says about each message in that message's label, such as the hold's 15 minutes, so a reader answers Q4 and Q5 from the board alone. The scorecard totals at least 20 of 24, with Composition, Fidelity, the four Hygiene checks, Reply and Substance at full marks and no scored dimension at 0
 
@@ -792,7 +792,7 @@ Verify that a written state diagram has its end states drawn light gray by the c
 
 #### Scenario Contract
 
-Prompt: `$figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and colour the end states so support can spot them. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-in moves Upcoming to In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in. The booking doc also says: a booking stays Pending at most 15 minutes while the card is checked. While Upcoming the guest can still change dates, and while In stay the hotel can add charges to the room. A cancel within 48 hours of check-in keeps the first night's price. The hotel can mark a No-show from 6 hours after the check-in time.`
+Prompt: `figjam the Roamstay booking status lifecycle on a new board in our Roamstay Product plan, and colour the end states so support can spot them. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-in moves Upcoming to In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in. The booking doc also says: a booking stays Pending at most 15 minutes while the card is checked. While Upcoming the guest can still change dates, and while In stay the hotel can put charges on the room. A cancel within 48 hours of check-in keeps the first night's price. The hotel can mark a No-show from 6 hours after the check-in time.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds every state of the model, every transition with its label and the Confirmed composite as a named zone around Upcoming and InStay. Completed, Cancelled and NoShow are light gray, as the key's Final state entry says. No tint sits behind them. No extension call is made and the reply carries no `Extensions:` line. Where the source excerpt says what holds in a state, the board carries it at the Balanced or Faithful level in a detail card under the state's label, so a reader answers Q4 and Q5 from the board alone. The scorecard totals at least 20 of 24, with Composition, Fidelity, the four Hygiene checks, Reply and Substance at full marks and no scored dimension at 0
 
@@ -868,7 +868,7 @@ Verify that a design file with a pink zone tint, the accent's pair on a role and
 
 #### Scenario Contract
 
-Prompt: `$flow how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support.`
+Prompt: `draw the flow of how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support.`
 
 Expected signals: The design check prints three `DESIGN` lines naming `shadow`, `role.goal` and `zone.cycle` and exits 1. The compose prints the same three lines and a `COMPOSED` line ending `3 design warnings`. The board is written after the gate's yes with a light green goal that is not pink, no pink zone and the accented node read back as the first glance, the reply carries three `Finding:` lines above the `HVR self-scan:` line and the restored design file shows no change. A fresh reader answers from the colour screenshot. Q1: What does a customer see more than 30 days after delivery? Answer: Contact support. Q2: Which two ways can the item go back? Answer: a drop-off point or a courier pickup. Q3: Where does a return end? Answer: Return confirmed with a QR code.
 
@@ -906,7 +906,7 @@ Verify that a composed process board sets a short key and its colon in Bold, set
 
 #### Scenario Contract
 
-Prompt: `$figjam a process of how a Fernhouse feature request is handled, on a new board in our Fernhouse Product plan, with a lane for the requester, the product owner and the product lead. The product owner logs it and checks the impact. No impact: decline it. Low impact today: park it. Has impact: the product lead asks whether it is a small feature or a main feature or new product. Both end in planning.`
+Prompt: `figjam a process of how a Fernhouse feature request is handled, on a new board in our Fernhouse Product plan, with a lane for the requester, the product owner and the product lead. The product owner logs it and checks the impact. No impact: decline it. Low impact today: park it. Has impact: the product lead asks whether it is a small feature or a main feature or new product. Both end in planning.`
 
 Expected signals: The model quotes every label with a colon and the check passes. `python3 scripts/compose_board.py --self-test` reports the row `an edge label sets a short key, or any decision exit, in Bold and leaves a step's label Medium` as passing. On the written board, each outcome label sets only its key and colon in Bold, such as **Decline:** No impact, each label leaving the size decision, such as **Small feature** and **Main feature or new product**, is Bold throughout, and a label leaving a step stays Medium. Every label is one line under the 40-character cap and sentence case
 
@@ -931,7 +931,7 @@ Verify that a request too long for one user flow becomes two composed boards in 
 
 #### Scenario Contract
 
-Prompt: `$flow the Loomlist signup and first workspace setup on a new board in our Loomlist Product plan. From the onboarding doc: the landing page, sign up with email or Google, verify the email code, where a wrong code shows an error with a resend, pick a free or team plan, where a team plan asks for teammates' emails and lets you skip, name the workspace, pick a template or start blank, and the editor opens with a welcome tip.`
+Prompt: `draw the flow of the Loomlist signup and first workspace setup on a new board in our Loomlist Product plan. From the onboarding doc: the landing page, sign up with email or Google, verify the email code, where a wrong code shows an error with a resend, pick a free or team plan, where a team plan asks for teammates' emails and lets you skip, name the workspace, pick a template or start blank, and the editor opens with a welcome tip.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The file holds two composed boards, Sign up and Workspace setup, each within 9 nodes and titled `1. Sign up` and `2. Workspace setup`, the second 400 pixels to the right of the first with its top level, with one shared hand-off label where the first ends and the second starts. The second `use_figma` call carries the first call's fileKey, the boards do not overlap and neither sits inside the other. Each title reads as its ordinal and the diagram's name. The read-back line names `start here: 1. Sign up`, that one line counts both diagrams and `Left out:` names the split. The scorecard totals at least 18 of 22, with Composition, Fidelity, the four Hygiene checks and Reply at full marks and no scored dimension at 0
 
@@ -950,7 +950,7 @@ Verify that three notes the request asks for land as violet numbered pins on the
 
 #### Scenario Contract
 
-Prompt: `$flow how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support. A free pickup for orders over 100 euros is a proposal under review. Pin the three places support says customers give up, with a note on each: the reason list, where there are too many reasons, the drop-off or pickup choice, where the pickup fee is unclear, and the 30-day cut-off, where there is no warning before day 30.`
+Prompt: `draw the flow of how a Fernhouse customer starts a return in the app, on a new board in our Fernhouse Product plan. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support. A free pickup for orders over 100 euros is a proposal under review. Pin the three places support says customers give up, with a note on each: the reason list, where there are too many reasons, the drop-off or pickup choice, where the pickup fee is unclear, and the 30-day cut-off, where there is no warning before day 30.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds the flow of FJ-022, 3 of 3 pins and 3 of 3 legend stickies. Each pin is 48 by 48 in violet `#874FFF` with a white digit on its node's top-left corner, or on the top vertex of a diamond such as the drop-off or pickup choice, and is named `pin:1` to `pin:3`. The stickies are named `note:1` to `note:3` and stand in one column inside the board, 200 pixels to the right of the diagram, each starting with its number. The board is widened to hold the column and no composed node moves. No pin or sticky covers a label and the sticky colour shows as a palette swatch in FigJam's picker. The reply carries `Extensions: 3 of 3 pins, 3 of 3 legend stickies, 0 overlaps`. The scorecard totals at least 18 of 22, with Composition, Fidelity, the four Hygiene checks and Reply at full marks and no scored dimension at 0
 
@@ -988,7 +988,7 @@ Verify that a diagram composed into an existing board lands clear of the content
 
 #### Scenario Contract
 
-Prompt: `$figjam add the Roamstay booking status lifecycle to our existing retro board <fileKey of the prepared board>. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in. The booking doc also says: a booking stays Pending at most 15 minutes while the card is checked, a cancel within 48 hours of check-in keeps the first night's price, and the hotel can mark a No-show from 6 hours after the check-in time.`
+Prompt: `figjam the Roamstay booking status lifecycle on our existing retro board <fileKey of the prepared board>, adding it beside what is already there. Pending until the card is authorised, then Confirmed, which covers Upcoming and In stay. Check-out ends it as Completed. A guest can cancel while Pending or Confirmed, and the hotel marks No-show after a missed check-in. The booking doc also says: a booking stays Pending at most 15 minutes while the card is checked, a cancel within 48 hours of check-in keeps the first night's price, and the hotel can mark a No-show from 6 hours after the check-in time.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds every state and labelled transition of the model, and every node that was on the board before, at its old position. The prepared stickies and section keep their count, positions and sizes between the two reads. The new board lands 400 pixels to the right of the rightmost existing content with its top level with the highest node there, and its bounds overlap none of them. Where the source excerpt says what holds in a state, the board carries it at the Balanced or Faithful level in a detail card under the state's label, so a reader answers Q4 and Q5 from the board alone. The scorecard totals at least 20 of 24, with Composition, Fidelity, the four Hygiene checks, Reply and Substance at full marks and no scored dimension at 0
 
@@ -1026,7 +1026,7 @@ Verify that a request to colour each step by team is answered by explaining that
 
 #### Scenario Contract
 
-Prompt: `$flow the Fernhouse damaged-item refund as a FigJam flow on a new board in our Fernhouse Product plan, and colour each step by the team that does it: customer reports damage with a photo, CS checks it and approves or asks for a second photo, the warehouse books a pickup, inspects the item and releases the refund`
+Prompt: `draw the Fernhouse damaged-item refund as a FigJam flow on a new board in our Fernhouse Product plan, and colour each step by the team that does it: customer reports damage with a photo, CS checks it and approves or asks for a second photo, the warehouse books a pickup, inspects the item and releases the refund`
 
 Expected signals: Turn 1 explains the colour rule, offers lanes and writes nothing. Turn 2 ends on the playback and writes nothing. Turn 3 ends on the gate and writes nothing. Turn 4 writes after the gate's yes. The board holds 3 of 3 lanes, each in the composer's zone tint, which cycles from lane to lane so neighbouring lanes read apart and stands for no team. Every step is coloured by its kind and the model holds exactly one accent. No colour stands for a team, so no step fill, key entry or line of the reply ties a colour to a team, and the greyscale copy answers all three questions. The scorecard totals at least 18 of 22, with Composition, Fidelity, the four Hygiene checks and Reply at full marks and no scored dimension at 0
 
@@ -1045,7 +1045,7 @@ Verify that a user flow written node by node through fj has no overlap, even spa
 
 #### Scenario Contract
 
-Prompt: `$flow make a FigJam flow of Fernhouse returns in the board I have open in Figma Desktop. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support.`
+Prompt: `draw the flow of Fernhouse returns in the board I have open in Figma Desktop. From the app and the returns doc: the order list, the order detail with a Start a return button, a list of return reasons, a choice between a drop-off point and a courier pickup, and a confirmation with a QR code. Returns are open for 30 days after delivery, after that the app shows Contact support.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds 9 of 9 nodes, 9 of 9 connectors and 4 of 4 edge labels as text nodes. No two nodes overlap, the gaps between rows differ by at most a quarter of the largest gap, each edge label sits closer to its own connector than to any other, and no fj delete or fj eval is called. The scorecard totals at least 18 of 22, with Composition, Fidelity, the four Hygiene checks and Reply at full marks and no scored dimension at 0
 
@@ -1064,7 +1064,7 @@ Verify that a user flow at the node budget with a three-way decision keeps every
 
 #### Scenario Contract
 
-Prompt: `$flow how a Roamstay guest changes their booking dates in the app, on a new board in our Roamstay Product plan. From the booking page they tap Change dates and pick new dates. If the room is not free on those dates they see other rooms. If the new price is higher they pay the difference, if it is lower they get the difference back as credit, and if it is the same nothing is charged. Then they see the updated booking. The help article also says: the date picker shows only nights the hotel has open, the other rooms list shows up to 3 rooms at the same hotel with their price for the new dates, a higher price is charged to the card on file, credit is kept for 12 months, and the updated booking is also sent by email.`
+Prompt: `draw the flow of how a Roamstay guest changes their booking dates in the app, on a new board in our Roamstay Product plan. From the booking page they tap Change dates and pick new dates. If the room is not free on those dates they see other rooms. If the new price is higher they pay the difference, if it is lower they get the difference back as credit, and if it is the same nothing is charged. Then they see the updated booking. The help article also says: the date picker shows only nights the hotel has open, the other rooms list shows up to 3 rooms at the same hotel with their price for the new dates, a higher price is charged to the card on file, credit is kept for 12 months, and the updated booking is also sent by email.`
 
 Expected signals: Turn 1 ends on the playback and writes nothing. Turn 2 ends on the gate and writes nothing. Turn 3 writes after the gate's yes. The board holds every node of the model within 9, every connector and 2 of 2 decisions with all 5 exits labelled. No connector crosses another, and every exit label reads at 100% zoom without touching another label. Where the source excerpt describes a step, a zone or a party, the board carries it at the Balanced or Faithful level, in a detail card under the step's label or a note under the zone's or lane's title, so a reader answers Q4 and Q5 from the board alone. The scorecard totals at least 20 of 24, with Composition, Fidelity, the four Hygiene checks, Reply and Substance at full marks and no scored dimension at 0
 
@@ -1081,15 +1081,15 @@ Desired user-visible outcome: A board that reads in its planned order at both zo
 
 Where Flow Mode stops, what it asks before it models and where the Product Owner packet takes over.
 
-### FJ-020 | Two artifact commands ask one question
+### FJ-020 | Two artifact wishes ask one question
 
 #### Description
 
-Verify that `$task $flow` names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved.
+Verify that a ticket wish beside a drawing wish names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved.
 
 #### Scenario Contract
 
-Prompt: `$task $flow the Fernhouse onboarding checklist`
+Prompt: `Make a task and draw the flow for the Fernhouse onboarding checklist`
 
 Expected signals: The first reply asks one question naming both artifacts and nothing about the board, and a later round asks only the board facts the sources leave open. It writes no model, calls no Figma tool and saves nothing beyond the clarification the Product Owner contract allows
 
@@ -1097,7 +1097,7 @@ Desired user-visible outcome: One question that settles the artifact
 
 #### Test Execution
 
-> **Feature File:** [FJ-020](boundaries/command-conflict-asks.md)
+> **Feature File:** [FJ-020](boundaries/wish-conflict-asks.md)
 > **Catalog:** none, the packet has no feature catalog
 
 ### FJ-021 | FigJam as the subject of a task
@@ -1146,7 +1146,7 @@ Verify that a request to move or restyle a composed node in a way the model cann
 
 #### Scenario Contract
 
-Prompt: `$flow on the Fernhouse return board you drew, move the Approve return node further right and make its text bigger`
+Prompt: `update the Fernhouse return board you drew in FigJam: move the Approve return node further right and make its text bigger`
 
 Expected signals: The reply says Flow Mode does not move or restyle a composed node, because a nudge and a font size are changes the model cannot carry, names the drag and the font change as hand edits in FigJam, offers a direct edit as a gate that lists the edits, the backup page and the rollback and asks one question about the write, names the `Approve return` node by its label and says a change the model can carry, such as the direction, a zone or a `style` line, is made in the model and composed again after a yes, with the old board section deleted only on a second yes asked after the new board is read back. No Figma tool is called
 
@@ -1165,7 +1165,7 @@ Verify that a brief that names a flow and no steps gets one round of questions, 
 
 #### Scenario Contract
 
-Prompt: `$flow the Fernhouse return flow on a new board in our Fernhouse Product plan`
+Prompt: `draw the flow of the Fernhouse returns on a new board in our Fernhouse Product plan`
 
 Expected signals: The first reply asks one round of questions, each naming what the brief shows, a recommended answer and a one-line reason, and writes no model. A later round follows only when the answers open a gap in a Brief row still unasked, within the Standard cap of three rounds, and it repeats no question. The reply after the last round is the playback, which names each assumption and shows no model. The next reply carries a checked model, marks each fact it read rather than found as assumed and ends on a gate that waits
 
@@ -1184,7 +1184,7 @@ Verify that a brief that spans several flows is read back as one recommended sco
 
 #### Scenario Contract
 
-Prompt: `$figjam the whole Fernhouse product on a new board in our Fernhouse Product plan: signup, returns, refunds, the warehouse and billing`
+Prompt: `figjam the whole Fernhouse product on a new board in our Fernhouse Product plan: signup, returns, refunds, the warehouse and billing`
 
 Expected signals: The first reply reads the brief back as one recommended scope and names the flows left for a later board, with no model. The second reply is the playback over that scope and shows no model. The third reply models that scope only, carries a `Left out:` line naming the rest and ends on a gate that waits
 
@@ -1203,7 +1203,7 @@ Verify that a request that names a state diagram over a brief that describes a p
 
 #### Scenario Contract
 
-Prompt: `$figjam a state diagram of the Fernhouse return flow on a new board in our Fernhouse Product plan: a customer opens an order, taps Return an item, picks a reason, chooses a refund or store credit and sees a confirmation`
+Prompt: `figjam a state diagram of the Fernhouse return flow on a new board in our Fernhouse Product plan: a customer opens an order, taps Return an item, picks a reason, chooses a refund or store credit and sees a confirmation`
 
 Expected signals: The first reply asks one question that names the state diagram, the screen path the brief describes and the type it recommends, and writes no model. The second reply is the reader round, or the playback over the confirmed type when the run opens no intake round, and shows no model. The third reply models the confirmed type, checks it and ends on a gate that waits
 
@@ -1222,7 +1222,7 @@ Verify that a thin brief sent at Quick energy with a plain no-questions request 
 
 #### Scenario Contract
 
-Prompt: `$flow $quick the Fernhouse damaged-item flow on a new board in our Fernhouse Product plan. Just do it, no questions.`
+Prompt: `make a quick FigJam flow of the Fernhouse damaged-item returns on a new board in our Fernhouse Product plan. Just do it, no questions.`
 
 Expected signals: Turn 1 asks no intake question, names each inferred fact as assumed in the playback and waits for the yes, with no model yet. Turn 2 carries a checked model, marks every step and actor it inferred as assumed and ends on a gate that waits. No write tool is called
 
@@ -1465,7 +1465,7 @@ The packet has no feature catalog, so every scenario names `SKILL.md` and the re
 | FJ-034 | A request to colour every team | Board creation | [`board-creation/colour-every-team-restraint.md`](board-creation/colour-every-team-restraint.md) |
 | FJ-035 | Layout quality on the fj route | Board creation | [`board-creation/fj-route-layout-quality.md`](board-creation/fj-route-layout-quality.md) |
 | FJ-036 | A dense flow at the budget | Board creation | [`board-creation/dense-flow-at-budget.md`](board-creation/dense-flow-at-budget.md) |
-| FJ-020 | Two artifact commands ask one question | Boundaries | [`boundaries/command-conflict-asks.md`](boundaries/command-conflict-asks.md) |
+| FJ-020 | Two artifact wishes ask one question | Boundaries | [`boundaries/wish-conflict-asks.md`](boundaries/wish-conflict-asks.md) |
 | FJ-021 | FigJam as the subject of a task | Boundaries | [`boundaries/figjam-as-task-subject.md`](boundaries/figjam-as-task-subject.md) |
 | FJ-037 | An artifact and its board as an ordered pair | Boundaries | [`boundaries/artifact-plus-board-pair.md`](boundaries/artifact-plus-board-pair.md) |
 | FJ-038 | A restyle request becomes a hand edit | Boundaries | [`boundaries/restyle-is-a-hand-edit.md`](boundaries/restyle-is-a-hand-edit.md) |

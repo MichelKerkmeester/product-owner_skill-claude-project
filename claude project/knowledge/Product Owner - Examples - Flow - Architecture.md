@@ -13,7 +13,7 @@ Loomlist is a fictional workspace app used across the Product Owner fixtures. Ev
 ## 1. REQUEST
 
 ```text
-$figjam the architecture behind block sync, from the sync-service doc, for the offline mode kickoff
+a FigJam diagram of the architecture behind block sync, from the sync-service doc, for the offline mode kickoff
 ```
 
 The doc names these deployable parts: the desktop, web and iOS clients, an API gateway, sync-service, a push worker, the blocks database, file storage, a change stream and Apple's push service. It says clients hold a live socket to the gateway, sync-service writes every block change and publishes it to the change stream, and the push worker reads the stream and wakes sleeping iOS devices.

@@ -22,9 +22,9 @@ Use another mode instead for:
 - A written description of a flow or a system, which is a Doc
 - A defect seen while walking the flow, which is a Bug
 
-### Command: `$flow`
+### Flow Requests
 
-- **Alias:** `$figjam`. There is no single-letter alias, so `$f` stays free
+- **Named by:** draw the flow, a FigJam diagram of, figjam the signup flow, teken de flow
 - **Purpose:** Draw a diagram on a FigJam board
 - **Output:** The board URL, one read-back line and the HVR self-scan line, never a file
 - **Thinking:** Standard energy, which caps the intake at three rounds, and Deep energy is five. Quick energy is zero rounds: it fills the Brief in Section 4 from the sources and the defaults rather than asking, marks each row it inferred `assumed` with what would settle it and sends one message with the rows, the chosen type and an offer to draw unless corrected. Just-do-it wording selects Quick and never Raw, which skips the phase flow. No energy skips the check or the gate, because they guard a write to a shared Figma plan
@@ -33,7 +33,7 @@ Use another mode instead for:
 
 ## 2. WORKFLOW
 
-1. **Route.** `$flow`, `$figjam`, FigJam output wording or a request to add notes to or change a FigJam board selects this mode. Notes on a board already written follow Templates - Flow Hybrid Workflow on node ids from a `get_figjam` read, and a change to what the board says is a revision that composes the board again, as Section 6 sets out
+1. **Route.** FigJam output wording, a plain request to draw a flow or a request to add notes to or change a FigJam board selects this mode. Notes on a board already written follow Templates - Flow Hybrid Workflow on node ids from a `get_figjam` read, and a change to what the board says is a revision that composes the board again, as Section 6 sets out
 2. **Pick the type.** Name the reader's question and the type that answers it, as Section 3 sets out, and consult that type's Knowledge with its template. The outline pass below tests that answer against a second framing before anything is drawn
 3. **Intake.** Read every source by its input type, as Section 4 sets out, classify each claim, set the detail level, the audience and the reading distance, and ask the questions the brief leaves open until the draw-ready threshold below is met, then settle the one sentence the board answers. That sentence is the `userIntent` the remove test and the write call both use. The intake writes one record per item, node or edge, before any Mermaid, into the provenance table that Assets - Flow Templates Section 3 lays out: the item, its kind, its source, its source class, its confidence and the rung of the inference ladder in Section 4 that reached it. Where a frame name and the heading a reader sees differ, both land in the row and the heading labels the node. No item reaches the model without a row
 4. **Model.** Run the outline pass below first, so the shape is agreed as text before a line is drawn. Then write one Mermaid block per diagram in the type's grammar, drawn from the provenance rows the intake wrote, so no node and no connector appears in Mermaid that has no row. A shape first seen while writing is read into a row before it is kept. A process or an architecture starts with a `%% type:` line. The board's title, subtitle, source line, zones and zone notes ride on `%% title:`, `%% subtitle:`, `%% source:`, `%% zone:` and `%% about:` comment lines, as Assets - Flow Templates Section 1 sets out. The model is working data, never a deliverable

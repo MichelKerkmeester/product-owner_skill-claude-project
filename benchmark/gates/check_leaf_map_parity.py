@@ -17,14 +17,12 @@ request it cannot see would pass every check while the leaf router found no
 intent for it.
 
 One departure from the shared script is deliberate. That script matches every
-keyword as a substring, so the `$d` of the Doc lane hits `$document`, `$docs`
-and `$debug`, and `$e` hits `$email`. `AGENTS.md` says none of those is a
-command: a `$` command counts only as an exact standalone token. This replay
-holds a `$` keyword to that rule, and a fixed table of command-shaped strings
-proves it on every run, so the block cannot drift back into a matcher that
-reads a word as a command. Stage one matches commands exactly through
-`routerPolicy.packetCommands` and the packet router does the same, so the block
-only has to be right about phrases.
+keyword as a substring, so a short keyword hits inside a longer word. This
+replay matches every keyword on word boundaries instead, and a fixed table of
+trap strings proves on every run that a lookalike word scores nothing and a
+plain phrase scores its lane, so the block cannot drift back into a matcher
+that reads a substring as a signal. No keyword carries a `$`: requests arrive
+in plain words, and stage one and the packet router read them the same way.
 
 Usage:
   check_leaf_map_parity.py -> exit 0 when every lane, packet and gold row agree, exit 1 otherwise
@@ -65,20 +63,28 @@ FIGJAM_PACKET = "sk-create-figjam"
 # lane has to equal that entry, or the hub loads leaves the packet would not.
 VENDORED_LANE_INTENT = {"CLICK_UP": "CUPT_DAILY", "FIGMA": "CREATE_RENDER"}
 ARTIFACT_LANES = {"TASK", "BRIEFING", "BUG", "DOC", "STORY", "EPIC"}
-# A `$` command is an exact standalone token. The edges are the packet router's own
-# (references/router-contract.md), which is where `$d,` stays a command and `$d.md`,
-# `$doc/path` and `$docs` do not.
-TOKEN_START = r"(?<![\w$])"
-TOKEN_END = r"(?![\w$/-]|\.\w)"
-# Strings AGENTS.md names as not commands, plus the nine a fresh review found the
-# substring match reading as commands. Each must score no intent.
-NOT_COMMANDS = (
-    "$document", "$docs", "$debug", "$d.md", "$doc/path", "$stories", "$prds", "$sort",
-    "$epics", "$email", "$e.md", "$flowchart", "$briefings", "$brief",
+# Trap strings that must score no intent: a lookalike word, an amount that
+# keeps its `$`, a path that only resembles a naming, and an old shortcut typed
+# out of habit, which now reads as the plain word it names and scores nothing
+# on its own.
+NOT_SIGNALS = (
+    "quicksand in the filter design",
+    "the invoice totals us$500 before tax",
+    "doc/path is a path and not a command",
+    "taskforce sync notes",
+    "$flow the location change from these screenshots",
+    "$q",
 )
-# Command shapes that must keep scoring, one per way a command can be written.
-COMMANDS = {"$d,": "DOC", "$s": "STORY", "$e": "EPIC", "$briefing": "BRIEFING",
-    "$task --subtask": "TASK", "$flow": "FLOW"}
+# Plain phrases that must keep scoring their lane, one per artifact kind.
+PLAIN_SIGNALS = {
+    "draw the flow": "FLOW",
+    "write a task": "TASK",
+    "log a bug": "BUG",
+    "write a doc": "DOC",
+    "write a prd": "STORY",
+    "write an epic": "EPIC",
+    "write a briefing": "BRIEFING",
+}
 # The shared replay keeps every intent within this many points of the top score.
 AMBIGUITY_DELTA = 1
 CASES = Path("benchmark/hub-routing-cases.json")
@@ -129,15 +135,12 @@ def packet_leaves(packet: str, intent: str) -> list[str]:
 
 
 def keyword_hits(keyword: str, text: str) -> bool:
-    """Whether one keyword hits the lowercased request.
+    """Whether one keyword hits the lowercased request on word boundaries.
 
-    A `$` keyword is a command and hits only as an exact standalone token. Every
-    other keyword is a phrase and hits anywhere in the text, as in the shared replay.
+    A hyphen counts as part of a word, so a keyword never fires inside a longer
+    word or a hyphenated compound, and no keyword carries a `$`.
     """
-    keyword = keyword.lower()
-    if keyword.startswith("$"):
-        return re.search(TOKEN_START + re.escape(keyword) + TOKEN_END, text) is not None
-    return keyword in text
+    return re.search(r"(?<![\w-])" + re.escape(keyword.lower()) + r"(?![\w-])", text) is not None
 
 
 def replay_intents(request: str, signals: dict[str, dict]) -> set[str]:
@@ -161,14 +164,14 @@ def replay_intents(request: str, signals: dict[str, dict]) -> set[str]:
     return {intent for intent, score in scores.items() if top - score <= AMBIGUITY_DELTA}
 
 
-def command_shape_problems(signals: dict[str, dict]) -> list[str]:
-    """Hold the keyword block to the exact-token rule for `$` commands."""
+def phrase_shape_problems(signals: dict[str, dict]) -> list[str]:
+    """Hold the keyword block to word-boundary matching and plain phrases."""
     problems: list[str] = []
-    for text in NOT_COMMANDS:
+    for text in NOT_SIGNALS:
         kept = replay_intents(text, signals)
         if kept:
-            problems.append(f"ROUTER.md keywords read {text!r} as {sorted(kept)}, but it is not a command")
-    for text, lane in COMMANDS.items():
+            problems.append(f"ROUTER.md keywords read {text!r} as {sorted(kept)}, but it names no artifact")
+    for text, lane in PLAIN_SIGNALS.items():
         kept = replay_intents(text, signals)
         if kept != {lane}:
             problems.append(f"ROUTER.md keywords read {text!r} as {sorted(kept) or 'no intent'}, expected {lane}")
@@ -242,7 +245,7 @@ def main() -> int:
         check_resources(lane, packet, resources)
 
     errors.extend(replay_problems(intent_signals))
-    errors.extend(command_shape_problems(intent_signals))
+    errors.extend(phrase_shape_problems(intent_signals))
     for lane, intent in VENDORED_LANE_INTENT.items():
         try:
             wanted = packet_leaves(LANE_TO_PACKET[lane], intent)
@@ -260,7 +263,7 @@ def main() -> int:
         return 1
     print(
         f"PASSED {len(lane_keys)} router lanes and DEFAULT_RESOURCE match {len(modes)} packet manifests, "
-        "including FLOW, the FLOW keywords replay every hub gold row and a `$` keyword counts only as an exact command"
+        "including FLOW, the FLOW keywords replay every hub gold row and every keyword matches on word boundaries"
     )
     return 0
 

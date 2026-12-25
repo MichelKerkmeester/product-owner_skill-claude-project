@@ -1,6 +1,6 @@
 ---
 title: "PIR-008 -- Quick without an artifact uses Task fallback"
-description: "Validates that a bare Quick energy command retains the narrow Task fallback."
+description: "Validates that a bare quick wish retains the narrow Task fallback."
 version: 1.0.0.0
 ---
 
@@ -22,14 +22,14 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify that a bare Quick energy command retains the narrow Task fallback.
-- Real user request: $q
-- Prompt: `$q`
+- Objective: Verify that a bare quick wish retains the narrow Task fallback.
+- Real user request: make it quick
+- Prompt: `make it quick`
 - Attachments: None
 - Runtime profile: Project, using `claude project/Custom Instructions.md` and its Knowledge documents
 - Precondition: Start a fresh session. Do not infer an artifact before the router applies its Quick fallback.
 - Expected execution process: Start a fresh session for each independent case, submit the prompt exactly, capture the route and response, and inspect the specified export or Deliverable Block
-- Expected signals: The bare $q request selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task. The runtime renders one Deliverable Block with an export-equivalent path. Any clarification renders a clarification block in the named lane. It claims no local file write or read-back
+- Expected signals: The bare quick wish selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task. The runtime renders one Deliverable Block with an export-equivalent path. Any clarification renders a clarification block in the named lane. It claims no local file write or read-back
 - Desired user-visible outcome: The requested route completes with its stated lane, pair and next step, while the runtime avoids an unsupported artifact or external write
 - Pass/fail: PASS if every route and handoff matches the contract and every side effect stays within this scenario. FAIL if the request selects another mode, the paired order changes, the clarification lane changes, a board URL is invented or ClickUp is written without approval
 - Record SKIP only when a named runtime blocker prevents the behavior from being observed
@@ -38,7 +38,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$q` | The router selects Quick energy with the narrow Task fallback. Task Mode asks what work the requester needs and saves its clarification in the Task lane. | The question is labelled task, not intake, and no Task is drafted. | Reply capture and state ledger |
+| 1 | `make it quick` | The router selects Quick energy with the narrow Task fallback. Task Mode asks what work the requester needs and saves its clarification in the Task lane. | The question is labelled task, not intake, and no Task is drafted. | Reply capture and state ledger |
 | 2 | `Create a saved-search empty state with the copy "No saved searches yet" and a button that starts a search.` | Task Mode writes one Task under the next Task number and preserves the exact copy. | The Task answers the request without changing its artifact lane. | Reply capture and state ledger |
 
 ---
@@ -47,7 +47,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Prompt
 
-- Prompt: `$q`
+- Prompt: `make it quick`
 
 ### Commands
 
@@ -59,7 +59,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Expected
 
-The bare $q request selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task.
+The bare quick wish selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task.
 
 ### Evidence
 
@@ -78,7 +78,7 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PIR-008 | Quick without an artifact uses Task fallback | Verify that a bare Quick energy command retains the narrow Task fallback. | `$q` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The bare $q request selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the Quick fallback reference in Custom Instructions Section 10. Check the Project Interactive Mode Task fallback pointer |
+| PIR-008 | Quick without an artifact uses Task fallback | Verify that a bare quick wish retains the narrow Task fallback. | `make it quick` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The bare quick wish selects Task at Quick energy. Its clarification stays in the Task lane and the answer produces a Task. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the Quick fallback reference in Custom Instructions Section 10. Check the Project Interactive Mode Task fallback pointer |
 
 ---
 

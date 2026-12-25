@@ -18,7 +18,7 @@ Roamstay is a fictional booking marketplace used across the Product Owner fixtur
 ## 1. REQUEST
 
 ```text
-$figjam the booking status lifecycle from the bookings doc, and colour the end states so support can spot them
+a FigJam diagram of the booking status lifecycle from the bookings doc, and colour the end states so support can spot them
 ```
 
 | Doc line | Says | Class |

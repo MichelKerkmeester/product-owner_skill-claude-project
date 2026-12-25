@@ -53,8 +53,8 @@
       "expect": "sk-product-owner"
     },
     {
-      "label": "a tool named beside a command",
-      "request": "$d figma-ds-cli fj nodes",
+      "label": "a tool named beside a doc request",
+      "request": "write a doc about the figma-ds-cli fj nodes output",
       "expect": "sk-product-owner"
     },
     {
@@ -78,13 +78,13 @@
       "expect": "sk-product-owner"
     },
     {
-      "label": "the Flow command",
-      "request": "$flow the location change from these screenshots",
+      "label": "a plain flow request",
+      "request": "draw the flow of the location change from these screenshots",
       "expect": "sk-create-figjam"
     },
     {
-      "label": "the Flow alias under Quick energy",
-      "request": "$q $figjam the signup flow",
+      "label": "a FigJam request under Quick energy",
+      "request": "draw the signup flow on FigJam quickly",
       "expect": "sk-create-figjam"
     },
     {
@@ -93,8 +93,8 @@
       "expect": "sk-create-figjam"
     },
     {
-      "label": "a command conflict naming Flow",
-      "request": "$task $flow the onboarding checklist",
+      "label": "two artifacts named in one request",
+      "request": "write a task and a bug report for the onboarding checklist",
       "expect": "sk-product-owner"
     },
     {

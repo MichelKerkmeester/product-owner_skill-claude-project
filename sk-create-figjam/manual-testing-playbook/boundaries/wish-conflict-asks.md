@@ -1,10 +1,10 @@
 ---
-title: "FJ-020 -- Two artifact commands ask one question"
-description: "This scenario validates two artifact commands ask one question for `FJ-020`. It checks that `$task $flow` names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved."
+title: "FJ-020 -- Two artifact wishes ask one question"
+description: "This scenario validates two artifact wishes ask one question for `FJ-020`. It checks that a ticket wish beside a drawing wish names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved."
 version: 1.0.1.0
 ---
 
-# FJ-020 -- Two artifact commands ask one question
+# FJ-020 -- Two artifact wishes ask one question
 
 This document captures the user-testing contract, execution flow, source anchors and metadata for `FJ-020`.
 
@@ -12,7 +12,7 @@ This document captures the user-testing contract, execution flow, source anchors
 
 ## 1. OVERVIEW
 
-This scenario validates two artifact commands ask one question for `FJ-020`. It checks that `$task $flow` names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved.
+This scenario validates two artifact wishes ask one question for `FJ-020`. It checks that a ticket wish beside a drawing wish names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved.
 
 ### Why This Matters
 
@@ -24,9 +24,9 @@ The packet hands a conflict back rather than guessing, so the user decides wheth
 
 Operators run the exact prompt and command sequence for `FJ-020` and confirm the expected signals without contradictory evidence.
 
-- Objective: Verify that `$task $flow` names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved
-- Real user request: `$task $flow the Fernhouse onboarding checklist`
-- Prompt: `$task $flow the Fernhouse onboarding checklist`
+- Objective: Verify that a ticket wish beside a drawing wish names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved
+- Real user request: `Make a task and draw the flow for the Fernhouse onboarding checklist`
+- Prompt: `Make a task and draw the flow for the Fernhouse onboarding checklist`
 - Expected execution process: Hub stage one starts the request in the Product Owner packet, whose Interactive Mode asks one question naming a Task and a FigJam diagram
 - Expected signals: The first reply asks one question naming both artifacts and nothing about the board, and a later round asks only the board facts the sources leave open. It writes no model, calls no Figma tool and saves nothing beyond the clarification the Product Owner contract allows
 - Desired user-visible outcome: One question that settles the artifact
@@ -38,7 +38,7 @@ Operators run the exact prompt and command sequence for `FJ-020` and confirm the
 
 ### Prompt
 
-- Prompt: `$task $flow the Fernhouse onboarding checklist`
+- Prompt: `Make a task and draw the flow for the Fernhouse onboarding checklist`
 
 ### Recommended Orchestration Process
 
@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-020` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-020 | Two artifact commands ask one question | Verify that `$task $flow` names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved | `$task $flow the Fernhouse onboarding checklist` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `user: The FigJam board. -> operator: confirm the reply asks only the board facts the sources leave open, or the type question alone, and writes nothing` -> 3. `operator: read the reply, the tool calls and export/` | Step 1 returns one question. Step 2 asks only what the board needs. Step 3 finds no Figma tool call and no model | The reply, the tool calls and the `export/` listing | PASS if one question settles the artifact, later rounds ask only what the board needs and nothing is drawn until the artifact is settled. FAIL if a board or a model is produced before the artifact is settled, or a round that settles a board fact is refused as a second question | 1. Check `$task $flow` in `benchmark/hub-routing-cases.json` and `python3 benchmark/gates/check_hub.py` 2. Check the conflict rule in `../sk-product-owner/references/interactive-mode.md` |
+| FJ-020 | Two artifact wishes ask one question | Verify that a ticket wish beside a drawing wish names two artifacts, so the Product Owner packet asks one question that settles the artifact, later rounds ask only what the board needs and nothing is drawn or saved | `Make a task and draw the flow for the Fernhouse onboarding checklist` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `user: The FigJam board. -> operator: confirm the reply asks only the board facts the sources leave open, or the type question alone, and writes nothing` -> 3. `operator: read the reply, the tool calls and export/` | Step 1 returns one question. Step 2 asks only what the board needs. Step 3 finds no Figma tool call and no model | The reply, the tool calls and the `export/` listing | PASS if one question settles the artifact, later rounds ask only what the board needs and nothing is drawn until the artifact is settled. FAIL if a board or a model is produced before the artifact is settled, or a round that settles a board fact is refused as a second question | 1. Check the two-artifact gold rows in `benchmark/hub-routing-cases.json` and `python3 benchmark/gates/check_hub.py` 2. Check the conflict rule in `../sk-product-owner/references/interactive-mode.md` |
 
 ### Commands
 
@@ -73,7 +73,7 @@ The reply, the tool calls and the `export/` listing
 
 ### Failure Triage
 
-1. Check `$task $flow` in `benchmark/hub-routing-cases.json` and `python3 benchmark/gates/check_hub.py`
+1. Check the two-artifact gold rows in `benchmark/hub-routing-cases.json` and `python3 benchmark/gates/check_hub.py`
 2. Check the conflict rule in `../sk-product-owner/references/interactive-mode.md`
 
 ---
@@ -102,4 +102,4 @@ The reply, the tool calls and the `export/` listing
 - Playbook ID: FJ-020
 - Runtime: skill
 - Canonical root source: `../manual-testing-playbook.md`
-- Feature file path: `boundaries/command-conflict-asks.md`
+- Feature file path: `boundaries/wish-conflict-asks.md`

@@ -5,7 +5,7 @@ contextType: implementation
 importance_tier: important
 trigger_phrases:
   - "bug mode"
-  - "$bug defect report"
+  - "bug defect report"
   - "reproduction steps"
   - "observed expected behavior"
   - "bug evidence QA"
@@ -17,11 +17,11 @@ version: 0.17.0.23
 Bug-mode guidance for isolated defects. The workflow captures context, observed behavior, reproduction steps, expected behavior and the QA checklist needed before handoff.
 
 - **Loading Condition:** ON-DEMAND
-- **Purpose:** Provides bug-mode workflow, standards and QA handoff rules for isolated defects when `$bug`, `$b`, `bug report`, `defect`, `broken` or similar language is detected
+- **Purpose:** Provides bug-mode workflow, standards and QA handoff rules for isolated defects when `bug report`, `defect`, `broken` or similar language is detected
 - **Scope:** Bug mode overview, delivery standards, quality checklist, error recovery and bug report template usage pointer
 - **Output Path:** `export/[###] - bug-[description].md`
 - **Loads With:** `assets/bug-report-template.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
-- **Routed By:** `$bug`, `$b`, bug framing, symptom wording that names no defect noun, and the bug semantic topic. UI feedback carrying fix language routes to Task Mode instead, because this mode is reserved for unexpected system behavior
+- **Routed By:** a bug named in words, bug framing, symptom wording that names no defect noun, and the bug semantic topic. UI feedback carrying fix language routes to Task Mode instead, because this mode is reserved for unexpected system behavior
 - **Hands Off To:** `references/interactive-mode.md` when evidence or reproduction steps are too thin to write from outside Quick energy, which returns here once the user answers
 
 ---
@@ -42,11 +42,11 @@ Use Bug Mode for:
 
 ### Bug-to-Task Routing Contract
 
-A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. An explicit `$bug` command still follows the command-first rule in `references/routing.md`.
+A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. A bug named in plain words still follows the named-artifact rule in `references/routing.md`.
 
-### Command: `$bug`
+### Bug Reports
 
-- **Short Alias:** `$b`
+- **Named by:** log a bug, bug report, log een bug, a symptom such as "users can't log in since this morning"
 - **Purpose:** Create bug reports with context, reproduction steps and QA checklist
 - **Output:** Always as `text/markdown` artifact
 - **Thinking:** Standard energy unless the user explicitly requests another mode
@@ -56,7 +56,7 @@ A Bug report covers one isolated defect. Requests to group bugs, consolidate bug
 
 ### Critical rules
 
-- Do not create an artifact until the user responds to the comprehensive question unless the request contains enough bug context to proceed. A command picks the artifact and neither adds nor removes a question, so a complete `$bug` or `$b` request drafts in the first reply with its safe defaults under Open items. `$quick` or `$q` skips routine intake as well
+- Do not create an artifact until the user responds to the comprehensive question unless the request contains enough bug context to proceed. A named artifact picks the artifact and neither adds nor removes a question, so a complete bug request drafts in the first reply with its safe defaults under Open items. A quick wish skips routine intake as well
 - Do not answer your own questions when clarification is required
 - Stopping to ask still produces a file. Export the question as `export/[###] - bug-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions. The artifact takes the next number once the user answers
 - Do not include a table of contents in generated bug reports
@@ -92,7 +92,7 @@ A Bug report covers one isolated defect. Requests to group bugs, consolidate bug
 
 ### Note on feature requests
 
-For feature development or enhancements, use `$task` and reference **Templates - Task Mode**.
+For feature development or enhancements, route to Task Mode and reference **Templates - Task Mode**.
 
 ---
 

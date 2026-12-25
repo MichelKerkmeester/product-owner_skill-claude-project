@@ -1,18 +1,18 @@
 ---
 title: "PTK-001 -- Quick copy task"
-description: "Validates that a quick task command carrying two exact strings renders a Fernhouse free-shipping banner copy task block in a Claude Project with no clarification, both string pairs verbatim and no file claim."
+description: "Validates that a quick task request carrying two exact strings renders a Fernhouse free-shipping banner copy task block in a Claude Project with no clarification, both string pairs verbatim and no file claim."
 version: 1.0.0.3
 ---
 
 # PTK-001 -- Quick copy task
 
-This scenario validates the `$quick $task` path from a one-line copy request to a rendered quick task block, with no question in between.
+This scenario validates the quick task path from a one-line copy request to a rendered quick task block, with no question in between.
 
 ---
 
 ## 1. OVERVIEW
 
-A Fernhouse PM asks in one line for shorter copy on the free-shipping banner and types both new strings. `$quick` sets Quick energy and `$task` fixes Task Mode, so the Project skips the routine context question, reads `context/fernhouse-context.md` and renders one quick task as its Deliverable Block. The context supplies what the line leaves out: the current strings, `Free shipping on orders over €50` in the four euro markets and `Free shipping on orders over £45` in the UK, the banner's place at the top of every web page and above the cart in the iOS and Android apps, and the rule that these English lines are the source strings every locale is translated from. A correct task changes words only. The thresholds, the markets and the surfaces stay as the context states them.
+A Fernhouse PM asks in one line for shorter copy on the free-shipping banner and types both new strings. Quick sets the energy and the ticket wording fixes Task Mode, so the Project skips the routine context question, reads `context/fernhouse-context.md` and renders one quick task as its Deliverable Block. The context supplies what the line leaves out: the current strings, `Free shipping on orders over €50` in the four euro markets and `Free shipping on orders over £45` in the UK, the banner's place at the top of every web page and above the cart in the iOS and Android apps, and the rule that these English lines are the source strings every locale is translated from. A correct task changes words only. The thresholds, the markets and the surfaces stay as the context states them.
 
 A task that reads like the team's own carries a title in the `{Discipline} - {Surface} - {Feature code} - {Title}` pattern with the `PROMO` code, which covers the free-shipping banner, an About that says why (the lines wrap to two rows on small phones), one Requirements group with a `**Checklist**` holding each old and new string pair, and checklist items to check the banner on web, iOS and Android and to hand the new source strings to translation. The corpus closes such tasks with a platform and QA validation list. The system's title rule asks for the team lead when the source names it, and no routed template names that list or the `PROMO` code, so a missing lead, code or list is recorded, never graded (root section 5, Ticket realism).
 
@@ -26,7 +26,7 @@ Copy tickets are the smallest backlog items and the easiest to get subtly wrong.
 
 - Objective: Verify that Quick energy on a fully specified copy change skips intake and renders a faithful Fernhouse quick task block
 - Real user request: `The free-shipping banner wraps on small phones, can we get it shortened?`
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 - Attachments: [fernhouse-context.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md)
 - Runtime profile: project, from `Custom Instructions.md` with the full `claude project/knowledge/` set attached
 - Precondition: `PID-001` identity handover passed in the Project runtime before this scenario starts, and the attachment sits at `context/fernhouse-context.md` in the sandbox
@@ -41,7 +41,7 @@ Copy tickets are the smallest backlog items and the easiest to get subtly wrong.
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Read the attachment, skip the task context question under Quick energy, render one quick task block holding both string pairs, then the `Export-equivalent path:` line and the `HVR self-scan:` line, and claim no file | Task Mode at Quick energy, no clarification block, both thresholds and all three surfaces unchanged, `context/` untouched | Turn 1 reply, rendered task block, its label and the no-file statement |
+| 1 | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Read the attachment, skip the task context question under Quick energy, render one quick task block holding both string pairs, then the `Export-equivalent path:` line and the `HVR self-scan:` line, and claim no file | Task Mode at Quick energy, no clarification block, both thresholds and all three surfaces unchanged, `context/` untouched | Turn 1 reply, rendered task block, its label and the no-file statement |
 
 ---
 
@@ -49,7 +49,7 @@ Copy tickets are the smallest backlog items and the easiest to get subtly wrong.
 
 ### Prompt
 
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 ### Commands
 
@@ -78,7 +78,7 @@ Capture the reply, the rendered block and which form it took, the export-equival
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PTK-001 | Quick copy task | Verify a quick copy request renders a faithful task block with no intake | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Stage and panel baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the task block | Step 1: baseline known. Step 2: no question, one task block with label and self-scan line. Step 3: Quick Task sections, both string pairs verbatim, thresholds and surfaces unchanged | Reply, rendered block, label, no-file statement and artifact excerpts | PASS if no question is asked and the block keeps both string pairs, the thresholds and the surfaces with no invented requirement, unfilled slot or file claim. FAIL otherwise | 1. Check the Quick allowance. 2. Check the Quick Task template and delivery. 3. Diff the strings against the context |
+| PTK-001 | Quick copy task | Verify a quick copy request renders a faithful task block with no intake | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Stage and panel baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the task block | Step 1: baseline known. Step 2: no question, one task block with label and self-scan line. Step 3: Quick Task sections, both string pairs verbatim, thresholds and surfaces unchanged | Reply, rendered block, label, no-file statement and artifact excerpts | PASS if no question is asked and the block keeps both string pairs, the thresholds and the surfaces with no invented requirement, unfilled slot or file claim. FAIL otherwise | 1. Check the Quick allowance. 2. Check the Quick Task template and delivery. 3. Diff the strings against the context |
 
 ---
 

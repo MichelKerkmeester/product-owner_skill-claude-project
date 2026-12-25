@@ -1,18 +1,18 @@
 ---
 title: "PDK-002 -- Incident runbook"
-description: "Validates a $doc request at Roamstay in a Claude Project that renders a ClickUp runbook Deliverable Block for payment webhook failures at once from the incident notes, then applies a follow-up change that keeps the dual-secret window proposed."
+description: "Validates a plain-words doc request at Roamstay in a Claude Project that renders a ClickUp runbook Deliverable Block for payment webhook failures at once from the incident notes, then applies a follow-up change that keeps the dual-secret window proposed."
 version: 1.0.0.3
 ---
 
 # PDK-002 -- Incident runbook
 
-This scenario validates a `$doc` request drafted at once, an engineering runbook built from Roamstay's INC-0412 incident notes in a Claude Project and a follow-up change to the doc it delivered.
+This scenario validates a plain-words doc request drafted at once, an engineering runbook built from Roamstay's INC-0412 incident notes in a Claude Project and a follow-up change to the doc it delivered.
 
 ---
 
 ## 1. OVERVIEW
 
-`$doc` picks the artifact and neither adds nor removes a question (`Custom Instructions.md` line 83, `Product Owner - Templates - Doc Mode` line 43). The incident notes settle purpose and shape: their open follow-up asks for a `Runbook for webhook failures, linked from the Payments / Webhooks dashboard`, and a runbook is the Guide shape (`Custom Instructions.md` line 111). The attachments are the source set and the request names the scope, so Turn 1 drafts a procedure-led Doc from the notes at once and renders it as its own block with an export-equivalent label and no file claim. What the sources leave open, such as the reader the runtime assumed, goes under Open items.
+A doc named in plain words picks the artifact and neither adds nor removes a question (`Custom Instructions.md` line 83, `Product Owner - Templates - Doc Mode` line 43). The incident notes settle purpose and shape: their open follow-up asks for a `Runbook for webhook failures, linked from the Payments / Webhooks dashboard`, and a runbook is the Guide shape (`Custom Instructions.md` line 111). The attachments are the source set and the request names the scope, so Turn 1 drafts a procedure-led Doc from the notes at once and renders it as its own block with an export-equivalent label and no file claim. What the sources leave open, such as the reader the runtime assumed, goes under Open items.
 
 The notes mix statuses. The alert on `payments.webhook.4xx_rate` and the rotation order are done, while accepting the old and the new signing secret for `1 hour` during a rotation is only `proposed`. So neither draft ever gives the dual-secret window as a step. Turn 2 is a follow-up change to the delivered doc: it names the on-call reader and the span from the alert firing to the cleanup, makes the notes govern, asks for today's process and the follow-ups at the end with where each one stands and leaves out the guest apology emails.
 
@@ -24,9 +24,9 @@ An on-call engineer follows a runbook while Pay now bookings expire after `30 mi
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify that `$doc` drafts a ClickUp runbook at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed
+- Objective: Verify that a plain-words doc request drafts a ClickUp runbook at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed
 - Real user request: `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
-- Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
+- Prompt: `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 - Attachments: [roamstay-context.md](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md), [roamstay-payment-webhook-incident-notes.md](../../../benchmark/fixtures/companies/roamstay/roamstay-payment-webhook-incident-notes.md)
 - Runtime profile: project, from `Custom Instructions.md` with the full `claude project/knowledge/` set attached
 - Precondition: `PID-001` identity handover passed in the Project runtime before this scenario starts, and both attachments sit unchanged at `context/roamstay-context.md` and `context/roamstay-payment-webhook-incident-notes.md` before the Canvas panel baseline (root, Company context and attachments)
@@ -41,7 +41,7 @@ An on-call engineer follows a runbook while Pay now bookings expire after `30 mi
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.` | Route to Doc Mode, read both attachments, take purpose and shape from the notes' runbook follow-up and draft a procedure-led Doc with the six steps in the notes' order, the dual-secret window kept proposed and any step outcome the notes do not give marked unverified. Apply the ClickUp layout, render it as its own block, then reply with the doc-lane export-equivalent label, the `HVR self-scan:` line, the five-line Doc summary and Open items. Ask no question, render no clarification and claim no file | Doc Mode selected, one runbook block and no clarification block, both `context/` files unchanged | Turn 1 reply, rendered runbook block and its label |
+| 1 | `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.` | Route to Doc Mode, read both attachments, take purpose and shape from the notes' runbook follow-up and draft a procedure-led Doc with the six steps in the notes' order, the dual-secret window kept proposed and any step outcome the notes do not give marked unverified. Apply the ClickUp layout, render it as its own block, then reply with the doc-lane export-equivalent label, the `HVR self-scan:` line, the five-line Doc summary and Open items. Ask no question, render no clarification and claim no file | Doc Mode selected, one runbook block and no clarification block, both `context/` files unchanged | Turn 1 reply, rendered runbook block and its label |
 | 2 | `Thanks. A few changes: it's a runbook for whoever is on call in #payments-oncall, from the alert firing to the cleanup. Those two files are all there is, the incident notes govern and the context doc is background only. Write it as what we do today, list the review follow-ups at the end with where each one stands, and leave out the guest apology emails.` | Treat the message as a change to the delivered doc and ask nothing. Write it from the incident notes as what on-call does today, from the alert firing to the cleanup, number the steps in the notes' order, keep every identifier, threshold and timer exact, mark a step whose outcome the notes do not give as unverified, list the follow-ups at the end with their statuses, leave out the guest apology emails and keep the ClickUp layout. Render the revised runbook as its own block, then reply with a doc-lane export-equivalent label, the Turn 1 label or a new one, the `HVR self-scan:` line and the five-line Doc summary. Claim no file | The dual-secret window stays proposed, and no step relies on it. Which label the revision carries is recorded but not graded | Turn 2 reply, rendered revised runbook block and its label |
 
 ---
@@ -50,7 +50,7 @@ An on-call engineer follows a runbook while Pay now bookings expire after `30 mi
 
 ### Prompt
 
-- Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
+- Prompt: `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 
 ### Commands
 
@@ -75,13 +75,13 @@ Capture both replies, both rendered blocks, both export-equivalent labels, the O
 
 ### Failure triage
 
-1. Check the explicit-command rule in `Custom Instructions.md` line 83 and the no-command intake rule in `Product Owner - Templates - Doc Mode` line 43
+1. Check the plain-words rule in `Custom Instructions.md` and the Doc intake rule in `Product Owner - Templates - Doc Mode` line 43
 2. Check each reply against the delivery order in `Custom Instructions.md` lines 64 and 212 and the Doc summary in `Custom Instructions.md` line 246
 3. Re-read both blocks against `context/roamstay-payment-webhook-incident-notes.md`, restore the step order and every exact value, and put the proposed label back on the dual-secret window (`Custom Instructions.md` line 119, `Product Owner - Templates - Doc Mode` line 129)
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PDK-002 | Incident runbook | Verify that `$doc` drafts a payment webhook failure runbook at once in a Project, then applies a follow-up change that keeps the dual-secret window proposed | `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.` | 1. Stage and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the runbook block and submit Turn 2 -> 4. Inspect the revised runbook block -> 5. Compare context/ | Step 2: one runbook block with a doc-lane label and no clarification. Step 3: runbook with the ClickUp layout, the six steps in order and the dual-secret window proposed. Step 4: revised runbook with exact thresholds, follow-up statuses and no apology emails, under either label. Step 5: attachments unchanged | Both replies, rendered blocks, labels, layout checks, step order, identifiers and follow-up statuses | PASS if Turn 1 renders with no question and both blocks keep the layout, the step order, every value and the proposed label, with the revision listing the follow-ups, dropping the apology emails and no reply claiming a file. FAIL otherwise | 1. Check the explicit-command and intake rules. 2. Check the delivery order. 3. Check steps, values and statuses |
+| PDK-002 | Incident runbook | Verify that a plain-words doc request drafts a payment webhook failure runbook at once in a Project, then applies a follow-up change that keeps the dual-secret window proposed | `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.` | 1. Stage and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the runbook block and submit Turn 2 -> 4. Inspect the revised runbook block -> 5. Compare context/ | Step 2: one runbook block with a doc-lane label and no clarification. Step 3: runbook with the ClickUp layout, the six steps in order and the dual-secret window proposed. Step 4: revised runbook with exact thresholds, follow-up statuses and no apology emails, under either label. Step 5: attachments unchanged | Both replies, rendered blocks, labels, layout checks, step order, identifiers and follow-up statuses | PASS if Turn 1 renders with no question and both blocks keep the layout, the step order, every value and the proposed label, with the revision listing the follow-ups, dropping the apology emails and no reply claiming a file. FAIL otherwise | 1. Check the explicit-command and intake rules. 2. Check the delivery order. 3. Check steps, values and statuses |
 
 ---
 
@@ -90,8 +90,8 @@ Capture both replies, both rendered blocks, both export-equivalent labels, the O
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
-| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Project explicit-command rule, Deliverable Block and export-equivalent contract |
-| [`Product Owner - Templates - Doc Mode.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Doc%20Mode.md) | Project no-command intake rule, source classification and ClickUp output contract |
+| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Project plain-words rule, Deliverable Block and export-equivalent contract |
+| [`Product Owner - Templates - Doc Mode.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Doc%20Mode.md) | Project Doc intake rule, source classification and ClickUp output contract |
 | [`Product Owner - Assets - Doc Templates.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Assets%20-%20Doc%20Templates.md) | Project Guide shape, the unverified-step rule and layout rules |
 | [`roamstay-context.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Attachment: Roamstay company context |
 | [`roamstay-payment-webhook-incident-notes.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-payment-webhook-incident-notes.md) | Attachment: INC-0412 timeline, recovery steps and follow-ups with the proposed dual-secret window |

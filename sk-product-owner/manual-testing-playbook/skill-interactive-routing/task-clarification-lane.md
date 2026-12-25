@@ -23,8 +23,8 @@ A routing rule is useful only when the selected mode and its next action agree w
 ## 2. SCENARIO CONTRACT
 
 - Objective: Verify that missing Task context uses the task clarification label rather than the generic intake lane.
-- Real user request: $task Improve checkout reliability for Fernhouse.
-- Prompt: `$task Improve checkout reliability for Fernhouse.`
+- Real user request: Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.
+- Prompt: `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.`
 - Attachments: None
 - Runtime profile: skill, using `AGENTS.md` and `sk-product-owner/`
 - Precondition: Start a fresh session. No attachments are required.
@@ -38,7 +38,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$task Improve checkout reliability for Fernhouse.` | Task Mode asks one context question, saves only the question as task-[description]-clarification.md and waits. | The clarification file uses the Task prefix and is outside any Story folder. | Reply capture and state ledger |
+| 1 | `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.` | Task Mode asks one context question, saves only the question as task-[description]-clarification.md and waits. | The clarification file uses the Task prefix and is outside any Story folder. | Reply capture and state ledger |
 | 2 | `Add an inline retry message after payment declines on iOS and Android. Keep the entered address. Success means the shopper can retry without entering the address again.` | Task Mode writes the Task after the answer, under the next number in the Task lane. | The clarification stays untouched and the Task carries the answer. | Reply capture and state ledger |
 
 ---
@@ -47,7 +47,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Prompt
 
-- Prompt: `$task Improve checkout reliability for Fernhouse.`
+- Prompt: `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.`
 
 ### Commands
 
@@ -78,7 +78,7 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| SIR-007 | Task clarification keeps the Task lane | Verify that missing Task context uses the task clarification label rather than the generic intake lane. | `$task Improve checkout reliability for Fernhouse.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | Turn 1 writes a clarification in the Task lane and does not draft a Task. Turn 2 writes the Task under the next number. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the clarification lane sentence in interactive-mode.md Section 2. Check the Task clarification label in the response template |
+| SIR-007 | Task clarification keeps the Task lane | Verify that missing Task context uses the task clarification label rather than the generic intake lane. | `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | Turn 1 writes a clarification in the Task lane and does not draft a Task. Turn 2 writes the Task under the next number. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the clarification lane sentence in interactive-mode.md Section 2. Check the Task clarification label in the response template |
 
 ---
 

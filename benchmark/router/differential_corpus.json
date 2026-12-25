@@ -1,9 +1,9 @@
 {
-  "quick-energy-and-false-prefixes": [
+  "quick-energy-and-lookalikes": [
     "a quick story about filters",
     "$epics are grouped on the roadmap"
   ],
-  "bare-commands-and-aliases": [
+  "habit-shortcuts": [
     "$task",
     "$t",
     "$bug",
@@ -29,7 +29,7 @@
     "$flow",
     "$figjam",
     "$flow the location change from these screenshots",
-    "$figjam $task fix the empty state padding",
+    "make a task and file a bug for the empty state padding",
     "$flowchart the login journey",
     "$figjams for the team",
     "make a FigJam flow from these screenshots",
@@ -46,7 +46,7 @@
     "document how the FigJam architecture board was built",
     "figjam the checkout flow, then write a story"
   ],
-  "false-prefix-tokens": [
+  "habit-lookalikes": [
     "$document the notification settings",
     "$docs are out of date",
     "$debug the failing test",

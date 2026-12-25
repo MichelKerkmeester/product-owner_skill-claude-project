@@ -18,7 +18,15 @@
 
 A product owner in a folder: it turns a rough request into a ticket your developers can build from, a design briefing, a bug report, a Story or Epic, or a source-safe doc. When a flow is easier to see than to read, it draws that too, as a FigJam board.
 
-Describe what you need in plain words or start with a `$` command. Product Owner drafts against a fixed template, checks the draft and only then hands it over. You keep the decisions. It does the structure, the formatting, the checking and the delivery.
+Describe what you need in plain words, for example:
+
+```text
+make a ticket for the creator payout pause
+write a user story for saved searches
+can you look at the onboarding emails?
+```
+
+Product Owner works out the rest and asks one question when the answer would change the result. It drafts against a fixed template, checks the draft and only then hands it over. You keep the decisions. It does the structure, the formatting, the checking and the delivery.
 
 It never invents a fact to fill a gap. A missing scope, a vague bug, a promised source that has not arrived or two sources that disagree get one question, and your answer goes straight into the draft.
 
@@ -45,7 +53,7 @@ Built for product managers and team leads who write the backlog and for the deve
 
 Three building blocks carry a request through Product Owner:
 
-1. **Routing** reads your command or your wording and picks the artifact. The repository root is a hub: its `SKILL.md` picks the packet and `ROUTER.md` maps the request to the files that packet loads
+1. **Routing** reads your wording and picks the artifact. The repository root is a hub: its `SKILL.md` picks the packet and `ROUTER.md` maps the request to the files that packet loads
 
 2. **Shaping** loads one mode reference and its template, never a second pair, plus at most one worked example
 
@@ -59,7 +67,7 @@ From request to delivery:
                               ▼
          ┌──────────────────────────────────────────┐
          │  ROUTER                                  │
-         │  1. Exact command     $task  $doc  $flow │
+         │  1. Named artifact   "make a ticket"     │
          │  2. Artifact framing  "a bug report"     │
          │  3. Topic score       nine topics        │
          │  4. Unsure            one question       │
@@ -94,7 +102,7 @@ A task takes one of five shapes: a standard task, a parent task that links one s
 
 What to design, and why.
 
-A design briefing is its own kind of artifact, never a task. It tells the Product Design team what to design and why, before a dev task exists. About holds a Problem and a Suggested solution, Briefing holds the design direction and Requirements holds the checklist a design review can tick, grouped by audience and facet. Open Questions sits below Briefing, and Dev Handover closes with three standard points. Ask for one with `$briefing` or with plain words such as "write a design briefing for the reach pause".
+A design briefing is its own kind of artifact, never a task. It tells the Product Design team what to design and why, before a dev task exists. About holds a Problem and a Suggested solution, Briefing holds the design direction and Requirements holds the checklist a design review can tick, grouped by audience and facet. Open Questions sits below Briefing, and Dev Handover closes with three standard points. Ask for one in plain words, such as "write a design briefing for the reach pause".
 
 ### Bug Reports
 
@@ -140,7 +148,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.45.0, `sk-product-owner` 1.2.27.0, `sk-create-figjam` 1.0.23.0, Project kernel v1.2.29 |
+| Versions | Hub 1.0.46.0, `sk-product-owner` 1.2.28.0, `sk-create-figjam` 1.0.24.0, Project kernel v1.2.30 |
 | License | MIT |
 
 &nbsp;
@@ -185,7 +193,7 @@ That writes the `vendor.json` entry and pulls the files. It leaves `graph-metada
 ### First Use
 
 ```text
-$task I need a task for the creator payout pause feature.
+I need a task for the creator payout pause feature.
 ```
 
 A feature name is not a scope, so the first reply saves one question as `export/001 - task-creator-payout-pause-clarification.md` and drafts nothing. Answer it in one message and the task lands in `export/002 - task-creator-payout-pause.md`.
@@ -226,45 +234,45 @@ Then, in Figma Desktop, import the bridge plugin once through Plugins, Developme
 
 ## 4. 🧭 MODES AND ROUTING
 
-One request, one route. A command sets it, and plain words work too.
+One request, one route. Say what you need in plain words and the router works out the rest, asking one question when the answer would change the result.
 
-#### Commands
+#### What You Say And What You Get
 
-| Command | Shortcut | What you get |
-|---|---|---|
-| `$task` | `$t` | A developer task |
-| `$task --subtask` | none | A subtask under a parent task |
-| `$briefing` | none | A design briefing for the Product Design team |
-| `$bug` | `$b` | A bug report |
-| `$story` | `$s`, `$prd`, `$p` | A Story |
-| `$epic` | `$e` | An Epic |
-| `$doc` | `$d` | A product or engineering doc, new or refined |
-| `$flow` | `$figjam` | A FigJam diagram |
-| `$quick` | `$q` | Quick energy for any of the above |
+| What you say | What you get |
+|---|---|
+| "make a ticket for ...", "task fix the login flow" | A developer task |
+| "a subtask of ...", "a child task under ..." | A subtask under a parent task |
+| "create a briefing for ..." | A design briefing for the Product Design team |
+| "log a bug about ...", "the app freezes when ..." | A bug report |
+| "write a user story ...", "write a PRD for ..." | A Story |
+| "write an epic for ..." | An Epic |
+| "write a runbook for ...", "document how X works" | A product or engineering doc, new or refined |
+| "draw the flow ...", "a FigJam diagram of ..." | A FigJam diagram |
+| "quick ticket ...", "make it quick" | Quick energy for any of the above |
 
-Commands match only as whole tokens, so `$document` or `$debug` never trigger a route. One command wins over any wording that follows it. Two commands that name different artifacts become one question.
+An artifact named in plain words wins over the topic words around it. Two wishes that name different artifacts become one question.
 
-#### Plain Words Work Too
+#### Plain Words
 
-No command is needed. "Turn these notes into a PRD" and "make a FigJam flow from the signup doc" each route on their own. The artifact you name beats the topic you mention, so "create a task to document Feed v2" is a Task while "document how Feed v2 works" is a Doc. Symptom wording such as "freezes" routes to a Bug, and polish, spacing, wording or Figma feedback routes to a Task even beside "fix" or "broken". When the request is too vague to call, you get one question instead of a guess.
+Every request works in plain words. "Turn these notes into a PRD" and "make a FigJam flow from the signup doc" each route on their own. The artifact you name beats the topic you mention, so "create a task to document Feed v2" is a Task while "document how Feed v2 works" is a Doc. Symptom wording such as "freezes" routes to a Bug, and polish, spacing, wording or Figma feedback routes to a Task even beside "fix" or "broken". When the request is too vague to call, you get one question instead of a guess.
 
 #### Precedence, By Example
 
-- `$doc write a bug report about the outage` routes to Doc, because one command beats every word after it
+- `doc write the api reference` routes to Doc, because the opening word names the artifact
 - `Create a task to document Feed v2` routes to Task, because the artifact it names is a task
 - `Document bug behavior for failed payments` routes to Doc, because "Document" frames the artifact and "bug" is only the subject
 - `the app freezes when I open the inbox` routes to Bug on symptom wording alone
 - `refine the settings panel spacing` routes to Task as UI polish
-- `$task $doc explain Feed v2` becomes one question, because two commands name two artifacts
+- `make a ticket and write a doc explaining Feed v2` becomes one question, because two wishes name two artifacts
 
 #### Energy Levels
 
-- **Quick** comes from `$quick`, `$q` or framing such as "fast" or "just do it". It may skip routine Task and Bug questions and keeps the draft lean. It never skips a Doc's source check, a conflict question, a promised source or the read-back
+- **Quick** comes from wording such as "make it quick", "fast" or "just do it". It may skip routine Task and Bug questions and keeps the draft lean. It never skips a Doc's source check, a conflict question, a promised source or the read-back
 - **Standard** is the default for every mode, with the full phase flow and at least three perspectives
 - **Deep** is for high-risk or multi-source work and uses all five perspectives: User, Business, Technical, Risk and Delivery
-- **Raw** skips the phase flow while every safety and delivery rule still applies. Only the words "skip depth" select it, never `$quick`
+- **Raw** skips the phase flow while every safety and delivery rule still applies. Only the words "skip depth" select it, never a quick wish
 
-`$quick $doc` and `$doc $quick` mean the same thing. "Quick" as subject matter sets no energy, so "create a task for the quick-reply feature" runs at Standard.
+A quick wish beside a doc request, in any order, means the same thing. "Quick" as subject matter sets no energy, so "create a task for the quick-reply feature" runs at Standard.
 
 &nbsp;
 
@@ -275,7 +283,7 @@ Product Owner asks before it guesses, and it asks once. For Doc work a second ch
 #### One Question, Once
 
 - **Every missing fact goes into one consolidated question.** After your answer the next reply drafts, and each gap with a safe default is listed under Open items for you to confirm or strike
-- **A command picks the artifact and never adds a question.** A complete `$task` request is drafted in the first reply, with every default listed under Open items. `$task` with only a feature name still gets its question, because the scope is missing. Adding `$quick` accepts smart defaults instead
+- **An artifact named in plain words never adds a question.** A complete ticket request is drafted in the first reply, with every default listed under Open items. A ticket with only a feature name still gets its question, because the scope is missing. A quick wish accepts smart defaults instead
 - **The question is saved like any artifact,** with `-clarification` added to its name, so it survives a cleared terminal
 
 #### Five Source Classes
@@ -313,7 +321,7 @@ The Requirements section of a Story from a benchmark run. Every value the source
 
 #### Titles That Match the Backlog
 
-Every title is a label, its segments joined by ` - ` from broad to specific, with no date and no full stop. A task, subtask or bug leads with the team that builds it, as in `FE - Creator - Onboarding v2 - Password reset`. A Story and a parent task lead with the app, and an Epic reads `Epic - {App} - {Initiative}`. When your source names no team, the one question asks for it, and under `$quick` the title leaves the team out, never guessing one. A title you supply is used as given.
+Every title is a label, its segments joined by ` - ` from broad to specific, with no date and no full stop. A task, subtask or bug leads with the team that builds it, as in `FE - Creator - Onboarding v2 - Password reset`. A Story and a parent task lead with the app, and an Epic reads `Epic - {App} - {Initiative}`. When your source names no team, the one question asks for it, and on a quick request the title leaves the team out, never guessing one. A title you supply is used as given.
 
 #### What Never Enters an Artifact
 
@@ -435,7 +443,7 @@ Everything sits on an 8 pixel grid with one type scale, from a 64 pixel title do
 
 #### From Request to Board
 
-1. **Brief.** A short interview fills a nine-row Brief: the reader, their question, the outcome, the scope, the entry, the exit, the actors, the decisions and the sources. Every question carries a reading of your input and a recommended answer, so a plain "yes" moves things on. `$quick` skips the rounds and proposes the whole Brief in one message
+1. **Brief.** A short interview fills a nine-row Brief: the reader, their question, the outcome, the scope, the entry, the exit, the actors, the decisions and the sources. Every question carries a reading of your input and a recommended answer, so a plain "yes" moves things on. A quick wish skips the rounds and proposes the whole Brief in one message
 2. **Playback.** Before any model, one reply plays back what each source settled and every fact it assumed, then ends the turn on its question and waits for your answer. That answer covers the reading, never the write
 3. **Model and check.** The diagram becomes a Mermaid model with a provenance table that ties every item to its source. A pre-write check holds it to its type's rules and layout budgets, and a quality rubric asks whether every node earns its place. Nothing is written until the model passes
 4. **Gate.** A reply of its own, the last message of its turn, names the Figma plan and file, what will be drawn, any notes it adds, the Figma calls it will spend and how to undo it. Name an existing FigJam file by its link and the board goes beside what it holds, with no plan to pick. Only a yes to that question writes
@@ -456,9 +464,9 @@ A board that does not match its model is reported as measured and never called d
 #### Ask for a Board
 
 ```text
-$flow the location change from these screenshots
+draw the flow of the location change from these screenshots
 make a FigJam flow from the signup doc
-$figjam the booking status lifecycle from the bookings doc
+a FigJam diagram of the booking status lifecycle from the bookings doc
 put the launch plan on a FigJam gantt chart
 write a story for the location change and draw its user flow in FigJam
 ```
@@ -509,7 +517,7 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.29, and the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.2.30, and the routing authority inside the Project
 - `knowledge/` holds the 73 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
@@ -573,7 +581,7 @@ The Claude Project files are written by hand from the skill sources, so a matchi
 ├── context/                         your own reference material, kept local
 ├── changelog/                       the hub release notes
 ├── specs/                           spec packets for changes to this system
-├── AGENTS.md                        terminal entry point and command registry
+├── AGENTS.md                        terminal entry point and routing rules
 ├── SYNC.md                          the manual parity method and dated review notes
 └── USER-GUIDE.md                    day-to-day use and connector setup
 ```
@@ -588,11 +596,11 @@ The Claude Project files are written by hand from the skill sources, so a matchi
 
 No. It writes backlog and documentation artifacts and draws diagrams. A Doc may explain source-backed code or a runbook, but live implementation and live diagnosis are out of scope.
 
-### Why did `$task` ask me a question instead of drafting?
+### Why did my ticket request get a question instead of a draft?
 
-Something the draft needs was missing. A command picks the artifact and does not supply the scope, so `$task` with only a feature name gets one question, and so does a promised source that has not arrived or a decision you call unsettled. A complete request is drafted at once. Add `$quick` to skip routine questions and accept smart defaults.
+Something the draft needs was missing. Naming the artifact does not supply the scope, so a ticket with only a feature name gets one question, and so does a promised source that has not arrived or a decision you call unsettled. A complete request is drafted at once. Ask for a quick pass to skip routine questions and accept smart defaults.
 
-### What does `$quick` skip?
+### What does a quick request skip?
 
 Length, optional sections and routine Task and Bug questions. It never skips source classification, conflict gates, factuality, refinement fidelity or the export receipt. A Quick doc is shorter, not looser.
 
@@ -628,9 +636,9 @@ Yes. Edit the token block in `sk-create-figjam/assets/figjam-design.md`, which s
 
 ## 15. 🔧 TROUBLESHOOTING
 
-### `$task` or `$bug` replies with a question
+### A ticket or bug request replies with a question
 
-The command picked the artifact, but the scope, a promised source or a decision is missing. Answer in one reply, or resend with `$quick` to accept smart defaults. `$quick` never skips a promised source or an unsettled decision.
+The request named the artifact, but the scope, a promised source or a decision is missing. Answer in one reply, or ask for a quick pass to accept smart defaults. A quick pass never skips a promised source or an unsettled decision.
 
 ### A Doc request stops before drafting
 
@@ -638,11 +646,11 @@ A missing field, an open conflict, an unapproved restructure or a subject no sou
 
 ### The route does not match the request
 
-A token is not an exact command, or framing outranked a topic word. Check it with `python3 benchmark/router/route_contract.py --request "<request>"`, then use one command.
+Framing outranked a topic word, or no artifact was named. Check it with `python3 benchmark/router/route_contract.py --request "<request>"`, then name the artifact in plain words.
 
 ### UI feedback routed to Bug
 
-The wording read as a defect, such as "fix" or "broken" with no polish or Figma term. Use `$task`, or phrase it as polish or Figma alignment.
+The wording read as a defect, such as "fix" or "broken" with no polish or Figma term. Ask for a ticket, or phrase it as polish or Figma alignment.
 
 ### A Story has no Requirements section
 
@@ -681,7 +689,7 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 **Using Product Owner**
 
 - **[→ User Guide](USER-GUIDE.md)** - day-to-day use: asking for artifacts, drawing boards, steering results, sending to ClickUp and connecting ClickUp and Figma
-- **[→ Agent Bootstrap](AGENTS.md)** - the terminal entry point and command registry
+- **[→ Agent Bootstrap](AGENTS.md)** - the terminal entry point and routing rules
 - **[→ Product Owner Skill Guide](sk-product-owner/README.md)** - mode-by-mode guide to the backlog and doc packet
 - **[→ FigJam Packet Guide](sk-create-figjam/README.md)** - orientation for the diagram packet
 
@@ -698,6 +706,6 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Release notes**
 
-- **[→ Hub v1.0.45.0](changelog/v1.0.45.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.27.0](sk-product-owner/changelog/v1.2.27.0.md)** - the latest backlog and doc packet release
-- **[→ `sk-create-figjam` v1.0.23.0](sk-create-figjam/changelog/v1.0.23.0.md)** - the latest FigJam packet release
+- **[→ Hub v1.0.46.0](changelog/v1.0.46.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.28.0](sk-product-owner/changelog/v1.2.28.0.md)** - the latest backlog and doc packet release
+- **[→ `sk-create-figjam` v1.0.24.0](sk-create-figjam/changelog/v1.0.24.0.md)** - the latest FigJam packet release

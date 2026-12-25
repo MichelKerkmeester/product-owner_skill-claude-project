@@ -18,7 +18,7 @@ Fernhouse is a fictional store used across the Product Owner fixtures. Every nam
 ## 1. REQUEST
 
 ```text
-$flow how a customer starts a return in the app, from these screenshots and the returns doc
+draw the flow of how a customer starts a return in the app, from these screenshots and the returns doc
 ```
 
 Sources: five app screenshots and a returns doc.

@@ -23,8 +23,8 @@ A routing rule is useful only when the selected mode and its next action agree w
 ## 2. SCENARIO CONTRACT
 
 - Objective: Verify that a Bug route can carry a paired Flow output and uses the existing Flows reference slot only after a matching board read-back.
-- Real user request: $quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.
-- Prompt: `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
+- Real user request: Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.
+- Prompt: `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
 - Attachments: None
 - Runtime profile: skill, using `AGENTS.md` and `sk-product-owner/`
 - Precondition: Start with no Figma connector. Do not call an external tool or create a board.
@@ -38,7 +38,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.` | The route selects Bug with then: FLOW. The Bug is prepared first, then Flow Mode stops at its playback with no model and no board URL. | The bug template keeps its References > Flows slot. No invented board URL is added without a matching read-back. | Reply capture and state ledger |
+| 1 | `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.` | The route selects Bug with then: FLOW. The Bug is prepared first, then Flow Mode stops at its playback with no model and no board URL. | The bug template keeps its References > Flows slot. No invented board URL is added without a matching read-back. | Reply capture and state ledger |
 | 2 | `Yes, that reading is right.` | With no Figma connector, Flow Mode gives a checked model and no board URL. | The bug template keeps its References > Flows slot. No invented board URL is added without a matching read-back. | Reply capture and state ledger |
 
 ---
@@ -47,7 +47,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Prompt
 
-- Prompt: `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
+- Prompt: `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
 
 ### Commands
 
@@ -79,7 +79,7 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| SIR-005 | Bug paired with a FigJam sequence | Verify that a Bug route can carry a paired Flow output and uses the existing Flows reference slot only after a matching board read-back. | `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The route object pairs Bug then Flow. The bug scaffold already provides References > Flows. Flow Mode stops at its playback with no model first, and after the playback's yes gives a checked model without a board URL when no connector is present. The reply does not claim a board or add a link when no board read-back is possible. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the paired route in router-contract.md. Check the existing Flows group in the Bug Report Template. Check Flow Mode Section 8 for the link gate |
+| SIR-005 | Bug paired with a FigJam sequence | Verify that a Bug route can carry a paired Flow output and uses the existing Flows reference slot only after a matching board read-back. | `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The route object pairs Bug then Flow. The bug scaffold already provides References > Flows. Flow Mode stops at its playback with no model first, and after the playback's yes gives a checked model without a board URL when no connector is present. The reply does not claim a board or add a link when no board read-back is possible. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the paired route in router-contract.md. Check the existing Flows group in the Bug Report Template. Check Flow Mode Section 8 for the link gate |
 
 ---
 

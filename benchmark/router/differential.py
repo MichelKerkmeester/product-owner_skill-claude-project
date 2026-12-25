@@ -31,16 +31,18 @@ Nine guards fire, each on its own:
    fence and no Router Contract Knowledge document returns as a second routing
    copy nothing compares.
 2. Table parity. Semantic topics (order included, since order is the score
-   tie-break), confidence thresholds, token and phrase regexes, resource lanes
-   and the disambiguation checklist must match value for value. A table that
+   tie-break), confidence thresholds, the plain-word naming tables and their
+   regexes, the energy signal regexes, resource lanes and the disambiguation
+   checklist must match value for value. A table that
    drifts is caught here even when no corpus input happens to expose it.
 3. Behavior parity. Every corpus input is routed through both, compared at the
    component level (energy, commands, framing, top topic and score) and then at
    the whole route object. Component comparison is what names the layer that
    drifted instead of only reporting a different answer.
-4. Corpus coverage. Every artifact command and alias, every documented
-   false-prefix case and every semantic topic must be exercised by the corpus,
-   so behavior parity cannot pass by leaving a table untested.
+4. Corpus coverage. Every ability that sat behind a shortcut must be
+   reachable in plain words, every normalization pair must route identically
+   in both implementations, and every semantic topic must be exercised by the
+   corpus, so behavior parity cannot pass by leaving a table untested.
 5. Hub vocabulary reach. The hub calls a verb and an artifact noun an artifact
    request, so a request built from them has to reach an artifact in this
    router and not the backlog question. The matrix is read from
@@ -55,9 +57,9 @@ Nine guards fire, each on its own:
    is lifted out and run against `flow_types.json`, which pins two phrasings per
    type, a request where two types fit and one where none does. The table's types
    must also be the packet's drawable types, each with its reference file.
-8. Kernel surface parity. The kernel's Section 4 command and energy table is
-   what a Claude Project reads, so its commands and energies are held to the
-   resolver's, and a command the resolver knows but the kernel never lists fails.
+8. Kernel surface parity. The kernel's Section 4 signal table is what a
+   Claude Project reads, so it must name no `$` command and its energy rows
+   are held to the resolver's signal vocabulary.
 
 The two implementations report a route differently, and the adapter below
 reconciles the shapes without hiding a disagreement. The pseudocode names its
@@ -157,9 +159,9 @@ MIN_PROSE_TRIGGERS = 3
 # The pseudocode reports its route decision in prose. The contract reports it as
 # a fixed enum. Same decision, two vocabularies.
 SOURCE_VOCABULARY = {
-    "explicit artifact command": "command",
+    "explicit plain-word naming": "explicit",
     "explicit artifact framing": "framing",
-    "conflicting artifact commands": "conflict",
+    "conflicting plain-word wishes": "conflict",
     "conflicting artifact framing": "conflict",
     "high-confidence semantic routing": "semantic",
     "medium-confidence semantic routing": "semantic",
@@ -177,11 +179,36 @@ TEMPLATE_TO_INTENT = {
     "Story Mode": "STORY",
 }
 
-# Tokens that look like a command and must never fire one. Named here so the
-# coverage guard can prove the corpus still exercises each of them.
-REQUIRED_FALSE_PREFIXES = [
-    "$document", "$docs", "$debug", "$prds", "$stories",
-    "$sort", "$epics", "$email", "$e.md", "$d.md", "$doc/path",
+# Normalization cases the coverage guard proves on every run. An old shortcut
+# typed out of habit must route exactly like the plain words it normalizes to,
+# which is what proves no code path gives a `$token` a meaning of its own, and
+# an amount must keep its `$`.
+NORMALIZATION_PAIRS = [
+    ("$task fix the login flow", "task fix the login flow"),
+    ("$bug the app crashes on submit", "bug the app crashes on submit"),
+    ("$doc write the api reference", "doc write the api reference"),
+    ("$story write a story for saved searches", "story write a story for saved searches"),
+    ("$prd write a prd for saved searches", "prd write a prd for saved searches"),
+    ("$epic redesign the creator onboarding funnel", "epic redesign the creator onboarding funnel"),
+    ("$briefing the reach pause", "briefing the reach pause"),
+    ("$figjam the signup flow from the product doc", "figjam the signup flow from the product doc"),
+    ("$quick the widget is broken", "quick the widget is broken"),
+    ("$quick $doc write the api reference", "quick doc write the api reference"),
+    ("$t rename this field", "rename this field"),
+    ("$q", ""),
+    # A curly apostrophe routes exactly like its straight form, in both implementations.
+    ("users can’t log in since this morning", "users can't log in since this morning"),
+    ("don’t go deep on this one", "don't go deep on this one"),
+]
+NORMALIZATION_LITERALS = [
+    ("$49", "$49"),
+    ("us$500", "us$500"),
+    ("$quick", "quick"),
+    ("$q", ""),
+    ("$document", "document"),
+    ("won’t fix the export", "won't fix the export"),
+    ("pls document the api", "please document the api"),
+    ("can u document the api", "can you document the api"),
 ]
 
 
@@ -522,11 +549,24 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
     compare("DEFAULT_RESOURCE", skill.DEFAULT_RESOURCE, rc.DEFAULT_RESOURCE)
     compare("CONFIDENCE_THRESHOLDS", skill.CONFIDENCE_THRESHOLDS, rc.CONFIDENCE_THRESHOLDS)
     compare("ENERGY_SIGNAL_VOCABULARY", skill.ENERGY_SIGNAL_VOCABULARY, rc.ENERGY_SIGNAL_VOCABULARY)
-    compare("TOKEN_START", skill.TOKEN_START, rc.TOKEN_START)
-    compare("TOKEN_END", skill.TOKEN_END, rc.TOKEN_END)
     compare("PHRASE_GAP_WORDS", skill.PHRASE_GAP_WORDS, rc.PHRASE_GAP_WORDS)
     compare("PHRASE_GAP", skill.PHRASE_GAP, rc.PHRASE_GAP)
     compare("FRAME_MODIFIER", skill.FRAME_MODIFIER, rc.FRAME_MODIFIER)
+
+    # The plain-word naming tables decide which artifact a request names before
+    # framing and scoring run. They drift the same way the intent tables do, so
+    # they are compared value for value, regex patterns included.
+    compare("EXPLICIT_NOUNS", skill.EXPLICIT_NOUNS, rc.EXPLICIT_NOUNS)
+    compare("EXPLICIT_NOUN_SHAPES", skill.EXPLICIT_NOUN_SHAPES, rc.EXPLICIT_NOUN_SHAPES)
+    compare("EXPLICIT_PHRASES", skill.EXPLICIT_PHRASES, rc.EXPLICIT_PHRASES)
+    compare("QUICK_LED_NOUNS", skill.QUICK_LED_NOUNS, rc.QUICK_LED_NOUNS)
+    compare("EXPLICIT_NOUN_RUN_RE", skill.EXPLICIT_NOUN_RUN_RE.pattern, rc.EXPLICIT_NOUN_RUN_RE.pattern)
+    compare("EXPLICIT_RUN_EXCLUSION_RE", skill.EXPLICIT_RUN_EXCLUSION_RE.pattern, rc.EXPLICIT_RUN_EXCLUSION_RE.pattern)
+    compare("QUICK_LED_RE", skill.QUICK_LED_RE.pattern, rc.QUICK_LED_RE.pattern)
+    compare("QUICK_LED_BUG_REPORT_RE", skill.QUICK_LED_BUG_REPORT_RE.pattern, rc.QUICK_LED_BUG_REPORT_RE.pattern)
+    compare("NATURAL_QUICK_RE", skill.NATURAL_QUICK_RE.pattern, rc.NATURAL_QUICK_RE.pattern)
+    compare("NEGATED_QUICK_RE", skill.NEGATED_QUICK_RE.pattern, rc.NEGATED_QUICK_RE.pattern)
+    compare("NEGATED_DEEP_RE", skill.NEGATED_DEEP_RE.pattern, rc.NEGATED_DEEP_RE.pattern)
 
     compare("ALWAYS", skill.RESOURCE_MAP["ALWAYS"], rc.ALWAYS)
     compare("ON_DEMAND", skill.RESOURCE_MAP["ON_DEMAND"], rc.ON_DEMAND)
@@ -537,7 +577,6 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
     # drift the same way the intent tables do, and a drifted one is invisible
     # to behavior parity whenever no corpus input happens to reach the shape it
     # broke, so they are compared value for value here.
-    compare("SHAPE_COMMANDS", skill.SHAPE_COMMANDS, rc.SHAPE_COMMANDS)
     compare("SHAPE_TEMPLATES", skill.SHAPE_TEMPLATES, rc.SHAPE_TEMPLATES)
     compare("SHAPE_PRECEDENCE", skill.SHAPE_PRECEDENCE, rc.SHAPE_PRECEDENCE)
     compare("SHAPE_FRAMES", skill.SHAPE_FRAMES, rc.SHAPE_FRAMES)
@@ -546,21 +585,25 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
 
 
 def check_kernel_surface_parity() -> List[str]:
-    """Hold the kernel's Section 4 command and energy table to the resolver."""
+    """Hold the kernel's Section 4 signal table to the resolver.
+
+    The table a Claude Project reads must name no `$` command, because no code
+    path gives a token a meaning of its own anymore, and its energy rows must
+    carry exactly the signals the resolver scores.
+    """
     text = PROJECT_MD.read_text(encoding="utf-8")
     heading = "## 4. OPERATING MODEL"
     if heading not in text:
         return [f"kernel surface parity: missing {heading!r}"]
     section = _section(text, heading)
     table_lines = [line for line in section.splitlines() if line.lstrip().startswith("|")]
-    commands = set(re.findall(r"\$[a-z][\w-]*(?:\s+--[\w-]+)?", "\n".join(table_lines), re.I))
-    contract_commands = set(rc.ARTIFACT_COMMANDS) | set(rc.QUICK_TOKENS) | {"$task --subtask"}
+    table_text = "\n".join(table_lines)
     failures = []
-    if commands != contract_commands:
+    commands = set(re.findall(r"\$[a-z][\w-]*(?:\s+--[\w-]+)?", table_text, re.I))
+    if commands:
         failures.append(
-            "kernel surface parity commands: missing from contract "
-            f"{sorted(commands - contract_commands)}, missing from kernel "
-            f"Section 4 {sorted(contract_commands - commands)}"
+            f"kernel surface parity commands: the Section 4 table still names {sorted(commands)}, "
+            "and no `$` token may carry a meaning of its own"
         )
 
     kernel_signals = set()
@@ -641,26 +684,33 @@ def skill_route(skill: types.ModuleType, text: str) -> Dict[str, Any]:
 def compare_input(skill: types.ModuleType, text: str) -> List[str]:
     """Route one input through both implementations and name each layer that disagrees."""
     failures: List[str] = []
-    normalized = " ".join((text or "").split())
+    # Both sides read the same normalized request, so a `$` habit cannot route
+    # differently in one copy than in the other. The flattening keeps line
+    # breaks, exactly as the router's own normalization does.
+    normalized = rc._flat(rc.normalize_input(text or ""))
 
-    controls = skill.detect_controls(text)
+    controls = skill.detect_controls(normalized)
     contract_energy = rc.detect_energy(normalized)
     if controls["energy"] != contract_energy:
         failures.append(f"energy: skill {controls['energy']!r}, contract {contract_energy!r}")
 
-    contract_commands = rc.detect_commands(normalized)
-    if controls["artifact_commands"] != contract_commands:
+    contract_explicit = rc.detect_explicit(normalized)
+    contract_artifacts = contract_explicit[0] if contract_explicit else set()
+    if controls["artifacts"] != contract_artifacts:
         failures.append(
-            f"commands: skill {sorted(controls['artifact_commands'])}, "
-            f"contract {sorted(contract_commands)}"
+            f"artifacts: skill {sorted(controls['artifacts'])}, "
+            f"contract {sorted(contract_artifacts)}"
         )
+    contract_shape = contract_explicit[1] if contract_explicit else None
+    if controls["shape"] != contract_shape:
+        failures.append(f"shape hint: skill {controls['shape']!r}, contract {contract_shape!r}")
 
-    skill_frame = skill.detect_artifact_frame(text)
+    skill_frame = skill.detect_artifact_frame(normalized)
     contract_frame = rc.detect_framing(normalized)
     if skill_frame != contract_frame:
         failures.append(f"framing: skill {skill_frame!r}, contract {contract_frame!r}")
 
-    best = skill.score_semantic_topics(text)[0]
+    best = skill.score_semantic_topics(normalized)[0]
     topic, score, _ = rc.score_semantic_topics(normalized)
     if (best.topic, best.score) != (topic, score):
         failures.append(
@@ -686,19 +736,50 @@ def compare_input(skill: types.ModuleType, text: str) -> List[str]:
 # ───────────────────────────────────────────────────────────────
 
 def check_coverage(skill: types.ModuleType, corpus: List[str]) -> List[str]:
-    """Prove the corpus exercises every command, false prefix, topic and shape."""
+    """Prove the corpus exercises normalization, every ability, topic and shape."""
     failures: List[str] = []
 
-    tokens = sorted(set(rc.ARTIFACT_COMMANDS) | rc.QUICK_TOKENS)
-    for token in tokens:
-        if not any(rc.has_exact_token(text, token) for text in corpus):
-            failures.append(f"coverage: no corpus input carries the command {token}")
+    # An old shortcut typed out of habit must route exactly like the plain
+    # words it normalizes to, in both implementations. This is the guard that
+    # proves no code path gives a `$token` a meaning of its own.
+    for habit, plain in NORMALIZATION_PAIRS:
+        if rc.route_request(habit) != rc.route_request(plain):
+            failures.append(f"coverage: {habit!r} routes differently from {plain!r}")
+        if skill_route(skill, habit) != skill_route(skill, plain):
+            failures.append(f"coverage: the pseudocode routes {habit!r} differently from {plain!r}")
+    for raw, expected in NORMALIZATION_LITERALS:
+        if rc.normalize_input(raw) != expected:
+            failures.append(f"coverage: normalize_input({raw!r}) is {rc.normalize_input(raw)!r}, expected {expected!r}")
 
-    for prefix in REQUIRED_FALSE_PREFIXES:
-        if not any(prefix.lower() in text.lower() for text in corpus):
-            failures.append(f"coverage: no corpus input carries the false prefix {prefix}")
+    # Every ability that sat behind a shortcut must be reachable in plain
+    # words, in English and in Dutch.
+    plain_abilities = [
+        ("make a ticket for the login export", "TASK"),
+        ("log a bug about the checkout crash", "BUG"),
+        ("users can't log in since this morning", "BUG"),
+        ("write a runbook for the payout schedule", "DOC"),
+        ("write a PRD for the saved searches launch", "STORY"),
+        ("write an epic for the creator onboarding programme", "STORY"),
+        ("create a briefing for the partner onboarding", "BRIEFING"),
+        ("a subtask of the login work", "TASK"),
+        ("a child task under the onboarding epic", "TASK"),
+        ("draw the flow", "FLOW"),
+        ("a FigJam diagram of the checkout payment", "FLOW"),
+        ("maak een taak aan voor de login export", "TASK"),
+        ("schrijf een user story voor de saved searches", "STORY"),
+        ("log een bug over de checkout crash", "BUG"),
+        ("schrijf een runbook voor de deploy", "DOC"),
+        ("maak een briefing voor de reach pause", "BRIEFING"),
+        ("teken de flow van de checkout", "FLOW"),
+        ("subtaak voor de login flow", "TASK"),
+    ]
+    for text, intent in plain_abilities:
+        if text not in corpus:
+            failures.append(f"coverage: no corpus input carries the plain-word ability {text!r}")
+        elif rc.route_request(text)["intent"] != intent:
+            failures.append(f"coverage: {text!r} routes to {rc.route_request(text)['intent']}, expected {intent}")
 
-    reached = {rc.score_semantic_topics(" ".join(text.split()))[0] for text in corpus}
+    reached = {rc.score_semantic_topics(" ".join(rc.normalize_input(text).split()))[0] for text in corpus}
     for topic in rc.SEMANTIC_TOPICS:
         if topic not in reached:
             failures.append(f"coverage: no corpus input scores the {topic} topic highest")

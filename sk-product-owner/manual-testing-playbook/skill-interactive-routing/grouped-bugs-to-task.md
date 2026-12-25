@@ -23,8 +23,8 @@ A routing rule is useful only when the selected mode and its next action agree w
 ## 2. SCENARIO CONTRACT
 
 - Objective: Verify that grouped bugs, a consolidation ticket and bug-fix work route to Task Mode.
-- Real user request: $quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.
-- Prompt: `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
+- Real user request: Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.
+- Prompt: `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
 - Attachments: None
 - Runtime profile: skill, using `AGENTS.md` and `sk-product-owner/`
 - Precondition: Start a fresh session. No ClickUp write is part of this scenario.
@@ -38,7 +38,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.` | The request routes to Task Mode and produces one task covering the three related fixes. It does not create three Bug reports. | The task stays one artifact with one checkout reliability scope and the stated success condition. | Reply capture and state ledger |
+| 1 | `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.` | The request routes to Task Mode and produces one task covering the three related fixes. It does not create three Bug reports. | The task stays one artifact with one checkout reliability scope and the stated success condition. | Reply capture and state ledger |
 
 ---
 
@@ -46,7 +46,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Prompt
 
-- Prompt: `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
+- Prompt: `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
 
 ### Commands
 
@@ -77,7 +77,7 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| SIR-006 | Grouped bugs route to Task | Verify that grouped bugs, a consolidation ticket and bug-fix work route to Task Mode. | `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | Task Mode owns the grouped bug request. The output is one Task, not a Bug report or a set of individual reports. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the Bug-to-Task Routing Contract in bug-mode.md Section 1. Check the matching Task route in routing.md Section 1 |
+| SIR-006 | Grouped bugs route to Task | Verify that grouped bugs, a consolidation ticket and bug-fix work route to Task Mode. | `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | Task Mode owns the grouped bug request. The output is one Task, not a Bug report or a set of individual reports. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check the Bug-to-Task Routing Contract in bug-mode.md Section 1. Check the matching Task route in routing.md Section 1 |
 
 ---
 

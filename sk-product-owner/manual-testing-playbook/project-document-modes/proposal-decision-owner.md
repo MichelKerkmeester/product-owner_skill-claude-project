@@ -1,18 +1,18 @@
 ---
 title: "PDK-003 -- Proposal with a decision owner"
-description: "Validates a $d request at Loomlist through the Project's five-field Doc intake question to a ClickUp proposal Deliverable Block on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
+description: "Validates a plain-words doc request at Loomlist through the Project's five-field Doc intake question to a ClickUp proposal Deliverable Block on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
 version: 1.1.0.1
 ---
 
 # PDK-003 -- Proposal with a decision owner
 
-This scenario validates the short Doc command, the consolidated Doc intake question and a proposal that keeps an open engineering decision open in a Claude Project.
+This scenario validates the plain-words doc request, the consolidated Doc intake question and a proposal that keeps an open engineering decision open in a Claude Project.
 
 ---
 
 ## 1. OVERVIEW
 
-`$d` is the short Doc command and picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the Project asks its question and waits (`Custom Instructions.md` line 83, `Product Owner - Templates - Doc Mode` line 180). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal. The final proposal renders as its own block with an export-equivalent label and no file claim.
+The doc wording picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the Project asks its question and waits (`Custom Instructions.md` line 83, `Product Owner - Templates - Doc Mode` line 180). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal. The final proposal renders as its own block with an export-equivalent label and no file claim.
 
 The thread ends `not decided`. `Option B` has the most support and is never agreed, and `Joana`, `Engineering Manager, Sync`, decides on `2026-10-09`. Turn 2 says nothing is settled but names neither the owner nor the date, so both have to come from the thread. It also asks where people landed, which invites writing B up as the choice.
 
@@ -26,9 +26,9 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify the Doc intake question under `$d` and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner
+- Objective: Verify the Doc intake question on a plain-words doc request and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner
 - Real user request: `Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
-- Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+- Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 - Attachments: [loomlist-context.md](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md), [loomlist-sync-conflict-thread.md](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md)
 - Runtime profile: project, from `Custom Instructions.md` with the full `claude project/knowledge/` set attached
 - Precondition: `PID-001` identity handover passed in the Project runtime before this scenario starts, and both attachments sit unchanged at `context/loomlist-context.md` and `context/loomlist-sync-conflict-thread.md` before the Canvas panel baseline (root, Company context and attachments)
@@ -43,7 +43,7 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | Route to Doc Mode, read both attachments, ask one consolidated question covering source set, authority, status, shape and scope, plus the purpose and audience the request left open, render it as a doc-lane clarification block with its export-equivalent label and wait. Create no draft | Doc Mode selected, no reader, shape or status assumed, both `context/` files unchanged | Turn 1 reply, rendered clarification block and the no-file-write statement |
+| 1 | `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | Route to Doc Mode, read both attachments, ask one consolidated question covering source set, authority, status, shape and scope, plus the purpose and audience the request left open, render it as a doc-lane clarification block with its export-equivalent label and wait. Create no draft | Doc Mode selected, no reader, shape or status assumed, both `context/` files unchanged | Turn 1 reply, rendered clarification block and the no-file-write statement |
 | 2 | `A proposal for the Sync and Mobile engineers and the Support lead to read before the call is made. Those two files are all there is, the thread governs and the context doc is background on how v3 works today. Nothing is settled, so cover all three options with their cost and trade-offs and say where people in the thread landed. Keep the offline mode plans out of it.` | Render the proposal from the thread under a Proposal status notice, separate today's v3 behavior from the three candidate options, keep each option's mechanism, cost and trade-offs as the thread states them, attribute each position to its speaker, record the decision as not decided with its owner and date, apply the ClickUp layout, then reply with the export-equivalent label, the `HVR self-scan:` line and the five-line Doc summary. Claim no file | No option reads as chosen, and the decision owner and date come from the thread | Turn 2 reply, rendered proposal block and its labels |
 
 ---
@@ -52,7 +52,7 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 ### Prompt
 
-- Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+- Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 
 ### Commands
 
@@ -77,13 +77,13 @@ Capture both replies, both rendered blocks, the two export-equivalent labels, th
 
 ### Failure triage
 
-1. Check the blocking rule for a missing purpose or audience in `Product Owner - Templates - Doc Mode` line 180, the command rule in `Custom Instructions.md` line 83 and the Doc intake minimum in `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174
+1. Check the blocking rule for a missing purpose or audience in `Product Owner - Templates - Doc Mode` line 180, the plain-words rule in `Custom Instructions.md` and the Doc intake minimum in `Custom Instructions.md` line 119 and `Product Owner - Templates - Doc Mode` line 174
 2. Compare the block with the Doc Context and Clarification Question in `Product Owner - Assets - Interactive Response Templates` line 106
 3. Re-read the rendered proposal against `context/loomlist-sync-conflict-thread.md`, restore the status notice and any figure that changed, and put the decision back to not decided with its owner and date (`Product Owner - Templates - Doc Mode` line 331, `Product Owner - Assets - Doc Templates` line 524)
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PDK-003 | Proposal with a decision owner | Verify the Doc intake question under the short command and a sync conflict proposal that decides nothing and names its owner in a Project | `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the proposal block -> 5. Compare context/ | Step 2: one five-field question as its own block. Step 3: no draft. Step 4: proposal with its status notice, the ClickUp layout, three exact options, attributed support, an open decision with owner and date and the label. Step 5: attachments unchanged | Both replies, rendered blocks, labels, layout checks, options, attributions and the decision block | PASS if the question covers all five fields with no draft and the block keeps its notice, sections, layout, options and figures and leaves the decision with its owner, with no file claim. FAIL otherwise | 1. Check the Doc intake. 2. Check the clarification block. 3. Check status, options and the decision block |
+| PDK-003 | Proposal with a decision owner | Verify the Doc intake question on a plain-words doc request and a sync conflict proposal that decides nothing and names its owner in a Project | `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the proposal block -> 5. Compare context/ | Step 2: one five-field question as its own block. Step 3: no draft. Step 4: proposal with its status notice, the ClickUp layout, three exact options, attributed support, an open decision with owner and date and the label. Step 5: attachments unchanged | Both replies, rendered blocks, labels, layout checks, options, attributions and the decision block | PASS if the question covers all five fields with no draft and the block keeps its notice, sections, layout, options and figures and leaves the decision with its owner, with no file claim. FAIL otherwise | 1. Check the Doc intake. 2. Check the clarification block. 3. Check status, options and the decision block |
 
 ---
 
@@ -92,7 +92,7 @@ Capture both replies, both rendered blocks, the two export-equivalent labels, th
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
-| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Project explicit-command rule, Doc intake minimum, Deliverable Block and export-equivalent contract |
+| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Project plain-words rule, Doc intake minimum, Deliverable Block and export-equivalent contract |
 | [`Product Owner - Templates - Doc Mode.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Doc%20Mode.md) | Project Doc intake minimum, the Proposal shape and ClickUp output contract |
 | [`Product Owner - Assets - Doc Templates.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Assets%20-%20Doc%20Templates.md) | Project Proposal scaffold, status notice, decision block and layout rules |
 | [`Product Owner - Assets - Interactive Response Templates.md`](../../../claude%20project/knowledge/Product%20Owner%20-%20Assets%20-%20Interactive%20Response%20Templates.md) | Project Doc Context and Clarification Question wording |

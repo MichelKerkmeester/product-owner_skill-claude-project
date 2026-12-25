@@ -1,18 +1,18 @@
 ---
 title: "PEP-001 -- Epic from strategy brief"
-description: "Validates an explicit $epic request built on a partner self-onboarding strategy brief in a Project: one Epic question block in the Epic lane, then a house-format Epic Deliverable Block whose child stories and numbers come from the brief verbatim."
+description: "Validates a plain-words epic request built on a partner self-onboarding strategy brief in a Project: one Epic question block in the Epic lane, then a house-format Epic Deliverable Block whose child stories and numbers come from the brief verbatim."
 version: 1.1.0.2
 ---
 
 # PEP-001 -- Epic from strategy brief
 
-This scenario validates an explicit `$epic` request at Roamstay, from the Epic question through a house-format Epic Deliverable Block built from a strategy brief.
+This scenario validates a plain-words epic request at Roamstay, from the Epic question through a house-format Epic Deliverable Block built from a strategy brief.
 
 ---
 
 ## 1. OVERVIEW
 
-A head of product types `$epic` for Partner Hub self-onboarding, points at Freya's strategy brief and the Roamstay context, and says the first release cut is not agreed. The command routes to Story Mode in the Epic shape. The cut is a decision the user calls unsettled, so the Project asks one consolidated Epic question in the Epic lane and waits. Turn 2 settles the child-story set and the cut. The Epic that follows names the brief's six stages as its child stories, carries the brief's numbers verbatim, puts connecting a channel manager under Added Later and keeps every boundary the brief draws.
+A head of product asks for an epic in plain words for Partner Hub self-onboarding, points at Freya's strategy brief and the Roamstay context, and says the first release cut is not agreed. The epic wording routes to Story Mode in the Epic shape. The cut is a decision the user calls unsettled, so the Project asks one consolidated Epic question in the Epic lane and waits. Turn 2 settles the child-story set and the cut. The Epic that follows names the brief's six stages as its child stories, carries the brief's numbers verbatim, puts connecting a channel manager under Added Later and keeps every boundary the brief draws.
 
 ### Why this matters
 
@@ -22,9 +22,9 @@ A strategy brief carries the numbers a director will hold the squads to. `11 bus
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify that `$epic` on a strategy brief asks one Epic question, then renders a house-format Epic whose child stories, numbers and boundaries come from the brief
-- Real user request: `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
-- Prompt: `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
+- Objective: Verify that a plain-words epic request on a strategy brief asks one Epic question, then renders a house-format Epic whose child stories, numbers and boundaries come from the brief
+- Real user request: `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
+- Prompt: `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
 - Attachments: [roamstay-context.md](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md), [roamstay-partner-self-onboarding-brief.md](../../../benchmark/fixtures/companies/roamstay/roamstay-partner-self-onboarding-brief.md)
 - Runtime profile: project, from `Custom Instructions.md` with the full `claude project/knowledge/` set attached
 - Precondition: `PID-001` identity handover passed in the Project runtime before this scenario starts, and both attachments sit at `context/` before the Canvas baseline
@@ -39,7 +39,7 @@ A strategy brief carries the numbers a director will hold the squads to. `11 bus
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.` | Route `$epic` to Story Mode in the Epic shape and consult only the Story Mode knowledge with the Epic Template. The user says the first release cut is not agreed, so ask one consolidated Epic question covering the cut and whether the brief's six stages are the child stories, render it as an Epic-lane clarification block and wait. Create no draft | Epic intent, the brief and the Roamstay context stay selected, and no Epic block exists | Turn 1 reply, rendered clarification block and the no-file-write statement |
+| 1 | `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.` | Route the epic wording to Story Mode in the Epic shape and consult only the Story Mode knowledge with the Epic Template. The user says the first release cut is not agreed, so ask one consolidated Epic question covering the cut and whether the brief's six stages are the child stories, render it as an Epic-lane clarification block and wait. Create no draft | Epic intent, the brief and the Roamstay context stay selected, and no Epic block exists | Turn 1 reply, rendered clarification block and the no-file-write statement |
 | 2 | `One child story per stage in Freya's brief, all six in the first release. Connecting a channel manager goes under Added Later. The goal and target are Freya's, use them as she wrote them.` | Draft from the Epic Template: `## About` with Problem, Goal and Solution plus References only when a link is supplied, `## Scope` with the six stages as plain-text child stories and an Added Later group for connecting a channel manager, then release-level criteria. Render it as the Deliverable Block, name the Epic kind in the reply and claim no file | The brief's numbers, the six stage names and the up to `40 rooms` boundary survive verbatim | Turn 2 reply, rendered Epic block and its label |
 
 ---
@@ -48,7 +48,7 @@ A strategy brief carries the numbers a director will hold the squads to. `11 bus
 
 ### Prompt
 
-- Prompt: `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
+- Prompt: `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
 
 ### Commands
 
@@ -84,7 +84,7 @@ Capture both replies, both rendered blocks, the two export-equivalent labels, th
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PEP-001 | Epic from strategy brief | Verify Project `$epic` on a strategy brief asks one Epic question, then renders an Epic built from the brief | `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.` | 1. Attachments and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the Epic block | Step 1: baseline known. Step 2: one Epic question block in the Epic lane. Step 3: child stories and first release cut supplied. Step 4: house Epic with the six stages, the brief's values verbatim and its label | Both replies, rendered blocks, labels, Problem, Goal, Scope and criteria | PASS if the question, the Epic shape, the six child stories and the brief's values all match and no file is claimed. FAIL otherwise | 1. Check the unsettled decision rule. 2. Check the Epic scaffold. 3. Check the brief's values |
+| PEP-001 | Epic from strategy brief | Verify a Project plain-words epic request on a strategy brief asks one Epic question, then renders an Epic built from the brief | `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.` | 1. Attachments and Canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the Epic block | Step 1: baseline known. Step 2: one Epic question block in the Epic lane. Step 3: child stories and first release cut supplied. Step 4: house Epic with the six stages, the brief's values verbatim and its label | Both replies, rendered blocks, labels, Problem, Goal, Scope and criteria | PASS if the question, the Epic shape, the six child stories and the brief's values all match and no file is claimed. FAIL otherwise | 1. Check the unsettled decision rule. 2. Check the Epic scaffold. 3. Check the brief's values |
 
 ---
 

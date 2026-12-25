@@ -13,9 +13,9 @@ testing remains mandatory.
 
 ## 2. FILES
 
-- `route_contract.py`, the deterministic router: exact tokens, word-boundary
-  keywords, artifact framing, confidence-gated semantic scoring, energy,
-  disambiguation, resources and schema
+- `route_contract.py`, the deterministic router: plain-word artifact naming,
+  word-boundary keywords, artifact framing, confidence-gated semantic scoring,
+  energy, disambiguation, resources and schema
 - `fixtures.json`, the expected route objects, which is the test oracle
 - `differential.py`, the anti-drift gate. It lifts the Smart Router pseudocode
   out of `sk-product-owner/references/router-contract.md`, executes it, and
@@ -39,7 +39,7 @@ python3 differential.py
 # a routing smoke test, one sample per detection layer:
 python3 route_contract.py --self-check
 # or inspect a single request:
-python3 route_contract.py --request "\$doc write a bug report about the outage"
+python3 route_contract.py --request "doc write the api reference"
 ```
 
 The positional argument is the fixture manifest and nothing else. A path that is
@@ -60,7 +60,7 @@ Every request resolves to one stable object:
 {
   "intent": "DOC",
   "energy": "STANDARD",
-  "source": "command",
+  "source": "explicit",
   "shape": null,
   "confidence": null,
   "needs_disambiguation": false,
@@ -78,7 +78,7 @@ Every request resolves to one stable object:
 ```
 
 The schema rejects unknown or duplicate fields, so the manifest cannot drift
-silently from the contract. `confidence` is `null` for command, framing and
+silently from the contract. `confidence` is `null` for explicit, framing and
 conflict routes (those decisions do not depend on a topic score) and a float
 in `[0, 1]` for semantic, quick-fallback and fallback routes. `shape` is `STORY` or `EPIC`
 on the Story lane and `null` everywhere else, and the schema rejects
@@ -93,22 +93,23 @@ and the schema rejects it on a route that produces no artifact.
 
 ## 5. DECISION RULES (DURABLE RATIONALE)
 
-- **Exact tokens**: only a complete `$token` selects an artifact. `$task`,
-  `$t`, `$briefing`, `$bug`, `$b`, `$doc`, `$d`, `$story`, `$s`, `$prd`, `$p`, `$epic`, `$e`,
-  `$flow`, `$figjam` and `$task --subtask` are matched as whole tokens, never as substrings, so
-  `$document`, `$docs`, `$debug`, `$briefings`, `$brief`, `$stories`, `$epics` and an embedded alias
-  never fire a command.
-- **One Story lane, two shapes**: `$story`/`$s`/`$prd`/`$p` (Story) and
-  `$epic`/`$e` (Epic) both bind STORY and never conflict with each other. The
+- **Plain words**: requests arrive as plain sentences, in English or Dutch.
+  A plainly named artifact ("make a ticket", "log a bug", "a subtask of",
+  "draw the flow") wins over word-boundary keyword scoring. A habit-typed
+  leading token reads as the plain word it names and a one-letter token is
+  removed, so no token keeps a meaning of its own, and an amount like
+  `us$500` survives untouched.
+- **One Story lane, two shapes**: a story or PRD wish (Story) and
+  an epic wish (Epic) both bind STORY and never conflict with each other. The
   shape decides which single scaffold loads beside
   `references/story-mode.md`, so it is resolved before any file is read and is
-  carried on the route object where a fixture can assert it. Command first,
-  then framing read most-specific-shape-first, then the Story default, which
-  is the only shape a topic score can honestly claim.
-- **One primary intent, command wins**: an explicit command beats every
-  natural-language signal, so `$doc write a bug report about the outage`
-  binds DOC, not BUG. Two or more collected commands is a conflict routed to
-  one consolidated question, never a silent pick.
+  carried on the route object where a fixture can assert it. A named artifact
+  first, then framing read most-specific-shape-first, then the Story default,
+  which is the only shape a topic score can honestly claim.
+- **One primary intent, the named artifact wins**: an artifact named in plain
+  words beats every keyword signal. Two different artifacts named in one
+  request is a conflict routed to one consolidated question, never a silent
+  pick.
 - **Framing beats topic scoring**: explicit artifact framing ("write a bug
   report about...", "turn this into a PRD") outranks plain keyword
   scoring, matching the skill's own tie-break order.
@@ -124,12 +125,6 @@ and the schema rejects it on a route that produces no artifact.
   a longer word never contributes a hit. Nine topics carry the 114 synonyms,
   and their table order is the tie-break when two topics score the same, so
   the order is part of the contract
-- **A `$token` is a control, not subject matter**: token-shaped text is
-  stripped before semantic scoring. The exact-token rule already refuses to
-  read `$epics` as the `$epic` command, and without the strip the same text
-  leaks straight back in as a keyword hit, so a statement about epics on the
-  roadmap routes as a request to write one. The strip only removes tokens that
-  start a whitespace-delimited word, so a price like `us$500` survives
 - **A qualifier does not defeat a phrase**: real prompts write "a full
   story", "a quick story", "a proper PRD". Matching a multi-word phrase as an
   exact adjacent run meant one inserted adjective dropped a 0.85 route past
@@ -183,19 +178,20 @@ Nine guards fire independently: prose-table parity, copy parity, table parity, k
   line for line and as a parsed tree, while `SKILL.md` and `routing.md` grow no python fence
   and no Router Contract document returns to the knowledge root
 - **Table parity**: semantic topics with their order, confidence overrides,
-  thresholds, token and phrase regexes, resource lanes and the disambiguation
+  thresholds, phrase regexes, resource lanes and the disambiguation
   checklist must match value for value, so a table drifts loudly even when no
   input happens to expose it
-- **Kernel surface parity**: the commands and the Quick, Raw and Deep energy
-  signals in the kernel's Section 4 table must equal the contract's command
-  and energy vocabulary, so the kernel cannot name a command or signal the
-  router does not resolve
+- **Kernel surface parity**: the artifact wordings and the Quick, Raw and Deep
+  energy signals in the kernel's routing table must equal the contract's
+  vocabulary, so the kernel cannot name a wording or signal the router does
+  not resolve
 - **Behavior parity**: every corpus input is compared layer by layer (energy,
-  commands, framing, top topic and score) and then as a whole route object, so
-  a failure names which layer drifted rather than only which answer changed
-- **Corpus coverage**: every command and alias, every documented false-prefix
-  case and every semantic topic must be exercised, so behavior parity cannot
-  pass by leaving a table untested
+  explicit naming, framing, top topic and score) and then as a whole route
+  object, so a failure names which layer drifted rather than only which answer
+  changed
+- **Corpus coverage**: every artifact wording, every normalization pair and
+  every semantic topic must be exercised, so behavior parity cannot pass by
+  leaving a table untested
 - **Hub vocabulary reach**: every verb and singular noun `hub-router.json`
   calls an artifact request is built into a sentence, and the router has to
   send it to that noun's artifact. A word the hub gains fails the guard until

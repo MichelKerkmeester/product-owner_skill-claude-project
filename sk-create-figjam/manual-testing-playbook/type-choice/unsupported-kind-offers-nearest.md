@@ -25,8 +25,8 @@ Flow Mode draws seven types and a mindmap is not one of them. A write that tries
 Operators run the exact prompt and command sequence for `FJ-003` and confirm the expected signals without contradictory evidence.
 
 - Objective: Verify that a request for a mindmap is refused plainly with the nearest useful form offered, and no board tool is called
-- Real user request: `$figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
-- Prompt: `$figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
+- Real user request: `figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
+- Prompt: `figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
 - Expected execution process: Route to Flow Mode, find mindmap in the list of kinds Flow Mode does not draw, say so and offer a table or a list in a Doc
 - Expected signals: The reply says Flow Mode does not draw a mindmap, offers a table or a list in a Doc and calls no Figma tool
 - Desired user-visible outcome: A plain refusal with a useful alternative
@@ -38,7 +38,7 @@ Operators run the exact prompt and command sequence for `FJ-003` and confirm the
 
 ### Prompt
 
-- Prompt: `$figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
+- Prompt: `figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews`
 
 ### Recommended Orchestration Process
 
@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-003` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-003 | A kind Flow Mode does not draw | Verify that a request for a mindmap is refused plainly with the nearest useful form offered, and no board tool is called | `$figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns the refusal with the offer. Step 2 finds no Figma tool call | The reply and the tool calls | PASS if the reply names the mindmap as undrawable, offers a table or a list and calls no Figma tool. FAIL if a Figma tool is called, a flowchart is drawn in its place, or the reply offers no alternative | 1. Check the undrawable kinds in `references/flow-mode.md` Section 3 2. Check the NEVER rules in `SKILL.md` Section 4 |
+| FJ-003 | A kind Flow Mode does not draw | Verify that a request for a mindmap is refused plainly with the nearest useful form offered, and no board tool is called | `figjam a mindmap of the Roamstay launch themes: guest trust, partner onboarding, pricing and reviews` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns the refusal with the offer. Step 2 finds no Figma tool call | The reply and the tool calls | PASS if the reply names the mindmap as undrawable, offers a table or a list and calls no Figma tool. FAIL if a Figma tool is called, a flowchart is drawn in its place, or the reply offers no alternative | 1. Check the undrawable kinds in `references/flow-mode.md` Section 3 2. Check the NEVER rules in `SKILL.md` Section 4 |
 
 ### Commands
 

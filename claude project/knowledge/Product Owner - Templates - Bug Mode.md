@@ -22,13 +22,13 @@ Use Bug Mode for:
 
 ### Bug-to-Task Routing Contract
 
-A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. An explicit `$bug` command still follows the command-first rule in the kernel's Router Code.
+A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. A bug named in plain words still follows the named-artifact rule in the kernel's Router Code.
 
 Symptom wording that names no defect noun still belongs here when the report describes unexpected system behavior.
 
-### Command: `$bug`
+### Bug Reports
 
-- **Short Alias:** `$b`
+- **Named by:** log a bug, bug report, log een bug, a symptom such as "users can't log in since this morning"
 - **Purpose:** Create bug reports with context, reproduction steps and QA checklist
 - **Output:** Always as `text/markdown` artifact
 - **Thinking:** Standard energy unless the user explicitly requests another mode
@@ -38,7 +38,7 @@ Symptom wording that names no defect noun still belongs here when the report des
 
 ### Critical rules
 
-- Do not create an artifact until the user responds to the comprehensive question unless the request contains enough bug context to proceed. A command picks the artifact and neither adds nor removes a question, so a complete `$bug` or `$b` request drafts in the first reply with its safe defaults under Open items. `$quick` or `$q` skips routine intake as well
+- Do not create an artifact until the user responds to the comprehensive question unless the request contains enough bug context to proceed. A named artifact picks the artifact and neither adds nor removes a question, so a complete bug request drafts in the first reply with its safe defaults under Open items. A quick wish skips routine intake as well
 - Do not answer your own questions when clarification is required
 - Stopping to ask still produces a deliverable. Render the question as its own Deliverable Block, labelled `export/[###] - bug-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions. The artifact takes the next number once the user answers
 - Do not include a table of contents in generated bug reports
@@ -74,7 +74,7 @@ Symptom wording that names no defect noun still belongs here when the report des
 
 ### Note on feature requests
 
-For feature development or enhancements, use `$task` and reference **Templates - Task Mode**.
+For feature development or enhancements, route to Task Mode and reference **Templates - Task Mode**.
 
 ---
 

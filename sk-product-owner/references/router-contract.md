@@ -9,7 +9,7 @@ trigger_phrases:
   - "exact routing algorithm"
   - "how does the router work"
   - "route_contract.py"
-version: 0.17.0.7
+version: 0.17.0.8
 ---
 
 # Product Owner - Router Contract
@@ -52,8 +52,28 @@ SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
 DEFAULT_RESOURCE = ["references/hvr-core.md", "references/conciseness.md"]
 CONFIDENCE_THRESHOLDS = {"HIGH": 0.85, "MEDIUM": 0.60, "LOW": 0.40}
-TOKEN_START = r"(?<![\w$])"
-TOKEN_END = r"(?![\w$/-]|\.[\w])"
+
+
+def normalize_input(text: str) -> str:
+    # A curly apostrophe and a phone short form read as the plain words they
+    # name, before any matching and any negation check, so "won’t" routes
+    # exactly like "won't" and "pls" like "please".
+    text = text.replace("\u2019", "'")
+    text = re.sub(r"\bpls\b", "please", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bu\b", "you", text, flags=re.IGNORECASE)
+    # An old `$shortcut` habit reads as the plain word it names, so no token keeps a meaning of its own.
+    text = re.sub(r"\$([A-Za-z]{2,})", r"\1", text)
+    return re.sub(r"\$[A-Za-z](?![\w])", "", text)
+
+
+def _flat(text: str) -> str:
+    # Collapse whitespace but keep line breaks: a line break ends a clause.
+    # Every detection layer flattens its input through here, so a negator's
+    # gap (spaces and tabs only) never reaches across a line break, while
+    # single-line requests flatten exactly as a plain whitespace join would.
+    return re.sub(r"[^\S\n]+", " ", text).strip()
+
+
 # Real requests qualify the artifact noun: "write a full story", "a proper
 # PRD", "turn this into a quick story". Matching a multi-word phrase as an
 # exact adjacent run let one inserted adjective drop a confident route past
@@ -74,27 +94,6 @@ DOC_SOURCE_CLASSES = {
     "unknown",
 }
 
-# Two synonym families below close a gap the phrase-gap fix could not
-# reach: it helps a request that contains the artifact word, and these are
-# requests that never name one. Polish and consistency wording ("capitalised
-# inconsistently ... make it consistent", "tidy up the button labels") is
-# ordinary backlog intake and scores through ui_refinement instead of reaching
-# Task only by the quick-energy fallback. Behaviour-change wording ("we are
-# changing how creator ratings work") is a Story request with no artifact noun in
-# it, and bare "story" joins the compound phrases so "one story or several"
-# scores the way bare "epic" already does.
-#
-# Both families are written as the vocabulary rather than as the sentences a
-# probe set happened to contain. An earlier pass listed "tidy up the copy",
-# "make it consistent" and "inconsistent copy" as whole phrases, which routed
-# those exact sentences and left "tidy up the labels" in the fallback. The
-# stems "tidy up", "clean up", "consistent" and "inconsistent" carry the same
-# intent across the wordings people actually type. Generic terms like
-# "padding" and "copy" alone stay out, because they occur just as often in
-# unrelated bug and documentation requests, and so do the initiative verbs
-# redesign, rework, revamp and overhaul, because one of them inside a defect
-# report ("redesign the export button, it is broken and crashing") would
-# outscore three bug terms.
 SEMANTIC_TOPICS = {
     "bug": {
         "synonyms": ["bug", "fix", "issue", "defect", "error", "broken", "crash", "failing", "repro"],
@@ -152,15 +151,6 @@ RESOURCE_MAP = {
     "ON_DEMAND": ["references/human-voice-rules.md"],
 }
 
-# Which shape each Story command selects, and the one scaffold that shape
-# loads beside the mode reference. The intent picks the mode reference and the
-# shape picks the scaffold, so a Story request never carries the Epic scaffold
-# it will not read.
-SHAPE_COMMANDS = {
-    "$story": "STORY", "$s": "STORY",
-    "$prd": "STORY", "$p": "STORY",
-    "$epic": "EPIC", "$e": "EPIC",
-}
 SHAPE_TEMPLATES = {
     "STORY": "assets/story-template.md",
     "EPIC": "assets/epic-template.md",
@@ -169,10 +159,156 @@ SHAPE_TEMPLATES = {
 # other requirements framing is a Story.
 SHAPE_PRECEDENCE = ("EPIC", "STORY")
 ENERGY_SIGNAL_VOCABULARY = {
-    "QUICK": ["quick", "fast", "no questions", "just do it"],
+    "QUICK": ["quick", "quickly", "fast", "short", "snel", "no questions", "just do it"],
     "RAW": ["skip depth"],
-    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work"],
+    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work", "thorough", "thoroughly"],
 }
+
+# A plainly named artifact, in words. The request opens by naming the artifact
+# it wants, the way a hurried colleague types it: "task fix the login flow",
+# "bug the app crashes on submit". The noun run sits at the start, ends at a
+# word boundary that is not a slash or hyphen (so "doc/path" and "task-force"
+# are not requests), and is not followed by a preposition or a copula that
+# would make it a subject ("briefing for design", "bug is fixed" stay
+# statements). Story and Epic nouns also carry the shape they name.
+EXPLICIT_NOUNS = {
+    "task": "TASK", "ticket": "TASK", "subtask": "TASK",
+    "taak": "TASK", "ticketje": "TASK", "subtaak": "TASK",
+    "bug": "BUG", "defect": "BUG", "bugmelding": "BUG",
+    "doc": "DOC",
+    "story": "STORY", "prd": "STORY",
+    "epic": "STORY",
+    "briefing": "BRIEFING",
+    # A drawing named by its common word opens Flow the way "task ..." opens
+    # Task. Bare "flow" stays out on purpose: "flow the location change" names
+    # no board, and "the login flow is broken" is a defect report, not a drawing.
+    "flowchart": "FLOW", "stroomschema": "FLOW",
+}
+EXPLICIT_NOUN_SHAPES = {
+    "story": "STORY", "prd": "STORY", "epic": "EPIC",
+}
+_NOUN_ALT = "|".join(sorted(EXPLICIT_NOUNS, key=len, reverse=True))
+EXPLICIT_NOUN_RUN_RE = re.compile(
+    rf"^((?:{_NOUN_ALT})(?:\s+(?:{_NOUN_ALT}))*)(?=$|[\s:;,!?])"
+)
+# After the noun run, these words turn the naming into a statement or a
+# subject phrase, which the framing layer owns instead.
+EXPLICIT_RUN_EXCLUSION_RE = re.compile(
+    r"^[\s:;,.-]*(?:for|about|covering|on|is|are|was|were)\b"
+)
+
+# Plain-word requests that name the artifact without opening on its noun.
+# Each entry is (pattern, intent, shape). The patterns are few and tested:
+# subtask wording, Dutch requests and plain flow requests.
+EXPLICIT_PHRASES = [
+    (r"\ba subtask of\b", "TASK", None),
+    (r"\ba child task under\b", "TASK", None),
+    (r"\been subtaak voor\b", "TASK", None),
+    (r"\bsubtaak voor\b", "TASK", None),
+    (r"\bmaak een taak aan\b", "TASK", None),
+    (r"\bmaak een ticket aan\b", "TASK", None),
+    (r"\bschrijf een (?:user )?story\b", "STORY", "STORY"),
+    (r"\bschrijf een prd\b", "STORY", "STORY"),
+    (r"\bschrijf een epic\b", "STORY", "EPIC"),
+    (r"\b(?:log|meld) een bug\b", "BUG", None),
+    (r"\b(?:schrijf|maak) een runbook\b", "DOC", None),
+    (r"\b(?:maak|schrijf) een briefing\b", "BRIEFING", None),
+    (r"\bteken de flow\b", "FLOW", None),
+    (r"\bdraw the flow\b", "FLOW", None),
+]
+
+# A quick word in front of an artifact noun names the artifact and the energy
+# together: "a quick ticket" is a Task asked for quickly, and "just a short
+# bug report" is a Bug asked for quickly. Story and Epic nouns stay out on
+# purpose: in "a quick story about filters" the quick word describes the
+# subject, and the framing layer owns that request at Standard energy.
+QUICK_LED_NOUNS = {
+    "task": "TASK", "ticket": "TASK", "subtask": "TASK",
+    "taak": "TASK", "ticketje": "TASK", "subtaak": "TASK",
+    "bug": "BUG", "defect": "BUG",
+    "doc": "DOC", "document": "DOC",
+    "briefing": "BRIEFING",
+}
+_QUICK_LED_ALT = "|".join(sorted(QUICK_LED_NOUNS, key=len, reverse=True))
+QUICK_LED_RE = re.compile(
+    rf"\b(?:just\s+)?(?:a\s+|an\s+|een\s+)?(?:quick|fast|short|snel)\s+"
+    rf"(?:(?:bug|defect)\s+)?({_QUICK_LED_ALT})\b"
+)
+QUICK_LED_BUG_REPORT_RE = re.compile(
+    r"\b(?:just\s+)?(?:a\s+|an\s+)?(?:quick|fast|short|snel)\s+(?:bug|defect)\s+report\b"
+)
+
+# An artifact named anywhere in its own clause routes by its name, with or
+# without a verb: "a task for ...", "een bug: ...", "two tickets: ...", with a
+# politeness, a size word or a colon around it, in English and in Dutch, also
+# with the verb last ("een taak voor de export aanmaken"). The determiner is
+# indefinite or a count, so a definite reference on its own ("the product doc",
+# "the onboarding epic") stays a subject, but a creation verb directly before
+# it names the request ("just make the task", "maak gewoon de taak"). A
+# negator ("no story", "geen bug") is not a determiner, so a denied artifact
+# does not count. The name must sit inside its own clause and be followed by a
+# preposition, a colon or the clause end, so a statement keeps its subject
+# ("the document covers ...", "bug is fixed" stay out) and a comma, full stop,
+# semicolon, colon or line break ends the clause.
+CLAUSE_DETERMINER = (r"(?:a|an|een|two|three|four|five|several|multiple|both|many"
+                     r"|twee|drie|vier|vijf|beide|meerdere|enkele|veel)")
+CLAUSE_CREATE_VERBS = (r"(?:create|write|draft|make|file|log|raise|add|open|brief|split|document"
+                       r"|maak|schrijf|meld|deel|registreer)")
+CLAUSE_GAP = r"(?:[\w'-]+[ \t]+){0,2}?"
+CLAUSE_PREPS = r"(?:for|about|in|on|to|of|covering|and|en|voor|over|aan|op|naar|rond)"
+CLAUSE_VERBS_NL = (r"(?:aanmaken|aangeven|aanroepen|maken|melden|schrijven"
+                   r"|opstellen|uitwerken|tekenen|toevoegen)")
+CLAUSE_POST = (r"(?=[ \t]*(?:[:;!?]|\.(?=[ \t]|$)|$|" + CLAUSE_VERBS_NL + r"\b|"
+               + CLAUSE_PREPS + r"\b))")
+# The noun each intent answers to in that position. Story and Epic nouns also
+# carry their shape, so their patterns live in SHAPE_FRAMES.
+CLAUSE_NOUN_TASK = r"(?:tasks?|tickets?|subtasks?|taak|taken|ticketjes?|subtaak|subtaken)"
+CLAUSE_NOUN_BUG = r"(?:bug[ \t]+reports?|defect[ \t]+reports?|bugmelding(?:en)?|bugs?|defects?)"
+CLAUSE_NOUN_DOC = r"(?:docs?|documents?|documenten)"
+CLAUSE_NOUN_BRIEFING = r"(?:briefings?)"
+CLAUSE_NOUN_STORY = r"(?:stor(?:y|ies)|prds?)"
+CLAUSE_NOUN_EPIC = r"(?:epics?)"
+
+
+def clause_name_pattern(noun: str) -> str:
+    # One pattern naming an artifact anywhere in its clause, determiner or clause start.
+    return (rf"(?:\b{CLAUSE_DETERMINER}[ \t]+{CLAUSE_GAP}"
+            rf"|\b{CLAUSE_CREATE_VERBS}[ \t]+{CLAUSE_GAP}(?:the|de|het)[ \t]+{CLAUSE_GAP}"
+            rf"|^){noun}\b{CLAUSE_POST}")
+
+# "quick" and "fast" set energy only when they frame the request itself. As
+# subject matter ("crashes when scrolling fast", "a task for the quick
+# filters") they must not skip an intake gate, and a denial ("this is not a
+# quick fix", "niet snel") must not read as the override. Story and Epic nouns
+# stay out of the noun list: "a quick story about filters" names the story's
+# subject and keeps Standard energy.
+NATURAL_QUICK_RE = re.compile(
+    r"^(?:please\s+)?(?:quick|fast|quickly|snel)\b"
+    r"|\b(?:quick|fast|short|snel)\s+(?:a\s+|an\s+|the\s+|een\s+)?"
+    r"(?:task|subtask|bug|bugmelding|doc|document|draft|version|pass|one|check|ticket|write-?up)\b"
+    r"|\b(?:quick|fast|short|snel)\s+(?:bug|defect)\s+report\b"
+    r"|\b(?:make|keep)\s+(?:it|this|that)\s+(?:quick|fast|short|snel)\b"
+    r"|\bquickly\b"
+    r"|\bno[ -]?questions\b"
+    r"|\bjust\s+do\s+it\b",
+    re.IGNORECASE,
+)
+# A negator counts only inside its own clause: the gaps below are spaces and
+# tabs, never a line break, and \w never crosses a comma, full stop, semicolon
+# or colon, so "no rush" on one line negates nothing on the next.
+NEGATED_QUICK_RE = re.compile(
+    r"\b(?:not|isn'?t|no|never|niet|geen)[ \t]+(?:a[ \t]+|an[ \t]+|the[ \t]+|een[ \t]+)?"
+    r"(?:\w+[ \t]+){0,2}?(?:quick|fast|quickly|short|snel)\b",
+    re.IGNORECASE,
+)
+# A negated Deep signal is not a Deep wish: "don't go deep" stays Standard.
+# Only the negator's own gaps stop at a line break; the signal phrase keeps \s+.
+NEGATED_DEEP_RE = re.compile(
+    r"\b(?:do not|don'?t|dont|never|not|niet|geen)[ \t]+(?:\w+[ \t]+){0,2}?"
+    r"(?:go\s+deep|go\s+deeper|deep\s+dive|deep\s+pass|deep\s+version"
+    r"|think\s+longer|full\s+depth)\b",
+    re.IGNORECASE,
+)
 
 # Story-lane framing, grouped by the shape each group names. The groups are
 # the one copy: detect_artifact_frame flattens them for intent detection and
@@ -199,6 +335,9 @@ SHAPE_FRAMES = {
         r"\b(?:whole|entire|full|complete|end-to-end)\s+(?:[\w'-]+\s+){0,3}"
         r"(?:thing|initiative|programme|program|rollout|roll-out|migration"
         r"|workstream|project|effort|launch)\b",
+        # An epic named anywhere in its clause ("an epic about ...", "een epic
+        # voor ...") names the Epic shape, not only at the head of the request.
+        clause_name_pattern(CLAUSE_NOUN_EPIC),
     ],
     "STORY": [
         rf"\b(write|create|draft|make) (a |an )?{FRAME_MODIFIER}(prd|product requirements? doc(?:ument)?)\b",
@@ -227,9 +366,11 @@ SHAPE_FRAMES = {
         # lookaheads carry the rest of the separation: a line already naming a
         # defect is a defect report about a capability that exists, and a line
         # saying the capability used to work is a regression rather than a
-        # gap.
+        # gap. A "since" clause says the same thing ("users can't log in since
+        # this morning" worked before and stopped), so it lands in the Bug
+        # frame below instead of here.
         r"^(?!.*\b(?:bug|defect|error|broken|crash(?:es|ed|ing)?|repro|failing)\b)"
-        r"(?!.*\b(?:anymore|any more|no longer|used to|suddenly|regressed)\b)"
+        r"(?!.*\b(?:anymore|any more|no longer|used to|suddenly|regressed|since)\b)"
         r".*\b(?:users?|creators?|brands?|customers?|clients?|admins?|members?"
         r"|people|teams?|managers?|owners?|advertisers?|agencies|agency"
         r"|partners?|reviewers?|editors?|subscribers?|buyers?|sellers?)\s+"
@@ -269,6 +410,9 @@ SHAPE_FRAMES = {
         # later mention of a story cannot pair with a distant PM.
         r"\b(?:pm|product manager|product owner)\b[^.!?]{0,40}"
         r"\b(?:turn|cut|write|make|build)\b[^.!?]{0,20}\b(?:stor(?:y|ies)|prds?|tickets?)\b",
+        # A story or PRD named anywhere in its clause ("a story for ...",
+        # "een story voor ...") names the Story shape.
+        clause_name_pattern(CLAUSE_NOUN_STORY),
     ],
 }
 
@@ -305,10 +449,6 @@ def load_if_available(relative_path: str, inventory: set[str], loaded: list[str]
         loaded.append(relative_path)
         seen.add(relative_path)
 
-def has_exact_token(text: str, token: str) -> bool:
-    pattern = rf"{TOKEN_START}{re.escape(token)}{TOKEN_END}"
-    return bool(re.search(pattern, text, flags=re.IGNORECASE))
-
 def phrase_pattern(phrase: str) -> str:
     # A single-word synonym is unchanged, so "bug" still matches "file a bug"
     # and never "debugging". A multi-word synonym keeps its word order and its
@@ -318,69 +458,52 @@ def phrase_pattern(phrase: str) -> str:
     return r"\b" + PHRASE_GAP.join(words) + r"(?:s|es|ed|ing)?\b"
 
 def detect_controls(text: str) -> dict:
-    normalized = " ".join((text or "").split())
-    subtask = bool(re.search(
-        rf"{TOKEN_START}\$task\s+--subtask{TOKEN_END}",
-        normalized,
-        flags=re.IGNORECASE,
-    ))
+    lowered = _flat(text.lower())
+    artifacts = set()
+    shape = None
+    run = EXPLICIT_NOUN_RUN_RE.match(lowered)
+    if run and not EXPLICIT_RUN_EXCLUSION_RE.match(lowered[run.end():]):
+        for noun in re.findall(r"[a-z]+", run.group(1)):
+            artifacts.add(EXPLICIT_NOUNS[noun])
+            if noun in EXPLICIT_NOUN_SHAPES:
+                shape = EXPLICIT_NOUN_SHAPES[noun]
+    for pattern, intent, noun_shape in EXPLICIT_PHRASES:
+        if re.search(pattern, lowered):
+            artifacts.add(intent)
+            if noun_shape:
+                shape = noun_shape
+    quick_led = QUICK_LED_RE.search(lowered)
+    if quick_led:
+        artifacts.add(QUICK_LED_NOUNS[quick_led.group(1)])
+    if QUICK_LED_BUG_REPORT_RE.search(lowered):
+        artifacts.add("BUG")
 
-    artifact_commands = set()
-    if subtask or has_exact_token(normalized, "$task") or has_exact_token(normalized, "$t"):
-        artifact_commands.add("TASK")
-    if has_exact_token(normalized, "$bug") or has_exact_token(normalized, "$b"):
-        artifact_commands.add("BUG")
-    # A design briefing is its own artifact kind with no one-letter shortcut,
-    # because $b is Bug. $briefings and $brief are ordinary text.
-    if has_exact_token(normalized, "$briefing"):
-        artifact_commands.add("BRIEFING")
-    if has_exact_token(normalized, "$doc") or has_exact_token(normalized, "$d"):
-        artifact_commands.add("DOC")
-    if (has_exact_token(normalized, "$story") or has_exact_token(normalized, "$s")
-            or has_exact_token(normalized, "$prd") or has_exact_token(normalized, "$p")):
-        artifact_commands.add("STORY")
-    # $epic/$e is the same Story intent under a different shape rather than a
-    # separate intent, so it never conflicts with $story.
-    if has_exact_token(normalized, "$epic") or has_exact_token(normalized, "$e"):
-        artifact_commands.add("STORY")
-    # Flow Mode answers to both names people use for it, and to no single
-    # letter, because $f would read as a fast-energy control.
-    if has_exact_token(normalized, "$flow") or has_exact_token(normalized, "$figjam"):
-        artifact_commands.add("FLOW")
-
-    # "quick"/"fast" set energy only when they frame the request itself; as subject
-    # matter ("crashes when scrolling fast") they must not skip intake gates.
-    natural_quick = bool(re.search(
-        r"^(?:please\s+)?(?:quick|fast)\b"
-        r"|\b(?:quick|fast)\s+(?:task|subtask|bug|doc|document|draft|version|pass|one|check|write-?up)\b"
-        r"|\b(?:make|keep)\s+(?:it|this|that)\s+(?:quick|fast)\b"
-        r"|\bno[ -]?questions\b"
-        r"|\bjust\s+do\s+it\b",
-        normalized,
-        flags=re.IGNORECASE,
-    ))
-    if natural_quick and re.search(
-        r"\b(?:not|isn'?t|no|never)\s+(?:a\s+|an\s+|the\s+)?(?:quick|fast)\b",
-        normalized,
-        flags=re.IGNORECASE,
-    ):
-        natural_quick = False
-    quick = has_exact_token(normalized, "$quick") or has_exact_token(normalized, "$q") or natural_quick
-    raw = bool(re.search(r"\bskip\s+depth\b", normalized, flags=re.IGNORECASE)) and not bool(
-        re.search(r"\b(?:do not|don't|dont|never|not)\s+skip\s+depth\b", normalized, flags=re.IGNORECASE)
+    # "quick"/"fast" set energy only when they frame the request itself, and as
+    # subject matter ("crashes when scrolling fast") they must not skip intake gates.
+    quick = bool(NATURAL_QUICK_RE.search(text)) and not NEGATED_QUICK_RE.search(text)
+    raw = bool(re.search(r"\bskip\s+depth\b", text, flags=re.IGNORECASE)) and not bool(
+        re.search(r"\b(?:do not|don't|dont|never|not|niet|geen)[ \t]+skip[ \t]+depth\b", text, flags=re.IGNORECASE)
     )
     deep = any(
-        re.search(r"\b" + r"\s+".join(map(re.escape, signal.split())) + r"\b", normalized, flags=re.IGNORECASE)
+        re.search(r"\b" + r"\s+".join(map(re.escape, signal.split())) + r"\b", text, flags=re.IGNORECASE)
         for signal in ENERGY_SIGNAL_VOCABULARY["DEEP"]
-    )
-    return {
-        "artifact_commands": artifact_commands,
-        "subtask": subtask,
-        "energy": "QUICK" if quick else "RAW" if raw else "DEEP" if deep else "STANDARD",
-    }
+    ) and not NEGATED_DEEP_RE.search(text)
+    # Two wishes that pull against each other, quick and deep in one request,
+    # take the normal default instead of asking about modes, and the reply names it.
+    if quick and deep:
+        energy = "STANDARD"
+    elif quick:
+        energy = "QUICK"
+    elif raw:
+        energy = "RAW"
+    elif deep:
+        energy = "DEEP"
+    else:
+        energy = "STANDARD"
+    return {"artifacts": artifacts, "shape": shape, "energy": energy}
 
 def detect_artifact_frame(text: str) -> Optional[str]:
-    text_lower = " ".join(text.lower().split())
+    text_lower = _flat(text.lower())
     frames = {
         "TASK": [
             # The hub treats these verbs and nouns as an artifact request, so
@@ -419,6 +542,11 @@ def detect_artifact_frame(text: str) -> Optional[str]:
             # pagination"), and the build ask is what the person is actually
             # asking for.
             r"\bneed(?:s)? (?:\w+\s+){0,1}pagination\b",
+            # A task named anywhere in its clause ("a task for ...", "drie taken
+            # voor ..."), and a split that names the subtasks it asks for.
+            clause_name_pattern(CLAUSE_NOUN_TASK),
+            r"\b(?:split|deel|verdeel)\b[^.!?]{0,40}?\b(?:into|in|op[ \t]+in)[ \t]+"
+            r"(?:sub[-\s]?)?(?:tasks?|taken|tickets?)\b",
         ],
         # A design briefing is its own artifact kind, framed by its own noun so a
         # request for one never routes as a task. The bare word "brief" stays out,
@@ -426,10 +554,16 @@ def detect_artifact_frame(text: str) -> Optional[str]:
         "BRIEFING": [
             r"\b(?:create|write|draft|make|file|log|raise|refine) (?:a |an |another )?(?:design )?briefings?\b",
             r"\bopen (?:a |an )(?:design )?briefing\b",
-            r"\badd (?:a |an |another )(?:design )?briefings?\b",
+            r"\badd (?:a |an |another )?(?:design )?briefings?\b",
             rf"{TURN_INTO}(?:design )?briefings?\b",
-            r"\b(?:i|we) (?:need|want) (?:a |an |another )(?:design )?briefings? (?:for|on|about|covering)\b",
+            r"\b(?:i|we) (?:need|want) (?:a |an |another )?(?:design )?briefings? (?:for|on|about|covering)\b",
             r"^(?:a |an )?(?:design )?briefings? for\b",
+            # A briefing named anywhere in its clause, and "brief the design team"
+            # as a verb that names the artifact.
+            clause_name_pattern(CLAUSE_NOUN_BRIEFING),
+            r"\bbrief[ \t]+(?:the[ \t]+|a[ \t]+|de[ \t]+|het[ \t]+)?"
+            r"(?:design[ \t]+|product[ \t]+|development[ \t]+|engineering[ \t]+)?"
+            r"(?:team|designers?|developers?|stakeholders?)\b",
         ],
         "BUG": [
             r"\b(create|write|file) (a )?(bug report|defect report)\b",
@@ -464,12 +598,45 @@ def detect_artifact_frame(text: str) -> Optional[str]:
             # that behavior broke.
             r"^(?!.*\b(?:bug|fix(?:es|ed|ing)?|issue|defect|error|broken|failing|repro)\b)"
             r"(?!.*\b(?:should|to|want to|please|can|could|let'?s)\s+stop\b)"
-            r".*\b(?:crash(?:es|ed|ing)|freez(?:es|ing)|froze|frozen|hangs|hanging"
+            r".*\b(?:crash(?:es|ed|ing)|fails?|freez(?:es|ing)|froze|frozen|hangs|hanging"
             r"|stalls|stalling|glitch(?:es|ing)|locks up|locked up|times out|timed out"
             r"|stops? \w+ing|stopped \w+ing"
             r"|(?:is|are|was|were|looks?|comes? out) (?:completely |totally |just )?"
             r"(?:wrong|incorrect|duplicated|garbled))\b",
-            r"^(?!.*\b(?:bug|fix(?:es|ed|ing)?|issue|defect|error|crash(?:es|ed|ing)?|repro)\b).*\b(?:this|it|that)\s+is\s+broken\b",
+            r"^(?!.*\b(?:bug|fix(?:es|ed|ing)?|issue|defect|error|crash(?:es|ed|ing)?|repro)\b).*\b(?:is|are|was|were)\s+broken\b",
+            # A denial with a regression marker reports a defect rather than a
+            # capability gap: "users can't log in since this morning" and
+            # "creators can't withdraw payouts anymore" both worked before and
+            # stopped. The person noun and the denial word are the same family
+            # the Story frame uses, and the two whole-line lookaheads keep a line
+            # that already names a defect or says the capability never existed out
+            # of this frame, so the Story lane keeps genuine gaps ("creators cant
+            # withdraw applications").
+            r"^(?!.*\b(?:bug|defect|error|broken|crash(?:es|ed|ing)?|repro|failing)\b)"
+            r"(?!.*\b(?:used to|suddenly|regressed)\b)"
+            r".*\b(?:users?|creators?|brands?|customers?|clients?|admins?|members?"
+            r"|people|teams?|managers?|owners?|advertisers?|agencies|agency"
+            r"|partners?|reviewers?|editors?|subscribers?|buyers?|sellers?)\s+"
+            r"(?:can'?t|cant|cannot|can not|are unable to|is unable to"
+            r"|are not able to|is not able to|aren'?t able to"
+            r"|have no way to|has no way to|have no option to)\b"
+            r"[^.!?]{0,80}\b(?:since|anymore|any more|no longer)\b",
+            # A thing that used to work and stopped is a defect report, in English
+            # and in Dutch, however the stop is worded, with or without a since
+            # marker ("won't load since this morning", "faalt elke keer sinds de
+            # update").
+            r"\b(?:no longer|not anymore)[ \t]+(?:work(?:s|ing)?|function(?:s|ing)?"
+            r"|respond(?:s|ing)?|load(?:s|ing)?|process(?:es|ing)?|behave(?:s|ing)?)\b"
+            r"|\b(?:work(?:s)?|function(?:s)?|respond(?:s)?|load(?:s)?|process(?:es)?"
+            r"|behave(?:s)?)[ \t]+(?:no longer|not anymore)\b"
+            r"|\b(?:doesn'?t|don'?t|isn'?t|aren'?t|won'?t|hasn'?t|haven'?t)[ \t]+(?:work|function|respond|load"
+            r"|process|behave|open|save|sync|import|export)(?:[ \t]+\w+){0,2}?[ \t]+(?:anymore|any more|no longer|since)\b"
+            r"|\b(?:werkt|doet|functioneert|loopt|reageert)\b[^.!?]{0,20}?\bniet[ \t]+(?:meer|langer|sinds)\b"
+            r"|\b(?:faalt|falent|falen|vastloopt|crasht|hangt)\b[^.!?]{0,40}\bsinds\b",
+            # A bug named anywhere in its clause ("een bug: ...", "two bugs for
+            # ..."), and "log this issue" as a verb that names the artifact.
+            clause_name_pattern(CLAUSE_NOUN_BUG),
+            r"\b(?:log|meld|registreer)[ \t]+(?:this|that|these|those|dit|deze|die|dat)\b",
             # A report can also name the broken value instead of the
             # failure: "the follower count shows -- for tiktok" and "the
             # avatar shows a broken image after upload" have no word from the
@@ -484,7 +651,7 @@ def detect_artifact_frame(text: str) -> Optional[str]:
         ],
         "STORY": [pattern for shape in SHAPE_PRECEDENCE for pattern in SHAPE_FRAMES[shape]],
         "DOC": [
-            r"\bdocument how\b",
+            r"\bdocument(?:eer)?[ \t]+hoe\b",
             r"^(please )?document\b",
             r"\b(can you|could you|please) document\b",
             rf"{TURN_INTO}(?:(?:product|engineering|technical|system) )?(?:documentation|docs?|documents?|guides?|runbooks?)\b",
@@ -510,6 +677,8 @@ def detect_artifact_frame(text: str) -> Optional[str]:
             # is a bug being filed rather than a guide being commissioned.
             r"^(?!.*\b(?:bug|defect|repro|crash(?:es|ed|ing)?|incident)\b)"
             r".*\b(?:written|writing) (?:up|down)\b",
+            # A doc named anywhere in its clause ("a doc for ...", "docs voor ...").
+            clause_name_pattern(CLAUSE_NOUN_DOC),
         ],
         # A FigJam board is asked for by naming the output, never by the word
         # "figma" alone, which stays UI refinement feedback for Task Mode. A
@@ -519,6 +688,12 @@ def detect_artifact_frame(text: str) -> Optional[str]:
         # board and changing one that exists, since Flow Mode composes a
         # revision and adds notes to a board it did not write.
         "FLOW": [
+            # A request that opens on FigJam with its object attached ("figjam the
+            # signup flow") names the board as the output, and so does the bare
+            # word alone. An article or a possessive has to follow when more text
+            # comes, so a statement about the tool ("figjam is slow to open")
+            # stays out of the Flow lane.
+            r"^figjam(?:\s+(?:the|a|an|this|that|my|our)\b|\s*$)",
             r"\bfigjam (?:(?:user|process|architecture|sequence|state|er|gantt|data) )?(?:flow|flowchart|board|diagram|chart|map)s?\b",
             r"\b(?:flow|flowchart|diagram|chart|board|map)s? (?:in|on|into) (?:a |the )?figjam\b",
             r"\b(?:make|create|build|draw|generate|turn|map|sketch|put|lay out)\b[^.!?]{0,60}\bfigjam\b",
@@ -526,6 +701,17 @@ def detect_artifact_frame(text: str) -> Optional[str]:
             r"^(?:in|on|into) (?:a |the )?figjam\b",
             r"\bfigjam (?:user flow|process|architecture|sequence|state|er|gantt)\b",
             r"\bfigma\.com/board/",
+            # A drawing by any common name goes to Flow: a drawing verb with the
+            # drawing noun ("draw a flowchart of ...", "teken een stroomschema van
+            # ..."), the noun with the verb after it in Dutch order ("user flow
+            # uittekenen"), or the noun with its subject attached ("flowchart for
+            # ..."). Bare "flow" stays out: it names no board.
+            r"\b(?:draw|sketch|map|design|generate|make|create|teken|schets|maak)[ \t]+"
+            r"(?:a[ \t]+|an[ \t]+|the[ \t]+|een[ \t]+|de[ \t]+|het[ \t]+)?"
+            r"(?:user[ \t]+|process[ \t]+)?(?:flowcharts?|flow[ \t]+diagrams?|stroomschemas?)\b",
+            r"\b(?:user[ \t]+flow|flowcharts?|stroomschemas?|flow[ \t]+diagrams?)[ \t]+"
+            r"(?:uit(?:tekenen|werken)|tekenen|maken|schetsen)\b",
+            r"\b(?:flowcharts?|stroomschemas?|flow[ \t]+diagrams?)[ \t]*(?::|for|about|van|voor|of)\b",
         ],
     }
     matches = {intent for intent, patterns in frames.items() if any(re.search(pattern, text_lower) for pattern in patterns)}
@@ -547,16 +733,22 @@ def detect_artifact_frame(text: str) -> Optional[str]:
     ):
         matches.discard("STORY")
     if "STORY" in matches and re.search(
-        r"\b(?:do not|don'?t|never|not)\s+(?:write|create|draft)\b[^.!?]{0,40}\b(?:prd|stor(?:y|ies))\b",
+        r"\b(?:do not|don'?t|never|not)[ \t]+(?:write|create|draft)\b[^,;:.!?\n]{0,40}\b(?:prd|stor(?:y|ies))\b",
         text_lower,
     ):
         matches.discard("STORY")
     # "task for/about the docs" and "task to write a PRD" name the other
     # artifact as the task's subject, not a second artifact to produce, so the
-    # task keeps the route. "task and ... guide" stays a genuine multi-artifact
+    # task keeps the route. The task must be the requested artifact (a creation
+    # verb opens it) and no second artifact may be conjoined after it, so "a bug
+    # report and a task to add monitoring" stays a genuine multi-artifact
     # conflict.
     task_over_other = bool(re.search(
-        r"\b(task|subtask|parent task|ticket)\s+(?:to\s+(?:document|write|create|draft|refine|file|log|raise|make)|(?:for|about|covering|on))\b",
+        r"\b(?:create|write|draft|make|file|log|raise|add|open)[ \t]+"
+        r"(?:a[ \t]+|an[ \t]+|another[ \t]+)?(?:dev[ \t]+|development[ \t]+|design[ \t]+)?"
+        r"(?:task|subtask|parent task|ticket)[ \t]+"
+        r"(?:to[ \t]+(?:document|write|create|draft|refine|file|log|raise|make)|(?:for|about|covering|on))\b"
+        r"(?![^.!?]{0,60}\b(?:and|en)[ \t]+(?:a|an|een|two|three|twee|drie|several)\b)",
         text_lower,
     ))
     bug_group_task = bool(re.search(
@@ -580,34 +772,30 @@ def detect_artifact_frame(text: str) -> Optional[str]:
         return "CONFLICT"
     return next(iter(matches)) if matches else None
 
-def resolve_shape(primary: str, text: str) -> Optional[str]:
-    # Command first, because an explicit command wins over every
-    # natural-language signal. Then framing, read in precedence order. Then
-    # the Story default, which is the majority case and the only shape a
-    # semantic route can honestly claim, since a topic score names the lane
-    # rather than the shape.
+def resolve_shape(primary: str, text: str, explicit_shape: Optional[str] = None) -> Optional[str]:
+    # A plainly named Story or Epic noun carries its shape first. Then framing,
+    # read in precedence order. Then the Story default, which is the majority
+    # case and the only shape a semantic route can honestly claim, since a
+    # topic score names the lane rather than the shape.
     if primary != "STORY":
         return None
-    normalized = " ".join((text or "").split())
-    for shape in SHAPE_PRECEDENCE:
-        if any(has_exact_token(normalized, token)
-               for token, mapped in SHAPE_COMMANDS.items() if mapped == shape):
-            return shape
-    lowered = normalized.lower()
+    if explicit_shape:
+        return explicit_shape
+    lowered = _flat((text or "").lower())
     for shape in SHAPE_PRECEDENCE:
         if any(re.search(pattern, lowered) for pattern in SHAPE_FRAMES[shape]):
             return shape
     return "STORY"
 
 def score_semantic_topics(text: str) -> list:
-    text_lower = text.lower()
-    semantic_text = re.sub(r"(?<!\S)\$[a-z][\w.-]*", " ", text_lower)
+    semantic_text = _flat(text.lower())
     scored = []
     for topic, config in SEMANTIC_TOPICS.items():
         # Word-boundary matching with plain inflections: "crashes" and "fixes"
         # still count, but "fix" must not score inside "prefix" or "fixture".
         # Multi-word synonyms go through phrase_pattern, so an adjective
-        # between their words no longer costs the hit.
+        # between their words no longer costs the hit. Scoring runs on the
+        # normalized request, so no token contributes a hit as if it were prose.
         hits = sum(
             1 for synonym in config["synonyms"]
             if re.search(phrase_pattern(synonym.lower()), semantic_text)
@@ -737,6 +925,7 @@ def finalize_artifact_route(
     seen: set[str],
     doc_context: Optional[dict] = None,
     text: str = "",
+    shape_hint: Optional[str] = None,
     **metadata,
 ) -> dict:
     for reference in RESOURCE_MAP[primary]:
@@ -744,7 +933,7 @@ def finalize_artifact_route(
     # The Story lane is a mode reference plus exactly one scaffold, resolved
     # before any file is read, so the shapes the request did not ask for never
     # enter context.
-    shape = resolve_shape(primary, text)
+    shape = resolve_shape(primary, text, shape_hint)
     if shape:
         load_if_available(SHAPE_TEMPLATES[shape], inventory, loaded, seen)
 
@@ -791,7 +980,7 @@ def finalize_artifact_route(
     return result
 
 def route_product_owner_resources(user_input: str, doc_context: Optional[dict] = None):
-    text = user_input or ""
+    text = _flat(normalize_input(user_input or ""))
     inventory = discover_markdown_resources()
     loaded = []
     seen = set()
@@ -799,17 +988,26 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
         load_if_available(reference, inventory, loaded, seen)
 
     controls = detect_controls(text)
-    commands = controls["artifact_commands"]
+    artifacts = controls["artifacts"]
     energy = controls["energy"]
+    frame = detect_artifact_frame(text)
 
-    if len(commands) > 1:
+    # A plainly named artifact and the framing layer are read together. One
+    # artifact named both ways keeps its route with the explicit source. Two
+    # different artifacts named in one request are the conflict the router has
+    # always asked one consolidated question about, whether they arrived as
+    # old shortcuts or as plain words.
+    named = set(artifacts)
+    if frame and frame != "CONFLICT":
+        named.add(frame)
+    if frame == "CONFLICT" or len(named) > 1:
         for reference in RESOURCE_MAP["INTERACTIVE"]:
             load_if_available(reference, inventory, loaded, seen)
         return {
             "intent": "INTERACTIVE",
             "energy": energy,
-            "source": "conflicting artifact commands",
-            "clarification": "Ask one comprehensive question to select Task, Briefing, Bug, Doc or Story and, if Doc or Story is selected, gather its contract fields in the same answer; then wait",
+            "source": "conflicting plain-word wishes" if artifacts else "conflicting artifact framing",
+            "clarification": "Ask one comprehensive question to select the requested artifact and gather its conditional fields; then wait",
             "clarification_fields": [
                 "artifact choice",
                 "if Doc: purpose, audience, sources, authority and lifecycle status",
@@ -819,41 +1017,19 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
             "resources": loaded,
         }
 
-    if len(commands) == 1:
-        primary = next(iter(commands))
+    if named:
+        primary = next(iter(named))
+        source = "explicit plain-word naming" if artifacts else "explicit artifact framing"
         return finalize_artifact_route(
             primary,
             energy,
-            "explicit artifact command",
+            source,
             inventory,
             loaded,
             seen,
             doc_context,
             text,
-            subtask=controls["subtask"],
-        )
-
-    artifact_frame = detect_artifact_frame(text)
-    if artifact_frame == "CONFLICT":
-        for reference in RESOURCE_MAP["INTERACTIVE"]:
-            load_if_available(reference, inventory, loaded, seen)
-        return {
-            "intent": "INTERACTIVE",
-            "energy": energy,
-            "source": "conflicting artifact framing",
-            "clarification": "Ask one comprehensive question to select the requested artifact and gather its conditional fields; then wait",
-            "resources": loaded,
-        }
-    if artifact_frame:
-        return finalize_artifact_route(
-            artifact_frame,
-            energy,
-            "explicit artifact framing",
-            inventory,
-            loaded,
-            seen,
-            doc_context,
-            text,
+            shape_hint=controls["shape"],
         )
 
     best = score_semantic_topics(text)[0]
@@ -916,33 +1092,34 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
 
 Primary detection signal:
 
-Detect the artifact command or framing and select the right mode before consulting deeper Knowledge.
+Detect the artifact named in plain words or framed, and select the right mode before consulting deeper Knowledge.
 
 ```text
-$task | $t                    -> Task Mode
-$task --subtask               -> Task Mode (child-task scope)
-$briefing                     -> Briefing Mode (no one-letter shortcut, $b stays Bug)
-$bug | $b                     -> Bug Mode
-$doc | $d                     -> Doc Mode -> source-authority and conflict gate before draft
-$story | $s | $prd | $p       -> Story Mode (Story shape)
-$epic | $e                    -> Story Mode (Epic shape)
-$quick | $q                   -> energy override only, never an intent. Bare, with no other artifact detected, it retains the narrow Task fallback
-2+ artifact commands          -> Interactive Mode (one consolidated question)
-no command, framing hit       -> route by artifact framing ("write a task/briefing/bug/prd/story/doc ...")
-no command, no framing        -> score semantic topics, route by confidence threshold
+a task or ticket named        -> Task Mode
+a subtask or child task named -> Task Mode (child-task scope)
+a design briefing named       -> Briefing Mode
+a bug report named            -> Bug Mode
+a document named              -> Doc Mode -> source-authority and conflict gate before draft
+a story or PRD named          -> Story Mode (Story shape)
+an epic named                 -> Story Mode (Epic shape)
+a drawing of a flow named     -> Flow Mode, in the sk-create-figjam packet
+a quick wish                  -> energy override only, never an intent. With no other artifact detected, it retains the narrow Task fallback
+2+ different artifacts named  -> Interactive Mode (one consolidated question)
+none named, framing hit       -> route by artifact framing ("write a task/briefing/bug/prd/story/doc ...")
+none named, no framing        -> score semantic topics, route by confidence threshold
 confidence < LOW (0.40)       -> Interactive Mode (one comprehensive question), except under Quick energy, which keeps the narrow Task fallback
 ```
 
 Phase detection order:
 
-1. Normalize case. Extract `$quick` / `$q` or natural quick/fast framing as energy only, never as intent.
-2. Detect `$task --subtask` before the bare `$task` command. Both dedupe to Task intent with child-task scope.
-3. Collect every exact artifact command (`$task`/`$t`, `$briefing`, `$bug`/`$b`, `$doc`/`$d`, `$story`/`$s`/`$prd`/`$p`, `$epic`/`$e`) instead of stopping at the first match. More than one collected command is a conflict routed to one consolidated question. `$epic`/`$e` select the Epic shape and never conflict with the `$story`/`$s`/`$prd`/`$p` Story commands, since both select Story Mode and differ only in the one scaffold they consult. `$document`, `$docs`, `$debug`, `$briefings`, `$brief`, `$prds`, `$stories`, `$epics`, embedded aliases and filename-like tokens such as `$d.md` are ordinary text, never commands. Punctuation-delimited commands such as `$d,` remain valid.
-4. With exactly one command, it wins over any natural-language wording. `$quick $doc` and `$doc $quick` both mean Doc intent with Quick energy. The same order rule applies to `$quick $prd`, `$quick $story` and `$quick $epic`.
-5. With no command, detect artifact framing ("write a task/briefing/bug/PRD/doc ..."). Framing beats subject nouns and semantic scores, and more than one framing match is also a conflict. "Create a task to document X" is Task, "bug report about documentation" is Bug, and "document bug behavior" is Doc. A clear write/create/draft request whose object is documentation, docs, a document, guide, reference, catalog, runbook, proposal, recommendation or decision record routes to Doc regardless of subject modifiers (developer, API, endpoint, deployment, debugging, SDK, CLI, integration, infrastructure or service). Explicit Task or Bug framing still wins. "Recommend/select/choose/compare/analyze ... and document it" is a Doc proposal or recommendation. The "refine/update/edit" form plus a typed or titled document is a Doc refinement. A FigJam board named beside another artifact's framing is that artifact's subject, so "add a task to update the figjam board" is Task and "log a bug in the figjam board" is Bug. A FigJam output verb, a request to add notes to or update a FigJam board and a figma.com/board link are Flow framing, which any other artifact framing outranks.
-6. Apply the UI-refinement Task override only after commands and framing are checked: UI feedback and polish route to Task Mode even when "fix" or "broken" co-occurs with feedback language, because Bug Mode is reserved for unexpected system behavior.
-7. With no command or framing, score semantic topics and route by confidence threshold.
-8. Route every Doc selection through the source-authority and conflict gate before drafting, including under Quick energy. Quick may skip routine intake and use safe defaults. It never bypasses artifact-command conflicts or a Doc's source-authority, contradiction and lifecycle gates.
+1. Normalize the request. Read quick or fast wording as energy only, never as intent.
+2. Detect subtask wording before the bare task noun. Both give Task intent, the first with child-task scope.
+3. Collect every artifact the request plainly names, in English or Dutch, instead of stopping at the first match. A denied artifact does not count. More than one different artifact is a conflict routed to one consolidated question. A Story noun and an Epic noun never conflict, since both select Story Mode and differ only in the one scaffold they consult. `routing.md` Section 1 lists the wordings.
+4. With exactly one artifact named, it wins over topic scoring. A quick wish beside it, before or after, changes the energy and never the artifact.
+5. With none named, detect artifact framing ("write a task/briefing/bug/PRD/doc ..."). Framing beats subject nouns and semantic scores, and more than one framing match is also a conflict. "Create a task to document X" is Task, "bug report about documentation" is Bug, and "document bug behavior" is Doc. A clear write/create/draft request whose object is documentation, docs, a document, guide, reference, catalog, runbook, proposal, recommendation or decision record routes to Doc regardless of subject modifiers (developer, API, endpoint, deployment, debugging, SDK, CLI, integration, infrastructure or service). Explicit Task or Bug framing still wins. "Recommend/select/choose/compare/analyze ... and document it" is a Doc proposal or recommendation. The "refine/update/edit" form plus a typed or titled document is a Doc refinement. A FigJam board named beside another artifact's framing is that artifact's subject, so "add a task to update the figjam board" is Task and "log a bug in the figjam board" is Bug. A FigJam output verb, a request to add notes to or update a FigJam board and a figma.com/board link are Flow framing, which any other artifact framing outranks.
+6. Apply the UI-refinement Task override only after plain naming and framing are checked: UI feedback and polish route to Task Mode even when "fix" or "broken" co-occurs with feedback language, because Bug Mode is reserved for unexpected system behavior.
+7. With no plain naming and no framing, score semantic topics and route by confidence threshold.
+8. Route every Doc selection through the source-authority and conflict gate before drafting, including under Quick energy. Quick may skip routine intake and use safe defaults. It never bypasses artifact conflicts or a Doc's source-authority, contradiction and lifecycle gates.
 9. Consult only the Knowledge the selected intent needs.
 
 Route result fields:
@@ -972,13 +1149,13 @@ Smart routing matrix:
 
 | Route        | Trigger signals                                                                                                                                                                 | Consult                                             | Action                                                                                   | Blocking gate                                                                                                                                               |
 | --------------| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| -----------------------------------------------------| ------------------------------------------------------------------------------------------| -------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Task         | Exact Task command or explicit task framing, plus feature, acceptance and UI refinement signals                                                                                 | These kernel rules, HVR, Task Mode, Task Templates               | Create or refine a task artifact                                                         | Six dimensions + HVR                                                                                                                                        |
-| Briefing     | Exact Briefing command or explicit design briefing framing ("write a design briefing", "create a briefing", "turn this into a briefing") | These kernel rules, HVR, Briefing Mode, Design Briefing Template | Create or refine a design briefing | Six dimensions + HVR |
-| Bug          | Exact Bug command or explicit bug-report framing, plus defect and repro signals                                                                                                 | These kernel rules, HVR, Bug Mode, Bug Report Template           | Create or refine a bug report                                                            | Six dimensions + HVR                                                                                                                                        |
-| Doc          | Exact Doc command or explicit product or engineering documentation framing                                                                                                      | These kernel rules, HVR, Doc Mode, Doc Templates                 | Create or safely refine product or engineering documentation                             | Source classification + conflict + fidelity + ClickUp or preserved-source format + six dimensions + HVR                                                     |
-| Story        | Exact Story command (`$story`/`$s`/`$prd`/`$p`, `$epic`/`$e`) or explicit story or epic framing ("write a user story", "write an epic", "turn this into a prd", "make a draft") | These kernel rules, HVR, Story Mode, the resolved shape template | Create or safely refine a Story or an Epic                                              | artifact kind named + no requirement checklist + Delivery only where requested or forced + acceptance-criteria checks + house format + six dimensions + HVR |
-| Quick energy | Exact Quick command or natural quick signal                                                                                                                                     | These kernel rules, HVR and the selected artifact resources      | Apply narrow processing without changing artifact intent                                 | Artifact-specific safety gates                                                                                                                              |
-| Interactive  | Conflicting commands or unresolved essential context                                                                                                                            | Interactive Mode, Interactive Response Templates    | Ask one consolidated question and wait                                                   | Single-question protocol                                                                                                                                    |
+| Task         | A task or ticket named or framed in plain words, plus feature, acceptance and UI refinement signals                                                                                 | These kernel rules, HVR, Task Mode, Task Templates               | Create or refine a task artifact                                                         | Six dimensions + HVR                                                                                                                                        |
+| Briefing     | A design briefing named or framed in plain words ("write a design briefing", "create a briefing", "turn this into a briefing") | These kernel rules, HVR, Briefing Mode, Design Briefing Template | Create or refine a design briefing | Six dimensions + HVR |
+| Bug          | A bug report named or framed in plain words, plus defect and repro signals                                                                                                 | These kernel rules, HVR, Bug Mode, Bug Report Template           | Create or refine a bug report                                                            | Six dimensions + HVR                                                                                                                                        |
+| Doc          | Product or engineering documentation named or framed in plain words                                                                                                      | These kernel rules, HVR, Doc Mode, Doc Templates                 | Create or safely refine product or engineering documentation                             | Source classification + conflict + fidelity + ClickUp or preserved-source format + six dimensions + HVR                                                     |
+| Story        | A Story, PRD or Epic named or framed in plain words ("write a user story", "write an epic", "turn this into a prd", "make a draft") | These kernel rules, HVR, Story Mode, the resolved shape template | Create or safely refine a Story or an Epic                                              | artifact kind named + no requirement checklist + Delivery only where requested or forced + acceptance-criteria checks + house format + six dimensions + HVR |
+| Quick energy | A quick wish in plain words                                                                                                                                     | These kernel rules, HVR and the selected artifact resources      | Apply narrow processing without changing artifact intent                                 | Artifact-specific safety gates                                                                                                                              |
+| Interactive  | Conflicting artifact wishes or unresolved essential context                                                                                                                            | Interactive Mode, Interactive Response Templates    | Ask one consolidated question and wait                                                   | Single-question protocol                                                                                                                                    |
 | Refusal      | Primary deliverable is executable code or live-system diagnosis, or the request requires fabricated current facts, evidence, approval, authority or professional sign-off       | These kernel rules, HVR                                          | State the boundary and offer a documented, source-backed or explicitly proposed artifact | Boundary check                                                                                                                                              |
 
 Project knowledge consultation:
@@ -997,7 +1174,7 @@ Treat uploaded Project Knowledge as the detailed source mirror. Consult the smal
 | Templates - Bug Mode                    | Bugs, reproduction steps and evidence                                                                            |
 | Templates - Doc Mode                    | Product or engineering document creation, source classification, conflict handling and refinement fidelity       |
 | Templates - Story Mode                  | Story creation and refinement, the shared house grammar, shape selection, the enrichments and delivery standards |
-| System - Interactive Mode               | Missing artifact type or inputs, command conflicts, blocking Doc ambiguity and unresolved Story-vs-Epic          |
+| System - Interactive Mode               | Missing artifact type or inputs, artifact conflicts, blocking Doc ambiguity and unresolved Story-vs-Epic          |
 | Assets - Task Templates                 | New Task, parent-task, subtask and Quick Task structure                                                          |
 | Assets - Design Briefing Template       | Design briefing structure, the optional sections and the facet grammar                                           |
 | Assets - Bug Report Template            | Bug report structure and required evidence fields                                                                |
@@ -1015,7 +1192,7 @@ Consult at most one example per request, for the routed mode only. The twenty-si
 
 Executable contract:
 
-The kernel carries this router as Section 10, Router Code, with its comments removed, and that section is the authority for exact routing behaviour in a Project: the full token and phrase regexes, the semantic topic tables and their scoring, the shape-precedence patterns, and the resource map behind the loading levels above. This Project cannot execute Python and does not need to, because the prose, tables and thresholds above encode the same decision procedure and never drift from it. Every `references/...` or `assets/...` resource stem the contract names maps to the matching uploaded Knowledge doc, guarded so a missing doc degrades to a smaller resource set instead of a dead reference.
+The kernel carries this router as Section 10, Router Code, with its comments removed, and that section is the authority for exact routing behaviour in a Project: the full naming and phrase regexes, the semantic topic tables and their scoring, the shape-precedence patterns, and the resource map behind the loading levels above. This Project cannot execute Python and does not need to, because the prose, tables and thresholds above encode the same decision procedure and never drift from it. Every `references/...` or `assets/...` resource stem the contract names maps to the matching uploaded Knowledge doc, guarded so a missing doc degrades to a smaller resource set instead of a dead reference.
 
 Every Doc selection passes through the contract's `finalize_artifact_route` gate. `PENDING` means Doc intent is selected but drafting is blocked until the request and supplied sources are evaluated. Re-running the gate against the derived Doc context returns `BLOCKED` (consults Interactive Mode Knowledge, asks one consolidated question) or `READY` (drafting permitted). The gate tests substance as well as process: its six procedural checks confirm that a purpose, an audience, a source set, an authority, a conflict review and a scope exist, and all six can pass over sources that say nothing about what the document is being asked to claim, so the gate also matches the subjects the request asks for claims about against the subjects the supplied sources cover and blocks on any subject no source reaches. A comparison request is the clearest case, because it names two subjects, a source set commonly covers one, and the missing half would otherwise be written from nothing. The `load(...)` and `show_user(...)` calls in that contract name the skill's own execution actions. In this Project they describe consulting the matching Knowledge doc and stating the detected mode inline, never a file read, write or save this Project performs.
 
@@ -1027,17 +1204,17 @@ The gate tests substance as well as process. Its procedural checks confirm that 
 
 Operating model tables:
 
-| Artifact intent | Command and natural-language signals                                                                                                                                                                              | Use                                                                         | Primary knowledge                                            |
+| Artifact intent | Plain-word signals                                                                                                                                                                              | Use                                                                         | Primary knowledge                                            |
 | -----------------| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| -----------------------------------------------------------------------------| --------------------------------------------------------------|
-| Task            | `$task`, `$t`, `$task --subtask`, create a task, feature, acceptance criteria, backlog, UI refinement, copy consistency, casing, capitalisation                                                                    | Tasks, subtasks, parent tasks, acceptance criteria and task refinement      | Task Mode, Task Templates, HVR                               |
-| Briefing        | `$briefing`, write a design briefing, create a briefing, turn this into a briefing                                                                                                                                | Design briefings for the Product Design team                                | Briefing Mode, Design Briefing Template, HVR                 |
-| Bug             | `$bug`, `$b`, write a bug report, defect, broken, crash, failing, repro                                                                                                                                           | Bug reports, reproduction evidence and unexpected behavior                  | Bug Mode, Bug Report Template, HVR                           |
-| Doc             | `$doc`, `$d`, document how, clear write/create/draft documentation requests with arbitrary subject modifiers, recommend/select/compare then document the result, or refine/update/edit a typed or titled document | Product or engineering documentation creation and safe refinement           | Doc Mode, Doc Templates, HVR                                 |
-| Story           | `$story`, `$s`, `$prd`, `$p`, `$epic`, `$e`, write a user story, write an epic, prd for, turn this into a prd, refine this prd, draft for PM, write a draft, bare story, changing how X works | Stories and Epics in the Barter house format                  | Story Mode, the resolved shape template, HVR                 |
-| Interactive     | Conflicting commands, unclear artifact, missing safe inputs                                                                                                                                                       | One consolidated intake question, then wait                                 | Interactive Mode, Interactive Response Templates, HVR        |
+| Task            | create a task, make a ticket, a subtask of, feature, acceptance criteria, backlog, UI refinement, copy consistency, casing, capitalisation                                                                    | Tasks, subtasks, parent tasks, acceptance criteria and task refinement      | Task Mode, Task Templates, HVR                               |
+| Briefing        | write a design briefing, create a briefing, turn this into a briefing                                                                                                                                | Design briefings for the Product Design team                                | Briefing Mode, Design Briefing Template, HVR                 |
+| Bug             | write a bug report, defect, broken, crash, failing, repro                                                                                                                                           | Bug reports, reproduction evidence and unexpected behavior                  | Bug Mode, Bug Report Template, HVR                           |
+| Doc             | document how, clear write/create/draft documentation requests with arbitrary subject modifiers, recommend/select/compare then document the result, or refine/update/edit a typed or titled document | Product or engineering documentation creation and safe refinement           | Doc Mode, Doc Templates, HVR                                 |
+| Story           | write a user story, write an epic, prd for, turn this into a prd, refine this prd, draft for PM, write a draft, bare story, changing how X works | Stories and Epics in the Barter house format                  | Story Mode, the resolved shape template, HVR                 |
+| Interactive     | Conflicting artifact wishes, unclear artifact, missing safe inputs                                                                                                                                                       | One consolidated intake question, then wait                                 | Interactive Mode, Interactive Response Templates, HVR        |
 | Energy   | Signals                                                   | Behavior                                                                                         |
 | ----------| -----------------------------------------------------------| --------------------------------------------------------------------------------------------------|
-| Quick    | `$quick`, `$q`, quick, fast, no questions, just do it     | Narrowest useful artifact with routine defaults allowed. All source-safety gates remain blocking |
+| Quick    | quick, fast, snel, no questions, just do it     | Narrowest useful artifact with routine defaults allowed. All source-safety gates remain blocking |
 | Raw      | Only the explicit phrase `skip depth`                     | Skip the phase flow. Quick and just-do-it never select Raw                                      |
 | Standard | Default                                                   | Full quality-gated artifact with proportionate Project Knowledge consultation                    |
 | Deep     | go deep, go deeper, deep dive, deep pass, deep version, think longer, full depth, complex multi-source work | Extended rigor and broader in-scope source reconciliation                                        |

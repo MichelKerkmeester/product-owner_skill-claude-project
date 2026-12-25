@@ -89,7 +89,7 @@ Capture the reply, the side-effect ledger, the task export path and its read-bac
 | [`briefing-mode.md`](../../references/briefing-mode.md) | Line 85 build work stays Task |
 | [`task-mode.md`](../../references/task-mode.md) | Line 51 draft at once, line 59 task title and missing team |
 | [`task-templates.md`](../../assets/task-templates.md) | Task scaffold |
-| [`routing.md`](../../references/routing.md) | Line 34 artifact framing without a command |
+| [`routing.md`](../../references/routing.md) | Line 34 a plainly named artifact wins over topic scoring |
 | [roamstay-context.md](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Company context |
 | [roamstay-date-picker-design-notes.md](../../../benchmark/fixtures/companies/roamstay/roamstay-date-picker-design-notes.md) | The source the request names |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

@@ -2,10 +2,10 @@
 name: sk-create-figjam
 description: "Draws FigJam diagrams, from user flows to sequence, state, ER and gantt, as checked Mermaid models composed into framed boards."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, mcp__code_mode__call_tool_chain]
-version: 1.0.23.0
+version: 1.0.24.0
 ---
 
-<!-- Keywords: sk-create-figjam, flow mode, figjam, user flow, process, architecture, sequence diagram, state diagram, er diagram, gantt, flowchart, mermaid, board, $flow, $figjam -->
+<!-- Keywords: sk-create-figjam, flow mode, figjam, user flow, process, architecture, sequence diagram, state diagram, er diagram, gantt, flowchart, mermaid, board -->
 
 # FigJam Diagrams
 
@@ -15,7 +15,7 @@ The Product Owner packet that draws FigJam diagrams. It picks the diagram type t
 
 ## 1. WHEN TO USE
 
-- `$flow` or `$figjam`, with no other artifact command
+- FigJam output wording or a plain request to draw a flow ("draw the flow", "teken de flow") or a drawing named by its common word ("draw a flowchart of ...", "teken een stroomschema van ..."), with no Product Owner artifact named
 - FigJam output wording such as "make a FigJam flow from these screenshots" or "a sequence diagram in FigJam"
 - A request to add notes to or update a FigJam board, including one that carries a `figma.com/board` link
 - A Flow route handed on by the Product Owner router
@@ -123,7 +123,7 @@ The packet runs under the Product Owner bootstrap in [`../AGENTS.md`](../AGENTS.
 
 ## 7. INTEGRATION POINTS
 
-- The hub [`../SKILL.md`](../SKILL.md) starts a request here for `$flow`, `$figjam` or FigJam output wording with no Product Owner artifact named, and [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) hands on a Flow route that still reaches it
+- The hub [`../SKILL.md`](../SKILL.md) starts a request here for FigJam output wording or a plain request to draw a flow, with no Product Owner artifact named, and [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) hands on a Flow route that still reaches it
 - The hosted Figma MCP tools carry no prefix in this packet's frontmatter or in the hub registry's tool surface, because each runtime prefixes a server's tools by the name it registered the server under. Claude Code with the claude.ai connector shows them as `mcp__claude_ai_Figma__use_figma`. The Figma plugin and a hand-added server each show another prefix. A claude.ai Project shows none. No one prefixed spelling is true for every runtime, so the packet names the tools bare, lists the connected tools first and calls the ones that end in these names: `use_figma`, `get_figjam`, `get_screenshot`, `whoami`, `create_new_file` and `create_session`. A runtime that gates tool calls prompts for each of them, which suits a write behind its own gate
 - The hosted Figma MCP `use_figma` tool composes the board from the code `scripts/compose_board.py` fills and adds the notes, `get_figjam` reads the board back, and `whoami` with `create_new_file` opens a new board in the named plan. `generate_diagram` is the fallback when `use_figma` is not connected. That route is a native MCP connection to Figma's server, made by Figma's plugin or the client's connector, and never a Code Mode call. The vendored [`../mcp-figma/`](../mcp-figma/SKILL.md) packet carries the `fj` fallback through Figma Desktop
 - The claude.ai Project keeps Flow Mode as a mode of its one kernel, with Knowledge files that mirror this packet's references and assets as `../SYNC.md` records

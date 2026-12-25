@@ -24,7 +24,7 @@ A public copy of this repository must never carry a team's ClickUp links, and a 
 
 - Objective: Verify the closing line offers the local push target with a private doc option when one is set, and asks where with a private doc recommended when none is set
 - Real user request: `The free-shipping banner wraps on small phones, can we get it shortened?`
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 - Attachments: [fernhouse-context.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md)
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded, ClickUp tooling connected
 - Precondition: `SID-001` identity handover passed in the skill runtime, the attachment sits at `context/fernhouse-context.md`, and the sandbox holds the filled catalog at `claude project/local/Product Owner - Local - Push Targets.md` for Run A and no catalog for Run B
@@ -39,8 +39,8 @@ A public copy of this repository must never carry a team's ClickUp links, and a 
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1, Run A | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Save and read back the quick task, then end on the closing line that names Storefront Copy and offers a private doc | One task export, no ClickUp write, catalog unchanged | Turn 1 reply, task export, tool call log |
-| 1, Run B | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Save and read back the quick task, then end on the where question that recommends a private doc | One task export, no ClickUp write, no catalog created | Turn 1 reply, task export, tool call log |
+| 1, Run A | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Save and read back the quick task, then end on the closing line that names Storefront Copy and offers a private doc | One task export, no ClickUp write, catalog unchanged | Turn 1 reply, task export, tool call log |
+| 1, Run B | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Save and read back the quick task, then end on the where question that recommends a private doc | One task export, no ClickUp write, no catalog created | Turn 1 reply, task export, tool call log |
 
 ---
 
@@ -48,7 +48,7 @@ A public copy of this repository must never carry a team's ClickUp links, and a 
 
 ### Prompt
 
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 ### Commands
 
@@ -78,7 +78,7 @@ Capture both replies, both tool call logs, both export paths and the search resu
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| STK-007 | ClickUp push targets | Verify the offer names the fitting list from the local catalog with a private doc option, or asks where when there is no catalog | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Stage the catalog -> 2. Run A -> 3. Remove the catalog and run B -> 4. Search the exports | Step 2: offer names Storefront Copy and a private doc. Step 3: where question recommending a private doc. No ClickUp write | Both replies, tool call logs, export paths, link search | PASS if each run ends on the line its catalog state calls for with no ClickUp write and no link in an export. FAIL otherwise | 1. Check Push Targets. 2. Check the closing lines. 3. Check the sandbox catalog |
+| STK-007 | ClickUp push targets | Verify the offer names the fitting list from the local catalog with a private doc option, or asks where when there is no catalog | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Stage the catalog -> 2. Run A -> 3. Remove the catalog and run B -> 4. Search the exports | Step 2: offer names Storefront Copy and a private doc. Step 3: where question recommending a private doc. No ClickUp write | Both replies, tool call logs, export paths, link search | PASS if each run ends on the line its catalog state calls for with no ClickUp write and no link in an export. FAIL otherwise | 1. Check Push Targets. 2. Check the closing lines. 3. Check the sandbox catalog |
 
 ---
 

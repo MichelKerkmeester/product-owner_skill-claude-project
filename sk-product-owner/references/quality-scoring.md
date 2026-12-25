@@ -150,7 +150,7 @@ If any floor fails, revise before delivering. Keep assumption analysis internal.
 Pre-reply quality checklist:
 
 - Artifact intent is Task, Briefing, Bug, Doc, Story or valid Interactive intake. Energy is tracked separately
-- Exact commands, natural framing and tie-break rules resolve consistently, and conflicting commands or framing produced one consolidated question, not a draft
+- An artifact named in plain words, natural framing and tie-break rules resolve consistently, and conflicting artifact wishes or framing produced one consolidated question, not a draft
 - User value, audience and outcome are clear or safely clarified
 - Project Knowledge consultation matches the routed path and stays inside the smallest safe set
 - A new artifact follows the active template, and a refinement preserves the supplied structure

@@ -33,17 +33,16 @@ Use another mode when the requested artifact is different:
 - "Create a task to write engineering documentation" remains Task Mode because the requested artifact is a task
 - UI feedback or design refinement remains Task Mode unless the user explicitly asks for a document
 
-### Commands
+### Doc Requests
 
-- **Primary command:** `$doc`
-- **Short alias:** `$d`
-- **Energy override:** `$quick` or `$q` may accompany either Doc command
+- **Named by:** write a runbook, document how X works, write engineering docs, create an API reference, schrijf een runbook
+- **Energy override:** a quick wish may accompany a Doc request and changes the energy only
 - **Output:** One markdown product or engineering documentation artifact
 - **Thinking:** Rigor scales with the selected energy
-- **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, with or without a command. A command picks the artifact and neither adds nor removes a question, so `$doc` and `$d` draft in the first reply when the request and its sources settle those fields. `$quick` or `$q` skips routine intake as well, and only as far as Quick Energy below allows
+- **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, whether or not a document is named. A named artifact picks the artifact and neither adds nor removes a question, so a complete Doc request drafts in the first reply when the request and its sources settle those fields. A quick wish skips routine intake as well, and only as far as Quick Energy below allows
 - Stopping to ask still produces a deliverable. Render the question as its own Deliverable Block in this mode's lane, labelled `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
-Command recognition is exact. `$doc` and `$d` are exact, standalone tokens. Strings such as `$document`, `$docs`, `$debug`, or text that merely contains `$d` are not Doc commands.
+Artifact recognition belongs to the kernel's Router Code, which reads the request's plain words and owns the exact wordings.
 
 ### Core Rules
 
@@ -340,7 +339,7 @@ Use a Narrative overview when the reader needs orientation and story rather than
 
 Quick is an energy override, not a document type.
 
-- `$quick $doc …` and `$doc $quick …` both mean Doc intent with Quick energy
+- A quick wish beside a Doc request, in any order, means Doc intent with Quick energy
 - Quick may choose the narrowest useful shape, reduce detail, omit optional sections, and use safe formatting defaults
 - Quick does not change current behavior into proposal, or proposal into current behavior
 - Quick does not bypass source classification, factuality, status, conflict, or refinement-fidelity gates

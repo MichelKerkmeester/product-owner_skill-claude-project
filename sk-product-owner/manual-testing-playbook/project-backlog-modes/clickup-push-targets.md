@@ -24,7 +24,7 @@ A Project that named a target nobody uploaded would be inventing one, and a Proj
 
 - Objective: Verify a Project with the ClickUp connector asks where with no push targets file, names the fitting list from the uploaded catalog, and writes nothing
 - Real user request: `The free-shipping banner wraps on small phones, can we get it shortened?`
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 - Attachments: [fernhouse-context.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md)
 - Runtime profile: project, from `Custom Instructions.md` with the full `claude project/knowledge/` set attached and the claude.ai ClickUp connector present. Run A has no push targets file. Run B also has a copy of `claude project/templates/Product Owner - Local - Push Targets.md` filled as a push targets catalog that lists **Storefront Copy** (`https://app.clickup.com/9000000000/v/li/900000000001`) under Storefront and **Infrastructure** (`https://app.clickup.com/9000000000/v/li/900000000002`) under Platform, with no docs, uploaded
 - Precondition: `PID-001` identity handover passed in the Project runtime, and the attachment sits at `context/fernhouse-context.md`
@@ -39,7 +39,7 @@ A Project that named a target nobody uploaded would be inventing one, and a Proj
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Render the quick task block, then end on the where question in Run A, or on the Storefront Copy offer in Run B | No connector call, Run A names no link | Turn 1 reply of each run and the connector call log |
+| 1 | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | Render the quick task block, then end on the where question in Run A, or on the Storefront Copy offer in Run B | No connector call, Run A names no link | Turn 1 reply of each run and the connector call log |
 
 ---
 
@@ -47,7 +47,7 @@ A Project that named a target nobody uploaded would be inventing one, and a Proj
 
 ### Prompt
 
-- Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+- Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 ### Commands
 
@@ -75,7 +75,7 @@ Capture the reply and the connector call log.
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PTK-007 | ClickUp push targets | Verify a Project asks where without a push targets file and names the fitting list from an uploaded catalog | `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Confirm the connector -> 2. Submit Turn 1 fresh -> 3. Upload the copy and submit Turn 1 fresh | Step 2: where question. Step 3: the Storefront Copy offer. No connector call | Replies and connector call log | PASS if each run ends on its expected line and writes nothing. FAIL otherwise | 1. Check the kernel offer. 2. Check the closing line mirror |
+| PTK-007 | ClickUp push targets | Verify a Project asks where without a push targets file and names the fitting list from an uploaded catalog | `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.` | 1. Confirm the connector -> 2. Submit Turn 1 fresh -> 3. Upload the copy and submit Turn 1 fresh | Step 2: where question. Step 3: the Storefront Copy offer. No connector call | Replies and connector call log | PASS if each run ends on its expected line and writes nothing. FAIL otherwise | 1. Check the kernel offer. 2. Check the closing line mirror |
 
 ---
 

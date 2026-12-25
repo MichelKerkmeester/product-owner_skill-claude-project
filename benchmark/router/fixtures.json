@@ -1,10 +1,10 @@
 [
   {
-    "input": "$task fix the login flow",
+    "input": "make a task to fix the login flow",
     "expect": {
       "intent": "TASK",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -20,11 +20,11 @@
     }
   },
   {
-    "input": "$t rename this field",
+    "input": "make a task to rename this field",
     "expect": {
       "intent": "TASK",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -40,11 +40,11 @@
     }
   },
   {
-    "input": "$task --subtask split the login work",
+    "input": "a subtask of the login work",
     "expect": {
       "intent": "TASK",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "explicit",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -60,11 +60,11 @@
     }
   },
   {
-    "input": "$bug the app crashes on submit",
+    "input": "log a bug about the app crashing on submit",
     "expect": {
       "intent": "BUG",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -80,11 +80,11 @@
     }
   },
   {
-    "input": "$b broken button on checkout",
+    "input": "log a bug about the broken button on checkout",
     "expect": {
       "intent": "BUG",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -100,11 +100,11 @@
     }
   },
   {
-    "input": "$doc document the feed ranking system",
+    "input": "document the feed ranking system",
     "expect": {
       "intent": "DOC",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -120,11 +120,11 @@
     }
   },
   {
-    "input": "$d write the api reference",
+    "input": "write the api reference",
     "expect": {
       "intent": "DOC",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -140,11 +140,11 @@
     }
   },
   {
-    "input": "$prd write a prd for saved searches",
+    "input": "make a prd for saved searches",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "STORY",
       "confidence": null,
       "needs_disambiguation": false,
@@ -160,11 +160,11 @@
     }
   },
   {
-    "input": "$p turn this into a prd",
+    "input": "turn this into a prd",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "STORY",
       "confidence": null,
       "needs_disambiguation": false,
@@ -180,11 +180,11 @@
     }
   },
   {
-    "input": "$story write a story for saved searches",
+    "input": "draft a story for saved searches",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "STORY",
       "confidence": null,
       "needs_disambiguation": false,
@@ -200,11 +200,11 @@
     }
   },
   {
-    "input": "$s turn this into a story",
+    "input": "turn my notes into a story",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "STORY",
       "confidence": null,
       "needs_disambiguation": false,
@@ -240,7 +240,7 @@
     }
   },
   {
-    "input": "$quick",
+    "input": "just a quick one",
     "expect": {
       "intent": "TASK",
       "energy": "QUICK",
@@ -420,7 +420,7 @@
     }
   },
   {
-    "input": "$d.md is just a filename in the repo",
+    "input": "d.md is just a filename in the repo",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -440,7 +440,7 @@
     }
   },
   {
-    "input": "$doc/path is a path and not a command",
+    "input": "doc/path is a path and not a command",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -460,7 +460,7 @@
     }
   },
   {
-    "input": "$document the notification settings",
+    "input": "the document covers the notification settings",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -480,11 +480,11 @@
     }
   },
   {
-    "input": "$doc write a bug report about the outage",
+    "input": "write a doc about the outage bug report",
     "expect": {
       "intent": "DOC",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -500,7 +500,7 @@
     }
   },
   {
-    "input": "$task $bug this is broken",
+    "input": "make a task and file a bug about this",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -520,11 +520,11 @@
     }
   },
   {
-    "input": "$quick $doc write the api reference quickly",
+    "input": "write the api reference quickly",
     "expect": {
       "intent": "DOC",
       "energy": "QUICK",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -540,7 +540,7 @@
     }
   },
   {
-    "input": "$quick the widget is broken and has a persistent issue",
+    "input": "quick look at the widget, it is broken and has a persistent issue",
     "expect": {
       "intent": "BUG",
       "energy": "QUICK",
@@ -560,11 +560,11 @@
     }
   },
   {
-    "input": "$epic redesign the creator onboarding funnel",
+    "input": "write an epic for the creator onboarding funnel",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "EPIC",
       "confidence": null,
       "needs_disambiguation": false,
@@ -600,7 +600,7 @@
     }
   },
   {
-    "input": "$email the release notes to the team",
+    "input": "email the release notes to the team",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -620,11 +620,11 @@
     }
   },
   {
-    "input": "$e outline the growth initiative",
+    "input": "an epic for the growth initiative",
     "expect": {
       "intent": "STORY",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": "EPIC",
       "confidence": null,
       "needs_disambiguation": false,
@@ -640,7 +640,27 @@
     }
   },
   {
-    "input": "$epics are grouped on the roadmap",
+    "input": "epics are grouped on the roadmap",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "semantic",
+      "shape": "STORY",
+      "confidence": 0.85,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/story-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "e.md is just a filename in the repo",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -660,31 +680,11 @@
     }
   },
   {
-    "input": "$e.md is just a filename in the repo",
-    "expect": {
-      "intent": "INTERACTIVE",
-      "energy": "STANDARD",
-      "source": "fallback",
-      "shape": null,
-      "confidence": 0.0,
-      "needs_disambiguation": true,
-      "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
-      ],
-      "on_demand": [
-        "references/human-voice-rules.md"
-      ]
-    }
-  },
-  {
-    "input": "$doc settle whether this wording is a hard blocker",
+    "input": "document whether this wording is a hard blocker",
     "expect": {
       "intent": "DOC",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -940,7 +940,7 @@
     }
   },
   {
-    "input": "$docs are out of date",
+    "input": "docs are out of date",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -960,7 +960,7 @@
     }
   },
   {
-    "input": "$debug the failing test",
+    "input": "debug the failing test",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -980,7 +980,27 @@
     }
   },
   {
-    "input": "$prds live in the drive folder",
+    "input": "prds live in the drive folder",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "semantic",
+      "shape": "STORY",
+      "confidence": 0.85,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/story-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "stories are tracked in clickup",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -1000,27 +1020,7 @@
     }
   },
   {
-    "input": "$stories are tracked in clickup",
-    "expect": {
-      "intent": "INTERACTIVE",
-      "energy": "STANDARD",
-      "source": "fallback",
-      "shape": null,
-      "confidence": 0.0,
-      "needs_disambiguation": true,
-      "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
-      ],
-      "on_demand": [
-        "references/human-voice-rules.md"
-      ]
-    }
-  },
-  {
-    "input": "$sort the backlog by priority",
+    "input": "sort the backlog by priority",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -1140,11 +1140,11 @@
     }
   },
   {
-    "input": "$doc $quick write the api reference",
+    "input": "write the api reference docs quickly",
     "expect": {
       "intent": "DOC",
       "energy": "QUICK",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -1862,21 +1862,22 @@
   {
     "input": "the widget is broken",
     "expect": {
-      "intent": "INTERACTIVE",
+      "intent": "BUG",
       "energy": "STANDARD",
-      "source": "fallback",
+      "source": "framing",
       "shape": null,
-      "confidence": 0.25,
-      "needs_disambiguation": true,
+      "confidence": null,
+      "needs_disambiguation": false,
       "resources": [
         "references/hvr-core.md",
         "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
-      ]
+      ],
+      "then": null
     }
   },
   {
@@ -2340,11 +2341,11 @@
     }
   },
   {
-    "input": "$flow the location change from these screenshots",
+    "input": "draw the flow of the location change from these screenshots",
     "expect": {
       "intent": "FLOW",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "explicit",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -2358,11 +2359,11 @@
     }
   },
   {
-    "input": "$figjam the signup flow from the product doc",
+    "input": "a FigJam diagram of the signup flow from the product doc",
     "expect": {
       "intent": "FLOW",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -2451,7 +2452,7 @@
     }
   },
   {
-    "input": "$figjam $task fix the empty state padding",
+    "input": "make a task and file a bug for the empty state padding",
     "expect": {
       "intent": "INTERACTIVE",
       "energy": "STANDARD",
@@ -2471,23 +2472,22 @@
     }
   },
   {
-    "input": "$flowchart the login journey",
+    "input": "flowchart the login journey",
     "expect": {
-      "intent": "INTERACTIVE",
+      "intent": "FLOW",
       "energy": "STANDARD",
-      "source": "fallback",
+      "source": "explicit",
       "shape": null,
-      "confidence": 0.25,
-      "needs_disambiguation": true,
+      "confidence": null,
+      "needs_disambiguation": false,
       "resources": [
         "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/conciseness.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
-      ]
+      ],
+      "then": null
     }
   },
   {
@@ -3224,11 +3224,11 @@
     }
   },
   {
-    "input": "$briefing the reach pause",
+    "input": "a briefing for the reach pause",
     "expect": {
       "intent": "BRIEFING",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -3244,11 +3244,11 @@
     }
   },
   {
-    "input": "$quick $briefing required target audience",
+    "input": "write a briefing on the required target audience quickly",
     "expect": {
       "intent": "BRIEFING",
       "energy": "QUICK",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -3325,11 +3325,11 @@
     }
   },
   {
-    "input": "$briefing Wishlist for Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.",
+    "input": "write a briefing on Wishlist for Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.",
     "expect": {
       "intent": "BRIEFING",
       "energy": "STANDARD",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -3365,11 +3365,11 @@
     }
   },
   {
-    "input": "$quick $briefing The offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.",
+    "input": "write a briefing quickly on the offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.",
     "expect": {
       "intent": "BRIEFING",
       "energy": "QUICK",
-      "source": "command",
+      "source": "framing",
       "shape": null,
       "confidence": null,
       "needs_disambiguation": false,
@@ -3702,6 +3702,1567 @@
       "on_demand": [
         "references/human-voice-rules.md"
       ]
+    }
+  },
+  {
+    "input": "make a ticket for the login export",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "log a bug about the checkout crash",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "users can't log in since this morning",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "write a runbook for the payout schedule",
+    "expect": {
+      "intent": "DOC",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "schrijf een user story voor de saved searches",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": "STORY",
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/story-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "maak een taak aan voor de login export",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "write a PRD for the saved searches launch",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": "STORY",
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/story-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "write an epic for the creator onboarding programme",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": "EPIC",
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/epic-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "create a briefing for the partner onboarding",
+    "expect": {
+      "intent": "BRIEFING",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/briefing-mode.md",
+        "assets/design-briefing-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "a subtask of the checkout redesign",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "a child task under the onboarding epic",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "subtaak voor de login flow",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "draw the flow",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "a FigJam diagram of the checkout payment",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "teken de flow van de checkout",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "quick ticket for the login export",
+    "expect": {
+      "intent": "TASK",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "just a short bug report about the export",
+    "expect": {
+      "intent": "BUG",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "snel ticketje voor de login export",
+    "expect": {
+      "intent": "TASK",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "log een bug over de checkout crash",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "schrijf een runbook voor de deploy",
+    "expect": {
+      "intent": "DOC",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "maak een briefing voor de reach pause",
+    "expect": {
+      "intent": "BRIEFING",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/briefing-mode.md",
+        "assets/design-briefing-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "help me with the onboarding thing",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "what do you think about the new onboarding",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.25,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "weet je iets over de export",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "write a bug report about the task copy",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "create a task to document the deal prompt copy",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "a task for the quick filters",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "Write a tagline for our quick checkout",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "A bug in the deep link",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "this is not a quick one",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "geen haast, neem de tijd",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "niet snel graag",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "quicksand in the filter design",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "make it quick but thorough",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$task fix the login flow",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$bug the app crashes on submit",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$epic redesign the creator onboarding funnel",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "explicit",
+      "shape": "EPIC",
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/epic-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$figjam the signup flow from the product doc",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$quick $doc write the api reference",
+    "expect": {
+      "intent": "DOC",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$flow the location change from these screenshots",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "$q",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "the invoice totals $49 before tax",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ]
+    }
+  },
+  {
+    "input": "a ticket for the new export button on the partner dashboard",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "een bug: de checkout crasht bij het betalen",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "kan je een taak aanmaken voor de export",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "een epic voor het onboardingprogramma",
+    "expect": {
+      "intent": "STORY",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": "EPIC",
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/story-mode.md",
+        "assets/epic-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "the export button is broken on the partner dashboard",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "de export doet het niet meer sinds vanochtend",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "creators can’t withdraw their payouts anymore",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "the search no longer works after the update",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "split this into subtasks for the onboarding work",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "deel dit op in subtaken voor de onboarding",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "documenteer hoe de payout schedule werkt",
+    "expect": {
+      "intent": "DOC",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "brief the designers on the new onboarding flow",
+    "expect": {
+      "intent": "BRIEFING",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/briefing-mode.md",
+        "assets/design-briefing-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "log this issue with the payout screen",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "sketch a flowchart of the returns process",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "teken een stroomschema van de payout flow",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "user flow uittekenen voor de onboarding",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "make a flow diagram of the refund process for support",
+    "expect": {
+      "intent": "FLOW",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "no PRD this time, just a ticket for the login fix",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "geen taak, maar een bug voor de payout",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "three bugs for the checkout flow",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "vier tickets voor de export en de login",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "a bug report and a task for the monitoring setup",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "conflict",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "snel even een bugmelding voor de payout",
+    "expect": {
+      "intent": "BUG",
+      "energy": "QUICK",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "even snel een ticket voor de login",
+    "expect": {
+      "intent": "TASK",
+      "energy": "QUICK",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "don’t go deep on this one",
+    "expect": {
+      "intent": "INTERACTIVE",
+      "energy": "STANDARD",
+      "source": "fallback",
+      "shape": null,
+      "confidence": 0.0,
+      "needs_disambiguation": true,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/interactive-mode.md",
+        "assets/interactive-response-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "no rush\nquick ticket for the login",
+    "expect": {
+      "intent": "TASK",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "pls document the retry policy",
+    "expect": {
+      "intent": "DOC",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "can u document the api",
+    "expect": {
+      "intent": "DOC",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/doc-mode.md",
+        "assets/doc-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "no story this time, just make the task for the login",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "geen story deze keer, maak gewoon de taak voor de filters",
+    "expect": {
+      "intent": "TASK",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/task-mode.md",
+        "assets/task-templates.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "the export won’t open since this morning",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "de checkout doet het niet sinds vanochtend",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "the search fails on every query since the release",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "de export crasht elke keer sinds de update",
+    "expect": {
+      "intent": "BUG",
+      "energy": "STANDARD",
+      "source": "framing",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
+    }
+  },
+  {
+    "input": "just a quick bug report for the export crash",
+    "expect": {
+      "intent": "BUG",
+      "energy": "QUICK",
+      "source": "explicit",
+      "shape": null,
+      "confidence": null,
+      "needs_disambiguation": false,
+      "resources": [
+        "references/hvr-core.md",
+        "references/conciseness.md",
+        "references/bug-mode.md",
+        "assets/bug-report-template.md"
+      ],
+      "on_demand": [
+        "references/human-voice-rules.md"
+      ],
+      "then": null
     }
   }
 ]

@@ -5,7 +5,7 @@ contextType: implementation
 importance_tier: important
 trigger_phrases:
   - "task mode"
-  - "$task acceptance criteria"
+  - "task acceptance criteria"
   - "subtask parent task"
   - "source task sync"
   - "requirements checklist"
@@ -17,11 +17,11 @@ version: 0.17.0.27
 Task-mode guidance aligned to the current Product Owner task corpus. This version prioritizes a flexible context block of H4 headings, an H2 About and an H2 Requirements split into numbered or area sections, with `* * *` as the divider.
 
 - **Loading Condition:** ON-DEMAND
-- **Purpose:** Provides task-mode workflow, standards and structure rules for `$task` and `$t` requests
+- **Purpose:** Provides task-mode workflow, standards and structure rules for task requests named in plain words
 - **Scope:** Task mode overview, delivery standards, structure rules, error recovery and task template usage pointer
-- **Output Path:** `export/[existing-task-name].md` or `export/[###] - task-[description].md`. Story bundle task paths and the `$story $task` conflict follow the contract in `story-mode.md` Section 7
+- **Output Path:** `export/[existing-task-name].md` or `export/[###] - task-[description].md`. Story bundle task paths and a conflict between a story wish and a task wish follow the contract in `story-mode.md` Section 7
 - **Loads With:** `assets/task-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
-- **Routed By:** `$task`, `$t`, `$task --subtask`, task framing, the feature, acceptance, user_need, technical_task and integration semantic topics, and the ui_refinement topic on its 0.80 override
+- **Routed By:** a ticket or task named in words, a subtask wish such as "a subtask of", task framing, the feature, acceptance, user_need, technical_task and integration semantic topics, and the ui_refinement topic on its 0.80 override
 - **Hands Off To:** `references/interactive-mode.md` when scope, user value or testable acceptance criteria cannot be inferred, which returns here once the user answers
 
 ---
@@ -30,7 +30,7 @@ Task-mode guidance aligned to the current Product Owner task corpus. This versio
 
 ### Purpose
 
-Provides the task-mode workflow, delivery standards and structure rules for `$task` and `$t` requests. Task Mode creates or refines Product Owner tasks that define WHAT and WHY, delivered as a markdown task artifact with checklist items inside Requirements for QA and handoff.
+Provides the task-mode workflow, delivery standards and structure rules for task requests named in plain words. Task Mode creates or refines Product Owner tasks that define WHAT and WHY, delivered as a markdown task artifact with checklist items inside Requirements for QA and handoff.
 
 ### When to Use
 
@@ -42,18 +42,18 @@ Use Task Mode for:
 - Feature work, enhancements, acceptance criteria and refinement of existing task content
 - Feedback tickets from a round of product review, one per app and kind of feedback
 
-### Command: `$task`
+### Task Requests
 
-- **Short Alias:** `$t`
+- **Named by:** make a ticket, task, a subtask of, a child task under, maak een taak aan
 - **Purpose:** Create or refine Product Owner tasks that define WHAT and WHY
 - **Output:** Markdown task artifact
 - **Thinking:** Rigor scales with the selected energy automatically
-- **Interactive Mode:** Ask one comprehensive question unless the request already contains enough direction. A command picks the artifact and neither adds nor removes a question, so a complete `$task` request drafts in the first reply with its safe defaults under Open items. `$quick` skips routine intake as well
+- **Interactive Mode:** Ask one comprehensive question unless the request already contains enough direction. A named artifact picks the artifact and neither adds nor removes a question, so a complete task request drafts in the first reply with its safe defaults under Open items. A quick wish skips routine intake as well
 - **Key Feature:** Uses checklist items inside Requirements for QA and handoff
 
 ### Core Rules
 
-- Ask one comprehensive question before drafting unless the request already contains enough direction or uses `$quick`. A command never stands in for missing direction and never holds a request that has it
+- Ask one comprehensive question before drafting unless the request already contains enough direction or asks for a quick pass. A named artifact never stands in for missing direction and never holds a request that has it
 - Enough direction never covers a scope the model would have to choose: when a supplied source splits the work across teams, owners, surfaces or tickets and the request names none of them, the scope is missing, so the first reply is the one question with no draft
 - Deliver only the requested task, subtask or refinement
 - Title every task, subtask and parent task by the rule in `AGENTS.md`, Artifact Titles. A question that goes out asks for the team lead when the source names none, and a missing team alone never holds a draft: the title leaves it out and Open items lists it

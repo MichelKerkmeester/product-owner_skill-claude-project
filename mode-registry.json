@@ -1,6 +1,6 @@
 {
   "skill": "product-owner",
-  "version": "1.0.45.0",
+  "version": "1.0.46.0",
   "resourceContractVersion": 1,
   "description": "Declarative mode registry: the single source of truth for the discriminator (workflowMode/packetKind/backendKind) plus the advisorRouting projection for product-owner. The hub reads this file to resolve a mode. Every mode routes by hub membership (routingClass 'metadata'), so the advisor routes the single identity product-owner and the hub picks the mode. The shared parent-hub contract requires an empty toolSurface.bashAllowlist array where no shell command is approved.",
   "discriminator": {
@@ -12,7 +12,7 @@
     "routingClass": "How the advisor finds the mode. Every product-owner mode is 'metadata' = resolved by hub membership, so no mode carries an advisor map entry.",
     "packetSkillName": "The packet's SKILL.md name. The packet folder IS its packetSkillName for every mode, so grandfatheredFolderMismatch is false throughout.",
     "grandfatheredFolderMismatch": "true only when a packet folder differs from its packetSkillName. No product-owner mode has a mismatch.",
-    "command": "The bound slash command for the mode. No mode has one: Product Owner reads $ commands from the request text, and hub-router.json routerPolicy.packetCommands owns which $ commands start which packet."
+    "command": "The bound slash command for the mode. No mode has one: requests reach a mode through the hub-router.json stage one signals and vocabulary classes, all matched as plain words, and no $ token starts a packet."
   },
   "extensions": {
     "transport-axis": {

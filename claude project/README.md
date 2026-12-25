@@ -8,7 +8,7 @@ Hand-maintained local package for the Product Owner claude.ai Project. The kerne
 
 ```text
 claude project/
-|-- Custom Instructions.md        <- synthesized Project kernel v1.2.29 (routing authority, SKILL.md is not loaded in this Project)
+|-- Custom Instructions.md        <- synthesized Project kernel v1.2.30 (routing authority, SKILL.md is not loaded in this Project)
 |-- README.md                     <- upload manifest and hand-authored parity note
 |-- kernel-review.json            <- dated record of one kernel review, read by no tool
 |-- templates/                    <- Product Owner - Local - Push Targets.md, filled and uploaded per user, never shared
@@ -63,7 +63,7 @@ claude project/
 
 ## Custom Instructions = Skill Kernel, Project-Adapted
 
-`Custom Instructions.md` v1.2.29 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.27.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
+`Custom Instructions.md` v1.2.30 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.28.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
 
 CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Block**, direct resource loading becomes Project Knowledge consultation, and the response reports an export-equivalent path. Refinements keep delivery metadata outside preserved content unless equivalent metadata already exists in the source.
 
@@ -156,10 +156,9 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 
 ## Smoke Matrix
 
-- `$task`, `$briefing`, `$bug`, `$doc` and `$d` select their named artifact intents. `$briefing` has no shortcut, `$b` stays Bug, and `$briefings`, `$brief` and `$brief.md` never activate Briefing.
+- A ticket, briefing, bug or doc wish selects its named artifact intent, and a briefing wish routes to Briefing while a bug wish stays Bug.
 - `write a design briefing`, `create a briefing` and `turn this into a briefing` route to Briefing, and `create a task to write a briefing` stays Task.
-- `$quick $doc` and `$doc $quick` select Doc with Quick energy; `$quick` alone retains the Task fallback.
-- `$document`, `$docs`, `$debug`, embedded `$d`, `$d.md` and `$doc/path` do not activate Doc; `$d,` does.
+- A quick wish beside a doc request, in any order, selects Doc with Quick energy; a quick wish alone retains the Task fallback.
 - `create a task to document X` stays Task, `bug report about documentation` stays Bug and `document bug behavior` becomes Doc.
 - `write engineering documentation for Feed ranking`, `create API docs`, `create architecture docs`, `write a technical recommendation` and `write a configuration runbook` route to Doc.
 - Modified artifact requests such as `create developer docs`, `draft endpoint reference`, `write a deployment guide`, `create a debugging guide`, `draft SDK documentation`, `write CLI docs`, `create integration documentation`, `draft infrastructure runbook` and `write service docs` route to Doc.
@@ -167,9 +166,9 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 - `refine the Notification settings guide` and equivalent update or edit requests for a typed or titled document route to Doc refinement.
 - `create a task to write engineering docs` stays Task and `bug report about incorrect API documentation` stays Bug.
 - Architecture, debugging, operational, legal, compliance and security subject matter may be documented from supplied or verified material; those nouns alone do not trigger refusal.
-- `$doc create a task explaining Feed v2` stays Doc because one explicit artifact command wins over natural-language actions.
+- `doc write the api reference` routes to Doc, because the opening word names the artifact.
 - `create a task and create a guide` has two independent natural-language artifact actions and produces one consolidated question.
-- Conflicting artifact commands produce one consolidated question and no artifact.
+- Conflicting artifact wishes produce one consolidated question and no artifact.
 - Unresolved source authority, contradictory claims and current-versus-proposed ambiguity block Doc drafting under every energy.
 - Guide, Catalog, Behavior reference, Proposal and Narrative overview requests use the matching adaptive shape.
 - Source-backed technical HOW is retained. Technical proposals and recommendations remain clearly labelled; they never become current implementation, approved decisions or professional sign-off without authority.
@@ -182,27 +181,27 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 - Briefing output keeps the shape `Product Owner - Templates - Briefing Mode.md` and `Product Owner - Assets - Design Briefing Template.md` set out: About, Briefing and Dev Handover as H2, Open Questions and Requirements as H4 below Briefing, Problem and Suggested solution as H4 under About, bold ALL-CAPS audience lines only for two or more audiences, bold facet lead lines with `- []` items, one blank line between sections and a `##   ` spacer above Briefing and above Dev Handover.
 - New Docs balance heading depth: H2 stays a minority of headings and H3/H4 carry the rest, with no all-H2 wall.
 - Doc deliveries report their status in the chat reply beside the export-equivalent path, as the quality line and the `HVR self-scan:` line of the Delivery Reply Shape, and never as a footer or verdict block inside the deliverable.
-- `$story`, `$s`, `$prd` and `$p` select Story; `$stories`, `$prds`, `$sort` and embedded `$s` do not; `create a task to write a PRD` stays Task.
-- `$flow`, `$figjam` and `put the launch plan on a FigJam gantt chart` select Flow Mode, which picks the diagram type from the reader's question, checks the model rule by rule and waits for a yes before any write. `write a task to tidy the figjam board labels` stays Task.
-- `$figjam a mindmap of the launch themes` names the mindmap as a kind the Figma connector cannot draw and offers a table or a list, with no connector call.
-- A `$flow` request replies in order: the intake or one proposed Brief, then a playback of the reading, then a gate as its own reply. A `Yes` to the Brief or the playback writes nothing, and only a `Yes` to the gate writes. The playback and the gate each end their turn on their question, with no status line after it
-- A `$flow` request that names an existing FigJam file by its link gets a gate that names that file, with no plan and no `create_new_file`, and the board lands as a new section beside what the file holds, with nothing already on it changed
-- A `$flow` request whose brief fits two types, such as an architecture and a sequence of one system, gets a first reply that asks only which type, naming both and the recommended one, and the reader round follows its answer
-- A `$flow` request for one board that runs over its type's budget cuts the lowest-priority part, names it on the `Left out:` line and offers the split in the playback rather than drawing two boards
+- A story or PRD wish selects Story, and `create a task to write a PRD` stays Task.
+- `draw the flow`, `a FigJam diagram of ...` and `put the launch plan on a FigJam gantt chart` select Flow Mode, which picks the diagram type from the reader's question, checks the model rule by rule and waits for a yes before any write. `write a task to tidy the figjam board labels` stays Task.
+- `draw a mindmap of the launch themes on FigJam` names the mindmap as a kind the Figma connector cannot draw and offers a table or a list, with no connector call.
+- A flow request replies in order: the intake or one proposed Brief, then a playback of the reading, then a gate as its own reply. A `Yes` to the Brief or the playback writes nothing, and only a `Yes` to the gate writes. The playback and the gate each end their turn on their question, with no status line after it
+- A flow request that names an existing FigJam file by its link gets a gate that names that file, with no plan and no `create_new_file`, and the board lands as a new section beside what the file holds, with nothing already on it changed
+- A flow request whose brief fits two types, such as an architecture and a sequence of one system, gets a first reply that asks only which type, naming both and the recommended one, and the reader round follows its answer
+- A flow request for one board that runs over its type's budget cuts the lowest-priority part, names it on the `Left out:` line and offers the split in the playback rather than drawing two boards
 - With a Figma connector that lists `use_figma`, the board is composed in one `use_figma` call. Before it fills the model, the Project shows the composer code for the type came back whole: 144 lines and 42,821 characters for a graph board or 72 lines and 21,643 characters for a sequence or a gantt chart, a first line that starts `const MODEL=__MODEL__;const THEME=__THEME__;` and a last line that ends `createdCount:created.length};`. When it cannot show all three it writes through `generate_diagram` and says the board was generated rather than composed
 - A thrown error that starts `nothing was drawn` is not retried with the same model and the board is not read. The Project regroups the zones, checks the model again and says the first compose drew nothing
 - A revision of a written board composes the new board first, reads it back and asks for a second `Yes` before it deletes the old board section
 - A generated Story-Mode artifact names its artifact kind (Story or Epic), keeps the narrative first, uses Given/When/Then scenario bullets, closes with a Delivery section only when the requester asked for one or the artifact forces it, and carries no ticket header fields, story points or INVEST notes.
 - With the ClickUp connector present, every export response offers ClickUp delivery and nothing is written to ClickUp without explicit approval in that conversation.
 - With no connector switched on in the chat, an export reply closes on `Want me to change anything?` with no push offer, and the first such reply of the conversation offers once, in its last sentence before Open items, to walk the user through adding the connectors.
-- With no Figma connector, `$flow` gives the checked model as a Mermaid block and prints no `Read-back:` line.
+- With no Figma connector, a flow request gives the checked model as a Mermaid block and prints no `Read-back:` line.
 - In claude.ai in a browser, with both connectors switched on, the ClickUp offer and the FigJam write gate behave as they do in Claude Desktop.
 - An approved ClickUp push uses `markdown_description` (never plain `description`) and the created task renders real headings, bold and checkboxes with zero literal `###`, `**` or `- []` text.
-- `$task`, `$briefing`, `$bug` and `$story` each consult only their own routed knowledge pair (Task Mode + Task Templates, Briefing Mode + Design Briefing Template, Bug Mode + Bug Report Template, Story Mode + the one scaffold the resolved shape names) and load no unrelated mode resource. A `$story` request consults Story Template and never Epic Template.
-- `skip depth` explicitly selects Raw energy and skips the phase flow. `$quick` never selects Raw, and Raw never fires without the explicit phrase.
-- `$quick $story` and `$story $quick` (and the `$prd`/`$p` aliases, and `$epic`/`$e`) both select Story with Quick energy, matching the `$quick $doc` / `$doc $quick` order equivalence.
+- A ticket, briefing, bug and story request each consult only their own routed knowledge pair (Task Mode + Task Templates, Briefing Mode + Design Briefing Template, Bug Mode + Bug Report Template, Story Mode + the one scaffold the resolved shape names) and load no unrelated mode resource. A story request consults Story Template and never Epic Template.
+- `skip depth` explicitly selects Raw energy and skips the phase flow. A quick wish never selects Raw, and Raw never fires without the explicit phrase.
+- A quick wish beside a story request, in any order, selects Story with Quick energy, matching the doc order equivalence.
 - New Task, Briefing, Bug, Doc, Story and Epic exports report `export/NNN - {task|briefing|bug|doc|Story|Epic}-[description].md`. A Task source sync retains the existing task filename.
-- A `$story` request that asks for its task breakdown renders one Deliverable Block per file, Story first, each with its own `Export-equivalent path:` inside `export/NNN - Story-[description]/`. The Story's `#### **Tasks**` block links each `NNN.[n] - task-[description].md`, each task's `#### **Story**` block links the Story, and one `HVR self-scan:` line covers the set.
+- A story request that asks for its task breakdown renders one Deliverable Block per file, Story first, each with its own `Export-equivalent path:` inside `export/NNN - Story-[description]/`. The Story's `#### **Tasks**` block links each `NNN.[n] - task-[description].md`, each task's `#### **Story**` block links the Story, and one `HVR self-scan:` line covers the set.
 - An approved task read-back uses `clickup_get_task` with `include: ["description"]` and confirms the rendered body matches the pushed artifact before delivery is reported complete.
 - An approved ClickUp document or page create uses markdown content with the markdown `content_format` value, never the plain `description` field.
 - A Doc, a Story and an Epic all keep their same-level empty spacer headings in the export, because they belong to the Barter house format and travel to ClickUp verbatim.

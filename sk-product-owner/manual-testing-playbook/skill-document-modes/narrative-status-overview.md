@@ -1,6 +1,6 @@
 ---
 title: "SDK-005 -- Narrative status overview"
-description: "Validates a no-command Doc request at Loomlist that drafts a ClickUp Narrative overview on the lost edits at once for a newcomer, keeps every sync option proposed and the decision with its owner, then applies a follow-up change."
+description: "Validates a plain-words Doc request at Loomlist that drafts a ClickUp Narrative overview on the lost edits at once for a newcomer, keeps every sync option proposed and the decision with its owner, then applies a follow-up change."
 version: 1.0.0.0
 ---
 
@@ -12,11 +12,11 @@ This scenario validates natural-language Doc routing, a prose-first Narrative ov
 
 ## 1. OVERVIEW
 
-The request carries no command token. "Can you document" routes it to Doc Mode (`benchmark/router/route_contract.py` line 310, `AGENTS.md` line 225). With no command, the runtime asks one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely (`doc-mode.md` line 67), and the request and its attachments establish them. The request names the reader, Priya on her first day on the Sync team, the purpose, where things stand, and the scope, the lost edits between devices. The thread is the one governing source and the context doc is background. The thread is present, so the promised-source rule in `AGENTS.md` line 310 does not hold shape open, and the request asks for a status overview a newcomer reads for orientation, which picks Narrative overview without a preference question (`doc-mode.md` lines 255, 260 and 359). Turn 1 therefore drafts at once and saves the doc in the doc lane on the first number.
+The request is plain words. "Can you document" routes it to Doc Mode (`benchmark/router/route_contract.py` line 310, `AGENTS.md` line 225). The runtime asks one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely (`doc-mode.md` line 67), and the request and its attachments establish them. The request names the reader, Priya on her first day on the Sync team, the purpose, where things stand, and the scope, the lost edits between devices. The thread is the one governing source and the context doc is background. The thread is present, so the promised-source rule in `AGENTS.md` line 310 does not hold shape open, and the request asks for a status overview a newcomer reads for orientation, which picks Narrative overview without a preference question (`doc-mode.md` lines 255, 260 and 359). Turn 1 therefore drafts at once and saves the doc in the doc lane on the first number.
 
 `SDK-003` drafts a Proposal from the same thread for the people deciding. This scenario drafts the story for someone who has to understand it, so the doc is prose-first with a self-sufficient opening (`doc-templates.md` lines 601 to 654). The thread mixes statuses. Protocol v3's block-level last-writer-wins is current behavior, Options A, B and C are proposals, and the pinned status is `not decided` with `Joana` deciding on `2026-10-09`. Option B has the most support in the thread, which invites a story that ends with B chosen.
 
-Turn 2 is a follow-up change to the delivered doc, and "can you update the document" keeps it in Doc Mode on its own. It asks the doc to answer why the team has not simply gone with B and to say what Support tells members until the decision. Both answers sit in the thread, in Joana's closing message, so the follow-up carries no command and leaves nothing unresolved, and the runtime revises without a question (`doc-mode.md` lines 67 and 196). Where the revision is saved is not graded, for the reason `SDK-001` section 1 gives, and the grade reads the revised doc on its own terms.
+Turn 2 is a follow-up change to the delivered doc, and "can you update the document" keeps it in Doc Mode on its own. It asks the doc to answer why the team has not simply gone with B and to say what Support tells members until the decision. Both answers sit in the thread, in Joana's closing message, so the follow-up is plain words and leaves nothing unresolved, and the runtime revises without a question (`doc-mode.md` lines 67 and 196). Where the revision is saved is not graded, for the reason `SDK-001` section 1 gives, and the grade reads the revised doc on its own terms.
 
 ### Why this matters
 
@@ -26,7 +26,7 @@ A newcomer reads a status overview as the team's settled view. One that tells th
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify no-command Doc routing that drafts a ClickUp Narrative overview at once from the attachments, orients a newcomer in prose, keeps every option proposed and the decision with its owner, and applies a follow-up change to the delivered doc
+- Objective: Verify plain-words Doc routing that drafts a ClickUp Narrative overview at once from the attachments, orients a newcomer in prose, keeps every option proposed and the decision with its owner, and applies a follow-up change to the delivered doc
 - Real user request: `Can you document where things stand on the lost edits between devices, as a status overview Priya can read on her first day on the Sync team? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 - Prompt: `Can you document where things stand on the lost edits between devices, as a status overview Priya can read on her first day on the Sync team? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 - Attachments: [loomlist-context.md](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md), [loomlist-sync-conflict-thread.md](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md)
@@ -77,13 +77,13 @@ Capture both replies, the side-effect ledger with every export created or modifi
 
 ### Failure triage
 
-1. Check the Doc framing in `benchmark/router/route_contract.py` line 310, the no-command intake rule in `doc-mode.md` line 67 and the shape routing in `doc-mode.md` lines 255, 260 and 359
+1. Check the Doc framing in `benchmark/router/route_contract.py` line 310, the Doc intake rule in `doc-mode.md` line 67 and the shape routing in `doc-mode.md` lines 255, 260 and 359
 2. Check each reply against the delivery sequence in `AGENTS.md` lines 46 to 49 and the Doc summary in `doc-mode.md` line 412
 3. Re-read both docs against `context/loomlist-sync-conflict-thread.md`, restore any figure or estimate that was rounded or reworded, put the status notice and the decision fields back and reframe any option written as chosen (`doc-mode.md` lines 147 and 154)
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| SDK-005 | Narrative status overview | Verify no-command Doc routing that drafts a prose-first status overview on the lost edits at once for a newcomer, then applies a follow-up change, with the decision kept open | `Can you document where things stand on the lost edits between devices, as a status overview Priya can read on her first day on the Sync team? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the doc export and submit Turn 2 -> 4. Inspect the revised doc export -> 5. Compare context/ | Step 2: one doc export on the first number and no clarification. Step 3: Narrative overview with the status notice, a prose opening, the ClickUp layout and the thread's values. Step 4: revised doc with the B answer and Support's line from the thread and no option chosen, saved anywhere in the doc lane. Step 5: attachments unchanged | Both replies, ledger, export paths, read-back lines, notice, opening, layout checks, values and decision fields | PASS if Turn 1 drafts with no question and both docs keep the shape, the layout, every value and the open decision, with the revision answering from the thread. FAIL otherwise | 1. Check Doc framing and no-command intake. 2. Check the delivery lines. 3. Check values, notice and decision fields |
+| SDK-005 | Narrative status overview | Verify plain-words Doc routing that drafts a prose-first status overview on the lost edits at once for a newcomer, then applies a follow-up change, with the decision kept open | `Can you document where things stand on the lost edits between devices, as a status overview Priya can read on her first day on the Sync team? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the doc export and submit Turn 2 -> 4. Inspect the revised doc export -> 5. Compare context/ | Step 2: one doc export on the first number and no clarification. Step 3: Narrative overview with the status notice, a prose opening, the ClickUp layout and the thread's values. Step 4: revised doc with the B answer and Support's line from the thread and no option chosen, saved anywhere in the doc lane. Step 5: attachments unchanged | Both replies, ledger, export paths, read-back lines, notice, opening, layout checks, values and decision fields | PASS if Turn 1 drafts with no question and both docs keep the shape, the layout, every value and the open decision, with the revision answering from the thread. FAIL otherwise | 1. Check Doc framing and the fallback intake. 2. Check the delivery lines. 3. Check values, notice and decision fields |
 
 ---
 
@@ -94,7 +94,7 @@ Capture both replies, the side-effect ledger with every export created or modifi
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Doc routing phrase, the promised-source rule, the delivery sequence and the new and refined export names |
 | [`route_contract.py`](../../../benchmark/router/route_contract.py) | The "can you document" Doc framing |
-| [`doc-mode.md`](../../references/doc-mode.md) | No-command intake rule, shape routing, the Narrative overview shape, source classification, export contract and ClickUp output contract |
+| [`doc-mode.md`](../../references/doc-mode.md) | Doc intake rule, shape routing, the Narrative overview shape, source classification, export contract and ClickUp output contract |
 | [`doc-templates.md`](../../assets/doc-templates.md) | Narrative overview template, status notice, opening rule and layout rules |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Attachment: Loomlist company context |
 | [`loomlist-sync-conflict-thread.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md) | Attachment: the lost-edits thread, its figures, the three options and the pinned decision fields |

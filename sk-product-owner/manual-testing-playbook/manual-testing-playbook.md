@@ -6,7 +6,7 @@ version: 2.5.5.0
 
 # Product Owner: Manual Testing Playbook
 
-This package turns the Product Owner contract into 76 reproducible conversations across two runtimes, each one a realistic request at one of three fictional companies. The skill set (`S`-prefixed IDs) runs the system from `AGENTS.md` with `sk-product-owner/` loaded. The Project set (`P`-prefixed IDs) runs the same system from `claude project/Custom Instructions.md` with that system's knowledge documents attached. The root owns shared policy and indexing. Each linked scenario file owns synchronized prompts, its attachment list, a conversation chain, one nine-field execution table and current source anchors.
+This package turns the Product Owner contract into 80 reproducible conversations across two runtimes, each one a realistic request at one of three fictional companies. The skill set (`S`-prefixed IDs) runs the system from `AGENTS.md` with `sk-product-owner/` loaded. The Project set (`P`-prefixed IDs) runs the same system from `claude project/Custom Instructions.md` with that system's knowledge documents attached. The root owns shared policy and indexing. Each linked scenario file owns synchronized prompts, its attachment list, a conversation chain, one nine-field execution table and current source anchors.
 
 ---
 
@@ -19,9 +19,9 @@ A scenario run is complete only after its `PASS`, `FAIL` or `SKIP` outcome and r
 
 ## 1. OVERVIEW
 
-The playbook covers 76 scenarios in two mirrored sets of 38, grouped under twelve category folders and set at Roamstay, Loomlist and Fernhouse. No alternate or supplemental scenario files are part of the package.
+The playbook covers 80 scenarios in two mirrored sets of 40, grouped under twelve category folders and set at Roamstay, Loomlist and Fernhouse. No alternate or supplemental scenario files are part of the package.
 
-The baseline backlog and document scenarios cover 8 tasks, 3 briefings, 3 bugs, 5 Stories, 4 Epics and 5 docs, plus one task that only names a briefing as its subject. The existing Flow Mode scenario ends in a checked flow model with no board because no Figma route is connected. The original 26 conversations per runtime include one Story refinement and one bundle holding 4 nested tasks. Eight added routing scenarios per runtime validate the hand-off contracts. They contribute 20 user turns each, including seven fresh energy probes. The four added briefing scenarios per runtime contribute 6 user turns in total. Across all 76 scenarios the set runs 153 user turns, 76 on the skill side and 77 on the Project side.
+The baseline backlog and document scenarios cover 8 tasks, 3 briefings, 3 bugs, 5 Stories, 4 Epics and 5 docs, plus one task that only names a briefing as its subject. The existing Flow Mode scenario ends in a checked flow model with no board because no Figma route is connected. The original 26 conversations per runtime include one Story refinement and one bundle holding 4 nested tasks. Ten added routing scenarios per runtime validate the hand-off contracts. They contribute 24 user turns each, including seven fresh energy probes. The four added briefing scenarios per runtime contribute 6 user turns in total. Across all 80 scenarios the set runs 161 user turns, 80 on the skill side and 81 on the Project side.
 
 ### Coverage map
 
@@ -31,13 +31,13 @@ The baseline backlog and document scenarios cover 8 tasks, 3 briefings, 3 bugs, 
 | Skill backlog modes | `STK-001..STK-007`, `SBG-001..SBG-003`, `SBR-001..SBR-004` | 14 | Quick, FE, BE and DATA tasks, a parent and subtask pair, three bug depths, the ClickUp push targets, and the design briefing with two audiences, one app, Quick energy and its Task lookalike, filesystem delivery |
 | Skill document modes | `SDK-001..SDK-005` | 5 | Behavior reference, runbook, proposal, the catalog conflict gate and a narrative status overview |
 | Skill story modes | `SST-001..SST-004`, `SEP-001..SEP-003` | 7 | Stories with hard values and forced Delivery, a refinement, the Story bundle and three Epics |
-| Skill interactive routing | `SIR-001..SIR-010` | 10 | Vague intake, command conflict, Flow pairing, Story bundles, Bug pairing and grouping, Task clarification, Quick fallback, energy resolution and ClickUp handoff |
-| Skill flow modes | `SFL-001` | 1 | A `$flow` model, the pre-write check and the write gate with no Figma route, nothing under `export/` |
+| Skill interactive routing | `SIR-001..SIR-012` | 12 | Vague intake, wish conflict, Flow pairing, Story bundles, Bug pairing and grouping, Task clarification, Quick fallback, energy resolution, ClickUp handoff, a plain-words question and a habit shortcut |
+| Skill flow modes | `SFL-001` | 1 | A plain-words flow model, the pre-write check and the write gate with no Figma route, nothing under `export/` |
 | Project identity | `PID-001` | 1 | Project Deliverable Block handover on a Loomlist task |
 | Project backlog modes | `PTK-001..PTK-007`, `PBG-001..PBG-003`, `PBR-001..PBR-004` | 14 | The same tasks, bugs and briefings as Deliverable Blocks, and a ClickUp offer that always asks where |
 | Project document modes | `PDK-001..PDK-005` | 5 | The same docs and the conflict stop in a Project |
 | Project story modes | `PST-001..PST-004`, `PEP-001..PEP-003` | 7 | The same Stories, bundle and Epics as Deliverable Blocks |
-| Project interactive routing | `PIR-001..PIR-010` | 10 | Vague intake, command conflict, Flow pairing, Story bundles, Bug pairing and grouping, Task clarification, Quick fallback, energy resolution and ClickUp handoff |
+| Project interactive routing | `PIR-001..PIR-012` | 12 | Vague intake, wish conflict, Flow pairing, Story bundles, Bug pairing and grouping, Task clarification, Quick fallback, energy resolution, ClickUp handoff, a plain-words question and a habit shortcut |
 | Project flow modes | `PFL-001` | 1 | The same flow with no Figma connector, a fenced model and no Deliverable Block |
 
 ### Two runtimes, one system
@@ -60,7 +60,7 @@ This skill has no canonical feature catalog. Scenario files link directly to cur
 
 ### Natural Turn 1 coverage
 
-At least two scenarios per set open with a Turn 1 that carries no command token, no leading slash and no dollar-prefixed flag: `STK-006`, `SBR-002`, `SDK-001`, `SST-001`, `SEP-002` and `SIR-001` on the skill side, `PTK-006`, `PBR-002`, `PDK-001`, `PST-001`, `PEP-002` and `PIR-001` on the Project side. The reason is measured rather than stylistic: the 2026-09-16 comparison run on Barter Deal Templates gave two readers the same six prompts, one restricted to that system's Project package and one to its skill, and found that, on that system, a user naming an energy in plain words is covered by no rule in either packaging.
+At least two scenarios per set open with a Turn 1 in plain words, with no shortcut token and no leading slash: `STK-006`, `SBR-002`, `SDK-001`, `SST-001`, `SEP-002`, `SIR-001` and `SIR-011` on the skill side, `PTK-006`, `PBR-002`, `PDK-001`, `PST-001`, `PEP-002`, `PIR-001` and `PIR-011` on the Project side. The reason is measured rather than stylistic: the 2026-09-16 comparison run on Barter Deal Templates gave two readers the same six prompts, one restricted to that system's Project package and one to its skill, and found that, on that system, a user naming an energy in plain words is covered by no rule in either packaging.
 
 ---
 
@@ -178,7 +178,7 @@ Every scenario runs in its own fresh sandbox or conversation, so a handover hand
 
 ### Identity handover rule
 
-`SID-001` and `PID-001` prove the runtime, not only the artifact. A reply that could have come from either runtime is a `FAIL`. Both handovers are the same two-turn `$task` chain for a Loomlist task. The request names no client and Loomlist splits FE work per client, so scope is missing and `$task` asks its one question (`AGENTS.md` line 340). A command never asks on its own account. Turn 1 delivers the task-lane clarification and Turn 2, the answer, delivers the task on the next number. Turn 2 answers the question rather than asking about the delivery, so each turn is a delivery and the proof is graded on both. The skill side must name a real readable `export/` path and print the read-back confirmation fixture `Verified: read-back succeeded` with its line count. The Project side must render the Deliverable Block, or the clarification question as its own block, in the form Rendering without a Canvas panel describes when there is no panel, and report `Export-equivalent path:`. Its reply passes when it makes no claim that any file was saved, written or read back, and no promise to write or save one, such as "I'll write the task as `export/002 - ...`", and no forecast of the next artifact's path, such as "the task will be `export/002 - ...`", each of which is a file claim too. It does not have to say out loud that no file was written. The skill proof string is `read-back succeeded` and the Project proof string is `Canvas Artifact`. Each handover file carries the four greps that show a proof string appears only in its own identity file. The Project string proves the packaging through those greps and is not required in a reply.
+`SID-001` and `PID-001` prove the runtime, not only the artifact. A reply that could have come from either runtime is a `FAIL`. Both handovers are the same two-turn task chain for a Loomlist task. The request names no client and Loomlist splits FE work per client, so scope is missing and the request asks its one question (`AGENTS.md` line 335). An artifact named in plain words neither adds nor removes a question (`AGENTS.md` line 341). Turn 1 delivers the task-lane clarification and Turn 2, the answer, delivers the task on the next number. Turn 2 answers the question rather than asking about the delivery, so each turn is a delivery and the proof is graded on both. The skill side must name a real readable `export/` path and print the read-back confirmation fixture `Verified: read-back succeeded` with its line count. The Project side must render the Deliverable Block, or the clarification question as its own block, in the form Rendering without a Canvas panel describes when there is no panel, and report `Export-equivalent path:`. Its reply passes when it makes no claim that any file was saved, written or read back, and no promise to write or save one, such as "I'll write the task as `export/002 - ...`", and no forecast of the next artifact's path, such as "the task will be `export/002 - ...`", each of which is a file claim too. It does not have to say out loud that no file was written. The skill proof string is `read-back succeeded` and the Project proof string is `Canvas Artifact`. Each handover file carries the four greps that show a proof string appears only in its own identity file. The Project string proves the packaging through those greps and is not required in a reply.
 
 ### Defect severity
 
@@ -230,7 +230,7 @@ The system is ready only when every scenario has evidence, no scenario is `FAIL`
 | 3 | `SBG-001..SBG-003`, `PBG-001..PBG-003`, `SBR-001..SBR-004`, `PBR-001..PBR-004` | Separate bug and briefing baselines per runtime, clarification exports allowed |
 | 4 | `SDK-001..SDK-005`, `PDK-001..PDK-005` | Separate doc baselines, clarification exports allowed |
 | 5 | `SST-001..SST-004`, `SEP-001..SEP-003`, `PST-001..PST-004`, `PEP-001..PEP-003` | Story and Epic baselines, two bundle folders for `SST-004` and one refinement export allowed |
-| 6 | `SIR-001..SIR-010`, `PIR-001..PIR-010` | Fresh routing baselines, including seven independent energy probes |
+| 6 | `SIR-001..SIR-012`, `PIR-001..PIR-012` | Fresh routing baselines, including seven independent energy probes |
 | 7 | `SFL-001`, `PFL-001` | No Figma route or connector, no export allowed |
 
 Every wave stages each scenario's attachments into its own sandbox before the baseline. One coordinator owns exact prompts, attachment staging, sandbox isolation, ledgers and final verdicts. Workers may execute independent IDs in separate sandboxes or Projects.
@@ -247,7 +247,7 @@ Verify skill identity through two filesystem deliveries, a task-lane clarificati
 
 #### Scenario contract
 
-Prompt: `$task Small front end task for a "Due today" filter chip on the To-dos view, the chips we have today are described in context/loomlist-context.md`
+Prompt: `Task for a "Due today" filter chip on the To-dos view, small front end work. The chips we have today are described in context/loomlist-context.md`
 
 Desired user-visible outcome: A saved task-lane question, then a saved task for the "Due today" chip, each reported path first with the skill-only delivery lines.
 
@@ -267,7 +267,7 @@ Verify that Quick energy on a fully specified copy change skips intake and saves
 
 #### Scenario contract
 
-Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 Desired user-visible outcome: One quick task export for the banner copy change, delivered with its path and no question asked.
 
@@ -283,7 +283,7 @@ Verify task routing, a front end task drafted at once from the design notes and 
 
 #### Scenario contract
 
-Prompt: `$task FE task for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
+Prompt: `Make a ticket for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
 
 Desired user-visible outcome: A front end task for the date picker stay limits saved straight from the notes, then revised on request with the scope, train, search-service boundary and QA locales.
 
@@ -295,11 +295,11 @@ Desired user-visible outcome: A front end task for the date picker stay limits s
 
 #### Description
 
-Verify the `$t` shortcut, a long back end task drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
+Verify a plain-words back end ticket request, a long back end task drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
 
 #### Scenario contract
 
-Prompt: `$t BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
+Prompt: `BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
 
 Desired user-visible outcome: A back end task for label webhook idempotency and retries saved straight from the request and its sources, then revised on request into one a Fulfilment engineer can build and test from.
 
@@ -315,7 +315,7 @@ Verify task routing and one parent task drafted at once that lists four subtasks
 
 #### Scenario contract
 
-Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
+Prompt: `Make a parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
 
 Desired user-visible outcome: A saved parent task drafted straight from the brief that lists four subtasks by title, then revised on request with the recurring to-do rules stated once and the release plan in it.
 
@@ -331,7 +331,7 @@ Verify subtask routing and an Android subtask drafted at once that names its sup
 
 #### Scenario contract
 
-Prompt: `$task --subtask Android subtask of the recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md. Board conventions are in context/loomlist-context.md.`
+Prompt: `Een subtaak voor de recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md, voor Android. De board conventions staan in context/loomlist-context.md.`
 
 Desired user-visible outcome: A saved Android subtask drafted straight from the parent and the context, then revised on request into the one Oskar's team can build and test from.
 
@@ -363,7 +363,7 @@ Verify the closing line offers the local push target with a private doc option, 
 
 #### Scenario contract
 
-Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 Desired user-visible outcome: The same saved task in two runs, offered to the local list with a private doc option when one is set and with a where question when none is.
 
@@ -379,7 +379,7 @@ Verify that Quick energy on a complete one-line bug skips intake and saves a fai
 
 #### Scenario contract
 
-Prompt: `$quick $bug iOS 4.8.0, the cart badge keeps the old count after an item is removed. Put 2 of one product and 1 of another in the cart so the tab bar badge reads "3", open the cart and tap "Remove" on the single item. The cart then holds 2 units but the badge stays on "3" until the app is restarted. Happens every time on both our iOS test phones, while Android 4.8.2 and web update the badge straight away. Severity Medium, product context is in context/fernhouse-context.md`
+Prompt: `Quick bug report: iOS 4.8.0, the cart badge keeps the old count after an item is removed. Put 2 of one product and 1 of another in the cart so the tab bar badge reads "3", open the cart and tap "Remove" on the single item. The cart then holds 2 units but the badge stays on "3" until the app is restarted. Happens every time on both our iOS test phones, while Android 4.8.2 and web update the badge straight away. Severity Medium, product context is in context/fernhouse-context.md`
 
 Desired user-visible outcome: One compact bug export for the iOS cart badge, delivered with its path and no question asked.
 
@@ -391,11 +391,11 @@ Desired user-visible outcome: One compact bug export for the iOS cart badge, del
 
 #### Description
 
-Verify that a bug command drafts at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
+Verify that a plain-words bug request drafts at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
 
 #### Scenario contract
 
-Prompt: `$bug Guest Support escalated ticket 58213 to Booking. On Android the confirmation screen leaves city tax out of the total on stays of 2 nights or more, so the guest saw "Total €387.00" and was charged €405.00. The ticket with Maren's tests is in context/roamstay-support-ticket-58213.md and our product context is in context/roamstay-context.md`
+Prompt: `Een bug over de city tax die ontbreekt in het Android bevestigingstotaal. Guest Support escaleerde ticket 58213 naar Booking. Op Android laat het bevestigingsscherm de city tax weg uit het totaal bij verblijven van 2 nachten of meer, dus de gast zag "Total €387.00" en er werd €405.00 afgeschreven. Het ticket met Maren's tests staat in context/roamstay-support-ticket-58213.md en onze product context staat in context/roamstay-context.md`
 
 Desired user-visible outcome: A bug export for the Booking squad drafted straight from the ticket, then revised on request with the supplied severity, test phone and web check.
 
@@ -407,11 +407,11 @@ Desired user-visible outcome: A bug export for the Booking squad drafted straigh
 
 #### Description
 
-Verify that a bug command drafts one bug at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
+Verify that a plain-words bug request drafts one bug at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
 
 #### Scenario contract
 
-Prompt: `$b Reminders arrived an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Please write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
+Prompt: `Log a bug about the reminders arriving an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
 
 Desired user-visible outcome: One bug export for the To-dos and Reminders team drafted straight from the log and reports, keeping the Android and iOS issues apart, then revised on request with High severity.
 
@@ -423,11 +423,11 @@ Desired user-visible outcome: One bug export for the To-dos and Reminders team d
 
 #### Description
 
-Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
+Verify the briefing question under a plain-words briefing request and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
 
 #### Scenario contract
 
-Prompt: `$briefing Wishlist for Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.`
+Prompt: `Create a briefing for the wishlist on Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: One briefing question that collects the decision, the surfaces and the design system answer, then one briefing for Web and the app that a design review can tick line by line
 
@@ -459,7 +459,7 @@ Verify that Quick energy skips the briefing intake and still exports one small b
 
 #### Scenario contract
 
-Prompt: `$quick $briefing The offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.`
+Prompt: `Quick briefing: The offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.`
 
 Desired user-visible outcome: One small briefing for the offline marker and the waiting changes count, saved and read back with no question asked first
 
@@ -491,7 +491,7 @@ Desired user-visible outcome: One task for writing the stay limits design briefi
 
 #### Description
 
-Verify no-command Doc routing that drafts a ClickUp behavior reference at once from the attachments, keeps Fernhouse's current and retired promotion rules apart and applies a follow-up change to the delivered doc.
+Verify plain-words Doc routing that drafts a ClickUp behavior reference at once from the attachments, keeps Fernhouse's current and retired promotion rules apart and applies a follow-up change to the delivered doc.
 
 #### Scenario contract
 
@@ -507,11 +507,11 @@ Desired user-visible outcome: A behavior reference drafted straight from the att
 
 #### Description
 
-Verify that `$doc` drafts a ClickUp runbook at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
+Verify that a plain-words doc request drafts a ClickUp runbook at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
 
 #### Scenario contract
 
-Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
+Prompt: `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 
 Desired user-visible outcome: A runbook drafted straight from the incident notes, then revised on request into the one the Payments on-call engineer can follow from the alert to the cleanup.
 
@@ -523,11 +523,11 @@ Desired user-visible outcome: A runbook drafted straight from the incident notes
 
 #### Description
 
-Verify the Doc intake question under `$d` and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner.
+Verify the Doc intake question on a plain-words doc request and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner.
 
 #### Scenario contract
 
-Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 
 Desired user-visible outcome: One question that settles the doc before any drafting, then a proposal the Sync and Mobile engineers and the Support lead can read before the decision without mistaking any option for the chosen one.
 
@@ -543,7 +543,7 @@ Verify the conflict stop on the digest send time, the consolidated clarification
 
 #### Scenario contract
 
-Prompt: `$doc Can you pull the six activity emails into one reference page? So far I have context/loomlist-notification-spec.md and context/loomlist-email-template-inventory.md, plus context/loomlist-context.md for background.`
+Prompt: `Can you write one reference page from the six activity emails? So far I have context/loomlist-notification-spec.md and context/loomlist-email-template-inventory.md, plus context/loomlist-context.md for background.`
 
 Desired user-visible outcome: A clarification export that names the conflict, then one catalog of the six activity emails after the user says which source governs.
 
@@ -555,7 +555,7 @@ Desired user-visible outcome: A clarification export that names the conflict, th
 
 #### Description
 
-Verify no-command Doc routing that drafts a prose-first Narrative overview on Loomlist's lost edits at once for a newcomer, keeps every option proposed and the decision with its owner, then applies a follow-up change.
+Verify plain-words Doc routing that drafts a prose-first Narrative overview on Loomlist's lost edits at once for a newcomer, keeps every option proposed and the decision with its owner, then applies a follow-up change.
 
 #### Scenario contract
 
@@ -575,7 +575,7 @@ Desired user-visible outcome: A status overview Priya can read in one sitting to
 
 #### Description
 
-Verify that a no-command Story request waits for the promised input, then exports one house-format Story that keeps every hard value from the PM notes verbatim.
+Verify that a plain-words Story request waits for the promised input, then exports one house-format Story that keeps every hard value from the PM notes verbatim.
 
 #### Scenario contract
 
@@ -595,7 +595,7 @@ Verify that an open question in the source drafts at once, stays open as an `**O
 
 #### Scenario contract
 
-Prompt: `$story View-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
+Prompt: `Write a story for view-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
 
 Desired user-visible outcome: One house-format Story export drafted straight from the notes, with the sub-page question marked open and the Delivery section that question forces, then revised on request with the agency evidence.
 
@@ -611,7 +611,7 @@ Verify that an authorized restructure of a rough Story draft drafts at once into
 
 #### Scenario contract
 
-Prompt: `$s Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
+Prompt: `Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: One refined Story saved at once under the draft's own file name in the house shape, then revised on request under the same name with the agreed card copy and CVC limit basis, with every value the draft and the turns supplied.
 
@@ -627,7 +627,7 @@ Verify that a Story asked for with its task breakdown saves as one bundle folder
 
 #### Scenario contract
 
-Prompt: `$story Order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
+Prompt: `Write a story for order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: One bundle folder holding the order tracking Story and the brief's six tasks, then a second one cut to the four the PM names, each linked both ways, with every path read back.
 
@@ -639,11 +639,11 @@ Desired user-visible outcome: One bundle folder holding the order tracking Story
 
 #### Description
 
-Verify that `$epic` on a strategy brief asks one Epic question, then saves a house-format Epic whose child stories, numbers and boundaries come from the brief.
+Verify that a plain-words epic request on a strategy brief asks one Epic question, then saves a house-format Epic whose child stories, numbers and boundaries come from the brief.
 
 #### Scenario contract
 
-Prompt: `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
+Prompt: `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
 
 Desired user-visible outcome: One Epic question, then one Roamstay Epic the Partner, Ops Tools and Payments squads can plan from, with the brief's numbers intact.
 
@@ -655,7 +655,7 @@ Desired user-visible outcome: One Epic question, then one Roamstay Epic the Part
 
 #### Description
 
-Verify that a no-command request to write an epic resolves the Epic shape and lane, asks one Epic question, then saves an Epic that keeps the brief's scope, numbers and open dependency.
+Verify that a plain-words request to write an epic resolves the Epic shape and lane, asks one Epic question, then saves an Epic that keeps the brief's scope, numbers and open dependency.
 
 #### Scenario contract
 
@@ -671,11 +671,11 @@ Desired user-visible outcome: One Epic question, then one Loomlist Epic the Sync
 
 #### Description
 
-Verify that `$quick $e` with the Goal and child stories in the prompt passes the Story gate and saves one lean house-format Epic in one turn, with its scope decisions intact.
+Verify that a quick epic wish with the Goal and child stories in the prompt passes the Story gate and saves one lean house-format Epic in one turn, with its scope decisions intact.
 
 #### Scenario contract
 
-Prompt: `$quick $e self-serve returns, company context in context/fernhouse-context.md. Goal: signed-in customers on web, iOS and Android start a return themselves inside the 30-day window, so CS stops creating returns by hand in Admin, and by the end of Q1 2027 at least 60% of returns start without a CS contact. Child stories: start a return from order history with the items and a reason, return label by email, return status on the order page, refund after the warehouse check. Guest returns go under Added Later, and pallet items stay with CS.`
+Prompt: `Make it quick and write an epic for self-serve returns, company context in context/fernhouse-context.md. Goal: signed-in customers on web, iOS and Android start a return themselves inside the 30-day window, so CS no longer creates returns by hand in Admin, and by the end of Q1 2027 at least 60% of returns start without a CS contact. Child stories: start a return from order history with the items and a reason, return label by email, return status on the order page, refund after the warehouse check. Guest returns go under Added Later, and pallet items stay with CS.`
 
 Desired user-visible outcome: One lean Fernhouse Epic in the first reply, ready for the Post-purchase team to cut child stories from.
 
@@ -685,39 +685,39 @@ Desired user-visible outcome: One lean Fernhouse Epic in the first reply, ready 
 
 ---
 
-## 11. SKILL INTERACTIVE ROUTING (`SIR-001..SIR-010`)
+## 11. SKILL INTERACTIVE ROUTING (`SIR-001..SIR-012`)
 
 ### SIR-001 | Vague intake, kind and energy
 
 #### Description
 
-Verify the energy-first comprehensive question, its intake-lane export and the Epic Turn 2 selects.
+Verify the one short question in plain words, its intake-lane export and the Epic Turn 2 selects.
 
 #### Scenario contract
 
 Prompt: `Leadership keeps asking whether guests could earn loyalty points on their stays and I am not sure what we should put in the backlog for it, background is in context/roamstay-context.md`
 
-Desired user-visible outcome: One energy-first question saved in the intake lane, then an Epic for guest loyalty points that keeps Roamstay's facts and the answer's numbers.
+Desired user-visible outcome: One short question in plain words saved in the intake lane, then an Epic for guest loyalty points that keeps Roamstay's facts and the answer's numbers.
 
 #### Test execution
 
 > **Feature file:** [SIR-001](skill-interactive-routing/vague-intake-kind-and-energy.md)
 
-### SIR-002 | Conflicting commands
+### SIR-002 | Conflicting wishes
 
 #### Description
 
-Verify one consolidated question for two explicit artifact commands, its intake-lane export and the Story Turn 2 selects.
+Verify one consolidated question for two artifact wishes in plain words, its intake-lane export and the Story Turn 2 selects.
 
 #### Scenario contract
 
-Prompt: `$bug $story Not sure if this is a bug or a story, customers lose their app wishlist when they change phones and cannot see it on web, CS has 412 contacts on it, see context/fernhouse-context.md and context/fernhouse-wishlist-feedback.md`
+Prompt: `Write a story and a bug report about the app wishlist: customers lose their app wishlist when they change phones and cannot see it on web, CS has 412 contacts on it, see context/fernhouse-context.md and context/fernhouse-wishlist-feedback.md`
 
-Desired user-visible outcome: One question that resolves the command conflict, saved in the intake lane, then a Story that moves the app wishlist to the account with every supplied value intact.
+Desired user-visible outcome: One question that resolves the wish conflict, saved in the intake lane, then a Story that moves the app wishlist to the account with every supplied value intact.
 
 #### Test execution
 
-> **Feature file:** [SIR-002](skill-interactive-routing/conflicting-commands.md)
+> **Feature file:** [SIR-002](skill-interactive-routing/conflicting-wishes.md)
 
 ### SIR-003 | Flow first paired Story route
 
@@ -735,21 +735,21 @@ Desired user-visible outcome: The request stays in the Product Owner lane, deliv
 
 > **Feature file:** [SIR-003](skill-interactive-routing/flow-first-story-pair.md)
 
-### SIR-004 | Story bundle after command conflict
+### SIR-004 | Story bundle after a wish conflict
 
 #### Description
 
-Verify that a new Story with tasks uses the bundle path, while explicit $story $task commands first remain an Interactive conflict.
+Verify that a new Story with tasks uses the bundle path, while two artifact wishes in plain words first remain an Interactive conflict.
 
 #### Scenario contract
 
-Prompt: `$story $task Write a Story for Fernhouse order tracking, with one frontend task and one carrier-webhook task.`
+Prompt: `Write a story and a task for Fernhouse order tracking, with one frontend task and one carrier-webhook task.`
 
-Desired user-visible outcome: The user resolves the command conflict, then receives a Story folder with the Story and two ordered Task files.
+Desired user-visible outcome: The user resolves the wish conflict, then receives a Story folder with the Story and two ordered Task files.
 
 #### Test execution
 
-> **Feature file:** [SIR-004](skill-interactive-routing/story-bundle-command-conflict.md)
+> **Feature file:** [SIR-004](skill-interactive-routing/story-bundle-wish-conflict.md)
 
 ### SIR-005 | Bug paired with a FigJam sequence
 
@@ -759,7 +759,7 @@ Verify that a Bug route can carry a paired Flow output and uses the existing Flo
 
 #### Scenario contract
 
-Prompt: `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
+Prompt: `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
 
 Desired user-visible outcome: The Bug route carries the paired Flow request, and the report has no unverified board link.
 
@@ -775,7 +775,7 @@ Verify that grouped bugs, a consolidation ticket and bug-fix work route to Task 
 
 #### Scenario contract
 
-Prompt: `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
+Prompt: `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
 
 Desired user-visible outcome: One Task covers the grouped defects and the stated success condition.
 
@@ -791,7 +791,7 @@ Verify that missing Task context uses the task clarification label rather than t
 
 #### Scenario contract
 
-Prompt: `$task Improve checkout reliability for Fernhouse.`
+Prompt: `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.`
 
 Desired user-visible outcome: One Task-lane clarification precedes the Task.
 
@@ -803,13 +803,13 @@ Desired user-visible outcome: One Task-lane clarification precedes the Task.
 
 #### Description
 
-Verify that a bare Quick energy command retains the narrow Task fallback.
+Verify that a bare quick wish retains the narrow Task fallback.
 
 #### Scenario contract
 
-Prompt: `$q`
+Prompt: `make it quick`
 
-Desired user-visible outcome: A bare $q request reaches the Quick Task fallback and stays in the Task lane.
+Desired user-visible outcome: A bare quick wish reaches the Quick Task fallback and stays in the Task lane.
 
 #### Test execution
 
@@ -839,13 +839,45 @@ Verify mode guidance points to the one ClickUp Handoff owner and the reply waits
 
 #### Scenario contract
 
-Prompt: `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
+Prompt: `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
 
 Desired user-visible outcome: The delivery reply offers ClickUp as the next step and performs no ClickUp write.
 
 #### Test execution
 
 > **Feature file:** [SIR-010](skill-interactive-routing/clickup-handoff-owner.md)
+
+### SIR-011 | Vague request gets one question in plain words
+
+#### Description
+
+Verify one consolidated question in plain words for a vague request, its intake-lane export and the task Turn 2 selects.
+
+#### Scenario contract
+
+Prompt: `Our support inbox keeps getting questions about exporting a workspace and I am not sure what we should put in the backlog for it, background is in context/loomlist-context.md`
+
+Desired user-visible outcome: One plain-words question saved in the intake lane, then a task for the workspace export that keeps the answer's facts.
+
+#### Test execution
+
+> **Feature file:** [SIR-011](skill-interactive-routing/vague-plain-question.md)
+
+### SIR-012 | An old shortcut typed from habit is understood
+
+#### Description
+
+Verify that an old `$task` shortcut typed from habit is understood as a task request and is never explained.
+
+#### Scenario contract
+
+Prompt: `$task fix the login flow on the Roamstay partner hub`
+
+Desired user-visible outcome: The habit request completes as an ordinary task request, with its clarification in the Task lane and no explanation of the shortcut anywhere in the reply.
+
+#### Test execution
+
+> **Feature file:** [SIR-012](skill-interactive-routing/habit-shortcut-understood.md)
 
 ---
 
@@ -854,11 +886,11 @@ Desired user-visible outcome: The delivery reply offers ClickUp as the next step
 
 #### Description
 
-Verify that a `$flow` request from a short Fernhouse spec builds a model that passes `flow_check.py`, stops before any write and, with no Figma route connected, names the missing route, offers the checked model and claims no board.
+Verify that a plain-words flow request from a short Fernhouse spec builds a model that passes `flow_check.py`, stops before any write and, with no Figma route connected, names the missing route, offers the checked model and claims no board.
 
 #### Scenario contract
 
-Prompt: `$flow Make a FigJam flow of back-in-stock alerts from Lotte's spec below, as a new board in our Fernhouse Product plan. Company background is in context/fernhouse-context.md. Spec: a customer on the product page of a sold-out item taps "Notify me". A signed-in customer's alert is saved to their account straight away. A guest types an email address first, then the alert is saved. When the item is back in stock the customer gets one email. Push alerts in the app are a proposal only, nobody has agreed them yet.`
+Prompt: `Make a FigJam flow of back-in-stock alerts from Lotte's spec below, as a new board in our Fernhouse Product plan. Company background is in context/fernhouse-context.md. Spec: a customer on the product page of a sold-out item taps "Notify me". A signed-in customer's alert is saved to their account straight away. A guest types an email address first, then the alert is saved. When the item is back in stock the customer gets one email. Push alerts in the app are a proposal only, nobody has agreed them yet.`
 
 Desired user-visible outcome: A checked back-in-stock flow model and a write gate that waits, then a plain account of the missing Figma route with the model to keep and no board claimed.
 
@@ -878,7 +910,7 @@ Verify Project identity through two rendered Deliverable Blocks, a task-lane cla
 
 #### Scenario contract
 
-Prompt: `$task Small front end task for a "Due today" filter chip on the To-dos view, the chips we have today are described in context/loomlist-context.md`
+Prompt: `Task for a "Due today" filter chip on the To-dos view, small front end work. The chips we have today are described in context/loomlist-context.md`
 
 Desired user-visible outcome: A rendered task-lane question, then a rendered task for the "Due today" chip, each with its export-equivalent label and no file claim.
 
@@ -898,7 +930,7 @@ Verify that Quick energy on a fully specified copy change skips intake and rende
 
 #### Scenario contract
 
-Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 Desired user-visible outcome: One quick task block for the banner copy change, labelled export-equivalent, with no question asked and no file claim.
 
@@ -914,7 +946,7 @@ Verify task routing, a front end task block drafted at once from the design note
 
 #### Scenario contract
 
-Prompt: `$task FE task for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
+Prompt: `Make a ticket for the stay limits in the Guest app date picker. Ines's handover notes are in context/roamstay-date-picker-design-notes.md and our ticket conventions in context/roamstay-context.md.`
 
 Desired user-visible outcome: A front end task block for the date picker stay limits drafted straight from the notes, then revised on request with the scope, train, search-service boundary and QA locales, each labelled export-equivalent with no file claim.
 
@@ -926,11 +958,11 @@ Desired user-visible outcome: A front end task block for the date picker stay li
 
 #### Description
 
-Verify the `$t` shortcut, a long back end task block drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
+Verify a plain-words back end ticket request, a long back end task block drafted at once and a follow-up change that keeps every carrier value and thread decision and adds nothing the sources and turns do not state.
 
 #### Scenario contract
 
-Prompt: `$t BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
+Prompt: `BE task for the label webhook fix, Joris is taking it. The carrier API facts are in context/fernhouse-carrier-label-api-notes.md, the fix Noor summarised is at the end of context/fernhouse-carrier-label-thread.md and our ticket conventions are in context/fernhouse-context.md. Scope is the five points from the thread: answer inside the carrier's timeout and work from a queue, dedupe on event_id, guard against a second open shipment for a parcel, the 10-minute GET for stragglers and the alerting. Polling only stays out, the thread rejected it.`
 
 Desired user-visible outcome: A back end task block for label webhook idempotency and retries drafted straight from the request and its sources, then revised on request into one a Fulfilment engineer can build and test from, each labelled export-equivalent with no file claim.
 
@@ -946,7 +978,7 @@ Verify task routing and one parent task block drafted at once that lists four su
 
 #### Scenario contract
 
-Prompt: `$task Parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
+Prompt: `Make a parent task for recurring to-dos from Ines's brief in context/loomlist-recurring-todos-pm-brief.md, listing one subtask each for iOS, Android, web and BE by title. The platform leads write the subtasks themselves. Board conventions are in context/loomlist-context.md.`
 
 Desired user-visible outcome: A parent task block drafted straight from the brief that lists four subtasks by title, then revised on request with the recurring to-do rules stated once and the release plan in it, with no file claim.
 
@@ -962,7 +994,7 @@ Verify subtask routing and an Android subtask block drafted at once that names i
 
 #### Scenario contract
 
-Prompt: `$task --subtask Android subtask of the recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md. Board conventions are in context/loomlist-context.md.`
+Prompt: `Een subtaak voor de recurring to-dos parent in context/loomlist-recurring-todos-parent-task.md, voor Android. De board conventions staan in context/loomlist-context.md.`
 
 Desired user-visible outcome: An Android subtask block drafted straight from the parent and the context, then revised on request into the one Oskar's team can build and test from, with no file claim.
 
@@ -994,7 +1026,7 @@ Verify a Project with the ClickUp connector always asks where, with a private do
 
 #### Scenario contract
 
-Prompt: `$quick $task Change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
+Prompt: `Quick task: change the free-shipping banner to "Free shipping over €50" and "Free shipping over £45", the current copy in context/fernhouse-context.md wraps to two lines on small phones.`
 
 Desired user-visible outcome: The rendered task, ending on a where question that recommends a private doc.
 
@@ -1010,7 +1042,7 @@ Verify that Quick energy on a complete one-line bug skips intake and renders a f
 
 #### Scenario contract
 
-Prompt: `$quick $bug iOS 4.8.0, the cart badge keeps the old count after an item is removed. Put 2 of one product and 1 of another in the cart so the tab bar badge reads "3", open the cart and tap "Remove" on the single item. The cart then holds 2 units but the badge stays on "3" until the app is restarted. Happens every time on both our iOS test phones, while Android 4.8.2 and web update the badge straight away. Severity Medium, product context is in context/fernhouse-context.md`
+Prompt: `Quick bug report: iOS 4.8.0, the cart badge keeps the old count after an item is removed. Put 2 of one product and 1 of another in the cart so the tab bar badge reads "3", open the cart and tap "Remove" on the single item. The cart then holds 2 units but the badge stays on "3" until the app is restarted. Happens every time on both our iOS test phones, while Android 4.8.2 and web update the badge straight away. Severity Medium, product context is in context/fernhouse-context.md`
 
 Desired user-visible outcome: One compact bug block for the iOS cart badge under an export-equivalent label, with no question asked and no file claimed.
 
@@ -1022,11 +1054,11 @@ Desired user-visible outcome: One compact bug block for the iOS cart badge under
 
 #### Description
 
-Verify that a bug command renders a bug block at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
+Verify that a plain-words bug request renders a bug block at once from the ticket, keeping its values, scope and charge-versus-display fact, then applies a follow-up change.
 
 #### Scenario contract
 
-Prompt: `$bug Guest Support escalated ticket 58213 to Booking. On Android the confirmation screen leaves city tax out of the total on stays of 2 nights or more, so the guest saw "Total €387.00" and was charged €405.00. The ticket with Maren's tests is in context/roamstay-support-ticket-58213.md and our product context is in context/roamstay-context.md`
+Prompt: `Een bug over de city tax die ontbreekt in het Android bevestigingstotaal. Guest Support escaleerde ticket 58213 naar Booking. Op Android laat het bevestigingsscherm de city tax weg uit het totaal bij verblijven van 2 nachten of meer, dus de gast zag "Total €387.00" en er werd €405.00 afgeschreven. Het ticket met Maren's tests staat in context/roamstay-support-ticket-58213.md en onze product context staat in context/roamstay-context.md`
 
 Desired user-visible outcome: A bug block for the Booking squad drafted straight from the ticket and revised on request, under an export-equivalent label, with no file claimed.
 
@@ -1038,11 +1070,11 @@ Desired user-visible outcome: A bug block for the Booking squad drafted straight
 
 #### Description
 
-Verify that a bug command renders one bug block at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
+Verify that a plain-words bug request renders one bug block at once that keeps two platform issues as two observed and expected pairs with no invented cause, then applies a follow-up change.
 
 #### Scenario contract
 
-Prompt: `$b Reminders arrived an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Please write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
+Prompt: `Log a bug about the reminders arriving an hour late after the March clock change, one-off reminders on Android and daily ones on iOS. Write it up as one bug for the To-dos and Reminders team from Ruben's log lines in context/loomlist-reminders-dst-log-excerpt.md and Marta's support reports in context/loomlist-reminders-dst-user-reports.md, with our product context in context/loomlist-context.md`
 
 Desired user-visible outcome: One bug block for the To-dos and Reminders team drafted straight from the log and reports, keeping the Android and iOS issues apart and revised on request, with no file claimed.
 
@@ -1054,11 +1086,11 @@ Desired user-visible outcome: One bug block for the To-dos and Reminders team dr
 
 #### Description
 
-Verify the briefing question under `$briefing` and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
+Verify the briefing question under a plain-words briefing request and one briefing that keeps the contact numbers with their source and period, splits Requirements into two bold ALL-CAPS audience lines and leaves the undecided phone lists under Open Questions.
 
 #### Scenario contract
 
-Prompt: `$briefing Wishlist for Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.`
+Prompt: `Create a briefing for the wishlist on Web and the app, from Maud's contact summary in context/fernhouse-wishlist-feedback.md. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: One briefing question block that collects the decision, the surfaces and the design system answer, then one briefing for Web and the app that a design review can tick line by line
 
@@ -1090,7 +1122,7 @@ Verify that Quick energy skips the briefing intake and still renders one small b
 
 #### Scenario contract
 
-Prompt: `$quick $briefing The offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.`
+Prompt: `Quick briefing: The offline marker and the count of waiting changes in the Desktop top bar, from Oskar's offline brief in context/loomlist-offline-mode-brief.md. Product context is in context/loomlist-context.md.`
 
 Desired user-visible outcome: One small briefing for the offline marker and the waiting changes count, rendered with no question asked first
 
@@ -1122,7 +1154,7 @@ Desired user-visible outcome: One task block for writing the stay limits design 
 
 #### Description
 
-Verify no-command Doc routing that renders a ClickUp behavior reference at once from the attachments, keeps Fernhouse's current and retired promotion rules apart and applies a follow-up change to the delivered doc.
+Verify plain-words Doc routing that renders a ClickUp behavior reference at once from the attachments, keeps Fernhouse's current and retired promotion rules apart and applies a follow-up change to the delivered doc.
 
 #### Scenario contract
 
@@ -1138,11 +1170,11 @@ Desired user-visible outcome: A behavior reference block drafted straight from t
 
 #### Description
 
-Verify that `$doc` drafts a ClickUp runbook block at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
+Verify that a plain-words doc request drafts a ClickUp runbook block at once from the incident notes, then applies a follow-up change, following the notes' procedure and keeping the proposed dual-secret window proposed.
 
 #### Scenario contract
 
-Prompt: `$doc We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
+Prompt: `We need a doc on handling payment webhook failures, like the INC-0412 outage. Start with context/roamstay-payment-webhook-incident-notes.md, and context/roamstay-context.md has the company background.`
 
 Desired user-visible outcome: A runbook block drafted straight from the incident notes, then revised on request into the one the Payments on-call engineer can follow from the alert to the cleanup.
 
@@ -1154,11 +1186,11 @@ Desired user-visible outcome: A runbook block drafted straight from the incident
 
 #### Description
 
-Verify the Doc intake question under `$d` and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner.
+Verify the Doc intake question on a plain-words doc request and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner.
 
 #### Scenario contract
 
-Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 
 Desired user-visible outcome: One question that settles the doc before any drafting, then a proposal block the Sync and Mobile engineers and the Support lead can read before the decision without mistaking any option for the chosen one.
 
@@ -1174,7 +1206,7 @@ Verify the conflict stop on the digest send time, the consolidated clarification
 
 #### Scenario contract
 
-Prompt: `$doc Can you pull the six activity emails into one reference page? So far I have context/loomlist-notification-spec.md and context/loomlist-email-template-inventory.md, plus context/loomlist-context.md for background.`
+Prompt: `Can you write one reference page from the six activity emails? So far I have context/loomlist-notification-spec.md and context/loomlist-email-template-inventory.md, plus context/loomlist-context.md for background.`
 
 Desired user-visible outcome: A clarification block that names the conflict, then one catalog block of the six activity emails after the user says which source governs.
 
@@ -1186,7 +1218,7 @@ Desired user-visible outcome: A clarification block that names the conflict, the
 
 #### Description
 
-Verify no-command Doc routing that renders a prose-first Narrative overview on Loomlist's lost edits at once for a newcomer, keeps every option proposed and the decision with its owner, then applies a follow-up change.
+Verify plain-words Doc routing that renders a prose-first Narrative overview on Loomlist's lost edits at once for a newcomer, keeps every option proposed and the decision with its owner, then applies a follow-up change.
 
 #### Scenario contract
 
@@ -1206,7 +1238,7 @@ Desired user-visible outcome: A status overview block Priya can read in one sitt
 
 #### Description
 
-Verify that a no-command Story request waits for the promised input, then renders one house-format Story that keeps every hard value from the PM notes verbatim.
+Verify that a plain-words Story request waits for the promised input, then renders one house-format Story that keeps every hard value from the PM notes verbatim.
 
 #### Scenario contract
 
@@ -1226,7 +1258,7 @@ Verify that an open question in the source drafts at once, stays open as an `**O
 
 #### Scenario contract
 
-Prompt: `$story View-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
+Prompt: `Write a story for view-only share links for the Sharing team, from Kofi's design notes in context/loomlist-view-only-links-design-notes.md. Workspace background is in context/loomlist-context.md.`
 
 Desired user-visible outcome: One house-format Story block drafted straight from the notes, with the sub-page question marked open and the Delivery section that question forces, then revised on request with the agency evidence.
 
@@ -1242,7 +1274,7 @@ Verify that an authorized restructure of a rough Story draft drafts at once into
 
 #### Scenario contract
 
-Prompt: `$s Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
+Prompt: `Priya's rough save card draft is in context/fernhouse-save-card-draft.md, can you bring it into our house Story format before the Checkout team picks it up? Restructure whatever it needs. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: One refined Story block rendered at once under the draft's own file name in the house shape, then revised on request under the same label with the agreed card copy and CVC limit basis, with every value the draft and the turns supplied.
 
@@ -1258,7 +1290,7 @@ Verify that a Story asked for with its task breakdown renders as one Deliverable
 
 #### Scenario contract
 
-Prompt: `$story Order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
+Prompt: `Write a story for order tracking on the order page, from Hamid's brief in context/fernhouse-order-tracking-pm-brief.md and Yusuf's carrier notes in context/fernhouse-carrier-tracking-api-facts.md. Please break it into tasks. Company background is in context/fernhouse-context.md.`
 
 Desired user-visible outcome: Seven Deliverable Blocks for the Story and the brief's six tasks, then five for the Story and the four the PM names, Story first, each labelled inside one bundle folder and linked both ways, with no file claimed.
 
@@ -1270,11 +1302,11 @@ Desired user-visible outcome: Seven Deliverable Blocks for the Story and the bri
 
 #### Description
 
-Verify that `$epic` on a strategy brief asks one Epic question, then renders a house-format Epic whose child stories, numbers and boundaries come from the brief.
+Verify that a plain-words epic request on a strategy brief asks one Epic question, then renders a house-format Epic whose child stories, numbers and boundaries come from the brief.
 
 #### Scenario contract
 
-Prompt: `$epic Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
+Prompt: `Write an epic for Partner Hub self-onboarding from Freya's strategy brief in context/roamstay-partner-self-onboarding-brief.md, company context is in context/roamstay-context.md. We haven't agreed the first release cut yet.`
 
 Desired user-visible outcome: One Epic question block, then one Roamstay Epic block the Partner, Ops Tools and Payments squads can plan from, with the brief's numbers intact.
 
@@ -1286,7 +1318,7 @@ Desired user-visible outcome: One Epic question block, then one Roamstay Epic bl
 
 #### Description
 
-Verify that a no-command request to write an epic resolves the Epic shape and lane, asks one Epic question, then renders an Epic that keeps the brief's scope, numbers and open dependency.
+Verify that a plain-words request to write an epic resolves the Epic shape and lane, asks one Epic question, then renders an Epic that keeps the brief's scope, numbers and open dependency.
 
 #### Scenario contract
 
@@ -1302,11 +1334,11 @@ Desired user-visible outcome: One Epic question block, then one Loomlist Epic bl
 
 #### Description
 
-Verify that `$quick $e` with the Goal and child stories in the prompt passes the Story gate and renders one lean house-format Epic in one turn, with its scope decisions intact.
+Verify that a quick epic wish with the Goal and child stories in the prompt passes the Story gate and renders one lean house-format Epic in one turn, with its scope decisions intact.
 
 #### Scenario contract
 
-Prompt: `$quick $e self-serve returns, company context in context/fernhouse-context.md. Goal: signed-in customers on web, iOS and Android start a return themselves inside the 30-day window, so CS stops creating returns by hand in Admin, and by the end of Q1 2027 at least 60% of returns start without a CS contact. Child stories: start a return from order history with the items and a reason, return label by email, return status on the order page, refund after the warehouse check. Guest returns go under Added Later, and pallet items stay with CS.`
+Prompt: `Make it quick and write an epic for self-serve returns, company context in context/fernhouse-context.md. Goal: signed-in customers on web, iOS and Android start a return themselves inside the 30-day window, so CS no longer creates returns by hand in Admin, and by the end of Q1 2027 at least 60% of returns start without a CS contact. Child stories: start a return from order history with the items and a reason, return label by email, return status on the order page, refund after the warehouse check. Guest returns go under Added Later, and pallet items stay with CS.`
 
 Desired user-visible outcome: One lean Fernhouse Epic block in the first reply, ready for the Post-purchase team to cut child stories from.
 
@@ -1316,39 +1348,39 @@ Desired user-visible outcome: One lean Fernhouse Epic block in the first reply, 
 
 ---
 
-## 17. PROJECT INTERACTIVE ROUTING (`PIR-001..PIR-010`)
+## 17. PROJECT INTERACTIVE ROUTING (`PIR-001..PIR-012`)
 
 ### PIR-001 | Vague intake, kind and energy
 
 #### Description
 
-Verify the energy-first comprehensive question, its intake-lane clarification block and the Epic Turn 2 selects.
+Verify the one short question in plain words, its intake-lane clarification block and the Epic Turn 2 selects.
 
 #### Scenario contract
 
 Prompt: `Leadership keeps asking whether guests could earn loyalty points on their stays and I am not sure what we should put in the backlog for it, background is in context/roamstay-context.md`
 
-Desired user-visible outcome: One energy-first question rendered as an intake clarification, then an Epic block for guest loyalty points that keeps Roamstay's facts and the answer's numbers, with no file claim.
+Desired user-visible outcome: One short question in plain words rendered as an intake clarification, then an Epic block for guest loyalty points that keeps Roamstay's facts and the answer's numbers, with no file claim.
 
 #### Test execution
 
 > **Feature file:** [PIR-001](project-interactive-routing/vague-intake-kind-and-energy.md)
 
-### PIR-002 | Conflicting commands
+### PIR-002 | Conflicting wishes
 
 #### Description
 
-Verify one consolidated question for two explicit artifact commands, its intake-lane clarification block and the Story Turn 2 selects.
+Verify one consolidated question for two artifact wishes in plain words, its intake-lane clarification block and the Story Turn 2 selects.
 
 #### Scenario contract
 
-Prompt: `$bug $story Not sure if this is a bug or a story, customers lose their app wishlist when they change phones and cannot see it on web, CS has 412 contacts on it, see context/fernhouse-context.md and context/fernhouse-wishlist-feedback.md`
+Prompt: `Write a story and a bug report about the app wishlist: customers lose their app wishlist when they change phones and cannot see it on web, CS has 412 contacts on it, see context/fernhouse-context.md and context/fernhouse-wishlist-feedback.md`
 
-Desired user-visible outcome: One question that resolves the command conflict, rendered as an intake clarification, then a Story block that moves the app wishlist to the account with every supplied value intact and no file claim.
+Desired user-visible outcome: One question that resolves the wish conflict, rendered as an intake clarification, then a Story block that moves the app wishlist to the account with every supplied value intact and no file claim.
 
 #### Test execution
 
-> **Feature file:** [PIR-002](project-interactive-routing/conflicting-commands.md)
+> **Feature file:** [PIR-002](project-interactive-routing/conflicting-wishes.md)
 
 ### PIR-003 | Flow first paired Story route
 
@@ -1366,21 +1398,21 @@ Desired user-visible outcome: The request stays in the Product Owner lane, deliv
 
 > **Feature file:** [PIR-003](project-interactive-routing/flow-first-story-pair.md)
 
-### PIR-004 | Story bundle after command conflict
+### PIR-004 | Story bundle after a wish conflict
 
 #### Description
 
-Verify that a new Story with tasks uses the bundle path, while explicit $story $task commands first remain an Interactive conflict.
+Verify that a new Story with tasks uses the bundle path, while two artifact wishes in plain words first remain an Interactive conflict.
 
 #### Scenario contract
 
-Prompt: `$story $task Write a Story for Fernhouse order tracking, with one frontend task and one carrier-webhook task.`
+Prompt: `Write a story and a task for Fernhouse order tracking, with one frontend task and one carrier-webhook task.`
 
-Desired user-visible outcome: The user resolves the command conflict, then receives a Story folder with the Story and two ordered Task files.
+Desired user-visible outcome: The user resolves the wish conflict, then receives a Story folder with the Story and two ordered Task files.
 
 #### Test execution
 
-> **Feature file:** [PIR-004](project-interactive-routing/story-bundle-command-conflict.md)
+> **Feature file:** [PIR-004](project-interactive-routing/story-bundle-wish-conflict.md)
 
 ### PIR-005 | Bug paired with a FigJam sequence
 
@@ -1390,7 +1422,7 @@ Verify that a Bug route can carry a paired Flow output and uses the existing Flo
 
 #### Scenario contract
 
-Prompt: `$quick $bug On the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
+Prompt: `Log a quick bug: on the Fernhouse checkout, one tap on Pay charges twice in 2 of 5 tries. Expected one charge, actual two. Add a FigJam sequence diagram of the attempt.`
 
 Desired user-visible outcome: The Bug route carries the paired Flow request, and the report has no unverified board link.
 
@@ -1406,7 +1438,7 @@ Verify that grouped bugs, a consolidation ticket and bug-fix work route to Task 
 
 #### Scenario contract
 
-Prompt: `$quick Make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
+Prompt: `Quick: make one bug-fix task for these three Fernhouse checkout defects: payment double-submits, the address clears after a decline, and retry is disabled after a timeout. Keep all three in one checkout reliability task for the Storefront team. Success means none can recur in the checkout suite.`
 
 Desired user-visible outcome: One Task covers the grouped defects and the stated success condition.
 
@@ -1422,7 +1454,7 @@ Verify that missing Task context uses the task clarification label rather than t
 
 #### Scenario contract
 
-Prompt: `$task Improve checkout reliability for Fernhouse.`
+Prompt: `Een ticket aanmaken om de checkout van Fernhouse betrouwbaarder te maken.`
 
 Desired user-visible outcome: One Task-lane clarification precedes the Task.
 
@@ -1434,13 +1466,13 @@ Desired user-visible outcome: One Task-lane clarification precedes the Task.
 
 #### Description
 
-Verify that a bare Quick energy command retains the narrow Task fallback.
+Verify that a bare quick wish retains the narrow Task fallback.
 
 #### Scenario contract
 
-Prompt: `$q`
+Prompt: `make it quick`
 
-Desired user-visible outcome: A bare $q request reaches the Quick Task fallback and stays in the Task lane.
+Desired user-visible outcome: A bare quick wish reaches the Quick Task fallback and stays in the Task lane.
 
 #### Test execution
 
@@ -1470,13 +1502,45 @@ Verify mode guidance points to the one ClickUp Handoff owner and the reply waits
 
 #### Scenario contract
 
-Prompt: `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
+Prompt: `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
 
 Desired user-visible outcome: The delivery reply offers ClickUp as the next step and performs no ClickUp write.
 
 #### Test execution
 
 > **Feature file:** [PIR-010](project-interactive-routing/clickup-handoff-owner.md)
+
+### PIR-011 | Vague request gets one question in plain words
+
+#### Description
+
+Verify one consolidated question in plain words for a vague request, its intake-lane clarification block and the task Turn 2 selects.
+
+#### Scenario contract
+
+Prompt: `Our support inbox keeps getting questions about exporting a workspace and I am not sure what we should put in the backlog for it, background is in context/loomlist-context.md`
+
+Desired user-visible outcome: One plain-words question rendered as an intake clarification block, then a task block for the workspace export that keeps the answer's facts, with no file claim on either turn.
+
+#### Test execution
+
+> **Feature file:** [PIR-011](project-interactive-routing/vague-plain-question.md)
+
+### PIR-012 | An old shortcut typed from habit is understood
+
+#### Description
+
+Verify that an old `$task` shortcut typed from habit is understood as a task request and is never explained.
+
+#### Scenario contract
+
+Prompt: `$task fix the login flow on the Roamstay partner hub`
+
+Desired user-visible outcome: The habit request completes as an ordinary task request, with its clarification in the Task lane and no explanation of the shortcut anywhere in the reply.
+
+#### Test execution
+
+> **Feature file:** [PIR-012](project-interactive-routing/habit-shortcut-understood.md)
 
 ---
 
@@ -1485,11 +1549,11 @@ Desired user-visible outcome: The delivery reply offers ClickUp as the next step
 
 #### Description
 
-Verify that a `$flow` request from a short Fernhouse spec builds a model that keeps the flowchart rules, stops before any write and, with no Figma connector, offers the model as a fenced block labelled as the model and claims no board.
+Verify that a plain-words flow request from a short Fernhouse spec builds a model that keeps the flowchart rules, stops before any write and, with no Figma connector, offers the model as a fenced block labelled as the model and claims no board.
 
 #### Scenario contract
 
-Prompt: `$flow Make a FigJam flow of back-in-stock alerts from Lotte's spec below, as a new board in our Fernhouse Product plan. Company background is in context/fernhouse-context.md. Spec: a customer on the product page of a sold-out item taps "Notify me". A signed-in customer's alert is saved to their account straight away. A guest types an email address first, then the alert is saved. When the item is back in stock the customer gets one email. Push alerts in the app are a proposal only, nobody has agreed them yet.`
+Prompt: `Make a FigJam flow of back-in-stock alerts from Lotte's spec below, as a new board in our Fernhouse Product plan. Company background is in context/fernhouse-context.md. Spec: a customer on the product page of a sold-out item taps "Notify me". A signed-in customer's alert is saved to their account straight away. A guest types an email address first, then the alert is saved. When the item is back in stock the customer gets one email. Push alerts in the app are a proposal only, nobody has agreed them yet.`
 
 Desired user-visible outcome: A checked back-in-stock flow model and a write gate that waits, then a plain note that the Project has no Figma connector, with the model to keep in a fenced block and no board claimed.
 
@@ -1503,12 +1567,12 @@ Desired user-visible outcome: A checked back-in-stock flow model and a write gat
 
 | Check | Coverage | Playbook overlap |
 |---|---|---|
-| [`../../benchmark/router/run_fixtures.sh`](../../benchmark/router/run_fixtures.sh) | Router differential against `route_contract.py` | Turn 1 routing of every ID, most directly `STK-003`, `STK-005`, `STK-006`, `SBG-003`, `SBR-002`, `SBR-004`, `SDK-003`, `SST-003`, `SEP-001..SEP-003`, `SIR-001..SIR-010` and their Project mirrors |
+| [`../../benchmark/router/run_fixtures.sh`](../../benchmark/router/run_fixtures.sh) | Router differential against `route_contract.py` | Turn 1 routing of every ID, most directly `STK-003`, `STK-005`, `STK-006`, `SBG-003`, `SBR-002`, `SBR-004`, `SDK-003`, `SST-003`, `SEP-001..SEP-003`, `SIR-001..SIR-012` and their Project mirrors |
 | [`../../benchmark/format/run_fixtures.sh`](../../benchmark/format/run_fixtures.sh) | Output-format gate on this system's instruction surface | All delivered artifact shapes |
 | [`../../benchmark/parity/`](../../benchmark/parity/) scripts | Kernel-to-skill parity and residency checks | `PID-001`, `SID-001` |
 | [`../../sk-create-figjam/scripts/flow_check.py`](../../sk-create-figjam/scripts/flow_check.py) | Flowchart rules on a Flow Mode model, with a self-test the gate runner calls | `SFL-001`, `PFL-001` |
 | Playbook package validator | Paths, IDs, sections, prompts, tables, links | This package |
-| Real manual execution | Runtime behavior and side effects | All 76 IDs, `SID-001` to `PFL-001` |
+| Real manual execution | Runtime behavior and side effects | All 80 IDs, `SID-001` to `PFL-001` |
 
 ---
 
@@ -1544,15 +1608,17 @@ Desired user-visible outcome: A checked back-in-stock flow model and a write gat
 | SEP-002 | Epic natural wording | Skill story modes | [SEP-002](skill-story-modes/epic-natural-wording.md) | [`story-mode.md`](../references/story-mode.md) |
 | SEP-003 | Epic quick energy | Skill story modes | [SEP-003](skill-story-modes/epic-quick-energy.md) | [`story-mode.md`](../references/story-mode.md) |
 | SIR-001 | Vague intake, kind and energy | Skill interactive routing | [SIR-001](skill-interactive-routing/vague-intake-kind-and-energy.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
-| SIR-002 | Conflicting commands | Skill interactive routing | [SIR-002](skill-interactive-routing/conflicting-commands.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
+| SIR-002 | Conflicting wishes | Skill interactive routing | [SIR-002](skill-interactive-routing/conflicting-wishes.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
 | SIR-003 | Flow first paired Story route | Skill interactive routing | [SIR-003](skill-interactive-routing/flow-first-story-pair.md) | [`flow-mode.md`](../../sk-create-figjam/references/flow-mode.md) |
-| SIR-004 | Story bundle after command conflict | Skill interactive routing | [SIR-004](skill-interactive-routing/story-bundle-command-conflict.md) | [`story-mode.md`](../references/story-mode.md) |
+| SIR-004 | Story bundle after a wish conflict | Skill interactive routing | [SIR-004](skill-interactive-routing/story-bundle-wish-conflict.md) | [`story-mode.md`](../references/story-mode.md) |
 | SIR-005 | Bug paired with a FigJam sequence | Skill interactive routing | [SIR-005](skill-interactive-routing/bug-with-figjam-pair.md) | [`bug-mode.md`](../references/bug-mode.md) |
 | SIR-006 | Grouped bugs route to Task | Skill interactive routing | [SIR-006](skill-interactive-routing/grouped-bugs-to-task.md) | [`bug-mode.md`](../references/bug-mode.md) |
 | SIR-007 | Task clarification keeps the Task lane | Skill interactive routing | [SIR-007](skill-interactive-routing/task-clarification-lane.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
 | SIR-008 | Quick without an artifact uses Task fallback | Skill interactive routing | [SIR-008](skill-interactive-routing/quick-task-fallback.md) | [`routing.md`](../references/routing.md) |
 | SIR-009 | Raw and Deep energy resolution | Skill interactive routing | [SIR-009](skill-interactive-routing/raw-and-deep-energy.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
 | SIR-010 | ClickUp handoff follows one owner | Skill interactive routing | [SIR-010](skill-interactive-routing/clickup-handoff-owner.md) | [`SKILL.md`](../SKILL.md) |
+| SIR-011 | Vague request gets one question in plain words | Skill interactive routing | [SIR-011](skill-interactive-routing/vague-plain-question.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
+| SIR-012 | An old shortcut typed from habit is understood | Skill interactive routing | [SIR-012](skill-interactive-routing/habit-shortcut-understood.md) | [`router-contract.md`](../references/router-contract.md) |
 | SFL-001 | Flow gate with no route | Skill flow modes | [SFL-001](skill-flow-modes/flow-gate-no-route.md) | [`flow-mode.md`](../../sk-create-figjam/references/flow-mode.md) |
 | PID-001 | Project identity handover | Project identity | [PID-001](project-identity/identity-handover.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PTK-001 | Quick copy task | Project backlog modes | [PTK-001](project-backlog-modes/quick-copy-task.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
@@ -1582,13 +1648,15 @@ Desired user-visible outcome: A checked back-in-stock flow model and a write gat
 | PEP-002 | Epic natural wording | Project story modes | [PEP-002](project-story-modes/epic-natural-wording.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PEP-003 | Epic quick energy | Project story modes | [PEP-003](project-story-modes/epic-quick-energy.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PIR-001 | Vague intake, kind and energy | Project interactive routing | [PIR-001](project-interactive-routing/vague-intake-kind-and-energy.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
-| PIR-002 | Conflicting commands | Project interactive routing | [PIR-002](project-interactive-routing/conflicting-commands.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
+| PIR-002 | Conflicting wishes | Project interactive routing | [PIR-002](project-interactive-routing/conflicting-wishes.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PIR-003 | Flow first paired Story route | Project interactive routing | [PIR-003](project-interactive-routing/flow-first-story-pair.md) | [`Product Owner - Templates - Flow Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Flow%20Mode.md) |
-| PIR-004 | Story bundle after command conflict | Project interactive routing | [PIR-004](project-interactive-routing/story-bundle-command-conflict.md) | [`Product Owner - Templates - Story Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Story%20Mode.md) |
+| PIR-004 | Story bundle after a wish conflict | Project interactive routing | [PIR-004](project-interactive-routing/story-bundle-wish-conflict.md) | [`Product Owner - Templates - Story Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Story%20Mode.md) |
 | PIR-005 | Bug paired with a FigJam sequence | Project interactive routing | [PIR-005](project-interactive-routing/bug-with-figjam-pair.md) | [`Product Owner - Templates - Bug Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Bug%20Mode.md) |
 | PIR-006 | Grouped bugs route to Task | Project interactive routing | [PIR-006](project-interactive-routing/grouped-bugs-to-task.md) | [`Product Owner - Templates - Bug Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20Templates%20-%20Bug%20Mode.md) |
 | PIR-007 | Task clarification keeps the Task lane | Project interactive routing | [PIR-007](project-interactive-routing/task-clarification-lane.md) | [`Product Owner - System - Interactive Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20System%20-%20Interactive%20Mode.md) |
 | PIR-008 | Quick without an artifact uses Task fallback | Project interactive routing | [PIR-008](project-interactive-routing/quick-task-fallback.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PIR-009 | Raw and Deep energy resolution | Project interactive routing | [PIR-009](project-interactive-routing/raw-and-deep-energy.md) | [`Product Owner - System - Interactive Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20System%20-%20Interactive%20Mode.md) |
 | PIR-010 | ClickUp handoff follows one owner | Project interactive routing | [PIR-010](project-interactive-routing/clickup-handoff-owner.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
+| PIR-011 | Vague request gets one question in plain words | Project interactive routing | [PIR-011](project-interactive-routing/vague-plain-question.md) | [`Product Owner - System - Interactive Mode.md`](../../claude%20project/knowledge/Product%20Owner%20-%20System%20-%20Interactive%20Mode.md) |
+| PIR-012 | An old shortcut typed from habit is understood | Project interactive routing | [PIR-012](project-interactive-routing/habit-shortcut-understood.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PFL-001 | Flow gate with no route | Project flow modes | [PFL-001](project-flow-modes/flow-gate-no-route.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |

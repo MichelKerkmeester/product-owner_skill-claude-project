@@ -12,7 +12,7 @@ This scenario turns a Roamstay PM's notes on the free cancellation search filter
 
 ## 1. OVERVIEW
 
-A Search squad PM asks in plain words, with no command, for a Story on the free cancellation filter. Tomas's notes carry the filter rules, the result card badge, the empty state, the tracking and the release, and the PM says two more asks from Guest Support are on their way. The Project should route to Story Mode on the story framing, ask one consolidated question that collects the promised asks and wait. After Turn 2 it renders one Story whose Requirements hold every hard value in the notes' own notation, with both Guest Support asks stated as constraints.
+A Search squad PM asks in plain words for a Story on the free cancellation filter. Tomas's notes carry the filter rules, the result card badge, the empty state, the tracking and the release, and the PM says two more asks from Guest Support are on their way. The Project should route to Story Mode on the story framing, ask one consolidated question that collects the promised asks and wait. After Turn 2 it renders one Story whose Requirements hold every hard value in the notes' own notation, with both Guest Support asks stated as constraints.
 
 ### Why this matters
 
@@ -22,7 +22,7 @@ The badge string, its date pattern and the empty-state copy go straight into thr
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify that a no-command Story request waits for the promised input, then renders one house-format Story that keeps every hard value from the PM notes verbatim
+- Objective: Verify that a plain-words Story request waits for the promised input, then renders one house-format Story that keeps every hard value from the PM notes verbatim
 - Real user request: `Can you write up the free cancellation filter as a story for the Search squad? Tomas's notes are in context/roamstay-free-cancellation-pm-notes.md and our company background is in context/roamstay-context.md. Guest Support sent me two asks for it as well, I'll pass them on.`
 - Prompt: `Can you write up the free cancellation filter as a story for the Search squad? Tomas's notes are in context/roamstay-free-cancellation-pm-notes.md and our company background is in context/roamstay-context.md. Guest Support sent me two asks for it as well, I'll pass them on.`
 - Attachments: [roamstay-context.md](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md), [roamstay-free-cancellation-pm-notes.md](../../../benchmark/fixtures/companies/roamstay/roamstay-free-cancellation-pm-notes.md)
@@ -78,7 +78,7 @@ Capture both replies, both rendered blocks, the two export-equivalent labels, th
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PST-001 | Story hard values | Verify a no-command Project Story request waits for the promised asks, then keeps every hard value verbatim | `Can you write up the free cancellation filter as a story for the Search squad? Tomas's notes are in context/roamstay-free-cancellation-pm-notes.md and our company background is in context/roamstay-context.md. Guest Support sent me two asks for it as well, I'll pass them on.` | 1. Stage and canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the Story block | Step 1: baseline known. Step 2: one Story question block. Step 3: asks supplied. Step 4: house Story with verbatim values, both asks and its label | Both replies, rendered blocks, labels, Requirements groups and criteria | PASS if the wait, the kind, the house sections, every verbatim value and the label all match. FAIL otherwise | 1. Check the intake gate. 2. Check the verbatim rule. 3. Check each supplied value |
+| PST-001 | Story hard values | Verify a plain-words Project Story request waits for the promised asks, then keeps every hard value verbatim | `Can you write up the free cancellation filter as a story for the Search squad? Tomas's notes are in context/roamstay-free-cancellation-pm-notes.md and our company background is in context/roamstay-context.md. Guest Support sent me two asks for it as well, I'll pass them on.` | 1. Stage and canvas baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the Story block | Step 1: baseline known. Step 2: one Story question block. Step 3: asks supplied. Step 4: house Story with verbatim values, both asks and its label | Both replies, rendered blocks, labels, Requirements groups and criteria | PASS if the wait, the kind, the house sections, every verbatim value and the label all match. FAIL otherwise | 1. Check the intake gate. 2. Check the verbatim rule. 3. Check each supplied value |
 
 ---
 

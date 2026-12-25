@@ -3,14 +3,14 @@ title: "sk-product-owner"
 description: "Product Owner skill for Barter: routes requests into tasks, design briefings, bugs, stories, epics and source-safe product or engineering docs, exports every artifact before responding."
 trigger_phrases:
   - "product owner"
-  - "$task"
-  - "$briefing"
-  - "$bug"
-  - "$doc"
-  - "$prd"
-  - "$story"
-  - "$epic"
-version: 1.2.27.0
+  - "make a ticket"
+  - "create a briefing"
+  - "log a bug"
+  - "write a runbook"
+  - "write a PRD"
+  - "write a user story"
+  - "write an epic"
+version: 1.2.28.0
 ---
 
 # sk-product-owner
@@ -19,7 +19,7 @@ version: 1.2.27.0
 
 | Core layer | What it adds |
 |---|---|
-| 🧭 **Smart Router** | Seven artifact intents behind exact commands, artifact framing and semantic scoring, with Flow handed to its own packet |
+| 🧭 **Smart Router** | Seven artifact intents behind plain wording, artifact framing and semantic scoring, with Flow handed to its own packet |
 | 🧠 **Energy-Scaled Thinking** | Five phases with energy levels, so a copy tweak and a behavior reference each get fitting rigor |
 | 🔒 **Source Safety** | Five claim classes, a conflict gate that stops instead of guessing and a hard no-fabrication rule |
 | 📤 **Export-First Delivery** | Every artifact saves to disk and verifies with a read-back receipt before you see a summary |
@@ -45,8 +45,7 @@ Everything the skill produces lands as a markdown file in `../export/` before an
 ┌────────────────────────────────────────────────────┐
 │                    SMART ROUTER                    │
 │                                                    │
-│  1. Exact commands    $task $briefing $bug $doc    │
-│                       $story $epic $flow $quick    │
+│  1. Named artifact   "make a ticket", "log a bug"  │
 │  2. Artifact framing  "task to document X" = Task  │
 │  3. Semantic topics   weighted intent signals      │
 │  4. Interactive       one-question fallback        │
@@ -80,20 +79,20 @@ Everything the skill produces lands as a markdown file in `../export/` before an
 
 ## 2. QUICK START
 
-Point any capable model at `../AGENTS.md` and ask:
+Point any capable model at `../AGENTS.md` and ask, in your own words:
 
 ```text
-$task define the saved-deal empty state
-$briefing the reach pause, for Partner and Creator
-$bug login returns the wrong error message
-$doc document how notification delivery works
-$story saved searches for creators
+make a ticket for the saved-deal empty state
+create a briefing for the reach pause, for Partner and Creator
+log a bug: login returns the wrong error message
+write a runbook for how notification delivery works
+write a user story for saved searches for creators
 make a draft for the profile media grids, from these screens
-$quick $doc a short guide for rotating the signing key
+write a runbook for rotating the signing key. Make it quick.
 need acceptance criteria for the new filter panel
 ```
 
-Exact commands win over wording. Plain language routes by artifact framing: "create a task to document X" is a task, "document bug behavior" is a document. Two conflicting commands trigger one consolidated question instead of a guess.
+The system works out the rest from what you wrote and asks one question when the answer would change the result. An artifact named in plain words wins over keyword scoring. Requests route by artifact framing: "create a task to document X" is a task, "document bug behavior" is a document. Two conflicting artifact wishes trigger one consolidated question instead of a guess.
 
 ### Precedence, By Example
 
@@ -110,9 +109,9 @@ Exact commands win over wording. Plain language routes by artifact framing: "cre
 | "Create a task to write a briefing" | Task |
 | "Refine the settings panel spacing" | Task (UI-refinement override) |
 | "Refine the Notification settings guide" | Doc refinement |
-| `$task $doc explain Feed v2` | One clarification question, no artifact |
+| "make a ticket and write a doc explaining Feed v2" | One clarification question, no artifact |
 
-Command tokens are exact and standalone: `$d,` counts, while `$document`, `$docs`, `$debug`, `$d.md` and embedded `$s` text do not. Negated phrasing ("this is not a quick task") never triggers Quick energy.
+Negated phrasing ("this is not a quick task") never triggers Quick energy, and a subject use ("a task for the quick filters") stays Standard.
 
 The response follows the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3: the `Path:` line, the receipt line `Verified: read-back succeeded; N lines`, the self-scan line, one quality line, a short summary, numbered Open items and one closing line. No receipt means the save did not verify and the artifact is undelivered.
 
@@ -120,9 +119,9 @@ The response follows the Delivery Reply Shape in `assets/interactive-response-te
 
 ## 3. THE MODES
 
-### Task Mode (`$task`, `$t`, `$task --subtask`)
+### Task Mode
 
-Outcome-focused backlog artifacts that state WHAT should change and WHY it matters, leaving implementation to the delivery team.
+Outcome-focused backlog artifacts that state WHAT should change and WHY it matters, leaving implementation to the delivery team. Ask for a ticket, a task or a subtask of another task.
 
 | Template | Use |
 |---|---|
@@ -174,9 +173,9 @@ Short outcome description.
 
 Structure rules that matter day to day: `## About` and `## Requirements` at H2 with `* * *` dividers and a `##   ` spacer above Requirements, context blocks such as References and Open questions as `#### **{Name}**` headings, each requirement section opening on a numbered bold title `1\. **{Title}**` for a behavior sequence or a `### **{Area} - {Surface} - {Part}**` heading for a component surface, with no divider between sections, every section carrying a `**Checklist**` of literal `- []` items a QA engineer can verify, or a bold state label per part with plain-text sub-labels above each checklist, and optional Given/When/Then user-story blocks where value needs spelling out. Checklist items never end with a period, assumptions never appear as bracketed tags and out-of-scope platform behavior gets an honest carve-out instead of silence. Refining an existing task keeps its structure, naming and quirks.
 
-### Briefing Mode (`$briefing`)
+### Briefing Mode
 
-A brief for the Product Design team that states WHAT to design and WHY, before a dev task exists. A briefing is its own artifact kind and never routes as a task. It has no one-letter shortcut, because `$b` is Bug.
+A brief for the Product Design team that states WHAT to design and WHY, before a dev task exists. A briefing is its own artifact kind and never routes as a task. Ask for a design briefing in plain words.
 
 | Section | Use |
 |---|---|
@@ -188,9 +187,9 @@ A brief for the Product Design team that states WHAT to design and WHY, before a
 
 The title is `Briefing - {App or Apps} - {Area} - {Detail}`, led by the type and never by a team. The export is `export/[###] - briefing-[description].md`.
 
-### Bug Mode (`$bug`, `$b`)
+### Bug Mode
 
-Consistent defect reports with a fixed shape:
+Consistent defect reports with a fixed shape. Log a bug in plain words, or describe the symptom.
 
 ```markdown
 # {Team} - {App} - {Area} - {What}
@@ -224,9 +223,9 @@ What should happen instead, then the four-item Checklist
 
 The hard rule is epistemic. No invented root causes, ever. A diagnosis appears only as supplied fact or as an explicitly labelled hypothesis for the team to verify, and every unsupplied field (severity, device, OS, browser, previous working version, screen recording) is marked `Not provided` instead of being filled in. Observed behavior leads with what the user sees, not internal error names, and the fixed four-item QA checklist survives every refinement.
 
-### Doc Mode (`$doc`, `$d`)
+### Doc Mode
 
-Product and engineering documentation in five adaptive shapes, selected by the reader's job rather than the subject:
+Product and engineering documentation in five adaptive shapes, selected by the reader's job rather than the subject. Ask for a runbook, a guide or any document in plain words:
 
 | Shape | The reader needs to |
 |---|---|
@@ -250,16 +249,16 @@ Authority resolves in a fixed order (explicit user designation, source declarati
 
 Three newer layers govern how a doc reads. The Opening Contract: the first screen answers "what is this, who is it for, do I need it" with a shape-specific result (a Guide opens with what you can do after it, a Proposal with the decision sought before any current-state detail). The two-register rule: narrative register (full sentences, why before what) owns overviews, rationale and history, the reference register (terse bullets, tables, identifiers) owns enumerable content, and a section switches register while a paragraph never does. Reader simulation: the finished artifact is tested against its reader's actual job, so a Catalog reader must move index to entry and back in one hop and no Proposal candidate may be mistakable for shipped behavior on a skim. Procedural steps carry source-backed expected results or an explicit unverified flag, never an invented outcome.
 
-Refinement is its own workflow: the existing document is the structural baseline, the basename survives export as `export/{original-filename}.md`, headings, links, identifiers, tables and even typos are preserved, and only the requested change happens. Under `$quick` the same five shapes apply with less optional detail and zero gates dropped.
+Refinement is its own workflow: the existing document is the structural baseline, the basename survives export as `export/{original-filename}.md`, headings, links, identifiers, tables and even typos are preserved, and only the requested change happens. Under a quick wish the same five shapes apply with less optional detail and zero gates dropped.
 
-### Story Mode (`$story`, `$s`, `$prd`, `$p`, `$epic`, `$e`)
+### Story Mode
 
-The documents developers cut tickets from, produced in two artifact kinds rather than size tiers:
+The documents developers cut tickets from, produced in two artifact kinds rather than size tiers. Ask for a user story, a PRD or an epic in plain words:
 
 | Kind | Shape |
 |---|---|
-| Story | `$story` `$s` `$prd` `$p`. One feature area: a Problem of three to five sentences and a Solution, Requirements only when there are hard constraints to state (no outcomes, no build steps), a few outcome-led acceptance criteria, and a `## Delivery` close only where the requester asked for it or the artifact forced it. The compact shape is the default. A large Story may take the sectioned shape or borrow one of its options. A source whose Desktop and Mobile requirements differ becomes one sibling Story per platform |
-| Epic | `$epic` `$e`. An initiative split across child stories: an About carrying a Goal, a `## Scope` of child stories, release-level acceptance criteria, and the same opt-in Delivery close, with no Requirements of its own |
+| Story | A story or PRD wish. One feature area: a Problem of three to five sentences and a Solution, Requirements only when there are hard constraints to state (no outcomes, no build steps), a few outcome-led acceptance criteria, and a `## Delivery` close only where the requester asked for it or the artifact forced it. The compact shape is the default. A large Story may take the sectioned shape or borrow one of its options. A source whose Desktop and Mobile requirements differ becomes one sibling Story per platform |
+| Epic | An epic wish. An initiative split across child stories: an About carrying a Goal, a `## Scope` of child stories, release-level acceptance criteria, and the same opt-in Delivery close, with no Requirements of its own |
 
 Both kinds share one markdown grammar, which lives once in `references/story-mode.md` rather than being copied into each scaffold, and each kind carries its own scaffold that a request loads on its own. A Story's `## Requirements` names each requirement as a bold paragraph lead followed by short `- []` constraint items holding only the hard requirements the delivery has to satisfy, with every hard value the source supplied carried across verbatim in its own units and notation. It never carries build steps, and a numbered requirement section sets its checks under a `**Checklist**` label with a divider under it, because the verifiable detail lives in the acceptance criteria and the child tasks the story feeds. An Epic swaps that whole section for a `## Scope` listing its child stories, and swaps the Expected outcomes label that closes a Story's Solution for a `#### Goal` section. A Story's Problem and Solution sit at H2, and an Epic's Problem, Goal and Solution sit at H4 under its About. Everything else is shared.
 
@@ -283,24 +282,24 @@ The Mark-as-done line sits directly under the `* * *` that closes the Given/When
 
 Acceptance criteria stay few, one per outcome the story exists to guarantee plus the edges that matter, each a numbered block of `Given`, `When`, `Then` and an optional `And` carrying observable outcomes, never ticket fields, story points or INVEST notes. The count grows with the surfaces the story touches, never with its size or its requirement count. Story criteria verify screen-level behavior while Epic criteria stay release-level. A `## Delivery` section (Estimation, Rabbit holes and No-gos, in that order) is opt-in: it closes the artifact where the requester asked for it or where an open question or an undated external constraint forced it, with unknown values left as `TBD...` rather than an inferred estimate, risk or exclusion, and Acceptance criteria is the last section otherwise. The H1 is the plain hyphen path, led by the app, with no `PRD -` prefix and no team lead: `# {Persona} - {Area} - {Feature}` for a Story, `# Epic - {Persona} - {Area}` for an Epic. An explicitly stated requirement count or child-story set is authoritative. Clauses and edge cases inside one requirement never spawn extra requirements, and shared machinery is described once in `## Solution` (Story) or `## Scope` (Epic) rather than promoting the artifact to a separate shape.
 
-### Flow Mode (`$flow`, `$figjam`)
+### Flow Mode
 
-Flow Mode draws a diagram of one of seven types on a FigJam board and is its own packet, [`../sk-create-figjam/`](../sk-create-figjam/SKILL.md). The hub sends a Flow request there first. The router here keeps both commands, so a conflict such as `$task $flow` still asks one question, and a Flow route that reaches this packet hands off to that one.
+Flow Mode draws a diagram of one of seven types on a FigJam board and is its own packet, [`../sk-create-figjam/`](../sk-create-figjam/SKILL.md). The hub sends a Flow request there first. Ask to draw the flow or make a FigJam diagram in plain words. A conflict such as a ticket wish beside a drawing wish still asks one question, and a Flow route that reaches this packet hands off to that one.
 
-### Interactive Mode (fallback, no command)
+### Interactive Mode (fallback)
 
-Catches genuinely ambiguous requests. Instead of interviewing you across five messages it asks one consolidated question covering every unresolved decision, then waits. The question always names the artifact choice when intent is unclear, the essential missing inputs for the likeliest artifact (purpose and audience for a doc, role and value for a Story, evidence for a bug) and any source conflict needing a ruling. Doc conflicts, missing Story roles and colliding commands all funnel into the same single-question discipline, and Quick energy may skip preference questions but never this safety question. Every question states what the input already shows and a recommended answer, so a user who does not know can take it, and an unanswered fact is drafted on that recommendation and listed under Open items. A FigJam board intake still short of Flow Mode's draw-ready threshold is the one other reason for a second round.
+Catches genuinely ambiguous requests. Instead of interviewing you across five messages it asks one consolidated question covering every unresolved decision, then waits. The question always names the artifact choice when intent is unclear, the essential missing inputs for the likeliest artifact (purpose and audience for a doc, role and value for a Story, evidence for a bug) and any source conflict needing a ruling. Doc conflicts, missing Story roles and colliding artifact wishes all funnel into the same single-question discipline, and Quick energy may skip preference questions but never this safety question. Every question states what the input already shows and a recommended answer, so a user who does not know can take it, and an unanswered fact is drafted on that recommendation and listed under Open items. A FigJam board intake still short of Flow Mode's draw-ready threshold is the one other reason for a second round.
 
 ### Energy Levels
 
 | Energy | Effect |
 |---|---|
 | Raw | Explicit "skip depth": skips the phase flow, keeps every safety and delivery gate |
-| Quick (`$quick`, `$q`, "just do it") | Narrowest honest artifact, smart defaults, no gate skipped |
+| Quick ("make it quick", "just do it") | Narrowest honest artifact, smart defaults, no gate skipped |
 | Standard | Full phase flow, the default |
 | Deep | Expanded analysis for complex, high-risk or multi-source work |
 
-`$quick $doc` and `$doc $quick` mean the same thing. Quick trims length and optional sections. It never trims source authority, conflict, factuality or fidelity gates.
+A quick wish beside a doc request, in any order, means the same thing. Quick trims length and optional sections. It never trims source authority, conflict, factuality or fidelity gates.
 
 ### The Phase Flow
 
@@ -456,7 +455,7 @@ This folder is authoritative. A second packaging lives in `../claude project/` f
 
 ## 9. FAQ
 
-**What does `$quick` actually skip?**
+**What does a quick request actually skip?**
 Length and optional sections. Never source classification, conflict gates, factuality, fidelity rules or the export receipt. A Quick doc is shorter, not looser.
 
 **What happens when my sources disagree?**
@@ -479,9 +478,9 @@ No. The CLI packaging is complete on its own. The Project exists for people who 
 |---|---|
 | Response has no `Verified:` line or `Path:` | The export read-back failed. Treat the artifact as undelivered and rerun the request rather than trusting chat-pasted content |
 | Markdown renders as literal text after a ClickUp push | The push used the plain `description` field. Repush with the markdown-aware parameters in section 5 |
-| A UI feedback request routed to Bug Mode | "Fix" co-occurred with design-parity wording. Rephrase with explicit polish or Figma-alignment language, or use `$task` directly |
+| A UI feedback request routed to Bug Mode | "Fix" co-occurred with design-parity wording. Rephrase with explicit polish or Figma-alignment language, or ask for a ticket directly |
 | Doc draft stalls on a clarification question | Purpose, audience, source authority or lifecycle status could not be established safely. Answer the consolidated question in one reply |
-| Conflicting artifact commands in one request | Two exact commands such as `$task` and `$doc` both matched. Resend with one command, or answer the consolidated clarification |
+| Conflicting artifact wishes in one request | Two artifacts named in one request, such as a ticket and a doc. Resend with one wish, or answer the consolidated clarification |
 
 ---
 

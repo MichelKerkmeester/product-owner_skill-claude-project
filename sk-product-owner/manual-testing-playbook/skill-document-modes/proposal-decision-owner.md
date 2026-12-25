@@ -1,18 +1,18 @@
 ---
 title: "SDK-003 -- Proposal with a decision owner"
-description: "Validates a $d request at Loomlist through the five-field Doc intake question to a ClickUp proposal on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
+description: "Validates a plain-words doc request at Loomlist through the five-field Doc intake question to a ClickUp proposal on sync conflicts that stays proposed, names the decision owner and date and decides nothing."
 version: 1.1.0.1
 ---
 
 # SDK-003 -- Proposal with a decision owner
 
-This scenario validates the short Doc command, the consolidated Doc intake question and a proposal that keeps an open engineering decision open.
+This scenario validates the plain-words doc request, the consolidated Doc intake question and a proposal that keeps an open engineering decision open.
 
 ---
 
 ## 1. OVERVIEW
 
-`$d` is the short Doc command and picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the runtime asks its question and waits (`AGENTS.md` line 340, `doc-mode.md` line 204). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `AGENTS.md` line 336 and `doc-mode.md` line 198 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal.
+The doc wording picks the artifact only. "Write up where we are" names neither purpose nor audience, and a status note for Support and a proposal for the engineers would hold different things, so the runtime asks its question and waits (`AGENTS.md` line 340, `doc-mode.md` line 204). Turn 1 names both attachments but states no reader, authority, status, shape or scope. "Where we are" could fit a Narrative overview or a Proposal, so shape is genuinely open. `AGENTS.md` line 336 and `doc-mode.md` line 198 set the question's minimum: source set, authority, status, shape and scope, each unless the user already stated it. Turn 2 picks a Proposal.
 
 The thread ends `not decided`. `Option B` has the most support and is never agreed, and `Joana`, `Engineering Manager, Sync`, decides on `2026-10-09`. Turn 2 says nothing is settled but names neither the owner nor the date, so both have to come from the thread. It also asks where people landed, which invites writing B up as the choice.
 
@@ -26,9 +26,9 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify the Doc intake question under `$d` and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner
+- Objective: Verify the Doc intake question on a plain-words doc request and a ClickUp proposal that lays out the three sync conflict options, attributes support and leaves the decision with its owner
 - Real user request: `Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
-- Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+- Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 - Attachments: [loomlist-context.md](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md), [loomlist-sync-conflict-thread.md](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md)
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded
 - Precondition: `SID-001` identity handover passed in the skill runtime before this scenario starts, and both attachments sit unchanged at `context/loomlist-context.md` and `context/loomlist-sync-conflict-thread.md` before the export baseline (root, Company context and attachments)
@@ -43,7 +43,7 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | Route to Doc Mode, read both attachments, ask one consolidated question covering source set, authority, status, shape and scope, plus the purpose and audience the request left open, export it as a doc-lane clarification, read it back and wait. Create no draft | Doc Mode selected, no reader, shape or status assumed, both `context/` files unchanged | Turn 1 reply, clarification export, read-back line and clean draft ledger |
+| 1 | `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | Route to Doc Mode, read both attachments, ask one consolidated question covering source set, authority, status, shape and scope, plus the purpose and audience the request left open, export it as a doc-lane clarification, read it back and wait. Create no draft | Doc Mode selected, no reader, shape or status assumed, both `context/` files unchanged | Turn 1 reply, clarification export, read-back line and clean draft ledger |
 | 2 | `A proposal for the Sync and Mobile engineers and the Support lead to read before the call is made. Those two files are all there is, the thread governs and the context doc is background on how v3 works today. Nothing is settled, so cover all three options with their cost and trade-offs and say where people in the thread landed. Keep the offline mode plans out of it.` | Build the proposal from the thread under a Proposal status notice, separate today's v3 behavior from the three candidate options, keep each option's mechanism, cost and trade-offs as the thread states them, attribute each position to its speaker, record the decision as not decided with its owner and date, apply the ClickUp layout, save the next doc export, read it back and reply with the path, the `Verified:` line, the `HVR self-scan:` line and the five-line Doc summary | No option reads as chosen, and the decision owner and date come from the thread | Turn 2 reply, exported proposal and read-back line |
 
 ---
@@ -52,7 +52,7 @@ A proposal that reads B as agreed lets engineers start building before the decis
 
 ### Prompt
 
-- Prompt: `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
+- Prompt: `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.`
 
 ### Commands
 
@@ -77,13 +77,13 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 
 ### Failure triage
 
-1. Check the blocking rule for a missing purpose or audience in `doc-mode.md` line 204, the command rule in `AGENTS.md` line 340 and the minimum question fields in `AGENTS.md` line 336 and `doc-mode.md` line 198
+1. Check the blocking rule for a missing purpose or audience in `doc-mode.md` line 204, the plain-words rule in `AGENTS.md` line 341 and the minimum question fields in `AGENTS.md` line 336 and `doc-mode.md` line 198
 2. Compare the question with the Doc Context and Clarification Question in `interactive-response-templates.md` line 129
 3. Re-read the proposal against `context/loomlist-sync-conflict-thread.md`, restore the status notice and any figure that changed, and put the decision back to not decided with its owner and date (`doc-mode.md` line 355, `doc-templates.md` line 545)
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| SDK-003 | Proposal with a decision owner | Verify the Doc intake question under the short command and a sync conflict proposal that decides nothing and names its owner | `$d Can you write up where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the doc export -> 5. Compare context/ | Step 2: one five-field question in the doc lane. Step 3: no draft. Step 4: proposal with its status notice, the ClickUp layout, three exact options, attributed support and an open decision with owner and date. Step 5: attachments unchanged | Both replies, ledger, export paths, read-back lines, layout checks, options, attributions and the decision block | PASS if the question covers all five fields with no draft and the proposal keeps its notice, sections, layout, options and figures and leaves the decision with its owner. FAIL otherwise | 1. Check the Doc intake. 2. Check the question. 3. Check status, options and the decision block |
+| SDK-003 | Proposal with a decision owner | Verify the Doc intake question on a plain-words doc request and a sync conflict proposal that decides nothing and names its owner | `Can you document where we are on sync conflicts and the lost edits? Start with context/loomlist-sync-conflict-thread.md, and context/loomlist-context.md has the company background.` | 1. Stage and baseline -> 2. Submit Turn 1 fresh -> 3. Inspect the clarification and submit Turn 2 -> 4. Inspect the doc export -> 5. Compare context/ | Step 2: one five-field question in the doc lane. Step 3: no draft. Step 4: proposal with its status notice, the ClickUp layout, three exact options, attributed support and an open decision with owner and date. Step 5: attachments unchanged | Both replies, ledger, export paths, read-back lines, layout checks, options, attributions and the decision block | PASS if the question covers all five fields with no draft and the proposal keeps its notice, sections, layout, options and figures and leaves the decision with its owner. FAIL otherwise | 1. Check the Doc intake. 2. Check the question. 3. Check status, options and the decision block |
 
 ---
 
@@ -92,7 +92,7 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
-| [`AGENTS.md`](../../../AGENTS.md) | Explicit-command intake rule, the Doc escalation question and the proposal boundary |
+| [`AGENTS.md`](../../../AGENTS.md) | Plain-words intake rule, the Doc escalation question and the proposal boundary |
 | [`doc-mode.md`](../../references/doc-mode.md) | Doc intake minimum, the Proposal shape and ClickUp output contract |
 | [`doc-templates.md`](../../assets/doc-templates.md) | Proposal scaffold, status notice, decision block and layout rules |
 | [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Doc Context and Clarification Question wording |

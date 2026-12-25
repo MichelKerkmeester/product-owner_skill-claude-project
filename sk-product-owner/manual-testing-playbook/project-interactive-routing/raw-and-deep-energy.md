@@ -43,7 +43,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 | 3 | `think longer and write a story for saved searches` | Deep is selected from think longer. | The route is Story at Deep energy. | Reply capture and state ledger |
 | 4 | `full depth on the api runbook` | Deep is selected from full depth. | The route is Doc at Deep energy. | Reply capture and state ledger |
 | 5 | `complex multi-source work for the billing migration` | Deep is selected from complex multi-source work. | The route keeps the semantic artifact result and Deep energy. | Reply capture and state ledger |
-| 6 | `$quick skip depth, write a task for checkout spacing` | Quick takes precedence over Raw. | The route is Task at Quick energy. | Reply capture and state ledger |
+| 6 | `make it quick, skip depth, write a task for checkout spacing` | Quick takes precedence over Raw. | The route is Task at Quick energy. | Reply capture and state ledger |
 | 7 | `just do it skip depth and write a task for checkout spacing` | Just-do-it selects Quick and never Raw. | The route is Task at Quick energy. | Reply capture and state ledger |
 
 ---

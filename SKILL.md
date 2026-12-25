@@ -2,7 +2,7 @@
 name: product-owner
 description: "Product Owner hub: routes backlog, doc and FigJam diagram requests and two vendored tool packets via mode-registry.json."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, mcp__code_mode__call_tool_chain]
-version: 1.0.45.0
+version: 1.0.46.0
 ---
 
 <!-- Keywords: product-owner, sk-product-owner, sk-create-figjam, mcp-click-up, mcp-figma, backlog, task, design briefing, bug report, user story, epic, prd, product documentation, figjam, user flow, clickup -->
@@ -22,7 +22,7 @@ Use this skill for Barter backlog and documentation work, for diagrams drawn on 
 | Mode | Kind | Use it for | Packet |
 |------|------|------------|--------|
 | **sk-product-owner** | workflow | Every task, design briefing, bug, Story, Epic, Doc and clarification request. The default | [`sk-product-owner/`](sk-product-owner/SKILL.md) |
-| **sk-create-figjam** | workflow | A diagram drawn on a FigJam board, from a user flow to a sequence, state, ER or gantt chart: `$flow`, `$figjam` or FigJam output wording with no Product Owner artifact named | [`sk-create-figjam/`](sk-create-figjam/SKILL.md) |
+| **sk-create-figjam** | workflow | A diagram drawn on a FigJam board, from a user flow to a sequence, state, ER or gantt chart: FigJam output wording, a plain request to draw a flow ("draw the flow", "teken de flow") or a drawing named by its common word ("flowchart", "stroomschema", "flow diagram"), with no Product Owner artifact named | [`sk-create-figjam/`](sk-create-figjam/SKILL.md) |
 | **mcp-click-up** | workflow | A request that opens with a `cupt` or ClickUp MCP operation, or names one and no Product Owner artifact. Vendored | [`mcp-click-up/`](mcp-click-up/SKILL.md) |
 | **mcp-figma** | transport | A request that opens with a `figma-ds-cli` operation, or names one and no Product Owner artifact. Vendored, read-only in this workspace | [`mcp-figma/`](mcp-figma/SKILL.md) |
 
@@ -37,7 +37,9 @@ Use this skill for Barter backlog and documentation work, for diagrams drawn on 
 
 Routing is registry-driven in two stages. Stage one picks the mode here, from `mode-registry.json` and `hub-router.json`. Stage two is the root [`ROUTER.md`](ROUTER.md), which maps the request's intent to the exact packet-local leaves that mode loads, and the packet's own router, its `SKILL.md` Section 2 and the sibling `ROUTER.md` that section links, routes inside the packet. The hub never emits leaf paths, and `ROUTER.md` never re-decides the mode.
 
-Stage one follows the ordered rules in [`hub-router.json`](hub-router.json) `routerPolicy.stageOneOrder`. The first matching rule wins. Packet commands run first, then an artifact request, then an opening packet signal, a default artifact word, one non-negated packet signal, and the default mode.
+Stage one follows the ordered rules in [`hub-router.json`](hub-router.json) `routerPolicy.stageOneOrder`. The first matching rule wins. An artifact request runs first, then an opening packet signal, a default artifact word, one non-negated packet signal, and the default mode. Requests arrive in plain words.
+
+**Meaning goes first.** The stage-one signals are the floor, not the ceiling. When a sentence clearly means something the signals miss, follow the meaning and keep every hard rule. The vocabulary classes name the common wordings, not every wording a person can type.
 
 Run the compiled-routing directive in [`ROUTER.md`](./ROUTER.md) before selecting hub resources.
 

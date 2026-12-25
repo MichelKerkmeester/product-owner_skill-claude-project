@@ -5,7 +5,7 @@ contextType: implementation
 importance_tier: important
 trigger_phrases:
   - "briefing mode"
-  - "$briefing design briefing"
+  - "briefing design briefing"
   - "design briefing"
   - "brief the product design team"
   - "briefing requirements facets"
@@ -17,11 +17,11 @@ version: 0.17.0.3
 Briefing-mode guidance for design briefings. The workflow names the problem, the design direction and the outcomes a design review can check, and leaves how devs build it out.
 
 - **Loading Condition:** ON-DEMAND
-- **Purpose:** Provides briefing-mode workflow, standards and structure rules for `$briefing` requests and briefing framing such as `write a design briefing`
+- **Purpose:** Provides briefing-mode workflow, standards and structure rules for briefing requests and briefing framing such as `write a design briefing`
 - **Scope:** Briefing mode overview, delivery standards, title form, section jobs, audience and facet grammar, quality checklist, error recovery and briefing template usage pointer
 - **Output Path:** `export/[###] - briefing-[description].md`, or `export/[original-source-filename].md` for a refinement
 - **Loads With:** `assets/design-briefing-template.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
-- **Routed By:** `$briefing`, briefing framing such as `write a design briefing`, `create a briefing` or `turn this into a briefing`, and no semantic topic. A request that names no briefing noun routes elsewhere
+- **Routed By:** a briefing named in words, briefing framing such as `write a design briefing`, `create a briefing` or `turn this into a briefing`, and no semantic topic. A request that names no briefing noun routes elsewhere
 - **Hands Off To:** `references/interactive-mode.md` when the apps, the area or the decision the design must cover cannot be inferred, which returns here once the user answers
 
 ---
@@ -40,20 +40,18 @@ Use Briefing Mode for:
 - Design system changes that touch components or visual rules rather than one app screen
 - Refinement of an existing briefing
 
-### Command: `$briefing`
+### Briefing Requests
 
-- **Short Alias:** none
+- **Named by:** write a design briefing, create a briefing, turn this into a briefing, maak een briefing
 - **Purpose:** Create or refine a design briefing that defines WHAT to design and WHY
 - **Output:** Markdown briefing artifact
 - **Thinking:** Rigor scales with the selected energy automatically
-- **Interactive Mode:** Ask one comprehensive question unless the request already contains enough direction. A command picks the artifact and neither adds nor removes a question, so a complete `$briefing` request drafts in the first reply with its safe defaults under Open items. `$quick` skips routine intake as well
+- **Interactive Mode:** Ask one comprehensive question unless the request already contains enough direction. A named artifact picks the artifact and neither adds nor removes a question, so a complete briefing request drafts in the first reply with its safe defaults under Open items. A quick wish skips routine intake as well
 - **Key Feature:** Uses About, Briefing, Requirements and Dev Handover as its core sections, with audience lines and facets inside Requirements
-
-`$briefings` and `$brief` are ordinary text, never commands.
 
 ### Critical rules
 
-- Ask one comprehensive question before drafting unless the request already contains enough direction or uses `$quick`. A command never stands in for missing direction and never holds a request that has it
+- Ask one comprehensive question before drafting unless the request already contains enough direction or asks for a quick pass. A named artifact never stands in for missing direction and never holds a request that has it
 - The first question asks for anything the request leaves out among the apps, the area and whether a design system block belongs in the briefing. A detail the source already gives is not asked again
 - Stopping to ask still produces a file. Export the question as `export/[###] - briefing-[description]-clarification.md`, holding the question and nothing else
 - Deliver only the requested briefing
@@ -82,7 +80,7 @@ Use Briefing Mode for:
 
 ### Note on build work
 
-A request for a build task from an approved design stays an ordinary task, so use `$task` and **Templates - Task Mode**. Notes from a review round stay a feedback ticket in Task Mode.
+A request for a build task from an approved design stays an ordinary task, so route to Task Mode and **Templates - Task Mode**. Notes from a review round stay a feedback ticket in Task Mode.
 
 ---
 

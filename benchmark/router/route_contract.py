@@ -16,19 +16,20 @@ table, value for value and in the same order, because table order is the score
 tie-break. `differential.py` executes the skill's block and proves the copy,
 so a table edited here alone fails the gate rather than passing quietly.
 
-The contract fixes three observed failure classes. Substring alias matching (a
-command like `$doc` matched inside `$document`, or a keyword like `bug`
-matched inside `debugging`) must never select an intent, so only a complete
-`$token` and a word-boundary keyword can. A multi-word phrase matched as an
+The contract fixes three observed failure classes. Substring matching (a
+keyword like `bug` matched inside `debugging`) must never select an intent, so
+only word-boundary keywords and phrases can. A multi-word phrase matched as an
 exact adjacent run must not be defeated by the qualifier a person types inside
 it, so "write a full story" routes exactly where "write a story" routes
-instead of falling to the fallback band. And a `$token` is a routing control
-rather than subject matter, so it is stripped before semantic scoring: without
-that, a false prefix such as `$epics` leaks the keyword hit that the
-exact-token rule just refused to honour as a command.
+instead of falling to the fallback band. And routing reads plain words only:
+an old `$shortcut` typed out of habit is normalized once at the start into the
+plain word it names, so no token keeps a meaning of its own and a `$` amount
+like `$49` stays untouched.
 
-Explicit commands win over every natural-language signal, and artifact framing
-("write a bug report about...") wins over plain topic scoring. Confidence
+A plainly named artifact wins over topic scoring, artifact framing
+("write a bug report about...") wins over plain topic scoring too, and two
+different artifacts named in one request ask one consolidated question, the
+same conflict behavior the router has always had. Confidence
 thresholds gate directness the same way the skill's own router does. Standard
 energy routes directly at 0.60 and above and asks one question below it. Quick
 energy routes directly at 0.40 and above and otherwise falls back to Task, its
@@ -45,15 +46,31 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 # ───────────────────────────────────────────────────────────────
-# 1. TOKEN TABLES (EXACT, DELIMITER-AWARE MATCHES ONLY)
+# 1. NORMALIZATION AND PHRASE MACHINERY (WORD-BOUNDARY MATCHES ONLY)
 # ───────────────────────────────────────────────────────────────
 
-# `$task`/`$t` must not fire inside `$taskforce`, and `$doc` must not fire
-# inside `$document` or `$doc.md`. TOKEN_START/TOKEN_END reject a `$`, word
-# character, dot-extension, slash or hyphen immediately touching the token,
-# so only a complete, delimiter-bounded token counts.
-TOKEN_START = r"(?<![\w$])"
-TOKEN_END = r"(?![\w$/-]|\.[\w])"
+
+def normalize_input(text: str) -> str:
+    # A curly apostrophe and a phone short form read as the plain words they
+    # name, before any matching and any negation check, so "won’t" routes
+    # exactly like "won't" and "pls" like "please".
+    text = text.replace("\u2019", "'")
+    text = re.sub(r"\bpls\b", "please", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bu\b", "you", text, flags=re.IGNORECASE)
+    # An old `$shortcut` habit reads as the plain word it names, so no token keeps a meaning of its own.
+    text = re.sub(r"\$([A-Za-z]{2,})", r"\1", text)
+    return re.sub(r"\$[A-Za-z](?![\w])", "", text)
+
+
+def _flat(text: str) -> str:
+    """Collapse whitespace but keep line breaks: a line break ends a clause.
+
+    Every detection layer flattens its input through here, so a negator's gap
+    (spaces and tabs only) never reaches across a line break, while single-line
+    requests flatten exactly as a plain whitespace join would.
+    """
+    return re.sub(r"[^\S\n]+", " ", text).strip()
+
 
 # Real requests qualify the artifact noun: "write a full story", "a proper
 # PRD", "turn this into a quick story". Matching a multi-word phrase as an
@@ -81,61 +98,162 @@ def phrase_pattern(phrase: str) -> str:
     return r"\b" + PHRASE_GAP.join(words) + r"(?:s|es|ed|ing)?\b"
 
 
-# Explicit artifact commands. Exactly one wins outright over every
-# natural-language signal; more than one collected command is a conflict.
-ARTIFACT_COMMANDS: Dict[str, str] = {
-    "$task": "TASK", "$t": "TASK",
-    "$bug": "BUG", "$b": "BUG",
-    "$doc": "DOC", "$d": "DOC",
-    "$story": "STORY", "$s": "STORY",
-    # $prd/$p stay valid back-compat aliases for the Story intent, because
-    # existing prompts and habits reach for them.
-    "$prd": "STORY", "$p": "STORY",
-    # $epic/$e is the same Story intent under a different shape rather than a
-    # separate intent, so it never conflicts with $story.
-    "$epic": "STORY", "$e": "STORY",
-    # A design briefing is its own artifact kind with no one-letter shortcut,
-    # because $b is Bug. $briefings and $brief are ordinary text.
-    "$briefing": "BRIEFING",
-    # Flow Mode answers to both names people use for it, and to no single
-    # letter, because $f would read as a fast-energy control.
-    "$flow": "FLOW", "$figjam": "FLOW",
+# A plainly named artifact, in words. The request opens by naming the artifact
+# it wants, the way a hurried colleague types it: "task fix the login flow",
+# "bug the app crashes on submit". The noun run sits at the start, ends at a
+# word boundary that is not a slash or hyphen (so "doc/path" and "task-force"
+# are not requests), and is not followed by a preposition or a copula that
+# would make it a subject ("briefing for design", "bug is fixed" stay
+# statements). Story and Epic nouns also carry the shape they name.
+EXPLICIT_NOUNS: Dict[str, str] = {
+    "task": "TASK", "ticket": "TASK", "subtask": "TASK",
+    "taak": "TASK", "ticketje": "TASK", "subtaak": "TASK",
+    "bug": "BUG", "defect": "BUG", "bugmelding": "BUG",
+    "doc": "DOC",
+    "story": "STORY", "prd": "STORY",
+    "epic": "STORY",
+    "briefing": "BRIEFING",
+    # A drawing named by its common word opens Flow the way "task ..." opens
+    # Task. Bare "flow" stays out on purpose: "flow the location change" names
+    # no board, and "the login flow is broken" is a defect report, not a drawing.
+    "flowchart": "FLOW", "stroomschema": "FLOW",
 }
+EXPLICIT_NOUN_SHAPES: Dict[str, str] = {
+    "story": "STORY", "prd": "STORY", "epic": "EPIC",
+}
+_NOUN_ALT = "|".join(sorted(EXPLICIT_NOUNS, key=len, reverse=True))
+EXPLICIT_NOUN_RUN_RE = re.compile(
+    rf"^((?:{_NOUN_ALT})(?:\s+(?:{_NOUN_ALT}))*)(?=$|[\s:;,!?])"
+)
+# After the noun run, these words turn the naming into a statement or a
+# subject phrase, which the framing layer owns instead.
+EXPLICIT_RUN_EXCLUSION_RE = re.compile(
+    r"^[\s:;,.-]*(?:for|about|covering|on|is|are|was|were)\b"
+)
 
-# Which shape each Story command selects. The intent picks the mode reference,
-# the shape picks the single scaffold that loads with it, so a Story request
-# never carries the Epic scaffold it will not use.
-SHAPE_COMMANDS: Dict[str, str] = {
-    "$story": "STORY", "$s": "STORY",
-    "$prd": "STORY", "$p": "STORY",
-    "$epic": "EPIC", "$e": "EPIC",
+# Plain-word requests that name the artifact without opening on its noun.
+# Each entry is (pattern, intent, shape). The patterns are few and tested:
+# subtask wording, Dutch requests and plain flow requests.
+EXPLICIT_PHRASES: List[Tuple[str, str, Optional[str]]] = [
+    (r"\ba subtask of\b", "TASK", None),
+    (r"\ba child task under\b", "TASK", None),
+    (r"\been subtaak voor\b", "TASK", None),
+    (r"\bsubtaak voor\b", "TASK", None),
+    (r"\bmaak een taak aan\b", "TASK", None),
+    (r"\bmaak een ticket aan\b", "TASK", None),
+    (r"\bschrijf een (?:user )?story\b", "STORY", "STORY"),
+    (r"\bschrijf een prd\b", "STORY", "STORY"),
+    (r"\bschrijf een epic\b", "STORY", "EPIC"),
+    (r"\b(?:log|meld) een bug\b", "BUG", None),
+    (r"\b(?:schrijf|maak) een runbook\b", "DOC", None),
+    (r"\b(?:maak|schrijf) een briefing\b", "BRIEFING", None),
+    (r"\bteken de flow\b", "FLOW", None),
+    (r"\bdraw the flow\b", "FLOW", None),
+]
+
+# A quick word in front of an artifact noun names the artifact and the energy
+# together: "a quick ticket" is a Task asked for quickly, and "just a short
+# bug report" is a Bug asked for quickly. Story and Epic nouns stay out on
+# purpose: in "a quick story about filters" the quick word describes the
+# subject, and the framing layer owns that request at Standard energy.
+QUICK_LED_NOUNS: Dict[str, str] = {
+    "task": "TASK", "ticket": "TASK", "subtask": "TASK",
+    "taak": "TASK", "ticketje": "TASK", "subtaak": "TASK",
+    "bug": "BUG", "defect": "BUG",
+    "doc": "DOC", "document": "DOC",
+    "briefing": "BRIEFING",
 }
+_QUICK_LED_ALT = "|".join(sorted(QUICK_LED_NOUNS, key=len, reverse=True))
+QUICK_LED_RE = re.compile(
+    rf"\b(?:just\s+)?(?:a\s+|an\s+|een\s+)?(?:quick|fast|short|snel)\s+"
+    rf"(?:(?:bug|defect)\s+)?({_QUICK_LED_ALT})\b"
+)
+QUICK_LED_BUG_REPORT_RE = re.compile(
+    r"\b(?:just\s+)?(?:a\s+|an\s+)?(?:quick|fast|short|snel)\s+(?:bug|defect)\s+report\b"
+)
+
+# An artifact named anywhere in its own clause routes by its name, with or
+# without a verb: "a task for ...", "een bug: ...", "two tickets: ...", with a
+# politeness, a size word or a colon around it, in English and in Dutch, also
+# with the verb last ("een taak voor de export aanmaken"). The determiner is
+# indefinite or a count, so a definite reference on its own ("the product doc",
+# "the onboarding epic") stays a subject, but a creation verb directly before
+# it names the request ("just make the task", "maak gewoon de taak"). A
+# negator ("no story", "geen bug") is not a determiner, so a denied artifact
+# does not count. The name must sit inside its own clause and be followed by a
+# preposition, a colon or the clause end, so a statement keeps its subject
+# ("the document covers ...", "bug is fixed" stay out) and a comma, full stop,
+# semicolon, colon or line break ends the clause.
+CLAUSE_DETERMINER = (r"(?:a|an|een|two|three|four|five|several|multiple|both|many"
+                     r"|twee|drie|vier|vijf|beide|meerdere|enkele|veel)")
+CLAUSE_CREATE_VERBS = (r"(?:create|write|draft|make|file|log|raise|add|open|brief|split|document"
+                       r"|maak|schrijf|meld|deel|registreer)")
+CLAUSE_GAP = r"(?:[\w'-]+[ \t]+){0,2}?"
+CLAUSE_PREPS = r"(?:for|about|in|on|to|of|covering|and|en|voor|over|aan|op|naar|rond)"
+CLAUSE_VERBS_NL = (r"(?:aanmaken|aangeven|aanroepen|maken|melden|schrijven"
+                   r"|opstellen|uitwerken|tekenen|toevoegen)")
+CLAUSE_POST = (r"(?=[ \t]*(?:[:;!?]|\.(?=[ \t]|$)|$|" + CLAUSE_VERBS_NL + r"\b|"
+               + CLAUSE_PREPS + r"\b))")
+# The noun each intent answers to in that position. Story and Epic nouns also
+# carry their shape, so their patterns live in SHAPE_FRAMES.
+CLAUSE_NOUN_TASK = r"(?:tasks?|tickets?|subtasks?|taak|taken|ticketjes?|subtaak|subtaken)"
+CLAUSE_NOUN_BUG = r"(?:bug[ \t]+reports?|defect[ \t]+reports?|bugmelding(?:en)?|bugs?|defects?)"
+CLAUSE_NOUN_DOC = r"(?:docs?|documents?|documenten)"
+CLAUSE_NOUN_BRIEFING = r"(?:briefings?)"
+CLAUSE_NOUN_STORY = r"(?:stor(?:y|ies)|prds?)"
+CLAUSE_NOUN_EPIC = r"(?:epics?)"
+
+
+def clause_name_pattern(noun: str) -> str:
+    """One pattern naming an artifact anywhere in its clause, determiner or clause start."""
+    return (rf"(?:\b{CLAUSE_DETERMINER}[ \t]+{CLAUSE_GAP}"
+            rf"|\b{CLAUSE_CREATE_VERBS}[ \t]+{CLAUSE_GAP}(?:the|de|het)[ \t]+{CLAUSE_GAP}"
+            rf"|^){noun}\b{CLAUSE_POST}")
 
 # Most specific shape first. An epic noun names the initiative, and every
 # other requirements framing is a Story.
 SHAPE_PRECEDENCE = ("EPIC", "STORY")
 
-# `$quick`/`$q` and natural quick/fast framing set energy only; they never
-# select an artifact intent by themselves.
-QUICK_TOKENS = {"$quick", "$q"}
+# Quick and fast framing set energy only and never select an artifact intent
+# by themselves. The vocabulary names the signal words and the regexes below
+# carry the grammar that keeps a subject use ("crashes when scrolling fast")
+# from firing them.
 ENERGY_SIGNAL_VOCABULARY = {
-    "QUICK": ["quick", "fast", "no questions", "just do it"],
+    "QUICK": ["quick", "quickly", "fast", "short", "snel", "no questions", "just do it"],
     "RAW": ["skip depth"],
-    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work"],
+    "DEEP": ["go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth", "complex multi-source work", "thorough", "thoroughly"],
 }
 # "quick" and "fast" set energy only when they frame the request itself. As
-# subject matter ("crashes when scrolling fast") they must not skip an intake
-# gate, and a denial ("this is not a quick fix") must not read as the override.
+# subject matter ("crashes when scrolling fast", "a task for the quick
+# filters") they must not skip an intake gate, and a denial ("this is not a
+# quick fix", "niet snel") must not read as the override. Story and Epic nouns
+# stay out of the noun list: "a quick story about filters" names the story's
+# subject and keeps Standard energy.
 NATURAL_QUICK_RE = re.compile(
-    r"^(?:please\s+)?(?:quick|fast)\b"
-    r"|\b(?:quick|fast)\s+(?:task|subtask|bug|doc|document|draft|version|pass|one|check|write-?up)\b"
-    r"|\b(?:make|keep)\s+(?:it|this|that)\s+(?:quick|fast)\b"
+    r"^(?:please\s+)?(?:quick|fast|quickly|snel)\b"
+    r"|\b(?:quick|fast|short|snel)\s+(?:a\s+|an\s+|the\s+|een\s+)?"
+    r"(?:task|subtask|bug|bugmelding|doc|document|draft|version|pass|one|check|ticket|write-?up)\b"
+    r"|\b(?:quick|fast|short|snel)\s+(?:bug|defect)\s+report\b"
+    r"|\b(?:make|keep)\s+(?:it|this|that)\s+(?:quick|fast|short|snel)\b"
+    r"|\bquickly\b"
     r"|\bno[ -]?questions\b"
     r"|\bjust\s+do\s+it\b",
     re.IGNORECASE,
 )
+# A negator counts only inside its own clause: the gaps below are spaces and
+# tabs, never a line break, and \w never crosses a comma, full stop, semicolon
+# or colon, so "no rush" on one line negates nothing on the next.
 NEGATED_QUICK_RE = re.compile(
-    r"\b(?:not|isn'?t|no|never)\s+(?:a\s+|an\s+|the\s+)?(?:quick|fast)\b",
+    r"\b(?:not|isn'?t|no|never|niet|geen)[ \t]+(?:a[ \t]+|an[ \t]+|the[ \t]+|een[ \t]+)?"
+    r"(?:\w+[ \t]+){0,2}?(?:quick|fast|quickly|short|snel)\b",
+    re.IGNORECASE,
+)
+# A negated Deep signal is not a Deep wish: "don't go deep" stays Standard.
+# Only the negator's own gaps stop at a line break; the signal phrase keeps \s+.
+NEGATED_DEEP_RE = re.compile(
+    r"\b(?:do not|don'?t|dont|never|not|niet|geen)[ \t]+(?:\w+[ \t]+){0,2}?"
+    r"(?:go\s+deep|go\s+deeper|deep\s+dive|deep\s+pass|deep\s+version"
+    r"|think\s+longer|full\s+depth)\b",
     re.IGNORECASE,
 )
 
@@ -166,6 +284,9 @@ SHAPE_FRAMES: Dict[str, List[str]] = {
         r"\b(?:whole|entire|full|complete|end-to-end)\s+(?:[\w'-]+\s+){0,3}"
         r"(?:thing|initiative|programme|program|rollout|roll-out|migration"
         r"|workstream|project|effort|launch)\b",
+        # An epic named anywhere in its clause ("an epic about ...", "een epic
+        # voor ...") names the Epic shape, not only at the head of the request.
+        clause_name_pattern(CLAUSE_NOUN_EPIC),
     ],
     "STORY": [
         rf"\b(write|create|draft|make) (a |an )?{FRAME_MODIFIER}(prd|product requirements? doc(?:ument)?)\b",
@@ -196,9 +317,11 @@ SHAPE_FRAMES: Dict[str, List[str]] = {
         # lookaheads carry the rest of the separation: a line already naming a
         # defect is a defect report about a capability that exists, and a line
         # saying the capability used to work is a regression rather than a
-        # gap.
+        # gap. A "since" clause says the same thing ("users can't log in since
+        # this morning" worked before and stopped), so it lands in the Bug
+        # frame below instead of here.
         r"^(?!.*\b(?:bug|defect|error|broken|crash(?:es|ed|ing)?|repro|failing)\b)"
-        r"(?!.*\b(?:anymore|any more|no longer|used to|suddenly|regressed)\b)"
+        r"(?!.*\b(?:anymore|any more|no longer|used to|suddenly|regressed|since)\b)"
         r".*\b(?:users?|creators?|brands?|customers?|clients?|admins?|members?"
         r"|people|teams?|managers?|owners?|advertisers?|agencies|agency"
         r"|partners?|reviewers?|editors?|subscribers?|buyers?|sellers?)\s+"
@@ -238,6 +361,9 @@ SHAPE_FRAMES: Dict[str, List[str]] = {
         # later mention of a story cannot pair with a distant PM.
         r"\b(?:pm|product manager|product owner)\b[^.!?]{0,40}"
         r"\b(?:turn|cut|write|make|build)\b[^.!?]{0,20}\b(?:stor(?:y|ies)|prds?|tickets?)\b",
+        # A story or PRD named anywhere in its clause ("a story for ...",
+        # "een story voor ...") names the Story shape.
+        clause_name_pattern(CLAUSE_NOUN_STORY),
     ],
 }
 _STORY_FRAMES = [pattern for shape in SHAPE_PRECEDENCE for pattern in SHAPE_FRAMES[shape]]
@@ -254,7 +380,7 @@ TURN_INTO = (r"\bturn (?:(?:this|these|it|that|(?:the |our |my |[\w-]+'s )"
     r"(?:[\w-]+ ){0,4}?(?:notes?|threads?|messages?|transcripts?)) )?into (?:a |an )?")
 
 # Artifact framing (word/phrase patterns, not exact tokens). Framing beats
-# subject nouns and semantic scoring but loses to an explicit command.
+# subject nouns and semantic scoring but loses to a plainly named artifact.
 FRAME_PATTERNS: Dict[str, List[str]] = {
     "TASK": [
         # The hub treats these verbs and nouns as an artifact request, so the
@@ -296,6 +422,11 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         # competing bug word ("search results are slow, need pagination"),
         # and the build ask is what the person is actually asking for.
         r"\bneed(?:s)? (?:\w+\s+){0,1}pagination\b",
+        # A task named anywhere in its clause ("a task for ...", "drie taken
+        # voor ..."), and a split that names the subtasks it asks for.
+        clause_name_pattern(CLAUSE_NOUN_TASK),
+        r"\b(?:split|deel|verdeel)\b[^.!?]{0,40}?\b(?:into|in|op[ \t]+in)[ \t]+"
+        r"(?:sub[-\s]?)?(?:tasks?|taken|tickets?)\b",
     ],
     # A design briefing is its own artifact kind, framed by its own noun so a
     # request for one never routes as a task. The bare word "brief" stays out,
@@ -307,6 +438,12 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         rf"{TURN_INTO}(?:design )?briefings?\b",
         r"\b(?:i|we) (?:need|want) (?:a |an |another )(?:design )?briefings? (?:for|on|about|covering)\b",
         r"^(?:a |an )?(?:design )?briefings? for\b",
+        # A briefing named anywhere in its clause, and "brief the design team"
+        # as a verb that names the artifact.
+        clause_name_pattern(CLAUSE_NOUN_BRIEFING),
+        r"\bbrief[ \t]+(?:the[ \t]+|a[ \t]+|de[ \t]+|het[ \t]+)?"
+        r"(?:design[ \t]+|product[ \t]+|development[ \t]+|engineering[ \t]+)?"
+        r"(?:team|designers?|developers?|stakeholders?)\b",
     ],
     "BUG": [
         r"\b(create|write|file) (a )?(bug report|defect report)\b",
@@ -343,13 +480,46 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         # request to change behavior rather than a report that behavior broke.
         r"^(?!.*\b(?:bug|fix(?:es|ed|ing)?|issue|defect|error|broken|failing|repro)\b)"
         r"(?!.*\b(?:should|to|want to|please|can|could|let'?s)\s+stop\b)"
-        r".*\b(?:crash(?:es|ed|ing)|freez(?:es|ing)|froze|frozen|hangs|hanging"
+        r".*\b(?:crash(?:es|ed|ing)|fails?|freez(?:es|ing)|froze|frozen|hangs|hanging"
         r"|stalls|stalling|glitch(?:es|ing)|locks up|locked up|times out|timed out"
         r"|stops? \w+ing|stopped \w+ing"
         r"|(?:is|are|was|were|looks?|comes? out) (?:completely |totally |just )?"
         r"(?:wrong|incorrect|duplicated|garbled))\b",
         r"^(?!.*\b(?:bug|fix(?:es|ed|ing)?|issue|defect|error|"
-        r"crash(?:es|ed|ing)?|repro)\b).*\b(?:this|it|that)\s+is\s+broken\b",
+        r"crash(?:es|ed|ing)?|repro)\b).*\b(?:is|are|was|were)\s+broken\b",
+        # A denial with a regression marker reports a defect rather than a
+        # capability gap: "users can't log in since this morning" and
+        # "creators can't withdraw payouts anymore" both worked before and
+        # stopped. The person noun and the denial word are the same family the
+        # Story frame uses, and the two whole-line lookaheads keep a line that
+        # already names a defect or says the capability never existed out of
+        # this frame, so the Story lane keeps genuine gaps ("creators cant
+        # withdraw applications").
+        r"^(?!.*\b(?:bug|defect|error|broken|crash(?:es|ed|ing)?|repro|failing)\b)"
+        r"(?!.*\b(?:used to|suddenly|regressed)\b)"
+        r".*\b(?:users?|creators?|brands?|customers?|clients?|admins?|members?"
+        r"|people|teams?|managers?|owners?|advertisers?|agencies|agency"
+        r"|partners?|reviewers?|editors?|subscribers?|buyers?|sellers?)\s+"
+        r"(?:can'?t|cant|cannot|can not|are unable to|is unable to"
+        r"|are not able to|is not able to|aren'?t able to"
+        r"|have no way to|has no way to|have no option to)\b"
+        r"[^.!?]{0,80}\b(?:since|anymore|any more|no longer)\b",
+        # A thing that used to work and stopped is a defect report, in English
+        # and in Dutch, however the stop is worded, with or without a since
+        # marker ("won't load since this morning", "faalt elke keer sinds de
+        # update").
+        r"\b(?:no longer|not anymore)[ \t]+(?:work(?:s|ing)?|function(?:s|ing)?"
+        r"|respond(?:s|ing)?|load(?:s|ing)?|process(?:es|ing)?|behave(?:s|ing)?)\b"
+        r"|\b(?:work(?:s)?|function(?:s)?|respond(?:s)?|load(?:s)?|process(?:es)?"
+        r"|behave(?:s)?)[ \t]+(?:no longer|not anymore)\b"
+        r"|\b(?:doesn'?t|don'?t|isn'?t|aren'?t|won'?t|hasn'?t|haven'?t)[ \t]+(?:work|function|respond|load"
+        r"|process|behave|open|save|sync|import|export)(?:[ \t]+\w+){0,2}?[ \t]+(?:anymore|any more|no longer|since)\b"
+        r"|\b(?:werkt|doet|functioneert|loopt|reageert)\b[^.!?]{0,20}?\bniet[ \t]+(?:meer|langer|sinds)\b"
+        r"|\b(?:faalt|falent|falen|vastloopt|crasht|hangt)\b[^.!?]{0,40}\bsinds\b",
+        # A bug named anywhere in its clause ("een bug: ...", "two bugs for
+        # ..."), and "log this issue" as a verb that names the artifact.
+        clause_name_pattern(CLAUSE_NOUN_BUG),
+        r"\b(?:log|meld|registreer)[ \t]+(?:this|that|these|those|dit|deze|die|dat)\b",
         # A report can also name the broken value instead of the failure:
         # "the follower count shows -- for tiktok" and "the avatar shows a
         # broken image after upload" have no word from the bug topic's
@@ -364,7 +534,7 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
     ],
     "STORY": _STORY_FRAMES,
     "DOC": [
-        r"\bdocument how\b",
+        r"\bdocument(?:eer)?[ \t]+hoe\b",
         r"^(please )?document\b",
         r"\b(can you|could you|please) document\b",
         rf"{TURN_INTO}(?:(?:product|engineering|technical|system) )?"
@@ -400,6 +570,8 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         # a guide being commissioned.
         r"^(?!.*\b(?:bug|defect|repro|crash(?:es|ed|ing)?|incident)\b)"
         r".*\b(?:written|writing) (?:up|down)\b",
+        # A doc named anywhere in its clause ("a doc for ...", "docs voor ...").
+        clause_name_pattern(CLAUSE_NOUN_DOC),
     ],
     # A FigJam board is asked for by naming the output, never by the word
     # "figma" alone, which stays UI refinement feedback for Task Mode. A
@@ -409,6 +581,12 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
     # changing one that exists, since Flow Mode composes a revision and adds
     # notes to a board it did not write.
     "FLOW": [
+        # A request that opens on FigJam with its object attached ("figjam the
+        # signup flow") names the board as the output, and so does the bare
+        # word alone. An article or a possessive has to follow when more text
+        # comes, so a statement about the tool ("figjam is slow to open")
+        # stays out of the Flow lane.
+        r"^figjam(?:\s+(?:the|a|an|this|that|my|our)\b|\s*$)",
         r"\bfigjam (?:(?:user|process|architecture|sequence|state|er|gantt|data) )?"
         r"(?:flow|flowchart|board|diagram|chart|map)s?\b",
         r"\b(?:flow|flowchart|diagram|chart|board|map)s? (?:in|on|into) (?:a |the )?figjam\b",
@@ -418,6 +596,17 @@ FRAME_PATTERNS: Dict[str, List[str]] = {
         r"^(?:in|on|into) (?:a |the )?figjam\b",
         r"\bfigjam (?:user flow|process|architecture|sequence|state|er|gantt)\b",
         r"\bfigma\.com/board/",
+        # A drawing by any common name goes to Flow: a drawing verb with the
+        # drawing noun ("draw a flowchart of ...", "teken een stroomschema van
+        # ..."), the noun with the verb after it in Dutch order ("user flow
+        # uittekenen"), or the noun with its subject attached ("flowchart for
+        # ..."). Bare "flow" stays out: it names no board.
+        r"\b(?:draw|sketch|map|design|generate|make|create|teken|schets|maak)[ \t]+"
+        r"(?:a[ \t]+|an[ \t]+|the[ \t]+|een[ \t]+|de[ \t]+|het[ \t]+)?"
+        r"(?:user[ \t]+|process[ \t]+)?(?:flowcharts?|flow[ \t]+diagrams?|stroomschemas?)\b",
+        r"\b(?:user[ \t]+flow|flowcharts?|stroomschemas?|flow[ \t]+diagrams?)[ \t]+"
+        r"(?:uit(?:tekenen|werken)|tekenen|maken|schetsen)\b",
+        r"\b(?:flowcharts?|stroomschemas?|flow[ \t]+diagrams?)[ \t]*(?::|for|about|van|voor|of)\b",
     ],
 }
 
@@ -437,16 +626,24 @@ BUG_ABOUT_DOCUMENTATION_RE = re.compile(
 STORY_AS_SUBJECT_RE = re.compile(
     r"\b(?:bug report|defect report|document|documentation)\b[^.!?]{0,80}\b(?:user )?stor(?:y|ies)\b"
 )
-# A negated action is not a request for the artifact it names.
+# A negated action is not a request for the artifact it names. The negator
+# counts only inside its own clause: the gap stops at a comma, full stop,
+# semicolon, colon or line break, so "don't write docs: write a story for X"
+# still asks for the story.
 NEGATED_STORY_RE = re.compile(
-    r"\b(?:do not|don'?t|never|not)\s+(?:write|create|draft)\b[^.!?]{0,40}\b(?:prd|stor(?:y|ies))\b"
+    r"\b(?:do not|don'?t|never|not)[ \t]+(?:write|create|draft)\b[^,;:.!?\n]{0,40}\b(?:prd|stor(?:y|ies))\b"
 )
 # "task for/about the docs" and "task to write a PRD" name the other artifact as
 # the task's subject, not a second artifact to produce, so the task keeps the
-# route. "task and ... guide" stays a genuine multi-artifact conflict.
+# route. The task must be the requested artifact (a creation verb opens it) and
+# no second artifact may be conjoined after it, so "a bug report and a task to
+# add monitoring" stays a genuine multi-artifact conflict.
 TASK_OVER_OTHER_RE = re.compile(
-    r"\b(task|subtask|parent task|ticket)\s+"
-    r"(?:to\s+(?:document|write|create|draft|refine|file|log|raise|make)|(?:for|about|covering|on))\b"
+    r"\b(?:create|write|draft|make|file|log|raise|add|open)[ \t]+"
+    r"(?:a[ \t]+|an[ \t]+|another[ \t]+)?(?:dev[ \t]+|development[ \t]+|design[ \t]+)?"
+    r"(?:task|subtask|parent task|ticket)[ \t]+"
+    r"(?:to[ \t]+(?:document|write|create|draft|refine|file|log|raise|make)|(?:for|about|covering|on))\b"
+    r"(?![^.!?]{0,60}\b(?:and|en)[ \t]+(?:a|an|een|two|three|twee|drie|several)\b)"
 )
 BUG_GROUP_TASK_RE = re.compile(
     r"\b(?:group(?:ed|ing)?|consolidat(?:e|es|ed|ing|ion)|combine|bundle)\b[^.!?]{0,70}"
@@ -571,12 +768,10 @@ SEMANTIC_TOPICS: Dict[str, Dict[str, Any]] = {
 # outscore three bug terms.
 UI_BUG_COOCURRENCE_TERMS = ["fix", "broken", "issue", "defect"]
 
-# A `$token` is a routing control, not subject matter, so it is stripped before
-# semantic scoring. Without this a false prefix like `$epics` or `$prds` leaks a
-# keyword hit that no command was allowed to fire, and a statement about epics
-# routes as a request to write one. The lookbehind keeps the strip to tokens
-# that start a whitespace-delimited word, so a price like `us$500` survives.
-SEMANTIC_TOKEN_STRIP_RE = re.compile(r"(?<!\S)\$[a-z][\w.-]*")
+# Scoring runs on the normalized request, so a `$` amount like `$49` is
+# ordinary text and an old `$shortcut` habit has already become the plain word
+# it names. No strip step exists: a routing control never contributes a topic
+# hit because no token is a routing control anymore.
 
 CONFIDENCE_THRESHOLDS = {"HIGH": 0.85, "MEDIUM": 0.60, "LOW": 0.40}
 
@@ -597,7 +792,7 @@ SHAPE_VALUES = ["STORY", "EPIC", None]
 # until a second kind exists.
 THEN_VALUES = ["FLOW", None]
 ENERGY_VALUES = ["QUICK", "RAW", "STANDARD", "DEEP"]
-SOURCE_VALUES = ["command", "framing", "semantic", "fallback", "quick-fallback", "conflict"]
+SOURCE_VALUES = ["explicit", "framing", "semantic", "fallback", "quick-fallback", "conflict"]
 
 # ───────────────────────────────────────────────────────────────
 # 3. RUNTIME DISCOVERY AND GUARDED LOADING (RESILIENT ROUTER MECHANICS)
@@ -723,40 +918,66 @@ def on_demand_for(intent: str, shape: Optional[str] = None) -> List[str]:
 
 
 # ───────────────────────────────────────────────────────────────
-# 4. TOKENIZATION + DETECTION
+# 4. DETECTION
 # ───────────────────────────────────────────────────────────────
 
-def has_exact_token(text: str, token: str) -> bool:
-    """Whole-token match only. `$doc` never fires inside `$document`."""
-    pattern = rf"{TOKEN_START}{re.escape(token)}{TOKEN_END}"
-    return bool(re.search(pattern, text, flags=re.IGNORECASE))
 
+def detect_explicit(text: str) -> Optional[Tuple[Set[str], Optional[str]]]:
+    """Artifacts the user plainly named in words, with the shape one named.
 
-def detect_commands(text: str) -> Set[str]:
-    """Every exact artifact command present, never a substring `in` test."""
-    found: Set[str] = set()
-    if re.search(rf"{TOKEN_START}\$task\s+--subtask{TOKEN_END}", text, flags=re.IGNORECASE):
-        found.add("TASK")
-    for token, intent in ARTIFACT_COMMANDS.items():
-        if has_exact_token(text, token):
-            found.add(intent)
-    return found
+    Returns None when nothing is plainly named, else (intents, shape hint).
+    More than one intent means two deliverables that really differ, which the
+    route turns into one consolidated question, exactly as competing framing
+    does. A plainly named artifact wins over topic scoring because the user
+    named it outright. Framing still owns the requests that name an artifact
+    by a verb phrase or by its symptoms.
+    """
+    lowered = _flat(text.lower())
+    intents: Set[str] = set()
+    shape_hint: Optional[str] = None
+    run = EXPLICIT_NOUN_RUN_RE.match(lowered)
+    if run and not EXPLICIT_RUN_EXCLUSION_RE.match(lowered[run.end():]):
+        for noun in re.findall(r"[a-z]+", run.group(1)):
+            intents.add(EXPLICIT_NOUNS[noun])
+            if noun in EXPLICIT_NOUN_SHAPES:
+                shape_hint = EXPLICIT_NOUN_SHAPES[noun]
+    for pattern, intent, shape in EXPLICIT_PHRASES:
+        if re.search(pattern, lowered):
+            intents.add(intent)
+            if shape:
+                shape_hint = shape
+    quick_led = QUICK_LED_RE.search(lowered)
+    if quick_led:
+        intents.add(QUICK_LED_NOUNS[quick_led.group(1)])
+    if QUICK_LED_BUG_REPORT_RE.search(lowered):
+        intents.add("BUG")
+    if not intents:
+        return None
+    return intents, shape_hint
 
 
 def detect_energy(text: str) -> str:
-    """Resolve the documented energy, with Quick taking precedence over Raw."""
-    if has_exact_token(text, "$quick") or has_exact_token(text, "$q"):
-        return "QUICK"
-    if NATURAL_QUICK_RE.search(text) and not NEGATED_QUICK_RE.search(text):
-        return "QUICK"
-    if re.search(r"\bskip\s+depth\b", text, re.IGNORECASE) and not re.search(
-        r"\b(?:do not|don't|dont|never|not)\s+skip\s+depth\b", text, re.IGNORECASE
-    ):
-        return "RAW"
-    if any(
+    """Resolve the documented energy, with Quick taking precedence over Raw.
+
+    Two wishes that pull against each other, quick and deep in one request,
+    take the normal default instead of asking about modes, and the reply names
+    the default it took.
+    """
+    quick = bool(NATURAL_QUICK_RE.search(text)) and not NEGATED_QUICK_RE.search(text)
+    raw = bool(re.search(r"\bskip\s+depth\b", text, re.IGNORECASE)) and not re.search(
+        r"\b(?:do not|don't|dont|never|not|niet|geen)[ \t]+skip[ \t]+depth\b", text, re.IGNORECASE
+    )
+    deep = any(
         re.search(r"\b" + r"\s+".join(map(re.escape, signal.split())) + r"\b", text, re.IGNORECASE)
         for signal in ENERGY_SIGNAL_VOCABULARY["DEEP"]
-    ):
+    ) and not NEGATED_DEEP_RE.search(text)
+    if quick and deep:
+        return "STANDARD"
+    if quick:
+        return "QUICK"
+    if raw:
+        return "RAW"
+    if deep:
         return "DEEP"
     return "STANDARD"
 
@@ -767,7 +988,7 @@ def detect_framing(text: str) -> Optional[str]:
     Matching runs on lowercased text rather than a case-insensitive pass so a
     character class written for lowercase input keeps its intended span.
     """
-    text_lower = " ".join(text.lower().split())
+    text_lower = _flat(text.lower())
     matches = {
         intent for intent, patterns in FRAME_PATTERNS.items()
         if any(re.search(pattern, text_lower) for pattern in patterns)
@@ -795,23 +1016,19 @@ def detect_framing(text: str) -> Optional[str]:
     return next(iter(matches)) if matches else None
 
 
-def resolve_shape(intent: str, text: str) -> Optional[str]:
+def resolve_shape(intent: str, text: str, explicit_shape: Optional[str] = None) -> Optional[str]:
     """Which Story scaffold the request asked for, or None off the Story lane.
 
-    Command first, because an explicit command wins over every
-    natural-language signal. Then framing, read in precedence order. Then the
-    Story default, which is the majority case and the only shape a semantic
-    route can honestly claim, since a topic score names the lane rather than
-    the shape.
+    A plainly named Story or Epic noun carries its shape first. Then framing,
+    read in precedence order. Then the Story default, which is the majority
+    case and the only shape a semantic route can honestly claim, since a topic
+    score names the lane rather than the shape.
     """
     if intent != "STORY":
         return None
-    normalized = " ".join((text or "").split())
-    for shape in SHAPE_PRECEDENCE:
-        if any(has_exact_token(normalized, token)
-               for token, mapped in SHAPE_COMMANDS.items() if mapped == shape):
-            return shape
-    lowered = normalized.lower()
+    if explicit_shape:
+        return explicit_shape
+    lowered = _flat((text or "").lower())
     for shape in SHAPE_PRECEDENCE:
         if any(re.search(pattern, lowered) for pattern in SHAPE_FRAMES[shape]):
             return shape
@@ -824,12 +1041,12 @@ def score_semantic_topics(text: str) -> Tuple[str, float, str]:
     Never substring: `\\bbug\\b` matches "file a bug" but not "debugging",
     because the boundary before/after "bug" fails inside a longer word. A
     multi-word synonym goes through `phrase_pattern`, so an adjective between
-    its words no longer costs the hit. `$token` text is removed first, so a
-    routing control never contributes a topic hit as if it were prose.
+    its words no longer costs the hit. Scoring runs on the normalized request,
+    so no token contributes a topic hit as if it were prose.
     Returns (topic, score, intent) for the highest-scoring topic, ties going to
     the earliest topic in table order.
     """
-    semantic_text = SEMANTIC_TOKEN_STRIP_RE.sub(" ", " ".join(text.lower().split()))
+    semantic_text = _flat(text.lower())
     best_topic, best_score = next(iter(SEMANTIC_TOPICS)), 0.0
     for topic, cfg in SEMANTIC_TOPICS.items():
         hits = sum(
@@ -852,9 +1069,10 @@ def score_semantic_topics(text: str) -> Tuple[str, float, str]:
 # ───────────────────────────────────────────────────────────────
 
 def _route(intent: str, energy: str, source: str, confidence: Optional[float],
-           needs_disambiguation: bool, text: str = "") -> Dict[str, Any]:
+           needs_disambiguation: bool, text: str = "",
+           shape_hint: Optional[str] = None) -> Dict[str, Any]:
     """Build one route object with its shape and any paired FigJam output."""
-    shape = resolve_shape(intent, text)
+    shape = resolve_shape(intent, text, shape_hint)
     # The paired output rides on the route instead of the intent, so the
     # artifact keeps its lane and gains one named follow-up.
     second_output = (intent in {"TASK", "BRIEFING", "BUG", "DOC", "STORY"}
@@ -874,28 +1092,37 @@ def _route(intent: str, energy: str, source: str, confidence: Optional[float],
 
 def route_request(text: str) -> Dict[str, Any]:
     """Return the route object for a request text."""
-    normalized = " ".join((text or "").split())
+    normalized = _flat(normalize_input(text or ""))
     energy = detect_energy(normalized)
 
-    commands = detect_commands(normalized)
-    if len(commands) > 1:
-        return _route("INTERACTIVE", energy, "conflict", None, True, normalized)
-    if len(commands) == 1:
-        return _route(next(iter(commands)), energy, "command", None, False, normalized)
-
+    # A plainly named artifact and the framing layer are read together. One
+    # artifact named both ways keeps its route with the explicit source. Two
+    # different artifacts named in one request are the conflict the router has
+    # always asked one consolidated question about, whether they arrived as
+    # old shortcuts or as plain words.
+    explicit = detect_explicit(normalized)
     frame = detect_framing(normalized)
-    if frame == "CONFLICT":
+    named: Set[str] = set()
+    shape_hint: Optional[str] = None
+    if explicit is not None:
+        named |= explicit[0]
+        shape_hint = explicit[1]
+    if frame and frame != "CONFLICT":
+        named.add(frame)
+    if frame == "CONFLICT" or len(named) > 1:
         return _route("INTERACTIVE", energy, "conflict", None, True, normalized)
-    if frame:
-        return _route(frame, energy, "framing", None, False, normalized)
+    if named:
+        intent = next(iter(named))
+        source = "explicit" if explicit is not None else "framing"
+        return _route(intent, energy, source, None, False, normalized, shape_hint)
 
     _, score, intent = score_semantic_topics(normalized)
 
     # Standard energy routes directly at MEDIUM (0.60) and above, and asks one
     # question below it. Quick energy trusts the same score down to LOW
     # (0.40), and only below that falls back to Task, its narrow safe default:
-    # "`$quick`/`$q` without another detectable artifact retains the narrow
-    # Task fallback", as AGENTS.md states.
+    # a quick request with no detectable artifact retains the narrow Task
+    # fallback.
     if energy == "QUICK":
         if score >= CONFIDENCE_THRESHOLDS["LOW"]:
             return _route(intent, energy, "semantic", score, False, normalized)
@@ -1020,18 +1247,30 @@ def run_fixtures(fixtures: List[Dict[str, Any]], source_path: Optional[str] = No
 # skill's own routing table, so a sample that stops matching is either a router
 # regression or a routing change that has to be made deliberately.
 SELF_CHECK_SAMPLES = [
-    # A concrete addition with no command word routes on the feature topic.
+    # A concrete addition with no artifact word routes on the feature topic.
     ("add a new capability with more functionality for filters", {"intent": "TASK", "source": "semantic"}),
-    # An explicit command beats every framing signal in the same string.
-    ("$doc write a bug report about the outage", {"intent": "DOC", "source": "command"}),
-    # A token that only looks like a command fires none, so the request falls
+    # A plainly named artifact beats topic scoring in the same string.
+    ("task fix the login flow", {"intent": "TASK", "source": "explicit"}),
+    # Two different artifacts named in one request ask one question, whether
+    # they arrive as plain words or as old shortcuts.
+    ("write a task and draw the flow for the empty state padding",
+        {"intent": "INTERACTIVE", "source": "conflict", "needs_disambiguation": True}),
+    # An artifact noun used as a subject fires nothing, so the request falls
     # through to the semantic and framing layers instead.
-    ("$document is the filename I meant", {"source": "fallback"}),
-    # Quick energy is extracted before the artifact intent.
-    ("$quick $bug the login screen hangs", {"intent": "BUG", "energy": "QUICK"}),
-    # A design briefing is its own artifact kind, by command and by framing.
-    ("$briefing the reach pause", {"intent": "BRIEFING", "source": "command"}),
+    ("the document covers the notification settings", {"source": "fallback"}),
+    # Quick energy is extracted before the artifact intent, and a quick word
+    # in front of an artifact noun names that artifact.
+    ("quick bug the login screen hangs", {"intent": "BUG", "energy": "QUICK"}),
+    # A design briefing is its own artifact kind, by plain wording and by framing.
+    ("maak een briefing voor de reach pause", {"intent": "BRIEFING", "source": "explicit"}),
     ("write a design briefing for the reach pause", {"intent": "BRIEFING", "source": "framing"}),
+    # Subtask wording and a plain flow request reach their lanes in words.
+    ("a subtask of the login work", {"intent": "TASK", "source": "explicit"}),
+    ("draw the flow", {"intent": "FLOW", "source": "explicit"}),
+    # An old shortcut typed out of habit reads as the plain word it names.
+    ("$bug the app crashes on submit", {"intent": "BUG", "source": "explicit"}),
+    # A denial with a since clause is a regression report, not a capability gap.
+    ("users can't log in since this morning", {"intent": "BUG", "source": "framing"}),
     # An unroutable request asks rather than guessing.
     ("thoughts?", {"intent": "INTERACTIVE", "needs_disambiguation": True}),
     # A FigJam board is the subject of a ticket when the request asks for the

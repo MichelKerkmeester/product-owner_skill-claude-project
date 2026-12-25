@@ -36,7 +36,7 @@ Scored scenarios live as per-file YAML-frontmatter gold under `hub-routing/`.
 | ID | File | Expected `workflowMode` |
 |----|------|--------------------------|
 | MT-001 | [`hub-routing/task-request.md`](hub-routing/task-request.md) | `sk-product-owner` |
-| MT-002 | [`hub-routing/flow-command.md`](hub-routing/flow-command.md) | `sk-create-figjam` |
+| MT-002 | [`hub-routing/flow-request.md`](hub-routing/flow-request.md) | `sk-create-figjam` |
 | MT-003 | [`hub-routing/cupt-command-line.md`](hub-routing/cupt-command-line.md) | `mcp-click-up` |
 | MT-004 | [`hub-routing/figma-cli-operation.md`](hub-routing/figma-cli-operation.md) | `mcp-figma` |
 | MT-005 | [`hub-routing/tool-inside-artifact.md`](hub-routing/tool-inside-artifact.md) | `sk-product-owner` |

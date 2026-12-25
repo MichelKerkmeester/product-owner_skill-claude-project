@@ -2,10 +2,10 @@
 name: sk-product-owner
 description: "Writes Barter tasks, briefings, bug reports, Stories, Epics and source-safe product or engineering docs as ClickUp-ready markdown."
 allowed-tools: [Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
-version: 1.2.27.0
+version: 1.2.28.0
 ---
 
-<!-- Keywords: product-owner, backlog, task, subtask, parent task, bug report, acceptance criteria, story mode, user story, prd, product requirements document, epic, doc mode, product documentation, engineering documentation, ClickUp, $task, $bug, $doc, $story, $prd, $epic, $quick -->
+<!-- Keywords: product-owner, backlog, task, subtask, parent task, bug report, acceptance criteria, story mode, user story, prd, product requirements document, epic, doc mode, product documentation, engineering documentation, ClickUp -->
 
 # Product Owner
 
@@ -33,7 +33,7 @@ Use this skill for Product Owner backlog artifacts and product, engineering, ope
 
 ### Triggers
 
-The commands are `$task`/`$t` (`$task --subtask` for a child task), `$briefing` with no shortcut, `$bug`/`$b`, `$doc`/`$d`, `$story`/`$s` with the aliases `$prd`/`$p`, `$epic`/`$e` and the energy override `$quick`/`$q`. Natural wording routes too: create a task, write a bug or defect, document how X works or write a runbook, write a PRD, user story or draft for PM, and write an epic. Section 2 and `references/routing.md` own the full trigger vocabulary.
+Requests arrive in plain sentences, in English or Dutch. Name the artifact you want: make a ticket or task, a subtask of another task, a design briefing, a bug report, a runbook or other document, a user story, a PRD or an epic. A short wish such as "quick ticket" or "make it quick" sets the energy and never the artifact. Section 2 and `references/routing.md` own the full trigger vocabulary.
 
 ### When Not To Use
 
@@ -45,7 +45,9 @@ Wikis, playbooks, role pages and research summaries go to Barter - Document Writ
 
 ## 2. SMART ROUTING
 
-The hub [`../SKILL.md`](../SKILL.md) picks this packet and the hub [`../ROUTER.md`](../ROUTER.md) maps its intents to leaves. This section and its sibling `ROUTER.md` route inside the packet, and the oracle and fixtures in `../benchmark/router/` must never drift from them: exact `$token` commands win over word-boundary keyword scoring, one primary route loads one resource lane, and an unrecognized request asks one clarifying question.
+The hub [`../SKILL.md`](../SKILL.md) picks this packet and the hub [`../ROUTER.md`](../ROUTER.md) maps its intents to leaves. This section and its sibling `ROUTER.md` route inside the packet, and the oracle and fixtures in `../benchmark/router/` must never drift from them: a named artifact wins over word-boundary keyword scoring, one primary route loads one resource lane, and an unrecognized request asks one clarifying question.
+
+**Meaning goes first.** The router's patterns are the floor, not the ceiling. When a sentence clearly means something the patterns miss, follow the meaning and keep every hard rule.
 
 Read [`ROUTER.md`](./ROUTER.md) first and open only the matched files.
 
@@ -58,7 +60,7 @@ Read [`ROUTER.md`](./ROUTER.md) first and open only the matched files.
 Every request runs five phases: Discover, Engineer, Prototype, Test, Harmonize.
 
 ```text
-STEP 1: Detect artifact command or framing, energy and semantic topic
+STEP 1: Detect the artifact named or framed, energy and semantic topic
 STEP 2: Load ALWAYS references and selected mode resources
 STEP 3: Discover value, stakeholders, risks, dependencies and, for Doc, audience, subject domain, source authority and lifecycle
 STEP 4: Engineer the artifact shape with domain-appropriate detail; retain existing structure for refinement
@@ -121,9 +123,9 @@ A new Doc follows the ClickUp Output Contract in `references/doc-mode.md` Sectio
 
 ### Clarification Protocol
 
-An explicit artifact command picks the artifact and neither adds nor removes a question. Draft in the first reply when the request and its sources settle what the mode needs, listing safe defaults under Open items. Ask first, without drafting, when scope is missing, a promised source has not arrived or the user calls a decision unsettled. A scope the model would have to choose counts as missing, so does the reader of a Doc on where something stands, and a missing team alone holds no draft. The Validation field joins a needed question and never causes one.
+A named artifact neither adds nor removes a question. Draft in the first reply when the request and its sources settle what the mode needs, listing safe defaults under Open items. Ask first, without drafting, when scope is missing, a promised source has not arrived or the user calls a decision unsettled. A scope the model would have to choose counts as missing, so does the reader of a Doc on where something stands, and a missing team alone holds no draft. The Validation field joins a needed question and never causes one.
 
-An ambiguous no-command request opens that question with the energy choice, a quick pass with smart defaults or a deeper read. For Doc work, the question consolidates the fields `references/doc-mode.md` Section 4 lists and no draft starts until the answer makes definitive claims safe. For Story work, it consolidates the fields in `references/story-mode.md` Section 4 Step 1, plus a bundle's task split when neither request nor sources name one. `$quick` / `$q` skips routine questions and uses safe defaults. It never skips a promised source, an unsettled decision, an artifact-command conflict or Doc authority, contradiction and lifecycle gates.
+A request that names no artifact gets one question that offers the choices in plain words, never a mode or energy level. For Doc work, the question consolidates the fields `references/doc-mode.md` Section 4 lists and no draft starts until the answer makes definitive claims safe. For Story work, it consolidates the fields in `references/story-mode.md` Section 4 Step 1, plus a bundle's task split when neither request nor sources name one. A quick wish skips routine questions and uses safe defaults. It never skips a promised source, an unsettled decision, an artifact conflict or Doc authority, contradiction and lifecycle gates.
 
 The reply after the answer drafts. Only a source conflict with no authority winner, a missing promised source or an unsettled decision may hold it again, with a question about those alone.
 
@@ -219,9 +221,8 @@ Every reference and asset opens on Loading Condition, Purpose, Scope and Output 
 
 `../benchmark/router/fixtures.json` holds these as running cases against `references/router-contract.md`:
 
-- Commands route on exact tokens only, so `$document`, `$docs`, `$prds`, `$stories` and `$email` do not route, and an explicit command beats natural-language scoring
 - Framing beats subject nouns: "create a task to write a PRD" stays Task, and one qualifier ("a full story") never changes a route
-- Conflicting commands or framing produce one consolidated question and no draft
+- Conflicting artifact wishes produce one consolidated question and no draft
 
 ### Quality Floors
 

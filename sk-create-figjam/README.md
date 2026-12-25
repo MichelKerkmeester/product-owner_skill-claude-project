@@ -3,11 +3,11 @@ title: "sk-create-figjam"
 description: "FigJam diagram packet of the Product Owner hub: picks the diagram type, checks a Mermaid model of it and composes it into a framed FigJam board."
 trigger_phrases:
   - "sk-create-figjam"
-  - "$flow"
-  - "$figjam"
+  - "draw the flow"
+  - "teken de flow"
   - "figjam flow"
   - "figjam diagram"
-version: 1.0.23.0
+version: 1.0.24.0
 ---
 
 # sk-create-figjam
@@ -18,7 +18,7 @@ version: 1.0.23.0
 
 ## 1. OVERVIEW
 
-This packet is Flow Mode, the one Product Owner mode whose deliverable is a board rather than a file. The hub `../SKILL.md` picks it for `$flow`, `$figjam` and FigJam output wording. The hub `../ROUTER.md` maps a Flow request to this packet's pair, and `SKILL.md` adds the files for the chosen type.
+This packet is Flow Mode, the one Product Owner mode whose deliverable is a board rather than a file. The hub `../SKILL.md` picks it for FigJam output wording and a plain request to draw a flow. The hub `../ROUTER.md` maps a Flow request to this packet's pair, and `SKILL.md` adds the files for the chosen type.
 
 It draws seven types, each answering one reader question: a user flow, a laned process, an architecture, a sequence, a state diagram, an ER diagram and a gantt chart. Before any model it interviews the user in rounds until a nine-row Brief is ready to draw: every question carries the AI's reading of the input and a recommended answer, and an unanswered one proceeds on that recommendation, marked assumed and named in the playback before the gate. A diagram is written as a Mermaid model with a provenance table that ties every item to its source. `scripts/flow_check.py` holds the model to its type's rules before anything is written, `references/quality-rubric.md` asks what a script cannot, and the write waits for a yes naming the plan, the file, any extension and the rollback. `scripts/compose_board.py` then fills `assets/compose-board.js` from the checked model, and one `use_figma` call draws the board: a title and subtitle, the diagram on an 8 pixel grid with every node coloured by its kind, tinted zones, routed connectors, a key and a source line. Every board is drawn in the design `assets/figjam-design.md` holds: what each colour means, the first-glance accent, the type sizes, the lines, the zone tints and the key's words. A team edits that one file to restyle every board, and a token that would break a contrast or hue floor falls back to its shipped value with a `DESIGN` line that the reply turns into a finding. Notes the model cannot carry go on afterwards as numbered pins or stickies through `references/hybrid-workflow.md`. The reply is the board URL on its first line, a read-back line measured on the board, an `Extensions:` line when there are any, a `Left out:` line whenever the board leaves out a cut, a split, a later board or a point the sources left open, a `Finding:` line for each finding or question and the HVR self-scan line last. Nothing is saved to `../export/`.
 
@@ -73,9 +73,9 @@ Real boards this packet composed on a fictional test file and rendered through t
 ## 3. QUICK START
 
 ```text
-$flow the location change from these screenshots
+draw the flow of the location change from these screenshots
 make a FigJam flow from the signup doc
-$figjam the booking status lifecycle from the bookings doc
+a FigJam diagram of the booking status lifecycle from the bookings doc
 put the launch plan on a FigJam gantt chart
 ```
 
@@ -103,7 +103,7 @@ A flowchart that is not a user flow starts with `%% type: process` or `%% type: 
 
 The packet shares the Product Owner bootstrap in `../AGENTS.md`, so the persona and the self-scan apply here. It reads `hvr-core.md` and `conciseness.md` from `../sk-product-owner/references/` instead of keeping its own copy. The `fj` write route uses the vendored `../mcp-figma/` packet for `figma-ds-cli` mechanics.
 
-The Product Owner router still knows both commands. A conflict such as `$task $flow` stays there and asks one question, and a Flow route that reaches it hands off here.
+A conflict such as a ticket wish beside a drawing wish stays with the Product Owner router and asks one question, and a Flow route that reaches it hands off here.
 
 The claude.ai Project has no hub, so it keeps Flow Mode as a mode of the one kernel. Its Flow Knowledge files mirror this packet's references and assets where they apply inside a Project, as `../SYNC.md` records.
 

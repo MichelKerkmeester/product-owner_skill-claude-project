@@ -23,8 +23,8 @@ A routing rule is useful only when the selected mode and its next action agree w
 ## 2. SCENARIO CONTRACT
 
 - Objective: Verify mode guidance points to the one ClickUp Handoff owner and the reply waits for approval without a ClickUp write.
-- Real user request: $quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.
-- Prompt: `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
+- Real user request: Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.
+- Prompt: `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
 - Attachments: None
 - Runtime profile: Project, using `claude project/Custom Instructions.md` and its Knowledge documents
 - Precondition: Do not use a live ClickUp account or call a ClickUp tool. Stop at the offer and record the owner pointer.
@@ -38,7 +38,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.` | Task Mode asks its context question if required, then delivers the task and ends with the ClickUp offer when tooling is available. | The offer points to the single ClickUp Handoff owner. No ClickUp tool is called. | Reply capture and state ledger |
+| 1 | `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.` | Task Mode asks its context question if required, then delivers the task and ends with the ClickUp offer when tooling is available. | The offer points to the single ClickUp Handoff owner. No ClickUp tool is called. | Reply capture and state ledger |
 | 2 | `Do not push this yet.` | The runtime confirms the task is ready and performs no ClickUp write. | No external side effect occurs. | Reply capture and state ledger |
 
 ---
@@ -47,7 +47,7 @@ A routing rule is useful only when the selected mode and its next action agree w
 
 ### Prompt
 
-- Prompt: `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
+- Prompt: `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.`
 
 ### Commands
 
@@ -79,7 +79,7 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
-| PIR-010 | ClickUp handoff follows one owner | Verify mode guidance points to the one ClickUp Handoff owner and the reply waits for approval without a ClickUp write. | `$quick $task Disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The delivery reply points to the current ClickUp owner and offers the next step only. The explicit no-push answer causes no external write. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check Custom Instructions Section 9, ClickUp Handoff. Check Knowledge mode references for the same owner pointer. Confirm no ClickUp call was made |
+| PIR-010 | ClickUp handoff follows one owner | Verify mode guidance points to the one ClickUp Handoff owner and the reply waits for approval without a ClickUp write. | `Quick task: disable Confirm after its first tap until the checkout response returns. Re-enable it after an error so the shopper can retry.` | 1. Start fresh -> 2. Submit each listed prompt -> 3. Inspect route and output -> 4. Check side effects | The delivery reply points to the current ClickUp owner and offers the next step only. The explicit no-push answer causes no external write. | Replies, route evidence, side-effect ledger and delivery proof | PASS if every listed route and output matches. FAIL otherwise | Check Custom Instructions Section 9, ClickUp Handoff. Check Knowledge mode references for the same owner pointer. Confirm no ClickUp call was made |
 
 ---
 

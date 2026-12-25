@@ -5,8 +5,8 @@ contextType: implementation
 importance_tier: important
 trigger_phrases:
   - "doc mode"
-  - "$doc product documentation"
-  - "$doc engineering documentation"
+  - "doc product documentation"
+  - "doc engineering documentation"
   - "write an API reference"
   - "create a runbook"
   - "document how this works"
@@ -21,11 +21,11 @@ version: 0.17.0.14
 Doc-mode guidance for trustworthy product and engineering documentation. The mode creates or refines guides, catalogs, behavior references, and proposal or future-state documents without turning unverified material into current or approved fact.
 
 - **Loading Condition:** ON-DEMAND
-- **Purpose:** Provides the workflow, source-authority rules, refinement safeguards, adaptive structures, and delivery standards for `$doc`, `$d`, and clear natural-language documentation requests
+- **Purpose:** Provides the workflow, source-authority rules, refinement safeguards, adaptive structures, and delivery standards for documentation requests named in plain words
 - **Scope:** Product, engineering, operational, security, compliance, and mixed-domain documentation covering verified facts, source-backed HOW, approved direction, and explicitly labelled proposals or recommendations
 - **Output Path:** `export/[###] - doc-[description].md` for a new document or `export/[original-source-filename].md` for a refinement
 - **Loads With:** `assets/doc-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
-- **Routed By:** `$doc`, `$d`, doc framing, and the documentation semantic topic on its 0.85 override. Every Doc route runs the source-authority and conflict gate before drafting, including under Quick energy
+- **Routed By:** a document named in words, doc framing, and the documentation semantic topic on its 0.85 override. Every Doc route runs the source-authority and conflict gate before drafting, including under Quick energy
 - **Hands Off To:** `references/interactive-mode.md` when that gate returns BLOCKED on a missing field, an unresolved source conflict or a claim whose subject no supplied source covers, which returns here once the answer clears the gate
 
 ---
@@ -57,17 +57,16 @@ Use another mode when the requested artifact is different:
 - "Create a task to write engineering documentation" remains Task Mode because the requested artifact is a task
 - UI feedback or design refinement remains Task Mode unless the user explicitly asks for a document
 
-### Commands
+### Doc Requests
 
-- **Primary command:** `$doc`
-- **Short alias:** `$d`
-- **Energy override:** `$quick` or `$q` may accompany either Doc command
+- **Named by:** write a runbook, document how X works, write engineering docs, create an API reference, schrijf een runbook
+- **Energy override:** a quick wish may accompany a Doc request and changes the energy only
 - **Output:** One markdown product or engineering documentation artifact
 - **Thinking:** Rigor scales with the selected energy
-- **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, with or without a command. A command picks the artifact and neither adds nor removes a question, so `$doc` and `$d` draft in the first reply when the request and its sources settle those fields. `$quick` or `$q` skips routine intake as well, and only as far as Quick Energy below allows
+- **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, whether or not a document is named. A named artifact picks the artifact and neither adds nor removes a question, so a complete Doc request drafts in the first reply when the request and its sources settle those fields. A quick wish skips routine intake as well, and only as far as Quick Energy below allows
 - Stopping to ask still produces a file. Export the question in this mode's lane as `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
-Command recognition belongs to the Product Owner router. `$doc` and `$d` are exact, standalone tokens. Strings such as `$document`, `$docs`, `$debug`, or text that merely contains `$d` are not Doc commands.
+Artifact recognition belongs to the Product Owner router, which reads the request's plain words. `references/router-contract.md` owns the exact wordings.
 
 ### Core Rules
 
@@ -364,7 +363,7 @@ Use a Narrative overview when the reader needs orientation and story rather than
 
 Quick is an energy override, not a document type.
 
-- `$quick $doc …` and `$doc $quick …` both mean Doc intent with Quick energy
+- A quick wish beside a Doc request, in any order, means Doc intent with Quick energy
 - Quick may choose the narrowest useful shape, reduce detail, omit optional sections, and use safe formatting defaults
 - Quick does not change current behavior into proposal, or proposal into current behavior
 - Quick does not bypass source classification, factuality, status, conflict, or refinement-fidelity gates

@@ -8,6 +8,16 @@
 
 Product Owner turns rough notes, screenshots and pasted text into backlog work your team can pick up straight away. It writes tasks, subtasks, design briefings, bug reports, Stories, Epics and product or engineering docs. It also draws diagrams on FigJam boards: user flows, processes, architectures, sequences, state machines, data models and plans.
 
+Say what you need in your own words, for example:
+
+```text
+make a ticket for the creator payout pause
+write a user story for saved searches
+can you look at the onboarding emails?
+```
+
+Product Owner works out the rest and asks one question when the answer would change the result.
+
 Two habits run through every request. It asks before it guesses, in one combined question rather than a drip of them. And it writes nothing to ClickUp or Figma until you say yes in the same chat.
 
 Pick by where you chat with Claude:
@@ -18,7 +28,7 @@ Pick by where you chat with Claude:
 | Claude Desktop or claude.ai, no connector | Every draft, and a diagram as a checked Mermaid model to keep |
 | Claude Code, Codex, OpenCode or another terminal agent | The same drafts saved under `export/`, set up as `README.md` describes |
 
-New here? Section 2 sets up either route and connects ClickUp and Figma once per account. Everything else works without them. Type each command on one line in a terminal, from the repository folder.
+New here? Section 2 sets up either route and connects ClickUp and Figma once per account. Everything else works without them. Run each setup step on one line in a terminal, from the repository folder.
 
 ---
 
@@ -50,7 +60,7 @@ Writing tickets, stories and docs needs no package and no API key.
 3. Ask for a task:
 
    ```text
-   $task I need a task for the creator payout pause feature.
+   I need a task for the creator payout pause feature.
    ```
 
    A feature name is not a scope, so the first reply saves one question as `export/001 - task-creator-payout-pause-clarification.md` and drafts nothing. Answer it in one message and the task lands in `export/002 - task-creator-payout-pause.md`.
@@ -108,27 +118,27 @@ Then import the bridge plugin once in Figma Desktop and run `figma-ds-cli connec
 
 ## 3. ASK FOR AN ARTIFACT
 
-### Pick a Command
+### Ask In Plain Words
 
-Start a message with a command, or describe what you want in plain words. "Write a bug for the login loop" and "document how payouts work" route just as well as `$bug` and `$doc`. A few more you can send as written:
+Describe what you want in plain words, and Product Owner works out the rest. It asks one question when the answer would change the result. A few you can send as written:
 
-- `$task I need a task for the creator payout pause feature.` starts with one question, because a feature name alone gives no scope. Say what should change and for whom, and it drafts at once
-- `$quick $task Add a "Copy link" button to the share sheet` accepts smart defaults and drafts at once
+- `I need a task for the creator payout pause feature.` starts with one question, because a feature name alone gives no scope. Say what should change and for whom, and it drafts at once
+- `Add a "Copy link" button to the share sheet. Make it quick.` accepts smart defaults and drafts at once
 - `write a Story for saved searches and break it into tasks` returns a Story and its tasks together
 - `turn this QA feedback on the booking flow into tickets` returns feedback tickets
 - `put the launch plan on a FigJam gantt chart` draws a board, as Section 4 shows
 
-| Command | Short | Result |
-| --- | --- | --- |
-| `$task` | `$t` | A development task with its requirements and QA checklist |
-| `$task --subtask` | none | A subtask under a parent task |
-| `$briefing` | none | A design briefing for the Product Design team |
-| `$bug` | `$b` | A bug report with steps, expected behavior and evidence |
-| `$story` | `$s` | A Story with numbered Given/When/Then acceptance criteria. `$prd` and `$p` work too |
-| `$epic` | `$e` | An Epic with its goal and scope, ready to split into Stories |
-| `$doc` | `$d` | A guide, catalog, behavior reference, runbook, API reference or proposal |
-| `$flow` | `$figjam` | A diagram on a FigJam board, covered in Section 4 |
-| `$quick` | `$q` | Place it before any command for the leanest draft with smart defaults |
+| What you say | Result |
+| --- | --- |
+| "make a ticket for ...", "task fix the login flow" | A development task with its requirements and QA checklist |
+| "a subtask of ...", "a child task under ..." | A subtask under a parent task |
+| "create a briefing for ..." | A design briefing for the Product Design team |
+| "log a bug about ...", "the app freezes when ..." | A bug report with steps, expected behavior and evidence |
+| "write a user story ...", "write a PRD for ..." | A Story with numbered Given/When/Then acceptance criteria |
+| "write an epic for ..." | An Epic with its goal and scope, ready to split into Stories |
+| "write a runbook for ...", "document how X works" | A guide, catalog, behavior reference, runbook, API reference or proposal |
+| "draw the flow ...", "a FigJam diagram of ..." | A diagram on a FigJam board, covered in Section 4 |
+| "quick ticket ...", "make it quick" | The leanest draft with smart defaults, beside any wish above |
 
 Need a Story and its tasks together? Ask for both in one message, such as "write a Story for saved searches and break it into tasks". The Story arrives with one task file per task, under one number.
 
@@ -140,7 +150,7 @@ Most requests start with one question, and nothing is drafted until you answer i
 
 Answer in one message and the next reply is the draft. Gaps with a safe default are filled and listed for you to check, so small things never trigger a second round of questions. Only a source conflict, a source you promised but have not sent or a decision you called unsettled can hold the draft again.
 
-Titles follow your backlog: a label joined by ` - ` from broad to specific, with no date. A task, subtask or bug leads with the team that builds it, `FE`, `BE`, `FS`, `DATA` or `DS`, so the question asks for the team when your request names none. A Story leads with the app, an Epic with `Epic` and a briefing with `Briefing`. Under `$quick` no question is asked and the title leaves the team out. A title you give is used as written.
+Titles follow your backlog: a label joined by ` - ` from broad to specific, with no date. A task, subtask or bug leads with the team that builds it, `FE`, `BE`, `FS`, `DATA` or `DS`, so the question asks for the team when your request names none. A Story leads with the app, an Epic with `Epic` and a briefing with `Briefing`. On a quick request no routine question is asked and the title leaves the team out. A title you give is used as written.
 
 ### What Comes Back
 
@@ -158,7 +168,7 @@ The default is a Standard pass, which weighs the work from at least three angles
 
 | Say | Energy | What changes |
 | --- | --- | --- |
-| `$quick`, "quick" or "just do it" | Quick | Skips routine questions and fills safe defaults. Never skips a promised source or an unsettled decision |
+| "make it quick", "quick" or "just do it" | Quick | Skips routine questions and fills safe defaults. Never skips a promised source or an unsettled decision |
 | Nothing | Standard | The full pass, with one question when something is missing |
 | "go deep", "think longer" or "full depth" | Deep | Weighs all five angles: user, business, technical, risk and delivery. Consults your sources more broadly |
 | "skip depth" | Raw | Skips the thinking pass and goes straight to the draft |
@@ -188,15 +198,15 @@ When two types fit, such as an architecture and a sequence for the same system, 
 ### Ask for a Board
 
 ```text
-$flow the location change from these screenshots
+draw the flow of the location change from these screenshots
 make a FigJam flow from the signup doc
-$figjam the booking status lifecycle from the bookings doc
+a FigJam diagram of the booking status lifecycle from the bookings doc
 put the launch plan on a FigJam gantt chart
 ```
 
 Before it models anything, it interviews you in short rounds until the Brief is ready to draw. The Brief holds nine rows, opening with who reads the board, the one question it answers and what that reader should decide afterwards. Every question shows its reading of your sources and a recommended answer, so "use your recommendations" is always a valid reply. An unanswered row proceeds on that recommendation, marked assumed.
 
-Standard energy caps the interview at three rounds and Deep at five. With `$quick` there are no rounds: it sends one proposed Brief with every inferred row marked, and an offer to draw unless you correct it.
+Standard energy caps the interview at three rounds and Deep at five. With a quick wish there are no rounds: it sends one proposed Brief with every inferred row marked, and an offer to draw unless you correct it.
 
 Three settings shape the board, each with a default you can override in plain words:
 
@@ -288,9 +298,9 @@ When more than one list could fit, the offer names them and asks which.
 
 ## 7. CHECK THAT IT WORKS
 
-**ClickUp.** Ask `$quick $task Add a "Copy link" button to the share sheet`. The reply renders the task and closes on the ClickUp offer. Name a target and allow the ClickUp tools if Claude asks. The reply then names what it created and confirms the body it read back matches.
+**ClickUp.** Ask `Add a "Copy link" button to the share sheet. Make it quick.` The reply renders the task and closes on the ClickUp offer. Name a target and allow the ClickUp tools if Claude asks. The reply then names what it created and confirms the body it read back matches.
 
-**Figma.** Ask `$quick $flow Draw a user flow for resetting a password: the sign-in page, a forgot-password link, an email with a reset link and a new-password page.`
+**Figma.** Ask `Draw the flow for resetting a password: the sign-in page, a forgot-password link, an email with a reset link and a new-password page. Make it quick.`
 
 1. The first reply is the playback: one proposed Brief with the rows it assumed and an offer to draw. Answer `Yes`. Nothing is written yet.
 2. The gate follows as its own reply and names your Figma plan. Answer `Yes` and allow the Figma tools if Claude asks.
@@ -320,7 +330,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
    It reads a cached clone of the public repository, so no checkout of Skilled is needed. It prints a `rebuild:` line for any server whose source or dependencies moved, and those lines run before the gates. `--package NAME` limits the run to one entry and `--ref REF` reads another branch, tag or commit. [scripts/README.md](./scripts/README.md) Section 5 covers the rest, including how to vendor a new skill.
 3. If you use a Project, paste the new `claude project/Custom Instructions.md` into its instructions and re-upload every changed file in `claude project/knowledge/` under the same filename. A Project reads hand-written copies of the skill files, so a change to a template reaches it only after you upload its knowledge file. The live Project is a separate manual upload.
 4. Run the checks in Section 7 again.
-5. Read the newest release notes to see what changed: `changelog/v1.0.42.0.md` for the hub, `sk-product-owner/changelog/v1.2.26.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.23.0.md` for the FigJam packet.
+5. Read the newest release notes to see what changed: `changelog/v1.0.46.0.md` for the hub, `sk-product-owner/changelog/v1.2.28.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.24.0.md` for the FigJam packet.
 
 ---
 
@@ -338,8 +348,8 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
 | A sign-in loop or an access error | The connector's sign-in expired or lacks workspace access | Remove and add the connector again under **Settings > Connectors** |
 | It mentions `figma-ds-cli` or Figma Desktop | That is the terminal route, which a Project cannot run | Add the Figma connector, as Section 2 shows. `README.md` sets up the desktop route for terminal agents |
 | A ClickUp tool error that names a parameter | ClickUp changed its tool fields | It reads tool names from the connector at run time. Report the error with the tool name |
-| `$task` or `$bug` replies with a question | The scope, a promised source or a decision is missing | Answer in one reply, or resend with `$quick` to accept smart defaults for the scope |
-| The request routed to the wrong artifact | A token is not an exact command, or framing outranked a topic word | Use one exact command. In a terminal, check it with `python3 benchmark/router/route_contract.py --request "<request>"` |
+| A ticket or bug request replies with a question | The scope, a promised source or a decision is missing | Answer in one reply, or ask for a quick pass to accept smart defaults for the scope |
+| The request routed to the wrong artifact | Framing outranked a topic word, or no artifact was named | Name the artifact in plain words. In a terminal, check it with `python3 benchmark/router/route_contract.py --request "<request>"` |
 | No `Path:` or `Verified:` line in a terminal reply | The read-back failed twice | Treat the artifact as undelivered and rerun the request |
 
 `README.md` Section 15 lists the rest, such as a Doc request that stops before drafting and a Story with no Requirements section.
@@ -349,7 +359,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
 ## 10. RELATED RESOURCES
 
 - [README.md](./README.md): What Product Owner is, how it works and the full setup for terminal agents
-- [AGENTS.md](./AGENTS.md): The entry point, export protocol and command registry your agent follows
+- [AGENTS.md](./AGENTS.md): The entry point, export protocol and routing rules your agent follows
 - [sk-create-figjam/SKILL.md](./sk-create-figjam/SKILL.md): The FigJam diagram workflow and the Figma tools it calls
 - [sk-product-owner/SKILL.md](./sk-product-owner/SKILL.md): The rules behind every task, briefing, bug, Story, Epic and doc
 - [claude project/README.md](./claude%20project/README.md): What the Project contains and how to upload it

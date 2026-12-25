@@ -31,17 +31,16 @@ Use another mode when the requested artifact is different:
 
 Research and feasibility spikes: work whose deliverable is a decision rather than shipped behavior is usually Task Mode, or Doc Mode when the deliverable is a written recommendation. When the team prefers to keep a spike on the Story surface, write it as a Story with acceptance criteria that assert the documented decision.
 
-### Commands
+### Story And Epic Requests
 
-- **Story commands:** `$story` (primary) and `$s` (short alias). `$prd` and `$p` are kept back-compat aliases for the same Story intent, because existing prompts and habits use them
-- **Epic commands:** `$epic` (primary), `$e` (short alias) select Story Mode with the Epic shape
-- **Energy override:** `$quick` or `$q` may accompany any of these
+- **Named by:** write a user story, write a PRD, turn this into a PRD, make a draft for PM for the Story shape, and write an epic for the Epic shape
+- **Energy override:** a quick wish may accompany any of these and changes the energy only
 - **Output:** One markdown artifact in the Barter house format
 - **Thinking:** Rigor scales with the selected energy
-- **Interactive behavior:** Ask one consolidated question only when role, value, requirement shape or artifact kind cannot be established safely, with or without a command. A command picks the artifact and neither adds nor removes a question, so `$story`, `$s`, `$prd`, `$p`, `$epic` and `$e` draft in the first reply when the request and its sources settle those fields, with each safe default listed under Open items. `$quick` or `$q` skips routine intake as well
+- **Interactive behavior:** Ask one consolidated question only when role, value, requirement shape or artifact kind cannot be established safely, whether or not an artifact is named. A named artifact picks the artifact and neither adds nor removes a question, so a complete Story or Epic request drafts in the first reply when the request and its sources settle those fields, with each safe default listed under Open items. A quick wish skips routine intake as well
 - Stopping to ask still produces a deliverable. Render the question as its own Deliverable Block in this mode's lane, labelled `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
-`$story`, `$s`, `$prd`, `$p`, `$epic` and `$e` are exact, standalone tokens. Strings such as `$stories`, `$prds`, `$epics`, `$sort`, `$email`, `$e.md`, or text that merely contains `$s` or `$e` are not Story Mode commands.
+Artifact recognition belongs to the kernel's Router Code, which reads the request's plain words and owns the exact wordings.
 
 ### Core Rules
 
@@ -99,13 +98,13 @@ strings. What survives is the one exact string the source did give.
 
 Resolve the shape before drafting. Story and Epic are artifact **kinds**, not size tiers: detail scales with the supplied scope, the section order never changes. They differ in four places: the opening (Story opens on `## Problem` and `## Solution`, Epic on a `## About` umbrella holding `#### Problem`, `#### Goal` and `#### Solution`), the close of Solution (Story closes it on an `**Expected outcomes**` label, Epic follows it from `#### Goal`), the middle section (Story has `## Requirements`, Epic has `## Scope`) and the altitude of the acceptance criteria (Story verifies screens, Epic states release outcomes). Everything else is shared.
 
-- **Story:** one feature area with a few outcome-led acceptance criteria and hard requirements where the delivery has them. Selected by `$story`, `$s`, `$prd`, `$p`, "write a PRD/story", "write a draft", "draft for PM", or a plain `# {Persona} - {Area} - {Feature}` H1. Carries `**Expected outcomes**` and, only when there are hard constraints to state, `## Requirements`
-- **Epic:** an initiative split across child stories, where requirements live in the children. Selected by `$epic`, `$e`, "write an epic", or an `# Epic - …` H1. Carries `#### Goal` and `## Scope`, keeps acceptance criteria at release level, and has **no** `## Requirements` section by default
+- **Story:** one feature area with a few outcome-led acceptance criteria and hard requirements where the delivery has them. Selected by a story or PRD wish, "write a PRD/story", "write a draft", "draft for PM", or a plain `# {Persona} - {Area} - {Feature}` H1. Carries `**Expected outcomes**` and, only when there are hard constraints to state, `## Requirements`
+- **Epic:** an initiative split across child stories, where requirements live in the children. Selected by an epic wish, "write an epic", or an `# Epic - …` H1. Carries `#### Goal` and `## Scope`, keeps acceptance criteria at release level, and has **no** `## Requirements` section by default
 
 Selection rules:
 
-- An explicit artifact command wins over framing. `$epic` or `$e` selects Epic. `$story`, `$s`, `$prd` or `$p` selects Story. An Epic noun inside a Story command's subject does not override the command: `$story for the onboarding epic` stays a Story, and `$epic based on these stories` stays an Epic. If both a Story and an Epic signal appear together (for example `$prd $epic`), the explicit Epic signal selects the Epic shape. An explicit Epic signal is `$epic`/`$e`, epic framing, or an `Epic -` H1
-- With no command, natural framing decides: "write/create/refine an epic" selects Epic, and "write a PRD / user story / turn this into a PRD" selects Story. Draft wording ("write a draft", "draft for PM", "give the PM a draft") also selects Story, because the pre-PM draft is retired and a Story is what such a request now wants
+- An artifact named in plain words wins over framing. An epic wish selects Epic. A story or PRD wish selects Story. An Epic noun inside a Story wish's subject does not override the wish: "a story for the onboarding epic" stays a Story, and "an epic based on these stories" stays an Epic. If both a Story and an Epic signal appear together, the explicit Epic signal selects the Epic shape. An explicit Epic signal is an epic wish, epic framing, or an `Epic -` H1
+- With no artifact named, natural framing decides: "write/create/refine an epic" selects Epic, and "write a PRD / user story / turn this into a PRD" selects Story. Draft wording ("write a draft", "draft for PM", "give the PM a draft") also selects Story, because the pre-PM draft is retired and a Story is what such a request now wants
 - One qualifier inside a phrase never changes the shape. "Write a full story" is the same request as "write a story", and "turn this into a quick PRD" the same as "turn this into a PRD"
 - A zero-requirements request is valid: it signals the Epic shape, not a malformed Story. Only ask for a concrete requirement when the request clearly wants a Story but supplies none
 - An explicitly stated requirement count or child-story set is authoritative. Clauses, actions, states, edge cases and acceptance checks inside a stated requirement do not create extra requirements. If supplied source labels a conflicting set, include the conflict in the one consolidated intake question. Never silently override the user's count
@@ -179,7 +178,7 @@ Acceptance criteria are the same in both shapes: `1 )` numbering, few and outcom
 
 ### Step 1: Establish the Contract
 
-Identify the artifact kind (Story or Epic), the user role and the value clause. For a Story, identify the outcomes the user has to be able to rely on, which surfaces they sit on, and any hard constraint the source names: a format, a limit, a platform, an integration, a rule, with its technical identifiers. For an Epic, identify the child-story set and the Goal. Also identify whether outcomes share a mechanism, any supplied evidence, links or source material, and the requested depth or Quick energy. If artifact kind, role, value or requirement shape cannot be established safely, ask the one consolidated question and wait. When all four are established, draft, with or without a command.
+Identify the artifact kind (Story or Epic), the user role and the value clause. For a Story, identify the outcomes the user has to be able to rely on, which surfaces they sit on, and any hard constraint the source names: a format, a limit, a platform, an integration, a rule, with its technical identifiers. For an Epic, identify the child-story set and the Goal. Also identify whether outcomes share a mechanism, any supplied evidence, links or source material, and the requested depth or Quick energy. If artifact kind, role, value or requirement shape cannot be established safely, ask the one consolidated question and wait. When all four are established, draft, whether or not an artifact is named.
 
 Before drafting, list every hard value the source states, in the source's own grouping and notation: sizes, spacings, heading levels, limits, exact strings the requester types, button type and order, toasts and other confirmations, platforms, integrations, and for each screen the flows the source says reuse it. Walk the source top to bottom and list a line that sits above the first heading or belongs to no screen section under the surface it changes, so the list has as many entries as the source has changes. That list is the input to Requirements. Account for every entry in the draft, either as a constraint item or as a line in the delivery response naming it deliberately out of scope. A supplied value that appears in neither is a defect rather than an editorial judgement. A screenshot the requester supplies is source material like any other line, and what it supplies is its values, its states and the order of its elements. It does not supply its copy, its labels, its layout, its composition or a paraphrase of what it communicates, because the design link already carries those and an item repeating them fixes nothing a build could get wrong. The one string a screenshot supplies is the string the requester says is the change, quoted once.
 
@@ -378,7 +377,7 @@ Never overwrite the supplied source.
 
 ### Story With Nested Tasks
 
-Story Mode owns the Story-with-tasks path and the Story-to-Task boundary. A new Story asked for with its task breakdown is one dependent deliverable, rendered in one numbered folder with each Task named `[###].[n] - task-[description].md` in the Story's task order. It needs no question about which artifact to make. Two explicit artifact commands such as `$story $task` remain a conflict routed to Interactive Mode. The bundle applies to a new Story only, because a refined Story keeps its source filename.
+Story Mode owns the Story-with-tasks path and the Story-to-Task boundary. A new Story asked for with its task breakdown is one dependent deliverable, rendered in one numbered folder with each Task named `[###].[n] - task-[description].md` in the Story's task order. It needs no question about which artifact to make. Two artifact wishes that conflict, such as a story wish beside a task wish, remain a conflict routed to Interactive Mode. The bundle applies to a new Story only, because a refined Story keeps its source filename.
 
 Its export-equivalent paths name one folder under one number:
 

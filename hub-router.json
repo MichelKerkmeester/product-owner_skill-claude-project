@@ -1,6 +1,6 @@
 {
   "skill": "product-owner",
-  "version": "1.0.45.0",
+  "version": "1.0.46.0",
   "routerPolicy": {
     "defaultMode": "sk-product-owner",
     "ambiguityDelta": 1,
@@ -22,15 +22,6 @@
     "defaultResourceSemantics": "fallback-only",
     "defaultResourceContract": "A routed request loads exactly the selected mode's declared resources. defaultResource is consulted only when the root ROUTER.md matches no intent, and then only as the suggestion offered beside the clarifying question.",
     "stageOneOrder": [
-      {
-        "id": "packet-commands",
-        "kind": "commands",
-        "reads": [
-          "routerPolicy.packetCommands",
-          "routerPolicy.energyCommands",
-          "routerPolicy.defaultMode"
-        ]
-      },
       {
         "id": "artifact-request-before-opening-signal",
         "kind": "artifact-request",
@@ -78,16 +69,6 @@
           "routerPolicy.defaultMode"
         ]
       }
-    ],
-    "packetCommands": {
-      "sk-create-figjam": [
-        "$flow",
-        "$figjam"
-      ]
-    },
-    "energyCommands": [
-      "$quick",
-      "$q"
     ],
     "negations": [
       "not",
@@ -245,8 +226,15 @@
     "figjam-aliases": {
       "keywords": [
         "figjam",
-        "figma.com/board"
-      ]
+        "figma.com/board",
+        "draw the flow",
+        "teken de flow",
+        "flowchart",
+        "stroomschema",
+        "flow diagram",
+        "user flow uittekenen"
+      ],
+      "note": "The FigJam signals. A request naming one starts in the FigJam packet when no Product Owner artifact request comes first, because the packet draws the board. The plain flow requests draw the flow and teken de flow name the output in words, the way figjam and a board link do, and so does a drawing named by its common word (flowchart, stroomschema, flow diagram, user flow uittekenen). Bare flow stays out: it names no board."
     },
     "clickup-aliases": {
       "keywords": [

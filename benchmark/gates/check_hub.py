@@ -76,11 +76,6 @@ FRONTMATTER_NAME = re.compile(r"^name:\s*(.+)$", re.M)
 FIGMA_FIXTURE_LABEL = "the existing figma Task fixture"
 FIGMA_FIXTURE_INTENT = "TASK"
 STAGE_ONE_RULES = (
-    ("packet-commands", "commands", {
-        "routerPolicy.packetCommands",
-        "routerPolicy.energyCommands",
-        "routerPolicy.defaultMode",
-    }),
     ("artifact-request-before-opening-signal", "artifact-request", {
         "vocabularyClasses.artifact-request-verbs",
         "vocabularyClasses.artifact-request-fillers",
@@ -302,22 +297,9 @@ def check_hub() -> list[str]:
                 isinstance(word, str) and word.strip() for word in words
             ):
                 problems.append(f"hub-router.json vocabulary class {cls} for {name} is not a non-empty list of phrases")
-    for key in ("negations", "energyCommands"):
+    for key in ("negations",):
         if not isinstance(policy.get(key), list) or not policy.get(key):
             problems.append(f"hub-router.json routerPolicy needs a non-empty {key} list")
-    commands = policy.get("packetCommands")
-    if not isinstance(commands, dict):
-        problems.append("hub-router.json routerPolicy needs a packetCommands object")
-    else:
-        for name, values in sorted(commands.items()):
-            if name not in names or name == default:
-                problems.append(
-                    f"hub-router.json packetCommands names {name}, which is not a non-default registry mode"
-                )
-            elif not isinstance(values, list) or not values or not all(
-                isinstance(value, str) and value.startswith("$") for value in values
-            ):
-                problems.append(f"hub-router.json packetCommands for {name} are not a list of $ commands")
     return problems
 
 
@@ -405,29 +387,32 @@ def _artifact_request_matches(router: dict, rule: dict, text: str) -> bool:
     return False
 
 
+def normalize_input(text: str) -> str:
+    # Mirrored with the packet router: a curly apostrophe and a phone short
+    # form read as the plain words they name, before any matching, and an old
+    # `$shortcut` habit reads as the plain word it names.
+    text = text.replace("\u2019", "'")
+    text = re.sub(r"\bpls\b", "please", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bu\b", "you", text, flags=re.IGNORECASE)
+    text = re.sub(r"\$([A-Za-z]{2,})", r"\1", text)
+    return re.sub(r"\$[A-Za-z](?![\w])", "", text)
+
+
 def route_stage_one(request: str, router: dict) -> str:
     """Execute the hub-router.json stage-one rules in their declared order."""
     policy = router["routerPolicy"]
     default = policy["defaultMode"]
     signals = {mode: class_keywords(router, mode) for mode in router["routerSignals"] if mode != default}
-    # A curly apostrophe and a doubled space are the same request as their plain forms.
-    text = " ".join(request.lower().replace("’", "'").split())
-    tokens = set(re.findall(r"(?<!\S)\$[a-z][\w-]*", text))
-    energy_commands = {word.lower() for word in policy["energyCommands"]}
+    # A curly apostrophe, a phone short form and a doubled space are the same
+    # request as their plain forms. A line break is kept, because it ends a
+    # clause: a negator counts only inside its own clause.
+    text = re.sub(r"[^\S\n]+", " ", normalize_input(request.lower())).strip()
     default_words = class_keywords(router, default)
     negations = {word.lower() for word in policy["negations"]}
 
     for rule in policy["stageOneOrder"]:
         kind = rule["kind"]
-        if kind == "commands":
-            commands = tokens - energy_commands
-            if commands:
-                owners = [
-                    mode for mode, words in policy["packetCommands"].items()
-                    if commands <= {word.lower() for word in words}
-                ]
-                return owners[0] if len(owners) == 1 else default
-        elif kind == "artifact-request":
+        if kind == "artifact-request":
             if _artifact_request_matches(router, rule, text):
                 return default
         elif kind == "opening-signal":
@@ -443,8 +428,9 @@ def route_stage_one(request: str, router: dict) -> str:
         elif kind == "single-signal":
             hits = set()
             # A full stop ends a clause only before a space or the end, so the dots in a
-            # figma.com/board link stay inside the clause that carries the signal.
-            for clause in re.split(r"[,;:!?]|\.(?=\s|$)", text):
+            # figma.com/board link stay inside the clause that carries the signal. A line
+            # break ends a clause outright.
+            for clause in re.split(r"[,;:!?\n]|\.(?=\s|$)", text):
                 for mode, phrases in signals.items():
                     for phrase in phrases:
                         for match in _word(phrase).finditer(clause):
@@ -665,12 +651,15 @@ def self_test() -> int:
             hub_router.write_text(clean, encoding="utf-8")
             cases_path.write_text(clean_cases, encoding="utf-8")
 
-            clean = _edit_json(
-                hub_router,
-                lambda data: data["routerPolicy"]["packetCommands"].update({"sk-create-figjam": ["$figjam"]}),
-            )
+            def drop_figjam(data: dict) -> None:
+                """Remove the word figjam from the FigJam packet's signals."""
+                words = data["vocabularyClasses"]["figjam-aliases"]["keywords"]
+                data["vocabularyClasses"]["figjam-aliases"]["keywords"] = [
+                    word for word in words if word != "figjam"
+                ]
+            clean = _edit_json(hub_router, drop_figjam)
             results.append(
-                ("a Flow command missing from packetCommands fails its gold row", check_hub() == [] and check() == 1)
+                ("a Flow signal missing from the vocabulary fails its gold row", check_hub() == [] and check() == 1)
             )
             hub_router.write_text(clean, encoding="utf-8")
 

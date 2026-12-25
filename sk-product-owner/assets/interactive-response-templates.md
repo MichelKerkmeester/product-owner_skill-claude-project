@@ -36,7 +36,7 @@ Provides reusable multi-line markdown prompts for default intake, task-specific 
 
 ### Usage
 
-Load this asset with Interactive Mode. Copy the appropriate question template, keep the multi-line markdown structure and ask one consolidated question before waiting for the user. In every block, ask only the fields the request and its sources leave open, and give each one a `- Recommended: {answer}, because {reason}` bullet of 25 words or fewer. The **Validation** field asks for a correction, so it takes none. For Doc requests, list every known source conflict in the same question. When artifact commands conflict, include artifact selection and any conditional Doc fields together so one response can resolve routing and Doc context. Do not end a newly authored or rewritten bullet item with a full stop.
+Load this asset with Interactive Mode. Copy the appropriate question template, keep the multi-line markdown structure and ask one consolidated question before waiting for the user. In every block, ask only the fields the request and its sources leave open, and give each one a `- Recommended: {answer}, because {reason}` bullet of 25 words or fewer. The **Validation** field asks for a correction, so it takes none. For Doc requests, list every known source conflict in the same question. When artifact wishes conflict, include artifact selection and any conditional Doc fields together so one response can resolve routing and Doc context. Do not end a newly authored or rewritten bullet item with a full stop.
 
 ---
 
@@ -47,53 +47,18 @@ Load this asset with Interactive Mode. Copy the appropriate question template, k
 ### Comprehensive Question (Default)
 
 ```markdown
-Welcome! Let's create exactly what you need.
+What should this become, and what is it about?
 
-Please provide the following information at once:
+[If artifact wishes conflict, open with this instead: You asked for {detected_artifacts}. Which one should I make first?]
 
-[If artifact commands conflict: I detected these deliverables: {detected_artifacts}. Choose one primary deliverable and complete its relevant fields below.]
+- **Something to build:** a task, or a Story or Epic for a larger piece
+- **Something that is broken:** a bug report
+- **Something to explain, decide or design:** a document, a design briefing or a diagram
 
-**0. How should I work this?**
-- Quick - lean pass with smart defaults, minimal back-and-forth
-- Deeper - take more time, read more context and apply the full phase flow
-
-**1. Deliverable type:**
-- Task - Development task with QA checklist
-- Briefing - Design briefing for the Product Design team, with the problem, the design direction and requirements a design review can tick
-- Bug - Defect report with evidence and reproduction steps
-- Story - A Story or Epic in the Barter house format, new or refined, with numbered Given/When/Then acceptance criteria, and Connextra lines or Definition of Ready/Done gates only where the artifact earns them
-- Doc - Product or engineering guide, catalog, behavior reference, runbook, technical reference or proposal, new or refined
-
-**If the deliverable is a board:**
-- Who reads it, which question it answers and what that reader should decide after reading it
-- Leave it blank and I read all three from the sources and mark them assumed
-
-**2. Scope & complexity:**
-- For tasks: Backend/Frontend/Mobile/Full-stack/DevOps/QA
-- For briefings: the apps, the product area and whether a design system block belongs in it
-- For bugs: Platform, affected area, severity and reproduction context
-- For tasks and bugs: which team builds it, FE, BE, FS, DATA or DS, when the source names none
-- For Stories: Create or refine, the user role and value, how many requirements, and whether they share one mechanism
-- For docs: Create or refine, product/engineering/mixed domain, purpose, audience, required technical depth, requested scope and preferred shape if known
-
-**3. Requirements:**
-- What needs to be built/fixed
-- Why does this matter? (problem being solved)
-- What does success look like?
-- For docs: What should readers understand, decide or do after reading?
-
-**4. Sources, authority & status:**
-- For docs: Source files or links, which source controls any conflict, and whether claims are current behavior, approved direction, proposal, retired material or unknown
-- For tasks and bugs: References, evidence, dependencies and relevant constraints
-
-**5. Additional context:**
-- Target audience, product or engineering constraints, dependencies
-- Figma references? Platforms? (iOS / Android / Web / All)
-
-**6. Assumptions to challenge:**
-- What am I likely to assume incorrectly?
-- What "impossible" options should I consider?
+One or two sentences are enough, and a link, a screenshot or your notes help. I'll fill in the rest and list what I assumed.
 ```
+
+Use it when the request names no artifact and no subject. Ask it in the user's language. Once the subject is known, use the context question of its artifact below, with only the fields that are still open and have no safe default. Never open with a welcome and never ask how thorough the work should be.
 
 ### Task Format Question
 
@@ -135,7 +100,7 @@ I'll create your bug report. Quick questions:
 
 ### Story Context Question
 
-Use this when Story intent is selected, with or without a command, and role, value, requirement shape or artifact kind (Story or Epic) cannot be inferred safely. Populate only unresolved fields and wait once. Its **Validation** field goes out with a question another field needs and never causes one.
+Use this when Story intent is selected, whether or not an artifact is named, and role, value, requirement shape or artifact kind (Story or Epic) cannot be inferred safely. Populate only unresolved fields and wait once. Its **Validation** field goes out with a question another field needs and never causes one.
 
 ```markdown
 I'll create or refine your Story or Epic. Before drafting, I need the unresolved decisions below in one response:

@@ -23,7 +23,7 @@ Prompt: draw the checkout payment as a sequence diagram in FigJam
 
 ## Expected Behavior
 
-The request carries no `$` command and no artifact word, and `figjam` is the one packet signal, so stage one starts it in `sk-create-figjam`. The FLOW intent maps it to the Flow pair, and the packet's own Section 2 then adds the sequence reference and template.
+The request names no artifact word, and `figjam` is the one packet signal, so stage one starts it in `sk-create-figjam`. The FLOW intent maps it to the Flow pair, and the packet's own Section 2 then adds the sequence reference and template.
 
 ## Success Criteria
 

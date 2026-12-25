@@ -2,7 +2,7 @@
 id: MT-002
 category: hub_routing
 stage: routing
-title: "The Flow command routes to sk-create-figjam"
+title: "A flow request in plain words routes to sk-create-figjam"
 expected_intent: sk-create-figjam
 expected_resources:
   - sk-create-figjam/references/flow-mode.md
@@ -17,13 +17,13 @@ created: 2026-10-20
 version: 1.0.0.0
 ---
 
-# MT-002: The Flow command routes to sk-create-figjam
+# MT-002: A flow request in plain words routes to sk-create-figjam
 
-Prompt: $flow the location change from these screenshots
+Prompt: draw the flow of the location change from these screenshots
 
 ## Expected Behavior
 
-`$flow` is the only `$` command and it belongs to `routerPolicy.packetCommands` for `sk-create-figjam`, so stage one starts the request there, and the FLOW intent maps it to the Flow pair.
+The request opens with "draw the flow", a keyword of the `figjam-aliases` class for `sk-create-figjam`, so stage one starts the request there, and the FLOW intent maps it to the Flow pair. The same sentence is a gold row in `benchmark/hub-routing-cases.json`.
 
 ## Success Criteria
 

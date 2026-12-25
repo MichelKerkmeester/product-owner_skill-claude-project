@@ -21,7 +21,7 @@ reader parses to decide what loads.
 
 ## 1. OVERVIEW
 
-A request for a Task, a design Briefing, a Bug, a Doc, a Story or PRD, an Epic or a clarification reaches sk-product-owner once the hub picks this packet, and this router binds it to one artifact mode by its command or its framing, or to Interactive Mode when two artifacts compete or none is named. A single Flow route hands off to `sk-create-figjam`, and an artifact that also asks for a FigJam board loads the artifact first and Flow Mode second.
+A request for a Task, a design Briefing, a Bug, a Doc, a Story or PRD, an Epic or a clarification reaches sk-product-owner once the hub picks this packet, and this router binds it to one artifact mode by its plain wording or its framing, or to Interactive Mode when two artifacts compete or none is named. A single Flow route hands off to `sk-create-figjam`, and an artifact that also asks for a FigJam board loads the artifact first and Flow Mode second.
 
 The router answers one question: given a request, which packet-local resources load, in what order, and what happens when nothing matches. The hub [`../ROUTER.md`](../ROUTER.md) maps the packet's intents to leaves, and this file routes inside the packet.
 
@@ -39,32 +39,29 @@ The router answers one question: given a request, which packet-local resources l
 
 ## 3. MACHINE ROUTER
 
-The machine-readable projection of the intent model above, moved verbatim from `SKILL.md`: the artifact command table with the single-route handoff rule and the resource loading levels. This section is the last in the file.
+The machine-readable projection of the intent model above, moved verbatim from `SKILL.md`: the plain-word detection table with the single-route handoff rule and the resource loading levels. This section is the last in the file.
 
 ### Primary Detection Signal
 
-Detect the artifact command or framing and bind the correct mode before loading references.
+Detect the plainly named artifact or the framing and bind the correct mode before loading references.
+
+**Meaning goes first.** The patterns below are the floor, not the ceiling. When a sentence clearly means something the patterns miss, follow the meaning and keep every hard rule. They name the common wordings, not every wording a person can type.
 
 ```text
-$task | $t                    -> Task Mode
-$task --subtask               -> Task Mode (child-task scope)
-$briefing                     -> Briefing Mode (no one-letter shortcut, $b stays Bug)
-$bug | $b                     -> Bug Mode
-$doc | $d                     -> Doc Mode -> source-authority and conflict gate before draft
-$story | $s | $prd | $p       -> Story Mode (Story shape)
-$epic | $e                    -> Story Mode (Epic shape)
-$flow | $figjam               -> Flow Mode -> see the single-route handoff rule below
-$quick | $q                   -> energy override only, never an intent
-2+ artifact commands          -> Interactive Mode (one consolidated question)
-no command, framing hit       -> route by artifact framing ("write a task/briefing/bug/prd/story/doc ...", "make a FigJam flow ...")
+plainly named artifact        -> its Mode, named anywhere in its own clause ("task fix the login flow", "a task for ...", "een bug: ...", "log a bug", "maak een taak aan", "schrijf een user story")
+subtask wording               -> Task Mode, child-task scope ("a subtask of ...", "a child task under ...", "subtaak voor ...")
+quick word before an artifact -> that Mode with Quick energy ("quick ticket", "just a short bug report", "snel ticketje")
+FigJam output wording         -> Flow Mode -> see the single-route handoff rule below ("draw the flow", "a FigJam diagram of ...", "teken de flow", "draw a flowchart of ...", "teken een stroomschema van ...")
+2+ different artifacts named  -> Interactive Mode (one consolidated question)
+no plain naming, framing hit  -> route by artifact framing ("write a task/briefing/bug/prd/story/doc ...", "make a FigJam flow ...")
 artifact + FigJam output verb -> the artifact first, then Flow Mode (route.then = FLOW, flow-mode.md Section 8)
 artifact framing about FigJam -> that artifact, FigJam is its subject ("add a task to update the figjam board")
 board notes or edit request   -> Flow Mode ("add notes to the figjam board", a figma.com/board link)
-no command, no framing        -> score semantic topics, route by confidence threshold
+no naming, no framing         -> score semantic topics, route by confidence threshold
 confidence < LOW (0.40)       -> follow the Quick fallback in `references/routing.md` Section 2
 ```
 
-A single Flow route hands off to `sk-create-figjam`. When Flow appears with another artifact command, the command-conflict rule above keeps the request in Interactive Mode.
+A single Flow route hands off to `sk-create-figjam`. When two different artifacts are named in one request, the conflict rule above keeps the request in Interactive Mode.
 
 ### Resource Loading Levels
 
