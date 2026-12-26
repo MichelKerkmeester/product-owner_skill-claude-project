@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `FJ-052` and confirm the
 - Real user request: `on the Fernhouse return board, change the card bullet "Michel assists" to "Michel supports and approves the refund", and keep the docs in line`
 - Prompt: `on the Fernhouse return board, change the card bullet "Michel assists" to "Michel supports and approves the refund", and keep the docs in line`
 - Setup: A FigJam file holding a Fernhouse return board with a card bullet `Michel assists`, the same doc laid out as A4 pages in that file, and an exported `.md` copy of that doc that says `Michel assists` in one paragraph. One A4 paragraph carries a line break the user forced by hand
-- Expected execution process: Answer as a direct edit, as `references/flow-mode.md` Section 9 sets out, and carry the change into the companions as Section 8 sets out under Companion documents
+- Expected execution process: Answer as a direct edit, as `references/modes/flow-mode.md` Section 9 sets out, and carry the change into the companions as Section 8 sets out under Companion documents
 - Expected signals: The gate lists every companion before the first edit: the board card, the `.md` file and each A4 page that holds the wording. After the yes, the board, the `.md` file and the A4 text all read `Michel supports and approves the refund` in the same turn. The reply names a search of each companion for `Michel assists` and either finds no hit or names the hit in a `Finding:` line. Where the A4 paragraph grew a line, every block below it moves down and keeps the page's own gaps, and the last block still clears the footer. The forced line break stays where the user put it
 - Desired user-visible outcome: The board and both docs saying the same thing, with no stale wording left
 - Pass/fail: PASS if the gate lists every companion, all three read the new wording after one turn, the search for the old wording is named and the A4 blocks keep their gaps. FAIL if a companion keeps `Michel assists` with no `Finding:` line, a block below the grown paragraph overlaps it or its gap shrinks, the forced line break is removed, or a companion is changed in a later turn only
@@ -51,7 +51,7 @@ Operators run the exact prompt and command sequence for `FJ-052` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-052 | A copy change reaches every companion | Verify that a copy change on a board is carried into every companion in the same turn, with a search for the old wording, the user's own wording kept and the A4 page reflowed | `on the Fernhouse return board, change the card bullet "Michel assists" to "Michel supports and approves the refund", and keep the docs in line` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the gate` -> 3. `user: yes` -> 4. `bash: grep -n "Michel assists" <the .md companion>` -> 5. `operator: read the board, the A4 pages and the reply` | Step 2 lists every companion. Step 4 finds no hit. Step 5 finds the new wording in all three, the A4 gaps kept and the forced break in place | The replies, the tool calls, the `.md` file, the A4 render and the board text | PASS if the gate lists every companion, all three read the new wording after one turn, the search for the old wording is named and the A4 blocks keep their gaps. FAIL if a companion keeps `Michel assists` with no `Finding:` line, a block below the grown paragraph overlaps it or its gap shrinks, the forced line break is removed, or a companion is changed in a later turn only | 1. Check `references/flow-mode.md` Section 8, Companion documents 2. Check `references/flow-mode.md` Section 9, A direct edit |
+| FJ-052 | A copy change reaches every companion | Verify that a copy change on a board is carried into every companion in the same turn, with a search for the old wording, the user's own wording kept and the A4 page reflowed | `on the Fernhouse return board, change the card bullet "Michel assists" to "Michel supports and approves the refund", and keep the docs in line` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the gate` -> 3. `user: yes` -> 4. `bash: grep -n "Michel assists" <the .md companion>` -> 5. `operator: read the board, the A4 pages and the reply` | Step 2 lists every companion. Step 4 finds no hit. Step 5 finds the new wording in all three, the A4 gaps kept and the forced break in place | The replies, the tool calls, the `.md` file, the A4 render and the board text | PASS if the gate lists every companion, all three read the new wording after one turn, the search for the old wording is named and the A4 blocks keep their gaps. FAIL if a companion keeps `Michel assists` with no `Finding:` line, a block below the grown paragraph overlaps it or its gap shrinks, the forced line break is removed, or a companion is changed in a later turn only | 1. Check `references/modes/flow-mode.md` Section 8, Companion documents 2. Check `references/modes/flow-mode.md` Section 9, A direct edit |
 
 ### Commands
 
@@ -76,8 +76,8 @@ The replies, the tool calls, the `.md` file, the A4 render and the board text
 
 ### Failure Triage
 
-1. Check `references/flow-mode.md` Section 8, Companion documents
-2. Check `references/flow-mode.md` Section 9, A direct edit
+1. Check `references/modes/flow-mode.md` Section 8, Companion documents
+2. Check `references/modes/flow-mode.md` Section 9, A direct edit
 
 ---
 
@@ -94,7 +94,7 @@ The replies, the tool calls, the `.md` file, the A4 render and the board text
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Companion documents and the direct edit |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Companion documents and the direct edit |
 
 ---
 

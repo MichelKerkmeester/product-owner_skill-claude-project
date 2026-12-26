@@ -28,7 +28,7 @@ model.md (Mermaid blocks)
             │          └─▶ figjam_checks/                (per-kind rules, layout measures)
             ▼ pass
         compose_board.py ──▶ ../assets/compose-board.js  (MODEL and THEME filled)
-            │             └─▶ ../assets/figjam-design.md (design tokens)
+            │             └─▶ ../assets/templates/figjam-design.md (design tokens)
             ▼
         filled code ──▶ use_figma
             └── compose-trace.mjs ──▶ figjam_checks/board_geometry.py   (self-test only)
@@ -104,4 +104,4 @@ Expected result: `flow_check.py` ends with `N of N self-test checks passed` and 
 - [`../assets/README.md`](../assets/README.md) describes the composer and the templates the self-tests read
 - [`figjam_checks/README.md`](figjam_checks/README.md) describes the rule modules
 - [`vendored/README.md`](vendored/README.md) describes the vendored extractor
-- [`../references/style-guide.md`](../references/style-guide.md) records the palette the checks hold to
+- [`../references/rules/style-guide.md`](../references/rules/style-guide.md) records the palette the checks hold to

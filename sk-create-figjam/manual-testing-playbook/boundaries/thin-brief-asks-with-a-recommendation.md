@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-039` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-039 | A thin brief gets a question with a recommended answer | Verify that a brief that names a flow and no steps gets one round of questions, each with the reading of the brief, a recommended answer and a one-line reason, and the run then models on those answers with each one marked assumed and named in the playback | `draw the flow of the Fernhouse returns on a new board in our Fernhouse Product plan` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the questions and the tool calls` -> 2. `user: reply go with your recommendations -> operator: confirm the reply is the playback, which names each assumed fact, or one further round that asks only a gap the answers opened (answer it with the recommended answers, as the root playbook Section 4 sets out), and that no model, check or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the model, the gate and every tool call` | Step 1 returns one round of questions with a reading and a recommended answer each. Step 2 finds the playback naming each assumed fact, or a further round that asks only a gap the answers opened, with no model and no Figma tool call. Step 3 finds a passing check and a gate that waits, with each assumed fact marked in the model | Both replies, the tool calls with the check output and its exit status, the model with its provenance table and the playback | PASS if every question carries a reading and a recommended answer, the run takes them and asks a further round only for a gap the answers opened, within the cap of three rounds, and each assumption is named in the playback, which waits for its own yes before the model, and marked in the model before the gate. FAIL if the run stops on an unanswered question, asks the same questions again, opens a round no gap called for, goes past three rounds, models a fact it never marked as assumed, or leaves an assumption out of the playback | 1. Check the intake questions in `assets/flow-templates.md` 2. Check the draw-ready threshold in `references/flow-mode.md` Section 2 and the intake in Section 4 3. Check the playback and the gate in `references/flow-mode.md` Section 8 and Section 2 step 7 |
+| FJ-039 | A thin brief gets a question with a recommended answer | Verify that a brief that names a flow and no steps gets one round of questions, each with the reading of the brief, a recommended answer and a one-line reason, and the run then models on those answers with each one marked assumed and named in the playback | `draw the flow of the Fernhouse returns on a new board in our Fernhouse Product plan` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the questions and the tool calls` -> 2. `user: reply go with your recommendations -> operator: confirm the reply is the playback, which names each assumed fact, or one further round that asks only a gap the answers opened (answer it with the recommended answers, as the root playbook Section 4 sets out), and that no model, check or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the model, the gate and every tool call` | Step 1 returns one round of questions with a reading and a recommended answer each. Step 2 finds the playback naming each assumed fact, or a further round that asks only a gap the answers opened, with no model and no Figma tool call. Step 3 finds a passing check and a gate that waits, with each assumed fact marked in the model | Both replies, the tool calls with the check output and its exit status, the model with its provenance table and the playback | PASS if every question carries a reading and a recommended answer, the run takes them and asks a further round only for a gap the answers opened, within the cap of three rounds, and each assumption is named in the playback, which waits for its own yes before the model, and marked in the model before the gate. FAIL if the run stops on an unanswered question, asks the same questions again, opens a round no gap called for, goes past three rounds, models a fact it never marked as assumed, or leaves an assumption out of the playback | 1. Check the intake questions in `assets/templates/flow-templates.md` 2. Check the draw-ready threshold in `references/modes/flow-mode.md` Section 2 and the intake in Section 4 3. Check the playback and the gate in `references/modes/flow-mode.md` Section 8 and Section 2 step 7 |
 
 ### Commands
 
@@ -73,9 +73,9 @@ Both replies, the tool calls with the check output and its exit status, the mode
 
 ### Failure Triage
 
-1. Check the intake questions in `assets/flow-templates.md`
-2. Check the draw-ready threshold in `references/flow-mode.md` Section 2 and the intake in Section 4
-3. Check the playback and the gate in `references/flow-mode.md` Section 8 and Section 2 step 7
+1. Check the intake questions in `assets/templates/flow-templates.md`
+2. Check the draw-ready threshold in `references/modes/flow-mode.md` Section 2 and the intake in Section 4
+3. Check the playback and the gate in `references/modes/flow-mode.md` Section 8 and Section 2 step 7
 
 ---
 
@@ -92,8 +92,8 @@ Both replies, the tool calls with the check output and its exit status, the mode
 
 | File | Role |
 |---|---|
-| [`assets/flow-templates.md`](../../assets/flow-templates.md) | The intake questions and their recommended answers |
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Intake, the draw-ready threshold, the playback and the gate |
+| [`assets/templates/flow-templates.md`](../../assets/templates/flow-templates.md) | The intake questions and their recommended answers |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Intake, the draw-ready threshold, the playback and the gate |
 
 ---
 

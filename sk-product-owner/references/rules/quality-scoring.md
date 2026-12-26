@@ -23,7 +23,7 @@ The rubric behind the six blocking floors. Each dimension states what it measure
 - **Output Path:** None. This file scores an artifact another file writes, and produces none of its own
 - **Loads With:** nothing. The six floors and their pass-versus-near-miss tests sit inline in `SKILL.md` Section 6, so a delivery scores without this file, and this file is opened when a dimension sits on its boundary or a revision cycle needs a named target
 - **Routed By:** nothing automatic. The Test phase opens it when a score is borderline, when a shape's reading is in doubt, or when a revision cycle needs to name the phase that owns the weak dimension
-- **Hands Off To:** nothing. A failing dimension returns to the phase named for it in section 6, and `references/conciseness.md` owns the reconstruction test that section 5 borrows for Relevance
+- **Hands Off To:** nothing. A failing dimension returns to the phase named for it in section 6, and `references/rules/conciseness.md` owns the reconstruction test that section 5 borrows for Relevance
 
 ---
 
@@ -69,7 +69,7 @@ The floor sits a point above the rest because an invented fact reads exactly as 
 
 **Relevance, floor 8.** Measures whether the artifact answers the request that was made and nothing adjacent to it.
 
-At 6 the content is correct and some of it was never asked for, usually a section the shape permits and the request did not need. At 8 every section earns its place from the request or from the shape. The test: apply the reconstruction test in `references/conciseness.md` section by section. More than one section a reader could rebuild from what remains puts the score at 6.
+At 6 the content is correct and some of it was never asked for, usually a section the shape permits and the request did not need. At 8 every section earns its place from the request or from the shape. The test: apply the reconstruction test in `references/rules/conciseness.md` section by section. More than one section a reader could rebuild from what remains puts the score at 6.
 
 **Mechanism Depth, floor 8.** Measures whether a reader learns why the change exists before what it does, deeply enough to derive a case the artifact never lists.
 
@@ -135,9 +135,9 @@ Read the dimensions against the resolved shape. Scoring one shape against anothe
 
 Two layers load on every request and neither is a scored dimension. Knowing where each stops is what keeps the floors from double-counting them or, worse, trading against them.
 
-`references/hvr-core.md` governs word choice. Its hard blockers are counted in the `HVR self-scan` line and are binary: a blocker blocks on its own and no dimension score buys it off. Nothing in this rubric raises or lowers that count.
+`references/human-voice/hvr-core.md` governs word choice. Its hard blockers are counted in the `HVR self-scan` line and are binary: a blocker blocks on its own and no dimension score buys it off. Nothing in this rubric raises or lowers that count.
 
-`references/conciseness.md` governs quantity, structure and load-bearing-ness. Its cuts and keeps are edits rather than scored penalties, and they never enter the self-scan count either.
+`references/rules/conciseness.md` governs quantity, structure and load-bearing-ness. Its cuts and keeps are edits rather than scored penalties, and they never enter the self-scan count either.
 
 Where the layers meet the floors, two rules settle it. The reconstruction test is the operational test for Relevance, borrowed rather than restated, so Relevance and the cut rules cannot disagree. Over-compression is a Clarity failure and never a Relevance win: cutting a semantic connective, a scope qualifier, a caveat, a number, or the one example that makes a rule usable raises nothing and lowers Clarity. Relevance read alone rewards cutting without limit, and Clarity is the counterweight that stops it.
 

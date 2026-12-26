@@ -93,9 +93,9 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
-| [`Energy resolver owner`](../../references/interactive-mode.md) | Contract or paired runtime reference |
-| [`Prose router pointer`](../../references/routing.md) | Contract or paired runtime reference |
-| [`Executable resolver`](../../references/router-contract.md) | Contract or paired runtime reference |
+| [`Energy resolver owner`](../../references/routing/interactive-mode.md) | Contract or paired runtime reference |
+| [`Prose router pointer`](../../references/routing/routing.md) | Contract or paired runtime reference |
+| [`Executable resolver`](../../references/routing/router-contract.md) | Contract or paired runtime reference |
 
 
 ---

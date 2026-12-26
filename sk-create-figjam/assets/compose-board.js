@@ -4,7 +4,7 @@
 // Draws one checked diagram as a framed FigJam board through use_figma: a title
 // block, tinted zones, shapes sized to their text, routed connectors, a key and
 // a source line, all on an 8 px grid. scripts/compose_board.py fills MODEL from
-// a model that passed flow_check.py and THEME from assets/figjam-design.md, so
+// a model that passed flow_check.py and THEME from assets/templates/figjam-design.md, so
 // the board holds exactly what was checked, drawn in the style the design sets.
 // Paste the whole file as the use_figma code. Nothing persists between calls, so
 // the return value carries every id the read-back needs.
@@ -14,7 +14,7 @@
 // ───────────────────────────────────────────────────────────────
 
 const MODEL = __MODEL__;
-// The tokens assets/figjam-design.md sets apart from the built-in design below. An empty object draws the
+// The tokens assets/templates/figjam-design.md sets apart from the built-in design below. An empty object draws the
 // built-in design.
 const THEME = __THEME__;
 
@@ -33,7 +33,7 @@ const TINT = {
   gray: '#F9F9F9', green: '#EBFFEE', teal: '#F1FEFD', blue: '#F5FBFF', violet: '#F8F5FF',
   pink: '#FFF0FA', red: '#FFF5F5', orange: '#FFF7F0', yellow: '#FFFBF0',
 };
-// The built-in design, which assets/figjam-design.md repeats token for token. A kind names a role and a role
+// The built-in design, which assets/templates/figjam-design.md repeats token for token. A kind names a role and a role
 // names a pair, so a colour means the same thing on every board. Kinds stand in the order a reader meets
 // them, which is the order of the key.
 const D = {

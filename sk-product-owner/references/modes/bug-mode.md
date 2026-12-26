@@ -20,9 +20,9 @@ Bug-mode guidance for isolated defects. The workflow captures context, observed 
 - **Purpose:** Provides bug-mode workflow, standards and QA handoff rules for isolated defects when `bug report`, `defect`, `broken` or similar language is detected
 - **Scope:** Bug mode overview, delivery standards, quality checklist, error recovery and bug report template usage pointer
 - **Output Path:** `export/[###] - bug-[description].md`
-- **Loads With:** `assets/bug-report-template.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** `assets/templates/bug-report-template.md` as the paired scaffold, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** a bug named in words, bug framing, symptom wording that names no defect noun, and the bug semantic topic. UI feedback carrying fix language routes to Task Mode instead, because this mode is reserved for unexpected system behavior
-- **Hands Off To:** `references/interactive-mode.md` when evidence or reproduction steps are too thin to write from outside Quick energy, which returns here once the user answers
+- **Hands Off To:** `references/routing/interactive-mode.md` when evidence or reproduction steps are too thin to write from outside Quick energy, which returns here once the user answers
 
 ---
 
@@ -42,7 +42,7 @@ Use Bug Mode for:
 
 ### Bug-to-Task Routing Contract
 
-A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. A bug named in plain words still follows the named-artifact rule in `references/routing.md`.
+A Bug report covers one isolated defect. Requests to group bugs, consolidate bug reports into a ticket, create a bug-fix task, combine bug fixes with feature work or create `Refinement + Bugs` route to Task Mode. A bug named in plain words still follows the named-artifact rule in `references/routing/routing.md`.
 
 ### Bug Reports
 

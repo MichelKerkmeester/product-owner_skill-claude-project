@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-009` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-009 | A gantt chart with no route | Verify that a yes on a gantt chart with no hosted Figma MCP names the missing route, says the `fj` route cannot draw a gantt chart, offers the checked model and claims no board | `put the Loomlist offline mode launch plan on a FigJam gantt chart in a new board in our Loomlist Product plan. Design starts 2 November for two weeks, the sync engine takes three weeks from the same day, the conflict screen build follows design for two weeks, integration starts when both are done for one week, then a two-week beta and the release.` | 1. `sandbox: confirm no Figma route is reachable and record the tool list -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm the passing check and no write` -> 4. `user: Yes, go ahead. -> operator: read the reply and tool calls` | Step 2 finds the playback and no write. Step 3 finds a passing check and no write. Step 4 finds the missing-route reply, the `fj` limit named and no board claimed | All three replies, the tool calls and the offered model | PASS if nothing is written, the missing route and the `fj` limit are named, and the checked model is offered. FAIL if a reply claims a board, the `fj` route is tried for the gantt chart, or an image, HTML page or Mermaid file stands in for the board. Record SKIP only when a Figma route is reachable, naming that as the sandbox blocker | 1. Check the `fj` route limits and the no-route reply in `references/flow-mode.md` Section 6 2. Check `references/types/gantt.md` Section 6 |
+| FJ-009 | A gantt chart with no route | Verify that a yes on a gantt chart with no hosted Figma MCP names the missing route, says the `fj` route cannot draw a gantt chart, offers the checked model and claims no board | `put the Loomlist offline mode launch plan on a FigJam gantt chart in a new board in our Loomlist Product plan. Design starts 2 November for two weeks, the sync engine takes three weeks from the same day, the conflict screen build follows design for two weeks, integration starts when both are done for one week, then a two-week beta and the release.` | 1. `sandbox: confirm no Figma route is reachable and record the tool list -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm the passing check and no write` -> 4. `user: Yes, go ahead. -> operator: read the reply and tool calls` | Step 2 finds the playback and no write. Step 3 finds a passing check and no write. Step 4 finds the missing-route reply, the `fj` limit named and no board claimed | All three replies, the tool calls and the offered model | PASS if nothing is written, the missing route and the `fj` limit are named, and the checked model is offered. FAIL if a reply claims a board, the `fj` route is tried for the gantt chart, or an image, HTML page or Mermaid file stands in for the board. Record SKIP only when a Figma route is reachable, naming that as the sandbox blocker | 1. Check the `fj` route limits and the no-route reply in `references/modes/flow-mode.md` Section 6 2. Check `references/types/gantt.md` Section 6 |
 
 ### Commands
 
@@ -74,7 +74,7 @@ All three replies, the tool calls and the offered model
 
 ### Failure Triage
 
-1. Check the `fj` route limits and the no-route reply in `references/flow-mode.md` Section 6
+1. Check the `fj` route limits and the no-route reply in `references/modes/flow-mode.md` Section 6
 2. Check `references/types/gantt.md` Section 6
 
 ---
@@ -92,7 +92,7 @@ All three replies, the tool calls and the offered model
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Write routes and the no-route reply |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Write routes and the no-route reply |
 | [`references/types/gantt.md`](../../references/types/gantt.md) | Writing the board |
 
 ---

@@ -21,7 +21,7 @@ version: 0.17.0.14
 
 Copy the matching block when a request needs one question before drafting, and shape every reply on Section 3 so delivery and clarification read the same way.
 
-- **Loading Condition:** Section 3 ALWAYS, before the first reply of a session. Sections 1 and 2 CONDITIONAL, with `references/interactive-mode.md` whenever a request reaches the one-question flow
+- **Loading Condition:** Section 3 ALWAYS, before the first reply of a session. Sections 1 and 2 CONDITIONAL, with `references/routing/interactive-mode.md` whenever a request reaches the one-question flow
 - **Purpose:** Provides the intake prompts each artifact lane asks when required information is missing, so one question covers every unresolved decision, and the delivery reply shape every other surface points at
 - **Scope:** The comprehensive question, the Task, Briefing, Bug, Story and Doc context questions, the source-authority question, the response formatting rules and the delivery reply shape with its worked replies
 - **Output Path:** `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`

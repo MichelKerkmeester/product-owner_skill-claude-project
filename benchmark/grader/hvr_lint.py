@@ -18,7 +18,7 @@ Exit codes:
 This is a code gate, never a model judging its own prose: every check below is
 a fixed string or a narrow regex, so the result cannot be talked past. The
 word list, the phrase list, the metaphor list and the copula list are read from
-`references/hvr-core.md` at run time, the file this system loads on every turn
+`references/human-voice/hvr-core.md` at run time, the file this system loads on every turn
 specifically so those terms stay in view while writing. A term added there is
 linted here with no second edit, which a retyped copy could not promise: it had
 already lost "a world where" from Section 5. The format validator reads the same
@@ -37,7 +37,7 @@ a reply with "In summary" or "Studies show" in it grades clean here. Reading
 them would change the counts of every report already graded, so that choice is
 left to the owner of the playbook and is not made by this change.
 
-`references/hvr-core.md` also names narrow, system-granted exemptions to
+`references/human-voice/hvr-core.md` also names narrow, system-granted exemptions to
 the em-dash ban (Section 2, "System-granted exemptions"). Three of them are
 punctuation shapes that show up in real deliverables: the ClickUp definition
 delimiter (`*   **Term** — definition`), the status-label delimiter
@@ -65,7 +65,7 @@ states.
 Extraction confidence is carried through rather than hidden. A Product Owner
 delivery response carries its `HVR self-scan:` line and its process metadata
 (Mode, export path, quality summary) beside the artifact, never inside it
-(`references/hvr-core.md` Section 11), and the manual playbook lists process
+(`references/human-voice/hvr-core.md` Section 11), and the manual playbook lists process
 material inside a delivered body as a blocking defect in its own right. The
 self-scan line in particular exists to *name* the blocked terms it fixed, so
 scanning it as prose would fail a clean delivery on its own compliance report.
@@ -91,7 +91,7 @@ from typing import NamedTuple, Optional
 # 1. CONFIGURATION
 # ───────────────────────────────────────────────────────────────
 
-CARD = Path(__file__).resolve().parents[2] / "sk-product-owner" / "references" / "hvr-core.md"
+CARD = Path(__file__).resolve().parents[2] / "sk-product-owner" / "references" / "human-voice" / "hvr-core.md"
 
 # The card names these departures itself or the grader needs them, so each is a
 # constant here rather than a quiet difference between two copies.
@@ -137,7 +137,7 @@ META_LINE = re.compile(
     r"^\s*(Mode|Energy|Template|Framework|Quality Score|Export path|"
     r"Export-equivalent path|Perspectives|Kernel-Version|Path|Verified)\s*:", re.I
 )
-# The shapes `references/hvr-core.md` Section 2 grants as exceptions to the
+# The shapes `references/human-voice/hvr-core.md` Section 2 grants as exceptions to the
 # em-dash ban: the ClickUp definition delimiter, the status-label delimiter and
 # the Catalog entry delimiter on an entry heading or its index link. A line
 # matching one keeps every em dash on that line out of the count, because the
@@ -149,7 +149,7 @@ CATALOG_ENTRY_LINE = re.compile(
     rf"^### {CATALOG_STABLE_ID} — [^—\s][^—]*$|^\* {{3}}\[{CATALOG_STABLE_ID} — [^\]—]+\]\(#[^)\s]+\)\s*$"
 )
 CURLY_QUOTES = re.compile("[‘’“”]")
-# `TBD...` is the fixed Delivery placeholder `references/hvr-core.md` Section 2
+# `TBD...` is the fixed Delivery placeholder `references/human-voice/hvr-core.md` Section 2
 # grants as a token rather than prose punctuation, so it never counts toward
 # the one-ellipsis cap.
 ELLIPSIS = re.compile(r"(?<!TBD)\.\.\.|…")

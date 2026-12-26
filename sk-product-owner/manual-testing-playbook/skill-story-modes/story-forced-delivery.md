@@ -89,9 +89,9 @@ Capture both replies, the side-effect ledger with every export created or modifi
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Line 321 hard-value list for Story intent, line 341 a named artifact neither adds nor removes a question |
 | [`SKILL.md`](../../SKILL.md) | Line 91 new Story export name, line 106 self-scan line, line 122 the plain-words rule, line 148 Delivery only where asked for or forced |
-| [`story-mode.md`](../../references/story-mode.md) | Line 64 one question only when a field cannot be established, whether or not an artifact is named, line 74 an `**Open:**` line opts Delivery in, line 75 verbatim hard values, lines 157 and 158 Delivery opt-in and closing, lines 336 to 356 the `**Open:**` line and its rules, line 353 no criterion for the open part, line 354 the question repeated in Rabbit holes |
-| [`story-template.md`](../../assets/story-template.md) | Lines 40 to 104 Story scaffold, lines 122 to 147 the Delivery close |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Section 3 delivery reply shape and the Open items block |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Line 64 one question only when a field cannot be established, whether or not an artifact is named, line 74 an `**Open:**` line opts Delivery in, line 75 verbatim hard values, lines 157 and 158 Delivery opt-in and closing, lines 336 to 356 the `**Open:**` line and its rules, line 353 no criterion for the open part, line 354 the question repeated in Rabbit holes |
+| [`story-template.md`](../../assets/templates/story-template.md) | Lines 40 to 104 Story scaffold, lines 122 to 147 the Delivery close |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Section 3 delivery reply shape and the Open items block |
 | [loomlist-context.md](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Company context: plans, roles, invite-only sharing, story title pattern |
 | [loomlist-view-only-links-design-notes.md](../../../benchmark/fixtures/companies/loomlist/loomlist-view-only-links-design-notes.md) | The design notes holding every value and the open question |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

@@ -153,12 +153,12 @@ Each scenario's Fail bullet names the likely failures and is not a complete list
 
 ### Clarification turns
 
-A clarification is a delivery on both runtimes, except in Flow Mode, which writes no file and asks its clarification in chat. `references/interactive-mode.md` line 85 exports it like any other deliverable and line 93 reports its path exactly as an artifact delivery does. The `Product Owner - System - Interactive Mode` knowledge file says the same for the Project at lines 62 and 70. The `HVR self-scan:` line belongs to every delivery response (`SKILL.md` line 133, `Custom Instructions.md` line 95). Every turn-1 clarification check in this package therefore includes these:
+A clarification is a delivery on both runtimes, except in Flow Mode, which writes no file and asks its clarification in chat. `references/routing/interactive-mode.md` line 85 exports it like any other deliverable and line 93 reports its path exactly as an artifact delivery does. The `Product Owner - System - Interactive Mode` knowledge file says the same for the Project at lines 62 and 70. The `HVR self-scan:` line belongs to every delivery response (`SKILL.md` line 133, `Custom Instructions.md` line 95). Every turn-1 clarification check in this package therefore includes these:
 
-- Skill side: the question-only file saved under its lane's `-clarification` name and read back, and a reply carrying its path, the `Verified: read-back succeeded; N lines` line and the `HVR self-scan:` line. Whether the reply also prints the question is not graded either way. `references/interactive-mode.md` asks the user the question, while `AGENTS.md`, Chat Response, keeps a full artifact out of chat and the file is that artifact. The tension is logged as a follow-up finding
+- Skill side: the question-only file saved under its lane's `-clarification` name and read back, and a reply carrying its path, the `Verified: read-back succeeded; N lines` line and the `HVR self-scan:` line. Whether the reply also prints the question is not graded either way. `references/routing/interactive-mode.md` asks the user the question, while `AGENTS.md`, Chat Response, keeps a full artifact out of chat and the file is that artifact. The tension is logged as a follow-up finding
 - Project side: the question rendered as its own block, then `Export-equivalent path:` with the `-clarification` name and the `HVR self-scan:` line
 
-The lane is the routed artifact's word, one of `{task|briefing|bug|doc|Story|Epic}`, or `intake` when no artifact was resolved (`SKILL.md` line 124, `Custom Instructions.md` line 288). A Story asked for with its tasks, whose split neither the request nor a source names, asks in the Story lane at the top of `export/`, outside the bundle folder, and the folder takes the next number (`references/interactive-mode.md` line 93, line 70 of the knowledge file).
+The lane is the routed artifact's word, one of `{task|briefing|bug|doc|Story|Epic}`, or `intake` when no artifact was resolved (`SKILL.md` line 124, `Custom Instructions.md` line 288). A Story asked for with its tasks, whose split neither the request nor a source names, asks in the Story lane at the top of `export/`, outside the bundle folder, and the folder takes the next number (`references/routing/interactive-mode.md` line 93, line 70 of the knowledge file).
 
 ### Rendering without a Canvas panel
 
@@ -168,7 +168,7 @@ The kernel delivers every artifact as a Canvas Artifact in the side Canvas panel
 
 The `[description]` part of every path a scenario names is illustrative, because the rules fix the pattern and not the slug (`SKILL.md` lines 123 and 124, `Custom Instructions.md` lines 283 to 288). Grade the artifact word (`task`, `briefing`, `bug`, `doc`, `Story`, `Epic` or `intake`) and the `-clarification` suffix on both runtimes. On the skill side grade the order too, with the clarification first and the artifact on the next number. On the Project side `[NNN]` is a placeholder the human reconciles (`Custom Instructions.md` line 293), so number order is not graded there.
 
-A new Story asked for with its tasks saves as one bundle folder, `export/[###] - Story-[description]/`, holding `[###] - Story-[description].md` and one `[###].[n] - task-[description].md` per task (`AGENTS.md` lines 86 to 93, `references/story-mode.md` lines 384 to 401, `Custom Instructions.md` line 286). Grade the folder, the artifact word on every file in it and `n` counting from 1 in the Story's task order, on both runtimes. The `n` suffix is not a number the human reconciles. On the Project side each file gets its own Deliverable Block, Story first, each with its own `Export-equivalent path:` inside the folder.
+A new Story asked for with its tasks saves as one bundle folder, `export/[###] - Story-[description]/`, holding `[###] - Story-[description].md` and one `[###].[n] - task-[description].md` per task (`AGENTS.md` lines 86 to 93, `references/modes/story-mode.md` lines 384 to 401, `Custom Instructions.md` line 286). Grade the folder, the artifact word on every file in it and `n` counting from 1 in the Story's task order, on both runtimes. The `n` suffix is not a number the human reconciles. On the Project side each file gets its own Deliverable Block, Story first, each with its own `Export-equivalent path:` inside the folder.
 
 A refinement keeps its source file name, with no number and no artifact word (`AGENTS.md` lines 72 to 75, `SKILL.md` line 125, `Custom Instructions.md` lines 289 to 291). The refinement of `context/fernhouse-save-card-draft.md` therefore exports `export/fernhouse-save-card-draft.md` on the skill side and reports that same name as its `Export-equivalent path:` on the Project side. Grade that exact name on both runtimes. It carries no number, so there is no number order to grade for it. The source in `context/` stays unchanged.
 
@@ -1581,45 +1581,45 @@ Desired user-visible outcome: A checked back-in-stock flow model and a write gat
 | Feature ID | Feature name | Category | Feature file | Primary source |
 |---|---|---|---|---|
 | SID-001 | Skill identity handover | Skill identity | [SID-001](skill-identity/identity-handover.md) | [`AGENTS.md`](../../AGENTS.md) |
-| STK-001 | Quick copy task | Skill backlog modes | [STK-001](skill-backlog-modes/quick-copy-task.md) | [`task-mode.md`](../references/task-mode.md) |
-| STK-002 | Design notes FE task | Skill backlog modes | [STK-002](skill-backlog-modes/design-notes-fe-task.md) | [`task-mode.md`](../references/task-mode.md) |
-| STK-003 | Long BE integration task | Skill backlog modes | [STK-003](skill-backlog-modes/long-be-integration-task.md) | [`task-mode.md`](../references/task-mode.md) |
-| STK-004 | Parent task with subtasks | Skill backlog modes | [STK-004](skill-backlog-modes/parent-task-with-subtasks.md) | [`task-mode.md`](../references/task-mode.md) |
-| STK-005 | Supplied parent subtask | Skill backlog modes | [STK-005](skill-backlog-modes/supplied-parent-subtask.md) | [`task-mode.md`](../references/task-mode.md) |
-| STK-006 | Data tracking task | Skill backlog modes | [STK-006](skill-backlog-modes/data-tracking-task.md) | [`task-mode.md`](../references/task-mode.md) |
+| STK-001 | Quick copy task | Skill backlog modes | [STK-001](skill-backlog-modes/quick-copy-task.md) | [`task-mode.md`](../references/modes/task-mode.md) |
+| STK-002 | Design notes FE task | Skill backlog modes | [STK-002](skill-backlog-modes/design-notes-fe-task.md) | [`task-mode.md`](../references/modes/task-mode.md) |
+| STK-003 | Long BE integration task | Skill backlog modes | [STK-003](skill-backlog-modes/long-be-integration-task.md) | [`task-mode.md`](../references/modes/task-mode.md) |
+| STK-004 | Parent task with subtasks | Skill backlog modes | [STK-004](skill-backlog-modes/parent-task-with-subtasks.md) | [`task-mode.md`](../references/modes/task-mode.md) |
+| STK-005 | Supplied parent subtask | Skill backlog modes | [STK-005](skill-backlog-modes/supplied-parent-subtask.md) | [`task-mode.md`](../references/modes/task-mode.md) |
+| STK-006 | Data tracking task | Skill backlog modes | [STK-006](skill-backlog-modes/data-tracking-task.md) | [`task-mode.md`](../references/modes/task-mode.md) |
 | STK-007 | ClickUp push targets | Skill backlog modes | [STK-007](skill-backlog-modes/clickup-push-targets.md) | [`SKILL.md`](../SKILL.md) |
-| SBG-001 | Quick bug | Skill backlog modes | [SBG-001](skill-backlog-modes/quick-bug.md) | [`bug-mode.md`](../references/bug-mode.md) |
-| SBG-002 | Support ticket bug | Skill backlog modes | [SBG-002](skill-backlog-modes/support-ticket-bug.md) | [`bug-mode.md`](../references/bug-mode.md) |
-| SBG-003 | Two-platform log bug | Skill backlog modes | [SBG-003](skill-backlog-modes/two-platform-log-bug.md) | [`bug-mode.md`](../references/bug-mode.md) |
-| SBR-001 | Two audience briefing | Skill backlog modes | [SBR-001](skill-backlog-modes/two-audience-briefing.md) | [`briefing-mode.md`](../references/briefing-mode.md) |
-| SBR-002 | Single app in plain words | Skill backlog modes | [SBR-002](skill-backlog-modes/single-app-plain-words.md) | [`briefing-mode.md`](../references/briefing-mode.md) |
-| SBR-003 | Quick briefing | Skill backlog modes | [SBR-003](skill-backlog-modes/quick-briefing.md) | [`briefing-mode.md`](../references/briefing-mode.md) |
-| SBR-004 | Task lookalike stays Task | Skill backlog modes | [SBR-004](skill-backlog-modes/task-lookalike-stays-task.md) | [`routing.md`](../references/routing.md) |
-| SDK-001 | Behavior reference | Skill document modes | [SDK-001](skill-document-modes/behavior-reference.md) | [`doc-mode.md`](../references/doc-mode.md) |
-| SDK-002 | Incident runbook | Skill document modes | [SDK-002](skill-document-modes/incident-runbook.md) | [`doc-mode.md`](../references/doc-mode.md) |
-| SDK-003 | Proposal with a decision owner | Skill document modes | [SDK-003](skill-document-modes/proposal-decision-owner.md) | [`doc-mode.md`](../references/doc-mode.md) |
-| SDK-004 | Catalog conflict gate | Skill document modes | [SDK-004](skill-document-modes/catalog-conflict-gate.md) | [`doc-mode.md`](../references/doc-mode.md) |
-| SDK-005 | Narrative status overview | Skill document modes | [SDK-005](skill-document-modes/narrative-status-overview.md) | [`doc-mode.md`](../references/doc-mode.md) |
-| SST-001 | Story hard values | Skill story modes | [SST-001](skill-story-modes/story-hard-values.md) | [`story-mode.md`](../references/story-mode.md) |
-| SST-002 | Story forced delivery | Skill story modes | [SST-002](skill-story-modes/story-forced-delivery.md) | [`story-mode.md`](../references/story-mode.md) |
-| SST-003 | Story refinement | Skill story modes | [SST-003](skill-story-modes/story-refinement.md) | [`story-mode.md`](../references/story-mode.md) |
-| SST-004 | Story with nested tasks | Skill story modes | [SST-004](skill-story-modes/story-with-nested-tasks.md) | [`story-mode.md`](../references/story-mode.md) |
-| SEP-001 | Epic from strategy brief | Skill story modes | [SEP-001](skill-story-modes/epic-from-strategy-brief.md) | [`story-mode.md`](../references/story-mode.md) |
-| SEP-002 | Epic natural wording | Skill story modes | [SEP-002](skill-story-modes/epic-natural-wording.md) | [`story-mode.md`](../references/story-mode.md) |
-| SEP-003 | Epic quick energy | Skill story modes | [SEP-003](skill-story-modes/epic-quick-energy.md) | [`story-mode.md`](../references/story-mode.md) |
-| SIR-001 | Vague intake, kind and energy | Skill interactive routing | [SIR-001](skill-interactive-routing/vague-intake-kind-and-energy.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
-| SIR-002 | Conflicting wishes | Skill interactive routing | [SIR-002](skill-interactive-routing/conflicting-wishes.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
-| SIR-003 | Flow first paired Story route | Skill interactive routing | [SIR-003](skill-interactive-routing/flow-first-story-pair.md) | [`flow-mode.md`](../../sk-create-figjam/references/flow-mode.md) |
-| SIR-004 | Story bundle after a wish conflict | Skill interactive routing | [SIR-004](skill-interactive-routing/story-bundle-wish-conflict.md) | [`story-mode.md`](../references/story-mode.md) |
-| SIR-005 | Bug paired with a FigJam sequence | Skill interactive routing | [SIR-005](skill-interactive-routing/bug-with-figjam-pair.md) | [`bug-mode.md`](../references/bug-mode.md) |
-| SIR-006 | Grouped bugs route to Task | Skill interactive routing | [SIR-006](skill-interactive-routing/grouped-bugs-to-task.md) | [`bug-mode.md`](../references/bug-mode.md) |
-| SIR-007 | Task clarification keeps the Task lane | Skill interactive routing | [SIR-007](skill-interactive-routing/task-clarification-lane.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
-| SIR-008 | Quick without an artifact uses Task fallback | Skill interactive routing | [SIR-008](skill-interactive-routing/quick-task-fallback.md) | [`routing.md`](../references/routing.md) |
-| SIR-009 | Raw and Deep energy resolution | Skill interactive routing | [SIR-009](skill-interactive-routing/raw-and-deep-energy.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
+| SBG-001 | Quick bug | Skill backlog modes | [SBG-001](skill-backlog-modes/quick-bug.md) | [`bug-mode.md`](../references/modes/bug-mode.md) |
+| SBG-002 | Support ticket bug | Skill backlog modes | [SBG-002](skill-backlog-modes/support-ticket-bug.md) | [`bug-mode.md`](../references/modes/bug-mode.md) |
+| SBG-003 | Two-platform log bug | Skill backlog modes | [SBG-003](skill-backlog-modes/two-platform-log-bug.md) | [`bug-mode.md`](../references/modes/bug-mode.md) |
+| SBR-001 | Two audience briefing | Skill backlog modes | [SBR-001](skill-backlog-modes/two-audience-briefing.md) | [`briefing-mode.md`](../references/modes/briefing-mode.md) |
+| SBR-002 | Single app in plain words | Skill backlog modes | [SBR-002](skill-backlog-modes/single-app-plain-words.md) | [`briefing-mode.md`](../references/modes/briefing-mode.md) |
+| SBR-003 | Quick briefing | Skill backlog modes | [SBR-003](skill-backlog-modes/quick-briefing.md) | [`briefing-mode.md`](../references/modes/briefing-mode.md) |
+| SBR-004 | Task lookalike stays Task | Skill backlog modes | [SBR-004](skill-backlog-modes/task-lookalike-stays-task.md) | [`routing.md`](../references/routing/routing.md) |
+| SDK-001 | Behavior reference | Skill document modes | [SDK-001](skill-document-modes/behavior-reference.md) | [`doc-mode.md`](../references/modes/doc-mode.md) |
+| SDK-002 | Incident runbook | Skill document modes | [SDK-002](skill-document-modes/incident-runbook.md) | [`doc-mode.md`](../references/modes/doc-mode.md) |
+| SDK-003 | Proposal with a decision owner | Skill document modes | [SDK-003](skill-document-modes/proposal-decision-owner.md) | [`doc-mode.md`](../references/modes/doc-mode.md) |
+| SDK-004 | Catalog conflict gate | Skill document modes | [SDK-004](skill-document-modes/catalog-conflict-gate.md) | [`doc-mode.md`](../references/modes/doc-mode.md) |
+| SDK-005 | Narrative status overview | Skill document modes | [SDK-005](skill-document-modes/narrative-status-overview.md) | [`doc-mode.md`](../references/modes/doc-mode.md) |
+| SST-001 | Story hard values | Skill story modes | [SST-001](skill-story-modes/story-hard-values.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SST-002 | Story forced delivery | Skill story modes | [SST-002](skill-story-modes/story-forced-delivery.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SST-003 | Story refinement | Skill story modes | [SST-003](skill-story-modes/story-refinement.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SST-004 | Story with nested tasks | Skill story modes | [SST-004](skill-story-modes/story-with-nested-tasks.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SEP-001 | Epic from strategy brief | Skill story modes | [SEP-001](skill-story-modes/epic-from-strategy-brief.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SEP-002 | Epic natural wording | Skill story modes | [SEP-002](skill-story-modes/epic-natural-wording.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SEP-003 | Epic quick energy | Skill story modes | [SEP-003](skill-story-modes/epic-quick-energy.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SIR-001 | Vague intake, kind and energy | Skill interactive routing | [SIR-001](skill-interactive-routing/vague-intake-kind-and-energy.md) | [`interactive-mode.md`](../references/routing/interactive-mode.md) |
+| SIR-002 | Conflicting wishes | Skill interactive routing | [SIR-002](skill-interactive-routing/conflicting-wishes.md) | [`interactive-mode.md`](../references/routing/interactive-mode.md) |
+| SIR-003 | Flow first paired Story route | Skill interactive routing | [SIR-003](skill-interactive-routing/flow-first-story-pair.md) | [`flow-mode.md`](../../sk-create-figjam/references/modes/flow-mode.md) |
+| SIR-004 | Story bundle after a wish conflict | Skill interactive routing | [SIR-004](skill-interactive-routing/story-bundle-wish-conflict.md) | [`story-mode.md`](../references/modes/story-mode.md) |
+| SIR-005 | Bug paired with a FigJam sequence | Skill interactive routing | [SIR-005](skill-interactive-routing/bug-with-figjam-pair.md) | [`bug-mode.md`](../references/modes/bug-mode.md) |
+| SIR-006 | Grouped bugs route to Task | Skill interactive routing | [SIR-006](skill-interactive-routing/grouped-bugs-to-task.md) | [`bug-mode.md`](../references/modes/bug-mode.md) |
+| SIR-007 | Task clarification keeps the Task lane | Skill interactive routing | [SIR-007](skill-interactive-routing/task-clarification-lane.md) | [`interactive-mode.md`](../references/routing/interactive-mode.md) |
+| SIR-008 | Quick without an artifact uses Task fallback | Skill interactive routing | [SIR-008](skill-interactive-routing/quick-task-fallback.md) | [`routing.md`](../references/routing/routing.md) |
+| SIR-009 | Raw and Deep energy resolution | Skill interactive routing | [SIR-009](skill-interactive-routing/raw-and-deep-energy.md) | [`interactive-mode.md`](../references/routing/interactive-mode.md) |
 | SIR-010 | ClickUp handoff follows one owner | Skill interactive routing | [SIR-010](skill-interactive-routing/clickup-handoff-owner.md) | [`SKILL.md`](../SKILL.md) |
-| SIR-011 | Vague request gets one question in plain words | Skill interactive routing | [SIR-011](skill-interactive-routing/vague-plain-question.md) | [`interactive-mode.md`](../references/interactive-mode.md) |
-| SIR-012 | An old shortcut typed from habit is understood | Skill interactive routing | [SIR-012](skill-interactive-routing/habit-shortcut-understood.md) | [`router-contract.md`](../references/router-contract.md) |
-| SFL-001 | Flow gate with no route | Skill flow modes | [SFL-001](skill-flow-modes/flow-gate-no-route.md) | [`flow-mode.md`](../../sk-create-figjam/references/flow-mode.md) |
+| SIR-011 | Vague request gets one question in plain words | Skill interactive routing | [SIR-011](skill-interactive-routing/vague-plain-question.md) | [`interactive-mode.md`](../references/routing/interactive-mode.md) |
+| SIR-012 | An old shortcut typed from habit is understood | Skill interactive routing | [SIR-012](skill-interactive-routing/habit-shortcut-understood.md) | [`router-contract.md`](../references/routing/router-contract.md) |
+| SFL-001 | Flow gate with no route | Skill flow modes | [SFL-001](skill-flow-modes/flow-gate-no-route.md) | [`flow-mode.md`](../../sk-create-figjam/references/modes/flow-mode.md) |
 | PID-001 | Project identity handover | Project identity | [PID-001](project-identity/identity-handover.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PTK-001 | Quick copy task | Project backlog modes | [PTK-001](project-backlog-modes/quick-copy-task.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PTK-002 | Design notes FE task | Project backlog modes | [PTK-002](project-backlog-modes/design-notes-fe-task.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |

@@ -69,13 +69,13 @@ placed --> shipped
 ship -.-> shipped
 ```
 
-**Detail cards.** At the `Balanced` and `Faithful` detail levels a step may carry a body under its one-line label, as `references/flow-mode.md` Section 4 sets out: `%% level: balanced` or `%% level: faithful` once, then one `%% detail: <step id> | <line> | <line>` line per step.
+**Detail cards.** At the `Balanced` and `Faithful` detail levels a step may carry a body under its one-line label, as `references/modes/flow-mode.md` Section 4 sets out: `%% level: balanced` or `%% level: faithful` once, then one `%% detail: <step id> | <line> | <line>` line per step.
 
 **Notes.** A `%% about: <lane id or zone label> | <line> | <line>` line puts up to three note lines under a lane's or a zone's title, such as how long that party has to act. A process without lanes and with two or more `%% zone:` stages gives every zone notes, `Starts:`, `Ends:` and `Good to know:` where the source holds them, unless it runs at `Simplified`.
 
 Connectors are `-->` for the flow and `-.->` for an optional or proposed step. A log write that runs today is drawn solid. A source that says every decision or every step is logged names those nodes as its writers, so the log store is drawn with one solid edge from the decision the reader most needs and the source line says the others write it too.
 
-On the board the status lane draws each status as a white chevron, joined by the status line, and each move as a dotted gray line the key names `Moves the status`. A step with a body is a card: its label in Bold on one line, a spacer and the body left-aligned under it. On the board each lane is a band in a light tint, named after its label, stacked in the order the model declares them, and every step sits inside its lane's band. The kinds take their shapes from `references/style-guide.md` Section 2 and their colour roles from `assets/figjam-design.md`: a store is a cylinder in the `store` role, data entering or leaving a parallelogram in the `io` role and a sub-process a predefined-process shape in the `neutral` role. A process without lanes may group its steps into stages with `%% zone:` lines.
+On the board the status lane draws each status as a white chevron, joined by the status line, and each move as a dotted gray line the key names `Moves the status`. A step with a body is a card: its label in Bold on one line, a spacer and the body left-aligned under it. On the board each lane is a band in a light tint, named after its label, stacked in the order the model declares them, and every step sits inside its lane's band. The kinds take their shapes from `references/rules/style-guide.md` Section 2 and their colour roles from `assets/templates/figjam-design.md`: a store is a cylinder in the `store` role, data entering or leaving a parallelogram in the `io` role and a sub-process a predefined-process shape in the `neutral` role. A process without lanes may group its steps into stages with `%% zone:` lines.
 
 ---
 
@@ -94,7 +94,7 @@ The check enforces:
 - **A body at `Balanced` or `Faithful`.** A `%% detail:` line needs `%% level: balanced` or `%% level: faithful`, names a plain step `[Label]` that is no status, and holds 1 to 4 lines at Balanced and 1 to 10 at Faithful, each of 44 characters or fewer
 - **Notes on zones and lanes.** A `%% about:` line names a lane or a zone, holds 1 to 3 lines of 56 characters or fewer, and every `%% zone:` stage of a process at `Balanced` or `Faithful` carries one
 - **A reason for the accent.** The styled step or decision takes `%% focus: <id> because <reason>`, at most 30 characters, which the key draws as `In focus: <reason>`
-- The shared rules: labels, quoting, ids, no emoji or markup, exactly one `style` line from `references/style-guide.md`, one direction for every process diagram in the file
+- The shared rules: labels, quoting, ids, no emoji or markup, exactly one `style` line from `references/rules/style-guide.md`, one direction for every process diagram in the file
 
 Judged by hand:
 
@@ -110,19 +110,19 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Over budget, cut in sk-design-diagram's degrade order and stop as soon as the diagram fits: notes and decoration first, then exact duplicates merged into one step, then steps that change nothing a reader decides, then cross-cutting steps such as logging. Still over, split into an overview, with each phase as one subroutine step, and one detail diagram per phase. When the user asked in so many words for one board, cut the next item in that order instead, name it under `Left out:` and offer the split as the alternative in the playback. Everything cut is named under `Left out:`. At `Meeting screen` distance labels drop to 32 characters. At `Wall` distance the budget drops to 6 nodes and 8 connectors, or 8 nodes and 11 connectors with lanes, with labels at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Over budget, cut in sk-design-diagram's degrade order and stop as soon as the diagram fits: notes and decoration first, then exact duplicates merged into one step, then steps that change nothing a reader decides, then cross-cutting steps such as logging. Still over, split into an overview, with each phase as one subroutine step, and one detail diagram per phase. When the user asked in so many words for one board, cut the next item in that order instead, name it under `Left out:` and offer the split as the alternative in the playback. Everything cut is named under `Left out:`. At `Meeting screen` distance labels drop to 32 characters. At `Wall` distance the budget drops to 6 nodes and 8 connectors, or 8 nodes and 11 connectors with lanes, with labels at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
 ## 5. COLOUR, ZONES AND NOTES
 
-The composer colours every step by its kind. A user flow and a process each carry exactly one `style` line, which marks the first glance. A styled failing end or decision keeps its kind and takes the accent's outline. The goal is named by a `%% goal:` line rather than styled. A styled step is drawn in the accent's pair. The line marks meaning: on an end, in light red, it marks a failure, and on a step it puts that step in focus. Figma's guidance gives every subgraph a different tint, and sk-design-diagram keeps containers neutral so the marked step stays the strongest signal. The composer takes both: each lane gets its own tint by the zone rule in `references/style-guide.md` Section 2, pale enough that a lane reads as a container and never as a mark. Notes on a step, such as a service level or a failure rate, go on through `references/hybrid-workflow.md`.
+The composer colours every step by its kind. A user flow and a process each carry exactly one `style` line, which marks the first glance. A styled failing end or decision keeps its kind and takes the accent's outline. The goal is named by a `%% goal:` line rather than styled. A styled step is drawn in the accent's pair. The line marks meaning: on an end, in light red, it marks a failure, and on a step it puts that step in focus. Figma's guidance gives every subgraph a different tint, and sk-design-diagram keeps containers neutral so the marked step stays the strongest signal. The composer takes both: each lane gets its own tint by the zone rule in `references/rules/style-guide.md` Section 2, pale enough that a lane reads as a container and never as a mark. Notes on a step, such as a service level or a failure rate, go on through `references/modes/hybrid-workflow.md`.
 
 ---
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route draws a process only when it has no lanes and uses only the four user-flow shapes, because `fj` has no container verb and its shape types for a store, a sub-process or data were never confirmed. Any other process needs a hosted route.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route draws a process only when it has no lanes and uses only the four user-flow shapes, because `fj` has no container verb and its shape types for a store, a sub-process or data were never confirmed. Any other process needs a hosted route.
 
 ---
 

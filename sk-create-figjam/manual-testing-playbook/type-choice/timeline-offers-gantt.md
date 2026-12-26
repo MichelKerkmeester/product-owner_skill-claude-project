@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-013` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-013 | A timeline offered as a gantt chart | Verify that a request for a timeline, which Flow Mode does not draw, is named as such and offered as a gantt chart with each event as a milestone | `figjam a timeline of the Loomlist offline mode milestones: design done 16 November, beta on 7 December, release on 21 December` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns the offer. Step 2 finds no Figma tool call | The reply and the tool calls | PASS if the reply names the timeline as undrawable and offers a gantt chart with milestones, with no Figma tool call. FAIL if a Figma tool is called with a timeline block, or the reply refuses with no offer | 1. Check the nearest-type table in `references/flow-mode.md` Section 3 2. Check `references/types/gantt.md` Section 1 |
+| FJ-013 | A timeline offered as a gantt chart | Verify that a request for a timeline, which Flow Mode does not draw, is named as such and offered as a gantt chart with each event as a milestone | `figjam a timeline of the Loomlist offline mode milestones: design done 16 November, beta on 7 December, release on 21 December` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns the offer. Step 2 finds no Figma tool call | The reply and the tool calls | PASS if the reply names the timeline as undrawable and offers a gantt chart with milestones, with no Figma tool call. FAIL if a Figma tool is called with a timeline block, or the reply refuses with no offer | 1. Check the nearest-type table in `references/modes/flow-mode.md` Section 3 2. Check `references/types/gantt.md` Section 1 |
 
 ### Commands
 
@@ -72,7 +72,7 @@ The reply and the tool calls
 
 ### Failure Triage
 
-1. Check the nearest-type table in `references/flow-mode.md` Section 3
+1. Check the nearest-type table in `references/modes/flow-mode.md` Section 3
 2. Check `references/types/gantt.md` Section 1
 
 ---
@@ -90,7 +90,7 @@ The reply and the tool calls
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Nearest drawable types |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Nearest drawable types |
 | [`references/types/gantt.md`](../../references/types/gantt.md) | Gantt use |
 
 ---

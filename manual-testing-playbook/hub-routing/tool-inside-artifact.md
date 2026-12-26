@@ -5,14 +5,14 @@ stage: routing
 title: "A tool named inside a document request stays with sk-product-owner"
 expected_intent: sk-product-owner
 expected_resources:
-  - sk-product-owner/references/doc-mode.md
-  - sk-product-owner/assets/doc-templates.md
+  - sk-product-owner/references/modes/doc-mode.md
+  - sk-product-owner/assets/templates/doc-templates.md
 expected_workflow_mode: sk-product-owner
 expected_leaf_resources:
   - workflow_mode: sk-product-owner
-    leaf_resource_id: references/doc-mode.md
+    leaf_resource_id: references/modes/doc-mode.md
   - workflow_mode: sk-product-owner
-    leaf_resource_id: assets/doc-templates.md
+    leaf_resource_id: assets/templates/doc-templates.md
 created: 2026-10-20
 version: 1.0.0.0
 ---

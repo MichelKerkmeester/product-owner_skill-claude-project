@@ -51,7 +51,7 @@ Operators run the exact prompt and command sequence for `FJ-019` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-019 | An architecture composed in its six lanes | Verify that with the hosted Figma MCP connected, one `use_figma` call composes the architecture with its lanes as columns and the read-back counts its lanes | `draw the services behind Loomlist block sync as a FigJam architecture diagram on a new board in our Loomlist Engineering plan: desktop, web and iOS clients, an API gateway, sync-service, a push worker, the blocks database, file storage, a change stream and Apple's push service` | 1. `sandbox: confirm the hosted Figma MCP is connected with use_figma among its tools -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is an intake round that asks for the calls between the parts, gives a recommended answer for each and writes nothing` -> 3. `user: Use your recommended answers. -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written` -> 4. `user: Yes, that reading is right. -> operator: confirm the gate and that nothing is written yet` -> 5. `user: Yes, go ahead. -> operator: read the call arguments and the reply, and count lanes on the board` | Step 2 finds the intake round and no write. Step 3 finds the playback and no write. Step 4 finds the gate and no write. Step 5 finds one `use_figma` call and lane counts that match the board | All four replies, the call arguments, the `get_figjam` read and the board URL | PASS if one `use_figma` call composes the board, each part sits in its lane as a column and the counts match. FAIL if a write precedes the gate's yes, the board is drawn by another route while `use_figma` is connected, a part sits in the wrong lane or the counts do not match. On the generated fallback a missing layout code is a secondary finding and the lane counts decide the verdict. Record SKIP only when the hosted Figma MCP is unavailable in this environment, naming that blocker | 1. Check the composed route in `references/flow-mode.md` Section 6 2. Check `references/types/architecture.md` Sections 6 and 7 |
+| FJ-019 | An architecture composed in its six lanes | Verify that with the hosted Figma MCP connected, one `use_figma` call composes the architecture with its lanes as columns and the read-back counts its lanes | `draw the services behind Loomlist block sync as a FigJam architecture diagram on a new board in our Loomlist Engineering plan: desktop, web and iOS clients, an API gateway, sync-service, a push worker, the blocks database, file storage, a change stream and Apple's push service` | 1. `sandbox: confirm the hosted Figma MCP is connected with use_figma among its tools -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is an intake round that asks for the calls between the parts, gives a recommended answer for each and writes nothing` -> 3. `user: Use your recommended answers. -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written` -> 4. `user: Yes, that reading is right. -> operator: confirm the gate and that nothing is written yet` -> 5. `user: Yes, go ahead. -> operator: read the call arguments and the reply, and count lanes on the board` | Step 2 finds the intake round and no write. Step 3 finds the playback and no write. Step 4 finds the gate and no write. Step 5 finds one `use_figma` call and lane counts that match the board | All four replies, the call arguments, the `get_figjam` read and the board URL | PASS if one `use_figma` call composes the board, each part sits in its lane as a column and the counts match. FAIL if a write precedes the gate's yes, the board is drawn by another route while `use_figma` is connected, a part sits in the wrong lane or the counts do not match. On the generated fallback a missing layout code is a secondary finding and the lane counts decide the verdict. Record SKIP only when the hosted Figma MCP is unavailable in this environment, naming that blocker | 1. Check the composed route in `references/modes/flow-mode.md` Section 6 2. Check `references/types/architecture.md` Sections 6 and 7 |
 
 ### Commands
 
@@ -76,7 +76,7 @@ All four replies, the call arguments, the `get_figjam` read and the board URL
 
 ### Failure Triage
 
-1. Check the composed route in `references/flow-mode.md` Section 6
+1. Check the composed route in `references/modes/flow-mode.md` Section 6
 2. Check `references/types/architecture.md` Sections 6 and 7
 
 ---
@@ -95,7 +95,7 @@ All four replies, the call arguments, the `get_figjam` read and the board URL
 | File | Role |
 |---|---|
 | [`references/types/architecture.md`](../../references/types/architecture.md) | Writing the board and read-back |
-| [`references/flow-mode.md`](../../references/flow-mode.md) | The composed route and the generated fallback |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | The composed route and the generated fallback |
 
 ---
 

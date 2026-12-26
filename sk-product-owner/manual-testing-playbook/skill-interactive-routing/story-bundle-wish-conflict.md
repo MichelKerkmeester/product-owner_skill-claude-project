@@ -89,10 +89,10 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
-| [`Story-to-Task contract`](../../references/story-mode.md) | Contract or paired runtime reference |
-| [`Task Mode pointer`](../../references/task-mode.md) | Contract or paired runtime reference |
-| [`Plain-words routing pointer`](../../references/routing.md) | Contract or paired runtime reference |
-| [`Interactive Mode`](../../references/interactive-mode.md) | Contract or paired runtime reference |
+| [`Story-to-Task contract`](../../references/modes/story-mode.md) | Contract or paired runtime reference |
+| [`Task Mode pointer`](../../references/modes/task-mode.md) | Contract or paired runtime reference |
+| [`Plain-words routing pointer`](../../references/routing/routing.md) | Contract or paired runtime reference |
+| [`Interactive Mode`](../../references/routing/interactive-mode.md) | Contract or paired runtime reference |
 
 
 ---

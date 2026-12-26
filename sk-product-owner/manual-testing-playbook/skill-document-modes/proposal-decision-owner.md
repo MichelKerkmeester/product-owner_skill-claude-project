@@ -93,9 +93,9 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Plain-words intake rule, the Doc escalation question and the proposal boundary |
-| [`doc-mode.md`](../../references/doc-mode.md) | Doc intake minimum, the Proposal shape and ClickUp output contract |
-| [`doc-templates.md`](../../assets/doc-templates.md) | Proposal scaffold, status notice, decision block and layout rules |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Doc Context and Clarification Question wording |
+| [`doc-mode.md`](../../references/modes/doc-mode.md) | Doc intake minimum, the Proposal shape and ClickUp output contract |
+| [`doc-templates.md`](../../assets/templates/doc-templates.md) | Proposal scaffold, status notice, decision block and layout rules |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Doc Context and Clarification Question wording |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Attachment: Loomlist company context |
 | [`loomlist-sync-conflict-thread.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md) | Attachment: the three options, who supported what and the open decision with its owner and date |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

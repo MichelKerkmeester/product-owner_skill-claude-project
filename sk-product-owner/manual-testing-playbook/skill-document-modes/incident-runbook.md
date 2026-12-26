@@ -91,8 +91,8 @@ Capture both replies, the side-effect ledger with every export created or modifi
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Plain-words rule, the delivery sequence and the new and refined export names |
-| [`doc-mode.md`](../../references/doc-mode.md) | Doc intake rule, runbook as a Guide, source classification and ClickUp output contract |
-| [`doc-templates.md`](../../assets/doc-templates.md) | Guide shape, the unverified-step rule and layout rules |
+| [`doc-mode.md`](../../references/modes/doc-mode.md) | Doc intake rule, runbook as a Guide, source classification and ClickUp output contract |
+| [`doc-templates.md`](../../assets/templates/doc-templates.md) | Guide shape, the unverified-step rule and layout rules |
 | [`roamstay-context.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Attachment: Roamstay company context |
 | [`roamstay-payment-webhook-incident-notes.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-payment-webhook-incident-notes.md) | Attachment: INC-0412 timeline, recovery steps and follow-ups with the proposed dual-secret window |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

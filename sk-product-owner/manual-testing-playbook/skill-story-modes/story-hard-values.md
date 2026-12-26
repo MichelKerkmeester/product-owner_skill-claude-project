@@ -89,10 +89,10 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Line 82 clarification export, line 270 hard-value list for Story intent, line 283 one question when scope is missing |
 | [`SKILL.md`](../../SKILL.md) | Lines 207 and 208 Story and clarification export names, line 217 self-scan line, line 252 Story clarification protocol |
-| [`story-mode.md`](../../references/story-mode.md) | Line 75 verbatim hard values, line 76 source grouping, line 150 Requirements hold hard constraints only, line 196 accounting for every value, line 139 naming the kind |
-| [`story-template.md`](../../assets/story-template.md) | Lines 40 to 104 Story scaffold, line 113 Requirements mandatory once one hard value is supplied |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | Lines 169 to 178 Story intake gate and its one question |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Lines 114 to 127 Story context question |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Line 75 verbatim hard values, line 76 source grouping, line 150 Requirements hold hard constraints only, line 196 accounting for every value, line 139 naming the kind |
+| [`story-template.md`](../../assets/templates/story-template.md) | Lines 40 to 104 Story scaffold, line 113 Requirements mandatory once one hard value is supplied |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | Lines 169 to 178 Story intake gate and its one question |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Lines 114 to 127 Story context question |
 | [roamstay-context.md](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Company context: Guest app surfaces, story title pattern, `filter_applied` convention |
 | [roamstay-free-cancellation-pm-notes.md](../../../benchmark/fixtures/companies/roamstay/roamstay-free-cancellation-pm-notes.md) | The PM notes holding every hard value |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

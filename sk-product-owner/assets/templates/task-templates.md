@@ -17,7 +17,7 @@ version: 0.17.0.13
 
 Copy/apply templates for Product Owner task deliverables.
 
-- **Loading Condition:** CONDITIONAL, with `references/task-mode.md` whenever Task intent is selected
+- **Loading Condition:** CONDITIONAL, with `references/modes/task-mode.md` whenever Task intent is selected
 - **Purpose:** Provides the canonical task, parent task, subtask, quick task and feedback ticket scaffolds a new task artifact is copied from
 - **Scope:** The five task shapes, the sections each one requires and the two requirement-section patterns
 - **Output Path:** `export/[###] - task-[description].md`, or the existing task filename on a source sync
@@ -38,7 +38,7 @@ Load this asset with Task Mode. Copy the matching template, remove optional sect
 
 ## 2. CANONICAL TASK TEMPLATE
 
-Worked example: [`examples/task/task-example-ui-refinement.md`](examples/task/task-example-ui-refinement.md) shows the full task shape applied to design-parity work, with functional scope protected and accessibility verification included.
+Worked example: [`examples/task/task-example-ui-refinement.md`](../examples/task/task-example-ui-refinement.md) shows the full task shape applied to design-parity work, with functional scope protected and accessibility verification included.
 
 ```markdown
 # {Team} - {App} - {Area} - {Detail}
@@ -211,7 +211,7 @@ A task built around component surfaces opens each section on a bold area heading
 
 Use this when one parent task coordinates several subtasks.
 
-Worked example: [`examples/task/task-example-standard-feature.md`](examples/task/task-example-standard-feature.md) shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release ships as one ticket per app instead, shown in [`examples/task/task-example-ds-variables.md`](examples/task/task-example-ds-variables.md) in the ClickUp format the team ships.
+Worked example: [`examples/task/task-example-standard-feature.md`](../examples/task/task-example-standard-feature.md) shows shared feature scope stated once while independent child tasks retain their own implementation detail. A design token release ships as one ticket per app instead, shown in [`examples/task/task-example-ds-variables.md`](../examples/task/task-example-ds-variables.md) in the ClickUp format the team ships.
 
 ```markdown
 # {App} - {Initiative} - {Area}
@@ -262,7 +262,7 @@ Flows
 
 Use this when the work belongs to a larger parent task.
 
-Worked example: [`examples/task/task-example-subtask.md`](examples/task/task-example-subtask.md) shows a bounded child task that separates zero-result recovery from request failure without leaking permission state. Subtasks split by platform live in [`examples/task/task-example-ds-variables.md`](examples/task/task-example-ds-variables.md): each carries only its own token file and the checks that file needs, under a parent that holds the shared change list.
+Worked example: [`examples/task/task-example-subtask.md`](../examples/task/task-example-subtask.md) shows a bounded child task that separates zero-result recovery from request failure without leaking permission state. Subtasks split by platform live in [`examples/task/task-example-ds-variables.md`](../examples/task/task-example-ds-variables.md): each carries only its own token file and the checks that file needs, under a parent that holds the shared change list.
 
 ```markdown
 # {Team} - {App} - {Area} - {Detail}
@@ -306,7 +306,7 @@ Components
 
 Use this for direct small updates when the request is explicit.
 
-Worked example: [`examples/task/task-example-quick.md`](examples/task/task-example-quick.md) shows exact replacement copy, a zero-day edge and an explicit no-layout-change boundary in the compact shape.
+Worked example: [`examples/task/task-example-quick.md`](../examples/task/task-example-quick.md) shows exact replacement copy, a zero-day edge and an explicit no-layout-change boundary in the compact shape.
 
 ```markdown
 # {Team} - {App} - {Area} - {Detail}
@@ -345,7 +345,7 @@ Number the requirement sections that open on a bold title when there are two or 
 
 Use this for one round of product review feedback on a feature, such as a design QA pass or an acceptance round. One ticket holds one app and one kind of feedback: `Logic` for behavior and flow, `UI/UX` for visual and interaction detail. A round that covers two apps and both kinds becomes four tickets, and an app or kind with no items gets no ticket.
 
-Worked example: [`examples/task/task-example-feedback.md`](examples/task/task-example-feedback.md) shows a UI/UX ticket with grouped items, a Code and Figma screenshot pair and a Code-only pair for an item with no Figma frame.
+Worked example: [`examples/task/task-example-feedback.md`](../examples/task/task-example-feedback.md) shows a UI/UX ticket with grouped items, a Code and Figma screenshot pair and a Code-only pair for an item with no Figma frame.
 
 ```markdown
 # {Team} - {Feature} - Feedback #{Round} - {App}: {Logic | UI/UX}

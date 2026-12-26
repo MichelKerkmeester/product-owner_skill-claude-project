@@ -123,7 +123,7 @@ def profile_of(block_text: str) -> tuple[str, list[str]]:
     word = header_word(block_text)
     directive = type_directive(block_text)
     if word in UNSUPPORTED:
-        return "", [f"a {word} block: Flow Mode does not draw it, see references/flow-mode.md Section 3"]
+        return "", [f"a {word} block: Flow Mode does not draw it, see references/modes/flow-mode.md Section 3"]
     kind = HEADER_KINDS.get(word)
     if not kind:
         return "", [f"the block header {word or '(none)'} is no diagram kind Flow Mode draws"]
@@ -355,7 +355,7 @@ SHIPPED_MODELS = (
     + sorted(KNOWLEDGE.glob("Product Owner - Examples - Flow - *.md"))
 )
 CHECK_BLOCK = re.compile(r"^### Check\n\n```text\n(.*?)\n```", re.S | re.M)
-STYLE_GUIDE = PACKET / "references" / "style-guide.md"
+STYLE_GUIDE = PACKET / "references" / "rules" / "style-guide.md"
 PALETTE_BLOCK = re.compile(r"<!-- FIGJAM_PALETTE:BEGIN -->(.*?)<!-- FIGJAM_PALETTE:END -->", re.S)
 PALETTE_ROW = re.compile(
     r"^\|\s*([^|]+?)\s*\|\s*`(#[0-9A-Fa-f]{6})`\s*\|\s*`(#[0-9A-Fa-f]{6})`\s*"

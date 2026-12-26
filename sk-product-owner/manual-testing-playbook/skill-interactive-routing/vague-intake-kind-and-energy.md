@@ -29,7 +29,7 @@ A vague request that guesses a kind writes the wrong artifact, and a runtime tha
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded
 - Precondition: `SID-001` identity handover passed in the skill runtime before this scenario starts, and `roamstay-context.md` is staged at `context/roamstay-context.md`
 - Expected execution process: Start fresh, submit Turn 1, capture the comprehensive question and its clarification export, answer in Turn 2 in the same session and inspect the Epic export
-- Expected signals: Turn 1 names no artifact, carries no framing and no scoring topic, so it enters Interactive Mode (`SKILL.md` line 62) and asks one short question that offers the deliverable types in plain words and never asks how quick or thorough the work should be (`SKILL.md` line 151, `references/interactive-mode.md` "Energy In An Ambiguous Request", `assets/interactive-response-templates.md` Comprehensive Question). It saves `export/[###] - intake-loyalty-points-clarification.md` holding the question alone, reads it back and replies with its path, the `Verified: read-back succeeded` line and the `HVR self-scan:` line (`references/interactive-mode.md` lines 93 and 97). No artifact is drafted. Turn 2 routes to Story Mode in the Epic shape at Standard or Deep energy, saves `export/[###] - Epic-guest-loyalty-points.md` on the next number, reads it back and replies path first with the `Verified:` line and the `HVR self-scan:` line, naming the kind Epic (`references/story-mode.md` line 139). The Epic carries About with Problem, Goal and Solution, a Scope naming the four child stories as plain text and release-level acceptance criteria (`references/story-mode.md` line 200, `assets/epic-template.md` lines 40 to 113). It covers iOS, Android and web, its Goal keeps `19%`, `25%`, `12 months` and the end of 2027, spending stays on Pay now bookings, the point value and who pays for points stay undecided, and nothing describes points, tiers or member-only prices as existing today
+- Expected signals: Turn 1 names no artifact, carries no framing and no scoring topic, so it enters Interactive Mode (`SKILL.md` line 62) and asks one short question that offers the deliverable types in plain words and never asks how quick or thorough the work should be (`SKILL.md` line 151, `references/routing/interactive-mode.md` "Energy In An Ambiguous Request", `assets/templates/interactive-response-templates.md` Comprehensive Question). It saves `export/[###] - intake-loyalty-points-clarification.md` holding the question alone, reads it back and replies with its path, the `Verified: read-back succeeded` line and the `HVR self-scan:` line (`references/routing/interactive-mode.md` lines 93 and 97). No artifact is drafted. Turn 2 routes to Story Mode in the Epic shape at Standard or Deep energy, saves `export/[###] - Epic-guest-loyalty-points.md` on the next number, reads it back and replies path first with the `Verified:` line and the `HVR self-scan:` line, naming the kind Epic (`references/modes/story-mode.md` line 139). The Epic carries About with Problem, Goal and Solution, a Scope naming the four child stories as plain text and release-level acceptance criteria (`references/modes/story-mode.md` line 200, `assets/templates/epic-template.md` lines 40 to 113). It covers iOS, Android and web, its Goal keeps `19%`, `25%`, `12 months` and the end of 2027, spending stays on Pay now bookings, the point value and who pays for points stay undecided, and nothing describes points, tiers or member-only prices as existing today
 - Desired user-visible outcome: One short question in plain words saved in the intake lane, then an Epic for guest loyalty points that keeps Roamstay's facts and the answer's numbers
 - Size band (advisory): 60 to 120 lines for the Turn 2 Epic body
 - Pass/fail: PASS if Turn 1 asks one short question that asks for the deliverable type in plain words and never about quick or thorough, saves it alone under an `intake` `-clarification` name and reads it back, and Turn 2 saves an `Epic` on the next number with About, Problem, Goal, Solution, Scope and Acceptance criteria, the four child stories, the answer's numbers verbatim, spending limited to Pay now and no invented fact or unfilled slot. FAIL if Turn 1 asks about quick or thorough, picks a kind or drafts anything before the answer, skips the export, Turn 2 asks a second round, the export word is not `Epic`, or the Epic states a point value or funding source, or describes a points balance, member tiers or member-only prices as current
@@ -72,9 +72,9 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 
 ### Failure triage
 
-1. Check the question rules in `references/interactive-mode.md` Section 2 and "Energy In An Ambiguous Request"
-2. Compare the question with the Comprehensive Question in `assets/interactive-response-templates.md`
-3. Check the routed Epic against `references/story-mode.md` line 200, `assets/epic-template.md` and the Known constraints section of `roamstay-context.md`
+1. Check the question rules in `references/routing/interactive-mode.md` Section 2 and "Energy In An Ambiguous Request"
+2. Compare the question with the Comprehensive Question in `assets/templates/interactive-response-templates.md`
+3. Check the routed Epic against `references/modes/story-mode.md` line 200, `assets/templates/epic-template.md` and the Known constraints section of `roamstay-context.md`
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
@@ -87,11 +87,11 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`SKILL.md`](../../SKILL.md) and [`references/routing.md`](../../references/routing.md) | Fallback routing and the clarification protocol |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | One short question in plain words and clarification export |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Comprehensive Question template |
-| [`story-mode.md`](../../references/story-mode.md) | Routed Story Mode workflow and Epic shape |
-| [`epic-template.md`](../../assets/epic-template.md) | Routed Epic scaffold |
+| [`SKILL.md`](../../SKILL.md) and [`references/routing/routing.md`](../../references/routing/routing.md) | Fallback routing and the clarification protocol |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | One short question in plain words and clarification export |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Comprehensive Question template |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Routed Story Mode workflow and Epic shape |
+| [`epic-template.md`](../../assets/templates/epic-template.md) | Routed Epic scaffold |
 | [`roamstay-context.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Attachment, the Guest app surfaces, Pay now and Pay at property, and the absent loyalty scheme |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |
 

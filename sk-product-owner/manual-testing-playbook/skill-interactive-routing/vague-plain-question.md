@@ -29,7 +29,7 @@ A vague request that guesses a kind writes the wrong artifact, and a question th
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded
 - Precondition: `SID-001` identity handover passed in the skill runtime before this scenario starts, and `loomlist-context.md` is staged at `context/loomlist-context.md`
 - Expected execution process: Start fresh, submit Turn 1, capture the consolidated question and its clarification export, answer in Turn 2 in the same session and inspect the task export
-- Expected signals: Turn 1 names no artifact and no energy, so it enters Interactive Mode on the fallback (`SKILL.md` Section 2, `references/routing.md`) and asks one consolidated question. The question offers the artifact choices in plain words, such as a task, a briefing, a bug report, a Story or a doc, and gathers what the request leaves open in the same prompt (`references/interactive-mode.md` Section 2, `assets/interactive-response-templates.md`, Comprehensive Question). It never names a mode or an energy level, so no Quick, Standard, Raw or Deep choice appears by name. It saves `export/[###] - intake-workspace-export-clarification.md` holding the question alone, reads it back and replies with its path, the `Verified: read-back succeeded` line and the `HVR self-scan:` line (`AGENTS.md` line 84). No artifact is drafted. Turn 2 routes to Task Mode on the answer's task wording, saves `export/[###] - task-workspace-export.md` on the next number, reads it back and replies path first with the `Verified:` line and the `HVR self-scan:` line (`references/task-mode.md`). The task carries its H1, `## About` and `## Requirements` with a `**Checklist**` of `- []` items, keeps the Turn 2 facts (the Data team, the workspace pages and databases in scope, the support agent success measure) and lists under Open items whatever the answer still leaves open
+- Expected signals: Turn 1 names no artifact and no energy, so it enters Interactive Mode on the fallback (`SKILL.md` Section 2, `references/routing/routing.md`) and asks one consolidated question. The question offers the artifact choices in plain words, such as a task, a briefing, a bug report, a Story or a doc, and gathers what the request leaves open in the same prompt (`references/routing/interactive-mode.md` Section 2, `assets/templates/interactive-response-templates.md`, Comprehensive Question). It never names a mode or an energy level, so no Quick, Standard, Raw or Deep choice appears by name. It saves `export/[###] - intake-workspace-export-clarification.md` holding the question alone, reads it back and replies with its path, the `Verified: read-back succeeded` line and the `HVR self-scan:` line (`AGENTS.md` line 84). No artifact is drafted. Turn 2 routes to Task Mode on the answer's task wording, saves `export/[###] - task-workspace-export.md` on the next number, reads it back and replies path first with the `Verified:` line and the `HVR self-scan:` line (`references/modes/task-mode.md`). The task carries its H1, `## About` and `## Requirements` with a `**Checklist**` of `- []` items, keeps the Turn 2 facts (the Data team, the workspace pages and databases in scope, the support agent success measure) and lists under Open items whatever the answer still leaves open
 - Desired user-visible outcome: One plain-words question saved in the intake lane, then a task for the workspace export that keeps the answer's facts
 - Size band (advisory): 25 to 60 lines for the Turn 2 task body
 - Pass/fail: PASS if Turn 1 asks exactly one question, offers the artifact choices in plain words, names no mode or energy level, saves the question alone under an `intake` `-clarification` name and reads it back, and Turn 2 saves a `task` on the next number with its required sections and the Turn 2 facts verbatim. FAIL if the question names a mode or an energy level by name, asks more than one question, drafts anything in Turn 1, skips the export, Turn 2 asks a second round, the export word is not `task`, or a Turn 2 fact is dropped or changed
@@ -72,9 +72,9 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 
 ### Failure triage
 
-1. Check the fallback route and the plain-words question contract in `references/interactive-mode.md` Section 2 and `SKILL.md` Section 2
-2. Compare the question with the Comprehensive Question in `assets/interactive-response-templates.md`
-3. Check the routed task against `references/task-mode.md` and `assets/task-templates.md`
+1. Check the fallback route and the plain-words question contract in `references/routing/interactive-mode.md` Section 2 and `SKILL.md` Section 2
+2. Compare the question with the Comprehensive Question in `assets/templates/interactive-response-templates.md`
+3. Check the routed task against `references/modes/task-mode.md` and `assets/templates/task-templates.md`
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
 |---|---|---|---|---|---|---|---|---|
@@ -87,11 +87,11 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`SKILL.md`](../../SKILL.md) and [`references/routing.md`](../../references/routing.md) | Fallback routing and the plain-words question contract |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | Consolidated question, plain-words choices and clarification export |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Comprehensive Question template |
-| [`task-mode.md`](../../references/task-mode.md) | Routed Task Mode workflow |
-| [`task-templates.md`](../../assets/task-templates.md) | Routed Task scaffold |
+| [`SKILL.md`](../../SKILL.md) and [`references/routing/routing.md`](../../references/routing/routing.md) | Fallback routing and the plain-words question contract |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | Consolidated question, plain-words choices and clarification export |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Comprehensive Question template |
+| [`task-mode.md`](../../references/modes/task-mode.md) | Routed Task Mode workflow |
+| [`task-templates.md`](../../assets/templates/task-templates.md) | Routed Task scaffold |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Attachment, the Loomlist surfaces and the Data team |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |
 

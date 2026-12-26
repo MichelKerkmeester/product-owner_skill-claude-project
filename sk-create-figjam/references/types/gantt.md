@@ -50,7 +50,7 @@ gantt
 - A task is `Name :tags, id, start, duration or end`. The tags and the id are optional, the start and the end are not
 - A start is a date or time in the declared format, or `after` one or more task ids
 - A duration is a number and a unit: `d` days, `w` weeks, `M` months, `y` years, or `h` and `m` for hours and minutes on a one-day chart
-- Tags are `done`, `active`, `crit` and `milestone`, and the tag sets the bar's colour role: `done` for done, `inProgress` for active, `error` for critical and `neutral` for an untagged task, with the bar's length written inside it when it fits. `assets/figjam-design.md` names the swatch each role draws. A critical bar also ends that label with `, critical` and takes a heavier outline, so it still stands out in greyscale
+- Tags are `done`, `active`, `crit` and `milestone`, and the tag sets the bar's colour role: `done` for done, `inProgress` for active, `error` for critical and `neutral` for an untagged task, with the bar's length written inside it when it fits. `assets/templates/figjam-design.md` names the swatch each role draws. A critical bar also ends that label with `, critical` and takes a heavier outline, so it still stands out in greyscale
 
 ---
 
@@ -78,19 +78,19 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Over budget, collapse each phase to one bar in an overview chart and draw one chart per phase beside it in the same file. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. At `Meeting screen` distance task names drop to 32 characters. At `Wall` distance the budget drops to 8 tasks and 3 bars running at once in a section, with names at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Over budget, collapse each phase to one bar in an overview chart and draw one chart per phase beside it in the same file. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. At `Meeting screen` distance task names drop to 32 characters. At `Wall` distance the budget drops to 8 tasks and 3 bars running at once in a section, with names at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
 ## 5. COLOUR, ZONES AND NOTES
 
-None in the model. The tags colour the bars and the sections are the zones. The composer draws each `after` as an arrow from the end of the bar it names into the bar that waits on it, so a reader sees what must finish first without reading the dates. Each arrow runs from the right end of the bar it names onto the top of the left end of the bar that waits, and an arrow into a milestone drops onto the diamond's top. Read an arrow from the bar its tail leaves. A note on a date goes on through `references/hybrid-workflow.md`. A `%% focus: <id or name>` line may name the one task or milestone the first glance lands on. It is a comment, so the model stays styleless.
+None in the model. The tags colour the bars and the sections are the zones. The composer draws each `after` as an arrow from the end of the bar it names into the bar that waits on it, so a reader sees what must finish first without reading the dates. Each arrow runs from the right end of the bar it names onto the top of the left end of the bar that waits, and an arrow into a milestone drops onto the diamond's top. Read an arrow from the bar its tail leaves. A note on a date goes on through `references/modes/hybrid-workflow.md`. A `%% focus: <id or name>` line may name the one task or milestone the first glance lands on. It is a comment, so the model stays styleless.
 
 ---
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a gantt chart.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a gantt chart.
 
 ---
 

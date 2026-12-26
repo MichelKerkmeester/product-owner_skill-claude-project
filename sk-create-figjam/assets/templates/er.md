@@ -15,7 +15,7 @@ Copy/apply patterns for an ER model. Each pattern passes `scripts/flow_check.py`
 
 - **Loading Condition:** CONDITIONAL, with `references/types/er.md`
 - **Purpose:** Starting points for an ER diagram
-- **Scope:** Three patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Three patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

@@ -806,7 +806,7 @@ SOURCE_VALUES = ["explicit", "framing", "semantic", "fallback", "quick-fallback"
 # resource set instead of a dead path or a crash.
 SKILL_ROOT = Path(__file__).resolve().parent.parent.parent / "sk-product-owner"
 RESOURCE_BASES = ("references", "assets")
-DEFAULT_RESOURCE = ["references/hvr-core.md", "references/conciseness.md"]
+DEFAULT_RESOURCE = ["references/human-voice/hvr-core.md", "references/rules/conciseness.md"]
 
 # The Human Voice card carries every hard blocker inline, so the terms are in
 # view while writing. The conciseness layer sits above it, governing quantity
@@ -815,18 +815,18 @@ DEFAULT_RESOURCE = ["references/hvr-core.md", "references/conciseness.md"]
 # behind the card stays out of the always-on tier and loads only to
 # adjudicate a borderline term or run a scored pass.
 ALWAYS = DEFAULT_RESOURCE
-ON_DEMAND = ["references/human-voice-rules.md"]
+ON_DEMAND = ["references/human-voice/human-voice-rules.md"]
 RESOURCE_MAP: Dict[str, List[str]] = {
-    "TASK": ["references/task-mode.md", "assets/task-templates.md"],
-    "BRIEFING": ["references/briefing-mode.md", "assets/design-briefing-template.md"],
-    "BUG": ["references/bug-mode.md", "assets/bug-report-template.md"],
-    "DOC": ["references/doc-mode.md", "assets/doc-templates.md"],
-    "STORY": ["references/story-mode.md"],
+    "TASK": ["references/modes/task-mode.md", "assets/templates/task-templates.md"],
+    "BRIEFING": ["references/modes/briefing-mode.md", "assets/templates/design-briefing-template.md"],
+    "BUG": ["references/modes/bug-mode.md", "assets/templates/bug-report-template.md"],
+    "DOC": ["references/modes/doc-mode.md", "assets/templates/doc-templates.md"],
+    "STORY": ["references/modes/story-mode.md"],
     # The Flow pair lives in the sk-create-figjam packet, so the guard drops it
     # here and SKILL.md Section 2 hands a Flow route to that packet. A Project keeps the
     # same names as its Flow Knowledge files, which is why the lane stays.
-    "FLOW": ["references/flow-mode.md", "assets/flow-templates.md"],
-    "INTERACTIVE": ["references/interactive-mode.md", "assets/interactive-response-templates.md"],
+    "FLOW": ["references/modes/flow-mode.md", "assets/templates/flow-templates.md"],
+    "INTERACTIVE": ["references/routing/interactive-mode.md", "assets/templates/interactive-response-templates.md"],
 }
 
 # The one scaffold each Story shape loads beside the mode reference. Splitting
@@ -834,15 +834,15 @@ RESOURCE_MAP: Dict[str, List[str]] = {
 # reference plus one template: a Story request no longer pays for the Epic
 # scaffold it will never read.
 SHAPE_TEMPLATES: Dict[str, str] = {
-    "STORY": "assets/story-template.md",
-    "EPIC": "assets/epic-template.md",
+    "STORY": "assets/templates/story-template.md",
+    "EPIC": "assets/templates/epic-template.md",
 }
 
 # The files of every output language but English, loaded beside the routed lane
 # once the shared language rule settles on one. English has no entry, so an
 # English request can never open a file of another language.
 LANGUAGE_RESOURCES: Dict[str, List[str]] = {
-    code: [f"references/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
+    code: [f"references/human-voice/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
     for code in ("nl", "de", "fr", "es", "it", "pt")
 }
 

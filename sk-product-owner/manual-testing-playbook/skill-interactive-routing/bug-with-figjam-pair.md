@@ -88,10 +88,10 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
-| [`Bug Mode pointer`](../../references/bug-mode.md) | Contract or paired runtime reference |
-| [`Bug scaffold Flows slot`](../../assets/bug-report-template.md) | Contract or paired runtime reference |
-| [`Flow pair contract`](../../../sk-create-figjam/references/flow-mode.md) | Contract or paired runtime reference |
-| [`Router contract`](../../references/router-contract.md) | Contract or paired runtime reference |
+| [`Bug Mode pointer`](../../references/modes/bug-mode.md) | Contract or paired runtime reference |
+| [`Bug scaffold Flows slot`](../../assets/templates/bug-report-template.md) | Contract or paired runtime reference |
+| [`Flow pair contract`](../../../sk-create-figjam/references/modes/flow-mode.md) | Contract or paired runtime reference |
+| [`Router contract`](../../references/routing/router-contract.md) | Contract or paired runtime reference |
 
 
 ---

@@ -50,7 +50,7 @@ Every node sits in one of six lanes. The lane id is fixed and the label is free:
 | `external` | Payment, identity, monitoring and other outside services |
 | `async` | Message infrastructure such as a queue or an event stream |
 
-The composer runs the lanes as columns, each a tinted section named after its label. The board stands the lanes in the order client, gateway, service, async, datastore, external, so a queue sits beside the service that writes to it. The accepted lane vocabulary and its check order are unchanged. It assigns each lane's kind: a client takes the `client` role, a gateway the `gateway` role, a service the `neutral` role, a store the `store` role in a cylinder, an outside system the `external` role and a queue the `queue` role in a queue shape, and `assets/figjam-design.md` names the swatch each role draws. So every node is written `id[Label]` with no style.
+The composer runs the lanes as columns, each a tinted section named after its label. The board stands the lanes in the order client, gateway, service, async, datastore, external, so a queue sits beside the service that writes to it. The accepted lane vocabulary and its check order are unchanged. It assigns each lane's kind: a client takes the `client` role, a gateway the `gateway` role, a service the `neutral` role, a store the `store` role in a cylinder, an outside system the `external` role and a queue the `queue` role in a queue shape, and `assets/templates/figjam-design.md` names the swatch each role draws. So every node is written `id[Label]` with no style.
 
 ### Allowed edges
 
@@ -100,19 +100,19 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Draw one flow per diagram. A system with more parts than the budget splits by request path, such as browsing and checkout, each diagram in the same file and named after its path. Name what each path leaves out under `Left out:`. When the user asked in so many words for one board, cut the part the reader's question needs least instead, such as file storage beside a sync path, name it under `Left out:` and offer the split by request path as the alternative in the playback. At `Meeting screen` distance edge labels drop to 32 characters. At `Wall` distance the budget drops to 6 nodes and 8 connectors, with labels at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Draw one flow per diagram. A system with more parts than the budget splits by request path, such as browsing and checkout, each diagram in the same file and named after its path. Name what each path leaves out under `Left out:`. When the user asked in so many words for one board, cut the part the reader's question needs least instead, such as file storage beside a sync path, name it under `Left out:` and offer the split by request path as the alternative in the playback. At `Meeting screen` distance edge labels drop to 32 characters. At `Wall` distance the budget drops to 6 nodes and 8 connectors, with labels at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
 ## 5. COLOUR, ZONES AND NOTES
 
-None in the model. The lanes are the zones, and the lane fixes each part's colour. A note on a service, such as its owner or its latency, goes on through the pins and legend recipe in `references/hybrid-workflow.md`, which suits a dense architecture best. A `%% focus: <id>` line may name the one node the first glance lands on. It is a comment, so the model stays styleless. Architecture and sequence take no style line. A `%% focus:` line marks their first glance, and it is refused where it names nothing.
+None in the model. The lanes are the zones, and the lane fixes each part's colour. A note on a service, such as its owner or its latency, goes on through the pins and legend recipe in `references/modes/hybrid-workflow.md`, which suits a dense architecture best. A `%% focus: <id>` line may name the one node the first glance lands on. It is a comment, so the model stays styleless. Architecture and sequence take no style line. A `%% focus:` line marks their first glance, and it is refused where it names nothing.
 
 ---
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and `useArchitectureLayoutCode` set to `"FIGMA_DIAGRAM_2026"`. Without that value the generator lays the diagram out as an ordinary flowchart. The `fj` route cannot draw an architecture.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and `useArchitectureLayoutCode` set to `"FIGMA_DIAGRAM_2026"`. Without that value the generator lays the diagram out as an ordinary flowchart. The `fj` route cannot draw an architecture.
 
 ---
 

@@ -17,15 +17,15 @@ version: 0.17.0.31
 
 Story-mode guidance for the two Barter house-format artifact kinds: **Stories** and **Epics**. A Story covers one feature area with a few outcome-led acceptance criteria and, where the delivery has hard constraints, a Requirements section that holds only those. An Epic frames an initiative split across child stories, with a Goal, a Scope and release-level acceptance criteria, and no requirements of its own. Both stay prose-first, share the same ClickUp grammar and the same opt-in `## Delivery` close, and reach for heavier machinery (a User Story promise block, per-requirement value lines, exact Rule blocks, Definition of Ready/Done gates) only as optional enrichment.
 
-Each shape carries its own scaffold and nothing else: [story-template.md](../assets/story-template.md) and [epic-template.md](../assets/epic-template.md). Everything the shapes share lives here, so a rule has one authority rather than two copies that drift apart.
+Each shape carries its own scaffold and nothing else: [story-template.md](../../assets/templates/story-template.md) and [epic-template.md](../../assets/templates/epic-template.md). Everything the shapes share lives here, so a rule has one authority rather than two copies that drift apart.
 
 - **Loading Condition:** ON-DEMAND
 - **Purpose:** Provides the workflow, shared grammar, artifact-kind selection and delivery standards for Story and Epic requests named in plain words
 - **Scope:** New Stories and Epics, and source-safe refinement of existing ones
 - **Output Path:** `export/[###] - Story-[description].md` for a new Story, `export/[###] - Epic-[description].md` for a new Epic, or `export/[original-source-filename].md` for a refinement
-- **Loads With:** the one scaffold the resolved shape names and never more than one, `assets/story-template.md` or `assets/epic-template.md`, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** the one scaffold the resolved shape names and never more than one, `assets/templates/story-template.md` or `assets/templates/epic-template.md`, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** a story or PRD wish for the Story shape, an epic wish for the Epic shape, Story-lane framing read most specific first, a role denied a capability, initiative-scale wording, and the prd semantic topic on its 0.85 override
-- **Hands Off To:** `references/interactive-mode.md` when the role, user value, requirement shape or artifact kind cannot be inferred safely, which returns here once the user answers
+- **Hands Off To:** `references/routing/interactive-mode.md` when the role, user value, requirement shape or artifact kind cannot be inferred safely, which returns here once the user answers
 
 ---
 
@@ -63,7 +63,7 @@ Research and feasibility spikes: work whose deliverable is a decision rather tha
 - **Interactive behavior:** Ask one consolidated question only when role, value, requirement shape or artifact kind cannot be established safely, whether or not an artifact is named. A named artifact picks the artifact and neither adds nor removes a question, so a complete Story or Epic request drafts in the first reply when the request and its sources settle those fields, with each safe default listed under Open items. A quick wish skips routine intake as well
 - Stopping to ask still produces a file. Export the question in this mode's lane as `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
-Artifact recognition belongs to the Product Owner router, which reads the request's plain words. `references/router-contract.md` owns the exact wordings.
+Artifact recognition belongs to the Product Owner router, which reads the request's plain words. `references/routing/router-contract.md` owns the exact wordings.
 
 ### Core Rules
 
@@ -416,7 +416,7 @@ export/[###] - Story-[description]/
 - A split the request names is authoritative, one task per named part. When only a source names one, such as the tasks a PM brief expects, that split is settled too: the first reply drafts it whole, in the source's order, and the first entry under Open items names the split and its source so the user can cut it. A later change to which tasks a saved bundle holds, or to their order, saves the whole bundle again as one folder under the next number, with `n` counted from 1 in the new order, and the earlier folder stays untouched. With neither naming one, the one consolidated Story question asks for it, with the team that builds each task when the source names none, and nothing is drafted until the user answers. Quick energy may skip routine intake, and it still writes the whole bundle
 - A clarification asked first keeps the Story lane at the top of `export/`, as `export/[###] - Story-[description]-clarification.md`. The folder takes the next number, and the clarification stays outside it, untouched
 - The Story lists its tasks in a `#### **Tasks**` block inside `## Solution`, after `#### **References**`, one bullet per task in `n` order, each linking the sibling task file. It never uses `## Scope` for this, because `## Scope` marks the Epic kind
-- Each task uses the Canonical Task template from `assets/task-templates.md`, read under the skill's ON_DEMAND allowance for one template asset, so the one-scaffold rule still governs the Story. Each task names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`, and carries no `#### **Parent task**` block for it, because a Story is not a task. Its title leads with its team, as the title rule sets out
+- Each task uses the Canonical Task template from `assets/templates/task-templates.md`, read under the skill's ON_DEMAND allowance for one template asset, so the one-scaffold rule still governs the Story. Each task names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`, and carries no `#### **Parent task**` block for it, because a Story is not a task. Its title leads with its team, as the title rule sets out
 
 ```markdown
 #### **Tasks**
@@ -438,7 +438,7 @@ Read back every sibling, then reply with every path in that order and one `HVR s
 
 ### Response Contract
 
-Reply in the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3, whose quality line names the artifact kind (Story or Epic). Validate the house grammar and honest Delivery state, save, then verify before reporting. In a Claude Project runtime, deliver one markdown artifact with the export-equivalent path. ClickUp delivery offers and approval follow `SKILL.md` Section 7, ClickUp Handoff.
+Reply in the Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3, whose quality line names the artifact kind (Story or Epic). Validate the house grammar and honest Delivery state, save, then verify before reporting. In a Claude Project runtime, deliver one markdown artifact with the export-equivalent path. ClickUp delivery offers and approval follow `SKILL.md` Section 7, ClickUp Handoff.
 
 For a Story with nested Tasks, read back every file in the folder, then reply with every path, Story first, each with its own `Verified: read-back succeeded; N lines` line, and one `HVR self-scan:` line counted across the whole bundle. A file whose read-back still fails after one retry gets no `Path:` line, and the reply says the bundle is blocked rather than delivered. In a Claude Project runtime, render one Deliverable Block per file, Story first, each followed by its own `Export-equivalent path:` inside the folder, then one `HVR self-scan:` line for the set.
 
@@ -446,12 +446,12 @@ For a Story with nested Tasks, read back every file in the folder, then reply wi
 
 ## 8. WORKED EXAMPLES
 
-- [`examples/story/story-example-simple.md`](../assets/examples/story/story-example-simple.md): a small Story with one requirement, a flat acceptance-criteria list and no Delivery section, so the artifact ends on Acceptance criteria
-- [`examples/story/story-example-medium.md`](../assets/examples/story/story-example-medium.md): a Story with several independent requirements and grouped acceptance criteria, and no Delivery section
-- [`examples/story/story-example-complex.md`](../assets/examples/story/story-example-complex.md): a Story whose requirements share one mechanism, described once in Solution, with a `← PRIO` marker
-- [`examples/story/story-example-sectioned.md`](../assets/examples/story/story-example-sectioned.md): a large Story in the sectioned shape, the Mobile sibling of a Desktop and Mobile pair, with a gap list in Problem, a grouped Solution, a dependency section first and numbered requirement sections that carry their own design links, with the last of seven criteria checking design fidelity
-- [`examples/story/story-example-complete.md`](../assets/examples/story/story-example-complete.md): the maximal Story, every optional enrichment populated, as a reference for what is available
-- [`examples/story/story-example-epic.md`](../assets/examples/story/story-example-epic.md): an Epic with a Goal, a Scope of child stories and an Added Later group, release-level acceptance criteria and no Requirements
+- [`examples/story/story-example-simple.md`](../../assets/examples/story/story-example-simple.md): a small Story with one requirement, a flat acceptance-criteria list and no Delivery section, so the artifact ends on Acceptance criteria
+- [`examples/story/story-example-medium.md`](../../assets/examples/story/story-example-medium.md): a Story with several independent requirements and grouped acceptance criteria, and no Delivery section
+- [`examples/story/story-example-complex.md`](../../assets/examples/story/story-example-complex.md): a Story whose requirements share one mechanism, described once in Solution, with a `← PRIO` marker
+- [`examples/story/story-example-sectioned.md`](../../assets/examples/story/story-example-sectioned.md): a large Story in the sectioned shape, the Mobile sibling of a Desktop and Mobile pair, with a gap list in Problem, a grouped Solution, a dependency section first and numbered requirement sections that carry their own design links, with the last of seven criteria checking design fidelity
+- [`examples/story/story-example-complete.md`](../../assets/examples/story/story-example-complete.md): the maximal Story, every optional enrichment populated, as a reference for what is available
+- [`examples/story/story-example-epic.md`](../../assets/examples/story/story-example-epic.md): an Epic with a Goal, a Scope of child stories and an Added Later group, release-level acceptance criteria and no Requirements
 - The four live Onboarding v2 stories and the Onboarding v2 epic (under `Product Context/Tasks & Stories/Stories/Onboarding/`) are the team-written reference for the Story and Epic shapes
 
 Load at most one worked example per request.

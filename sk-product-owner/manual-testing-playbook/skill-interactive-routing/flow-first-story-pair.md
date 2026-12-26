@@ -91,8 +91,8 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
 | [`Product Owner packet routing`](../../SKILL.md) | Contract or paired runtime reference |
 | [`Hub Stage One routing`](../../../SKILL.md) | Contract or paired runtime reference |
-| [`Flow pair contract`](../../../sk-create-figjam/references/flow-mode.md) | Contract or paired runtime reference |
-| [`Story Mode`](../../references/story-mode.md) | Contract or paired runtime reference |
+| [`Flow pair contract`](../../../sk-create-figjam/references/modes/flow-mode.md) | Contract or paired runtime reference |
+| [`Story Mode`](../../references/modes/story-mode.md) | Contract or paired runtime reference |
 
 
 ---

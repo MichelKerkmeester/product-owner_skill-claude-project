@@ -18,13 +18,13 @@ Each artifact the skill writes starts from a template here.
 
 | File | What it holds |
 | --- | --- |
-| `task-templates.md` | Standalone tasks, parent tasks, subtasks, quick tasks and feedback tickets |
-| `story-template.md` | The Story scaffold |
-| `epic-template.md` | The Epic scaffold |
-| `bug-report-template.md` | Bug reports with evidence, reproduction and QA handoff |
-| `design-briefing-template.md` | Design briefings for the Product Design team |
-| `doc-templates.md` | Guides, catalogs, behavior references and proposals |
-| `interactive-response-templates.md` | Intake questions and the delivery reply |
+| `templates/task-templates.md` | Standalone tasks, parent tasks, subtasks, quick tasks and feedback tickets |
+| `templates/story-template.md` | The Story scaffold |
+| `templates/epic-template.md` | The Epic scaffold |
+| `templates/bug-report-template.md` | Bug reports with evidence, reproduction and QA handoff |
+| `templates/design-briefing-template.md` | Design briefings for the Product Design team |
+| `templates/doc-templates.md` | Guides, catalogs, behavior references and proposals |
+| `templates/interactive-response-templates.md` | Intake questions and the delivery reply |
 | `languages/` | Headings, labels and one example per kind in Dutch, German, French, Spanish, Italian and Portuguese, one file per language |
 | `examples/` | Worked examples per artifact kind |
 
@@ -32,7 +32,7 @@ Each artifact the skill writes starts from a template here.
 
 ## 2. USAGE
 
-The router loads a template by name for the artifact a request asks for. `benchmark/gates/example_lint.py` lints every template and example, and their Claude Project mirrors must match them.
+The router loads a template by path for the artifact a request asks for. `benchmark/gates/example_lint.py` lints every template and example, and their Claude Project mirrors must match them.
 
 ---
 

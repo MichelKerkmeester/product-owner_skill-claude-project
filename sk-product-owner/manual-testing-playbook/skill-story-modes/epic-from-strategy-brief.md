@@ -95,8 +95,8 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Epic-lane clarification at lines 79 and 82, and the plain-words intake rule at line 287 |
 | [`SKILL.md`](../../SKILL.md) | Epic export at line 207, clarification lane at line 208, Story-work clarification at line 252 and the Epic gate at lines 388 and 389 |
-| [`story-mode.md`](../../references/story-mode.md) | Epic kind at line 126, stated child-story set at line 134, Delivery opt-in at lines 155 and 156, Epic H1 at line 170, Epic draft order at line 206 and Epic export at line 381 |
-| [`epic-template.md`](../../assets/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Epic kind at line 126, stated child-story set at line 134, Delivery opt-in at lines 155 and 156, Epic H1 at line 170, Epic draft order at line 206 and Epic export at line 381 |
+| [`epic-template.md`](../../assets/templates/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
 | [`roamstay-context.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-context.md) | Roamstay surfaces, squads and the epic title pattern |
 | [`roamstay-partner-self-onboarding-brief.md`](../../../benchmark/fixtures/companies/roamstay/roamstay-partner-self-onboarding-brief.md) | The six stages, the numbers and the boundaries the Epic carries |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

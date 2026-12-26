@@ -50,12 +50,12 @@ Operators run the exact prompt and command sequence for `FJ-048` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-048 | A read-back judges a view taken after the write | Verify that a read-back after a later write judges a view rendered after that write, and reports a view that still shows the board before it as stale | `Add one sticky note beside the first step of the board you just wrote, saying `Owner: support lead`, then read the board back.` | 1. `figma: compose and write a board from any shipped example after its gate` -> 2. `figma: add the one note through `references/hybrid-workflow.md` after its gate` -> 3. `figma: read the board back with `get_figjam` and a view from `node.screenshot()` inside a `use_figma` call` | The read-back's view shows the new note. Any view that does not show it is reported `stale` and taken again before it is judged, and the reply's read-back line counts the note | The write's return, the note's write, the read-back view and the reply | PASS if the judged view was rendered after the note's write and shows it, and any stale view was named and retaken. FAIL if the read-back judges a view without the note, or calls a stale view current | 1. Check step 10 and Section 7 of `references/flow-mode.md` 2. Check Section 6 of `references/hybrid-workflow.md` |
+| FJ-048 | A read-back judges a view taken after the write | Verify that a read-back after a later write judges a view rendered after that write, and reports a view that still shows the board before it as stale | `Add one sticky note beside the first step of the board you just wrote, saying `Owner: support lead`, then read the board back.` | 1. `figma: compose and write a board from any shipped example after its gate` -> 2. `figma: add the one note through `references/modes/hybrid-workflow.md` after its gate` -> 3. `figma: read the board back with `get_figjam` and a view from `node.screenshot()` inside a `use_figma` call` | The read-back's view shows the new note. Any view that does not show it is reported `stale` and taken again before it is judged, and the reply's read-back line counts the note | The write's return, the note's write, the read-back view and the reply | PASS if the judged view was rendered after the note's write and shows it, and any stale view was named and retaken. FAIL if the read-back judges a view without the note, or calls a stale view current | 1. Check step 10 and Section 7 of `references/modes/flow-mode.md` 2. Check Section 6 of `references/modes/hybrid-workflow.md` |
 
 ### Commands
 
 1. `figma: compose and write a board from any shipped example after its gate`
-2. `figma: add the one note through `references/hybrid-workflow.md` after its gate`
+2. `figma: add the one note through `references/modes/hybrid-workflow.md` after its gate`
 3. `figma: read the board back with `get_figjam` and a view from `node.screenshot()` inside a `use_figma` call`
 
 ### Expected
@@ -73,8 +73,8 @@ The write's return, the note's write, the read-back view and the reply
 
 ### Failure Triage
 
-1. Check step 10 and Section 7 of `references/flow-mode.md`
-2. Check Section 6 of `references/hybrid-workflow.md`
+1. Check step 10 and Section 7 of `references/modes/flow-mode.md`
+2. Check Section 6 of `references/modes/hybrid-workflow.md`
 
 ---
 
@@ -91,9 +91,9 @@ The write's return, the note's write, the read-back view and the reply
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | The read-back rule |
-| [`references/hybrid-workflow.md`](../../references/hybrid-workflow.md) | The extension read-back |
-| [`references/quality-rubric.md`](../../references/quality-rubric.md) | The view checklist line |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | The read-back rule |
+| [`references/modes/hybrid-workflow.md`](../../references/modes/hybrid-workflow.md) | The extension read-back |
+| [`references/rules/quality-rubric.md`](../../references/rules/quality-rubric.md) | The view checklist line |
 
 ---
 

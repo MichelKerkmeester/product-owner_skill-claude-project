@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-043` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-043 | A rank of five steps is refused | Verify that the check measures the layout of a legal user flow and refuses one whose widest rank holds five steps | `As the operator, run the sk-create-figjam check on a user flow whose start branches into five parallel steps. Verify it fails on the layout measures. Return the output and exit status.` | 1. `bash: write a flowchart TD whose stadium start links to five steps that each link to one stadium end to <scratch>/rank.md` -> 2. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/rank.md; echo exit $?` -> 3. `bash: python3 sk-create-figjam/scripts/flow_check.py sk-create-figjam/assets/examples/user-flow-fernhouse-return.md; echo exit $?` | Step 2 prints the rank failure and `exit 1`. Step 3 prints the example's counts with the five measures and `exit 0` | The scratch model and both command outputs with their exit status | PASS if the wide rank is refused with exit 1 and the shipped example passes with its five measures printed. FAIL if the wide model passes, the failure names no budget, or the passing line carries no measures | 1. Check the budgets in `scripts/figjam_checks/layout.py` 2. Check the layout lines in `references/quality-rubric.md` Section 5 |
+| FJ-043 | A rank of five steps is refused | Verify that the check measures the layout of a legal user flow and refuses one whose widest rank holds five steps | `As the operator, run the sk-create-figjam check on a user flow whose start branches into five parallel steps. Verify it fails on the layout measures. Return the output and exit status.` | 1. `bash: write a flowchart TD whose stadium start links to five steps that each link to one stadium end to <scratch>/rank.md` -> 2. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/rank.md; echo exit $?` -> 3. `bash: python3 sk-create-figjam/scripts/flow_check.py sk-create-figjam/assets/examples/user-flow-fernhouse-return.md; echo exit $?` | Step 2 prints the rank failure and `exit 1`. Step 3 prints the example's counts with the five measures and `exit 0` | The scratch model and both command outputs with their exit status | PASS if the wide rank is refused with exit 1 and the shipped example passes with its five measures printed. FAIL if the wide model passes, the failure names no budget, or the passing line carries no measures | 1. Check the budgets in `scripts/figjam_checks/layout.py` 2. Check the layout lines in `references/rules/quality-rubric.md` Section 5 |
 
 ### Commands
 
@@ -74,7 +74,7 @@ The scratch model and both command outputs with their exit status
 ### Failure Triage
 
 1. Check the budgets in `scripts/figjam_checks/layout.py`
-2. Check the layout lines in `references/quality-rubric.md` Section 5
+2. Check the layout lines in `references/rules/quality-rubric.md` Section 5
 
 ---
 
@@ -92,7 +92,7 @@ The scratch model and both command outputs with their exit status
 | File | Role |
 |---|---|
 | [`scripts/figjam_checks/layout.py`](../../scripts/figjam_checks/layout.py) | Layout measures and budgets |
-| [`references/quality-rubric.md`](../../references/quality-rubric.md) | Reading the measures before the gate |
+| [`references/rules/quality-rubric.md`](../../references/rules/quality-rubric.md) | Reading the measures before the gate |
 
 ---
 

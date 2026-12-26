@@ -36,7 +36,7 @@ Do not extend when:
 
 - The request is short and plain, such as "draw the checkout states"
 - The diagram has under 8 nodes and a note would be louder than the diagram
-- The ask is colour, grouping, a title, numbering or a key. The composer draws each of those from the model, so the fix is a model change, as `references/flow-mode.md` Section 5 sets out
+- The ask is colour, grouping, a title, numbering or a key. The composer draws each of those from the model, so the fix is a model change, as `references/modes/flow-mode.md` Section 5 sets out
 
 Figma ranks the value by type. Annotation helps a flowchart most, and sequence, state and gantt notes are added only when asked for.
 
@@ -49,7 +49,7 @@ Figma ranks the value by type. Annotation helps a flowchart most, and sequence, 
 3. **Extend** with one `use_figma` call on the same `fileKey`, following one recipe below, and return every created id with the board's size before the call
 4. **Read back** the notes, as Section 6 sets out, and reply
 
-Never create a new file, and call `figma.createPage()` only for the backup page a direct edit takes before a structural change, with the board cloned into it, as `references/flow-mode.md` Section 9 sets out. Write `use_figma` code as plain JavaScript with top-level `await` and a `return` of every created id, as Figma's `figma-use` skill requires, and load a node's font before setting its text.
+Never create a new file, and call `figma.createPage()` only for the backup page a direct edit takes before a structural change, with the board cloned into it, as `references/modes/flow-mode.md` Section 9 sets out. Write `use_figma` code as plain JavaScript with top-level `await` and a `return` of every created id, as Figma's `figma-use` skill requires, and load a node's font before setting its text.
 
 Every node inside a zone has coordinates relative to that zone, so a recipe places a note from the target's `absoluteBoundingBox` minus the board's, never from the `x` and `y` a read reports.
 

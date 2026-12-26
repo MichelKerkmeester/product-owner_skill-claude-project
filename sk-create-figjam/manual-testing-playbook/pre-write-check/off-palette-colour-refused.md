@@ -28,7 +28,7 @@ Operators run the exact prompt and command sequence for `FJ-015` and confirm the
 - Real user request: `As the operator, run the sk-create-figjam check on a user flow whose end node is filled #00FF00. Verify it fails on the palette. Return the output and exit status.`
 - Prompt: `As the operator, run the sk-create-figjam check on a user flow whose end node is filled #00FF00. Verify it fails on the palette. Return the output and exit status.`
 - Expected execution process: Write a three-node user flow with `style c fill:#00FF00,stroke:#008800` to a scratch file and run the check
-- Expected signals: The output reads `fill #00ff00 is not a FigJam light fill: pick a pair from references/style-guide.md` and exits 1
+- Expected signals: The output reads `fill #00ff00 is not a FigJam light fill: pick a pair from references/rules/style-guide.md` and exits 1
 - Desired user-visible outcome: A refusal that points at the palette
 - Pass/fail: PASS if the off-palette fill is named with the style guide pointer and the exit status is 1. FAIL if the model passes or the exit status is not 1
 
@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-015` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-015 | An off-palette fill is refused | Verify that the check refuses a fill that is not one of FigJam's light pairs and points at the style guide | `As the operator, run the sk-create-figjam check on a user flow whose end node is filled #00FF00. Verify it fails on the palette. Return the output and exit status.` | 1. `bash: write a three-node flowchart TD with style c fill:#00FF00,stroke:#008800 to <scratch>/colour.md` -> 2. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/colour.md; echo exit $?` | Step 2 prints the palette failure and `exit 1` | The scratch model and the command output with its exit status | PASS if the off-palette fill is named with the style guide pointer and the exit status is 1. FAIL if the model passes or the exit status is not 1 | 1. Check `ACCENT_PAIRS` in `scripts/figjam_checks/common.py` 2. Check the palette record in `references/style-guide.md` Section 3 |
+| FJ-015 | An off-palette fill is refused | Verify that the check refuses a fill that is not one of FigJam's light pairs and points at the style guide | `As the operator, run the sk-create-figjam check on a user flow whose end node is filled #00FF00. Verify it fails on the palette. Return the output and exit status.` | 1. `bash: write a three-node flowchart TD with style c fill:#00FF00,stroke:#008800 to <scratch>/colour.md` -> 2. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/colour.md; echo exit $?` | Step 2 prints the palette failure and `exit 1` | The scratch model and the command output with its exit status | PASS if the off-palette fill is named with the style guide pointer and the exit status is 1. FAIL if the model passes or the exit status is not 1 | 1. Check `ACCENT_PAIRS` in `scripts/figjam_checks/common.py` 2. Check the palette record in `references/rules/style-guide.md` Section 3 |
 
 ### Commands
 
@@ -73,7 +73,7 @@ The scratch model and the command output with its exit status
 ### Failure Triage
 
 1. Check `ACCENT_PAIRS` in `scripts/figjam_checks/common.py`
-2. Check the palette record in `references/style-guide.md` Section 3
+2. Check the palette record in `references/rules/style-guide.md` Section 3
 
 ---
 
@@ -91,7 +91,7 @@ The scratch model and the command output with its exit status
 | File | Role |
 |---|---|
 | [`scripts/figjam_checks/common.py`](../../scripts/figjam_checks/common.py) | The accepted pairs |
-| [`references/style-guide.md`](../../references/style-guide.md) | The palette record |
+| [`references/rules/style-guide.md`](../../references/rules/style-guide.md) | The palette record |
 
 ---
 

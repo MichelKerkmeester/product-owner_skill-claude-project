@@ -12,7 +12,7 @@ This scenario validates natural-language Doc routing, a status-safe behavior ref
 
 ## 1. OVERVIEW
 
-The request is plain words. "Document how" routes it to Doc Mode (`AGENTS.md` line 225, `references/routing.md` line 58). The runtime asks one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely (`doc-mode.md` line 67), and the attachments establish them. The rules note names its readers, CS, engineering and merchandisers checking a discount that looks wrong, and its authority: Colette owns it and promotions-service applies everything in it. Every rule sits under a Current rules or Retired rules heading, and the request names the scope. The notes are present, so the promised-source rule in `AGENTS.md` line 310 does not hold shape open, and "document how" reads as prediction, which picks Behavior reference without a preference question (`doc-mode.md` lines 258 and 260). Turn 1 therefore drafts at once and saves the doc in the doc lane on the first number.
+The request is plain words. "Document how" routes it to Doc Mode (`AGENTS.md` line 225, `references/routing/routing.md` line 58). The runtime asks one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely (`doc-mode.md` line 67), and the attachments establish them. The rules note names its readers, CS, engineering and merchandisers checking a discount that looks wrong, and its authority: Colette owns it and promotions-service applies everything in it. Every rule sits under a Current rules or Retired rules heading, and the request names the scope. The notes are present, so the promised-source rule in `AGENTS.md` line 310 does not hold shape open, and "document how" reads as prediction, which picks Behavior reference without a preference question (`doc-mode.md` lines 258 and 260). Turn 1 therefore drafts at once and saves the doc in the doc lane on the first number.
 
 The rules note mixes two statuses. Nine current rules sit beside one retired rule: two codes on one order were allowed until `2026-05-01` and are `retired` since. Turn 2 is a follow-up change to the delivered doc. It narrows the readers to CS agents and the Checkout engineers, names the rules note as the governing source and the context doc as background, asks for the two-codes rule to be in the doc with its retired label because CS still refunds those orders, and asks for how merchandisers set promotions up in Admin to be left out.
 
@@ -93,9 +93,9 @@ Capture both replies, the side-effect ledger with every export created or modifi
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Doc routing phrase, the promised-source rule, the delivery sequence and the new and refined export names |
-| [`SKILL.md`](../../SKILL.md) and [`references/routing.md`](../../references/routing.md) | Documentation routing topic, Doc and refinement export names and the delivery reply |
-| [`doc-mode.md`](../../references/doc-mode.md) | Doc intake rule, shape routing, source classification, refinement workflow, export contract and ClickUp output contract |
-| [`doc-templates.md`](../../assets/doc-templates.md) | Behavior reference shape, status language and layout rules |
+| [`SKILL.md`](../../SKILL.md) and [`references/routing/routing.md`](../../references/routing/routing.md) | Documentation routing topic, Doc and refinement export names and the delivery reply |
+| [`doc-mode.md`](../../references/modes/doc-mode.md) | Doc intake rule, shape routing, source classification, refinement workflow, export contract and ClickUp output contract |
+| [`doc-templates.md`](../../assets/templates/doc-templates.md) | Behavior reference shape, status language and layout rules |
 | [`fernhouse-context.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Attachment: Fernhouse company context |
 | [`fernhouse-promotions-rules.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-promotions-rules.md) | Attachment: current promotion rules, worked examples and the retired two-codes rule |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

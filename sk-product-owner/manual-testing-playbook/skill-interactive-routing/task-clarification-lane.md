@@ -87,9 +87,9 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
-| [`Interactive clarification contract`](../../references/interactive-mode.md) | Contract or paired runtime reference |
-| [`Task Mode`](../../references/task-mode.md) | Contract or paired runtime reference |
-| [`Response template`](../../assets/interactive-response-templates.md) | Contract or paired runtime reference |
+| [`Interactive clarification contract`](../../references/routing/interactive-mode.md) | Contract or paired runtime reference |
+| [`Task Mode`](../../references/modes/task-mode.md) | Contract or paired runtime reference |
+| [`Response template`](../../assets/templates/interactive-response-templates.md) | Contract or paired runtime reference |
 
 
 ---

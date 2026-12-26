@@ -87,9 +87,9 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
-| [`Quick fallback owner`](../../references/routing.md) | Contract or paired runtime reference |
-| [`Energy pointer`](../../references/interactive-mode.md) | Contract or paired runtime reference |
-| [`Task Mode`](../../references/task-mode.md) | Contract or paired runtime reference |
+| [`Quick fallback owner`](../../references/routing/routing.md) | Contract or paired runtime reference |
+| [`Energy pointer`](../../references/routing/interactive-mode.md) | Contract or paired runtime reference |
+| [`Task Mode`](../../references/modes/task-mode.md) | Contract or paired runtime reference |
 
 
 ---

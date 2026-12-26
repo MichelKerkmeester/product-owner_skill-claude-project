@@ -16,7 +16,7 @@ Copy/apply patterns for a process model. Each pattern passes `scripts/flow_check
 
 - **Loading Condition:** CONDITIONAL, with `references/types/process.md`
 - **Purpose:** Starting points for a process or decision flowchart
-- **Scope:** Four patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Four patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

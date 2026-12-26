@@ -51,11 +51,11 @@ sequenceDiagram
 | `-)` | Solid with an open head | A fire-and-forget message |
 | `--)` | Dotted with an open head | An asynchronous return or callback |
 
-Every participant draws as the same rectangle in the `neutral` role, at the top of its lifeline and again, smaller, at the foot, and the participant id is the text the board shows. Each message is a straight line in its own row with its label beside the sender and a pin in the `marker` role beside the sender's lifeline carrying its number. A request is a solid line and a reply a dashed one, both in the connector colour with a closed head, and an async message or reply takes the async colour with an open head, so an async message reads apart from a reply by its head as well as its colour. `assets/figjam-design.md` names the swatch each role draws and the colour of each line. A message to itself loops out and back, and a message that skips a participant runs across the lifeline between.
+Every participant draws as the same rectangle in the `neutral` role, at the top of its lifeline and again, smaller, at the foot, and the participant id is the text the board shows. Each message is a straight line in its own row with its label beside the sender and a pin in the `marker` role beside the sender's lifeline carrying its number. A request is a solid line and a reply a dashed one, both in the connector colour with a closed head, and an async message or reply takes the async colour with an open head, so an async message reads apart from a reply by its head as well as its colour. `assets/templates/figjam-design.md` names the swatch each role draws and the colour of each line. A message to itself loops out and back, and a message that skips a participant runs across the lifeline between.
 
 ### What the board does not draw
 
-Notes, activations and the `+` and `-` shorthand, every fragment (`loop`, `alt`, `opt`, `par`, `critical`, `break`), coloured `rect` regions, `box` groups, `autonumber`, links, aliases written `as "Name"` and type annotations such as `@{"type": "database"}`. Each is refused, because the board would show the messages without the thing that gave them meaning. The composer numbers every message already, so `autonumber` is never needed. When a loop or a branch matters, compose the plain sequence and add a note through `references/hybrid-workflow.md` naming the message numbers it covers.
+Notes, activations and the `+` and `-` shorthand, every fragment (`loop`, `alt`, `opt`, `par`, `critical`, `break`), coloured `rect` regions, `box` groups, `autonumber`, links, aliases written `as "Name"` and type annotations such as `@{"type": "database"}`. Each is refused, because the board would show the messages without the thing that gave them meaning. The composer numbers every message already, so `autonumber` is never needed. When a loop or a branch matters, compose the plain sequence and add a note through `references/modes/hybrid-workflow.md` naming the message numbers it covers.
 
 ---
 
@@ -81,7 +81,7 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Over 5 participants or 12 messages, split into the happy path and a detail, such as the failure or the retry. Put both in one file, named after the path each shows. When the user asked in so many words for one diagram or one board, cut the detail instead, name it under `Left out:` and offer the split as the alternative in the playback. At `Meeting screen` distance message labels drop to 32 characters. At `Wall` distance the budget drops to 3 participants and 8 messages, with labels at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Over 5 participants or 12 messages, split into the happy path and a detail, such as the failure or the retry. Put both in one file, named after the path each shows. When the user asked in so many words for one diagram or one board, cut the detail instead, name it under `Left out:` and offer the split as the alternative in the playback. At `Meeting screen` distance message labels drop to 32 characters. At `Wall` distance the budget drops to 3 participants and 8 messages, with labels at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
@@ -93,7 +93,7 @@ None in the model. The arrow sets each message's colour and line, and the compos
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a sequence.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a sequence.
 
 ---
 

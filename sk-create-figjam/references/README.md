@@ -18,17 +18,17 @@ These files hold the rules the packet follows when it builds a board.
 
 | File | What it holds |
 | --- | --- |
-| `flow-mode.md` | The flow mode workflow, from source material to a checked board |
-| `hybrid-workflow.md` | How to add notes a model cannot carry to a composed board |
-| `quality-rubric.md` | The taste gate a model passes before the write gate |
-| `style-guide.md` | Colour by kind, the type scale and the 8 pixel grid |
+| `modes/flow-mode.md` | The flow mode workflow, from source material to a checked board |
+| `modes/hybrid-workflow.md` | How to add notes a model cannot carry to a composed board |
+| `rules/quality-rubric.md` | The taste gate a model passes before the write gate |
+| `rules/style-guide.md` | Colour by kind, the type scale and the 8 pixel grid |
 | `types/` | One rule file per diagram type |
 
 ---
 
 ## 2. USAGE
 
-The packet router loads these files by name. A file it does not name is never loaded, so add a new reference to `../ROUTER.md` too.
+The packet router loads these files by path. A file it does not name is never loaded, so add a new reference to `../ROUTER.md` too.
 
 ---
 

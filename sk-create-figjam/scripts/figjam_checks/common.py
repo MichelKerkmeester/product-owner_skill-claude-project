@@ -12,7 +12,7 @@ from diagram-codebase (MIT), which lints Mermaid against the same generator.
 
 The palette is FigJam's own. A colour the board recognises as a palette swatch
 can be recoloured from FigJam's colour picker, so the check refuses any other
-hex. `references/style-guide.md` records each pair and why it was chosen, and
+hex. `references/rules/style-guide.md` records each pair and why it was chosen, and
 the self-test recomputes that record's contrast numbers from these values.
 """
 from __future__ import annotations

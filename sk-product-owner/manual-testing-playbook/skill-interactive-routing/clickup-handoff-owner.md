@@ -89,9 +89,9 @@ Capture each exact prompt and reply, the selected mode and energy when observabl
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and scenario index |
 | [`ClickUp Handoff owner`](../../SKILL.md) | Contract or paired runtime reference |
-| [`Task Mode pointer`](../../references/task-mode.md) | Contract or paired runtime reference |
-| [`Story Mode pointer`](../../references/story-mode.md) | Contract or paired runtime reference |
-| [`Doc Mode pointer`](../../references/doc-mode.md) | Contract or paired runtime reference |
+| [`Task Mode pointer`](../../references/modes/task-mode.md) | Contract or paired runtime reference |
+| [`Story Mode pointer`](../../references/modes/story-mode.md) | Contract or paired runtime reference |
+| [`Doc Mode pointer`](../../references/modes/doc-mode.md) | Contract or paired runtime reference |
 | [`ClickUp transport owner`](../../../mcp-click-up/SKILL.md) | Contract or paired runtime reference |
 
 

@@ -5,14 +5,14 @@ stage: routing
 title: "A task request routes to sk-product-owner"
 expected_intent: sk-product-owner
 expected_resources:
-  - sk-product-owner/references/task-mode.md
-  - sk-product-owner/assets/task-templates.md
+  - sk-product-owner/references/modes/task-mode.md
+  - sk-product-owner/assets/templates/task-templates.md
 expected_workflow_mode: sk-product-owner
 expected_leaf_resources:
   - workflow_mode: sk-product-owner
-    leaf_resource_id: references/task-mode.md
+    leaf_resource_id: references/modes/task-mode.md
   - workflow_mode: sk-product-owner
-    leaf_resource_id: assets/task-templates.md
+    leaf_resource_id: assets/templates/task-templates.md
 created: 2026-10-20
 version: 1.0.0.0
 ---

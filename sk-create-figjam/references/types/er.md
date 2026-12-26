@@ -90,19 +90,19 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Split by bounded context, such as guests and bookings in one diagram and properties and rates in another, each in the same file. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. When two diagrams share an entity, draw it in both and say so in the reply. At `Meeting screen` distance labels drop to 32 characters. At `Wall` distance the budget drops to 6 entities and 8 relationships, with labels at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Split by bounded context, such as guests and bookings in one diagram and properties and rates in another, each in the same file. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. When two diagrams share an entity, draw it in both and say so in the reply. At `Meeting screen` distance labels drop to 32 characters. At `Wall` distance the budget drops to 6 entities and 8 relationships, with labels at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
 ## 5. COLOUR, ZONES AND NOTES
 
-Colour by domain is what Figma ranks highest for ER, and the model now carries it: a `%% zone:` line names a domain and lists its entities, and the composer tints a section around them. An entity sits in one zone at most, and an entity in no zone sits outside every section. Sections never overlap: when the entities of two zones would interleave, the composer stacks the sections one above the other, and a board that still has zones on top of each other is refused before anything is drawn. Annotations on a column, such as a soft-delete field, go on through the pins and legend recipe in `references/hybrid-workflow.md`. A `%% focus: <id>` line may name the one node the first glance lands on. It is a comment, so the model stays styleless.
+Colour by domain is what Figma ranks highest for ER, and the model now carries it: a `%% zone:` line names a domain and lists its entities, and the composer tints a section around them. An entity sits in one zone at most, and an entity in no zone sits outside every section. Sections never overlap: when the entities of two zones would interleave, the composer stacks the sections one above the other, and a board that still has zones on top of each other is refused before anything is drawn. Annotations on a column, such as a soft-delete field, go on through the pins and legend recipe in `references/modes/hybrid-workflow.md`. A `%% focus: <id>` line may name the one node the first glance lands on. It is a comment, so the model stays styleless.
 
 ---
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The generator strips the zone lines. The `fj` route cannot draw an ER diagram.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The generator strips the zone lines. The `fj` route cannot draw an ER diagram.
 
 ---
 
@@ -112,7 +112,7 @@ Count entities, relationships and attributes, and check each relationship's two 
 
 On a composed board read each end's mark against the label, which carries both ends in words, and check the line is solid or dashed as the model draws it. The attributes are the lines of each entity card. The right cardinality matters more than a full column list, because it is the part a reader decides on.
 
-A relationship has no arrow, so the arrow rule in `references/flow-mode.md` Section 7 does not apply here. Figma's connector cap carries a mark for each of the four cardinalities, named `ERD_EXACTLY_ONE`, `ERD_ZERO_OR_ONE`, `ERD_ZERO_OR_MORE` and `ERD_ONE_OR_MORE`. The composer sets them on every relationship, while no live read has shown the generated route drawing them yet. Where those caps read plain, the read counts the two ends and the label and says the cardinality went unread.
+A relationship has no arrow, so the arrow rule in `references/modes/flow-mode.md` Section 7 does not apply here. Figma's connector cap carries a mark for each of the four cardinalities, named `ERD_EXACTLY_ONE`, `ERD_ZERO_OR_ONE`, `ERD_ZERO_OR_MORE` and `ERD_ONE_OR_MORE`. The composer sets them on every relationship, while no live read has shown the generated route drawing them yet. Where those caps read plain, the read counts the two ends and the label and says the cardinality went unread.
 
 ```text
 Read-back: 4 of 4 entities, 3 of 3 relationships, 11 of 11 attributes

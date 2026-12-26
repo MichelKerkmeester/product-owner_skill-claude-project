@@ -61,7 +61,7 @@ A Flow request that stage one keeps in the Product Owner packet follows the sing
 - One dominant intent routes to one mode's leaf set, beside `DEFAULT_RESOURCE`
 - Two artifact intents name two artifacts, which is the conflict the Product Owner packet answers with one question, so the request loads the INTERACTIVE set instead of a union
 - No keyword match is the hub's `defer` outcome: the request starts in `sk-product-owner`, whose router scores its semantic topics and asks one clarifying question when no topic clears the threshold
-- The keywords above are the trigger set a reader can apply directly, not every synonym. `sk-product-owner/references/router-contract.md` carries the full regexes and scoring, and `sk-product-owner/references/routing.md` the steps and the topic table
+- The keywords above are the trigger set a reader can apply directly, not every synonym. `sk-product-owner/references/routing/router-contract.md` carries the full regexes and scoring, and `sk-product-owner/references/routing/routing.md` the steps and the topic table
 
 ### Related Resources
 
@@ -78,8 +78,8 @@ The single machine-readable projection of the intent model above. The prose is t
 ```python
 # The two Human Voice cards load on every request, as the bootstrap requires.
 DEFAULT_RESOURCE = [
-    "sk-product-owner/references/hvr-core.md",
-    "sk-product-owner/references/conciseness.md",
+    "sk-product-owner/references/human-voice/hvr-core.md",
+    "sk-product-owner/references/rules/conciseness.md",
 ]
 
 SHARED_CONTROL_RESOURCES = []
@@ -99,36 +99,36 @@ INTENT_SIGNALS = {
 
 RESOURCE_MAP = {
     "TASK": [
-        "sk-product-owner/references/task-mode.md",
-        "sk-product-owner/assets/task-templates.md"
+        "sk-product-owner/references/modes/task-mode.md",
+        "sk-product-owner/assets/templates/task-templates.md"
     ],
     "BRIEFING": [
-        "sk-product-owner/references/briefing-mode.md",
-        "sk-product-owner/assets/design-briefing-template.md"
+        "sk-product-owner/references/modes/briefing-mode.md",
+        "sk-product-owner/assets/templates/design-briefing-template.md"
     ],
     "BUG": [
-        "sk-product-owner/references/bug-mode.md",
-        "sk-product-owner/assets/bug-report-template.md"
+        "sk-product-owner/references/modes/bug-mode.md",
+        "sk-product-owner/assets/templates/bug-report-template.md"
     ],
     "DOC": [
-        "sk-product-owner/references/doc-mode.md",
-        "sk-product-owner/assets/doc-templates.md"
+        "sk-product-owner/references/modes/doc-mode.md",
+        "sk-product-owner/assets/templates/doc-templates.md"
     ],
     "STORY": [
-        "sk-product-owner/references/story-mode.md",
-        "sk-product-owner/assets/story-template.md"
+        "sk-product-owner/references/modes/story-mode.md",
+        "sk-product-owner/assets/templates/story-template.md"
     ],
     "EPIC": [
-        "sk-product-owner/references/story-mode.md",
-        "sk-product-owner/assets/epic-template.md"
+        "sk-product-owner/references/modes/story-mode.md",
+        "sk-product-owner/assets/templates/epic-template.md"
     ],
     "INTERACTIVE": [
-        "sk-product-owner/references/interactive-mode.md",
-        "sk-product-owner/assets/interactive-response-templates.md"
+        "sk-product-owner/references/routing/interactive-mode.md",
+        "sk-product-owner/assets/templates/interactive-response-templates.md"
     ],
     "FLOW": [
-        "sk-create-figjam/references/flow-mode.md",
-        "sk-create-figjam/assets/flow-templates.md"
+        "sk-create-figjam/references/modes/flow-mode.md",
+        "sk-create-figjam/assets/templates/flow-templates.md"
     ],
     "CLICK_UP": [
         "mcp-click-up/references/cupt-commands.md"

@@ -247,7 +247,7 @@ Send the board's link with what should change. A board written in another sessio
 - **Change what the board says.** The change goes into the model and the board is composed again after a playback of the rows it touches and a fresh yes. The new board lands beside the old one first and is read back
 - **Remove the old board.** It asks once the new one checks out, and deletes the old board only on that second yes. With no second yes, both stay
 - **Restyle by hand.** It never moves, resizes or recolours a composed shape. A custom colour or a nudge to one node is a quick edit in FigJam, and it names the node so you can find it
-- **Change the look of every board.** Which colour means what, the first-glance accent, the type sizes and the words on the key live in one design file, `sk-create-figjam/assets/figjam-design.md`. Edit it once and every board composed after it follows. An edit that would weaken contrast or compete with the pink outline falls back to the shipped value, and the reply names it on a `Finding:` line. In a claude.ai Project the design arrives as the Knowledge file Assets - Flow Board Design
+- **Change the look of every board.** Which colour means what, the first-glance accent, the type sizes and the words on the key live in one design file, `sk-create-figjam/assets/templates/figjam-design.md`. Edit it once and every board composed after it follows. An edit that would weaken contrast or compete with the pink outline falls back to the shipped value, and the reply names it on a `Finding:` line. In a claude.ai Project the design arrives as the Knowledge file Assets - Flow Board Design
 
 After two attempts at the same board it stops and asks what is wrong rather than composing a third.
 
@@ -330,7 +330,7 @@ A healthy tree ends with `all 18 gates pass`. A standalone clone with no shared 
    It reads a cached clone of the public repository, so no checkout of Skilled is needed. It prints a `rebuild:` line for any server whose source or dependencies moved, and those lines run before the gates. `--package NAME` limits the run to one entry and `--ref REF` reads another branch, tag or commit. [scripts/README.md](./scripts/README.md) Section 5 covers the rest, including how to vendor a new skill.
 3. If you use a Project, paste the new `claude project/Custom Instructions.md` into its instructions and re-upload every changed file in `claude project/knowledge/` under the same filename. A Project reads hand-written copies of the skill files, so a change to a template reaches it only after you upload its knowledge file. The live Project is a separate manual upload.
 4. Run the checks in Section 7 again.
-5. Read the newest release notes to see what changed: `changelog/v1.0.48.0.md` for the hub, `sk-product-owner/changelog/v1.2.30.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.25.0.md` for the FigJam packet.
+5. Read the newest release notes to see what changed: `changelog/v1.0.49.0.md` for the hub, `sk-product-owner/changelog/v1.2.31.0.md` for the backlog and doc packet and `sk-create-figjam/changelog/v1.0.26.0.md` for the FigJam packet.
 
 ---
 

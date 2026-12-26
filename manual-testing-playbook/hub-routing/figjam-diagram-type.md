@@ -5,14 +5,14 @@ stage: routing
 title: "A FigJam sequence diagram routes to sk-create-figjam"
 expected_intent: sk-create-figjam
 expected_resources:
-  - sk-create-figjam/references/flow-mode.md
-  - sk-create-figjam/assets/flow-templates.md
+  - sk-create-figjam/references/modes/flow-mode.md
+  - sk-create-figjam/assets/templates/flow-templates.md
 expected_workflow_mode: sk-create-figjam
 expected_leaf_resources:
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: references/flow-mode.md
+    leaf_resource_id: references/modes/flow-mode.md
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: assets/flow-templates.md
+    leaf_resource_id: assets/templates/flow-templates.md
 created: 2026-10-20
 version: 1.0.0.0
 ---

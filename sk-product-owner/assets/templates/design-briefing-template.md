@@ -16,7 +16,7 @@ version: 0.17.0.2
 
 Copy/apply template for Product Owner design briefings.
 
-- **Loading Condition:** CONDITIONAL, with `references/briefing-mode.md` whenever Briefing intent is selected
+- **Loading Condition:** CONDITIONAL, with `references/modes/briefing-mode.md` whenever Briefing intent is selected
 - **Purpose:** Provides the design briefing scaffold a new briefing is copied from
 - **Scope:** The About, Briefing, Requirements and Dev Handover core sections, the optional sections, the audience lines and the facet grammar
 - **Output Path:** `export/[###] - briefing-[description].md`
@@ -37,11 +37,11 @@ Load this asset with Briefing Mode. Title the briefing by the rule in `AGENTS.md
 
 ## 2. DESIGN BRIEFING TEMPLATE
 
-Worked example: [`examples/briefing/briefing-example-full.md`](examples/briefing/briefing-example-full.md) shows two apps and a design system block with every section, every facet type and a Why facet.
+Worked example: [`examples/briefing/briefing-example-full.md`](../examples/briefing/briefing-example-full.md) shows two apps and a design system block with every section, every facet type and a Why facet.
 
-Worked example: [`examples/briefing/briefing-example-single.md`](examples/briefing/briefing-example-single.md) shows one app with no audience labels and every section.
+Worked example: [`examples/briefing/briefing-example-single.md`](../examples/briefing/briefing-example-single.md) shows one app with no audience labels and every section.
 
-Worked example: [`examples/briefing/briefing-example-minimal.md`](examples/briefing/briefing-example-minimal.md) shows the smallest valid briefing, with the core sections and two facets.
+Worked example: [`examples/briefing/briefing-example-minimal.md`](../examples/briefing/briefing-example-minimal.md) shows the smallest valid briefing, with the core sections and two facets.
 
 ```markdown
 # Briefing - {App or Apps} - {Area} - {Detail}

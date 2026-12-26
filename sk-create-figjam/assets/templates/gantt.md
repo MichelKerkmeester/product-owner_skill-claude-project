@@ -15,7 +15,7 @@ Copy/apply patterns for a gantt model. Each pattern passes `scripts/flow_check.p
 
 - **Loading Condition:** CONDITIONAL, with `references/types/gantt.md`
 - **Purpose:** Starting points for a gantt chart
-- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

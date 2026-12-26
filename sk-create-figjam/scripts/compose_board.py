@@ -42,7 +42,7 @@ stays plain Mermaid:
   key moves one sticky and its gap further down, so a node on the bottom row
   keeps the side below it free
 
-The board's style comes from `assets/figjam-design.md`, read over the composer's
+The board's style comes from `assets/templates/figjam-design.md`, read over the composer's
 built-in design by `figjam_checks/design.py`. Only the tokens it changes are
 sent, in the code's THEME. A token that cannot stand falls back to its built-in
 value and a design file that cannot be read falls back whole, each named on a

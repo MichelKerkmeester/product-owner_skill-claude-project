@@ -6,23 +6,23 @@ title: "FJR-005 -- State routing"
 description: "This scenario validates state routing for `FJR-005`. It checks that a request for a FigJam state reaches `sk-create-figjam` at the hub and resolves the Flow pair, the state files and the quality rubric as leaves, with the rubric loading before the gate."
 expected_intent: sk-create-figjam
 expected_resources:
-  - sk-create-figjam/references/flow-mode.md
-  - sk-create-figjam/assets/flow-templates.md
+  - sk-create-figjam/references/modes/flow-mode.md
+  - sk-create-figjam/assets/templates/flow-templates.md
   - sk-create-figjam/references/types/state.md
   - sk-create-figjam/assets/templates/state.md
-  - sk-create-figjam/references/quality-rubric.md
+  - sk-create-figjam/references/rules/quality-rubric.md
 expected_workflow_mode: sk-create-figjam
 expected_leaf_resources:
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: references/flow-mode.md
+    leaf_resource_id: references/modes/flow-mode.md
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: assets/flow-templates.md
+    leaf_resource_id: assets/templates/flow-templates.md
   - workflow_mode: sk-create-figjam
     leaf_resource_id: references/types/state.md
   - workflow_mode: sk-create-figjam
     leaf_resource_id: assets/templates/state.md
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: references/quality-rubric.md
+    leaf_resource_id: references/rules/quality-rubric.md
 version: 1.0.1.0
 ---
 
@@ -72,13 +72,13 @@ Operators run the exact prompt and command sequence for `FJR-005` and confirm th
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJR-005 | State routing | Verify that a request for a FigJam state reaches `sk-create-figjam` at the hub and resolves the Flow pair, the state files and the quality rubric as leaves, with the rubric loading before the gate | `put the booking status lifecycle on a FigJam state diagram` | 1. `bash: python3 benchmark/gates/check_hub.py` -> 2. `bash: grep -n -e '"state": (.*"status"' sk-create-figjam/SKILL.md` -> 3. `bash: for p in references/flow-mode.md assets/flow-templates.md references/types/state.md assets/templates/state.md references/quality-rubric.md; do test -e "sk-create-figjam/$p" && grep -q "$p" leaf-manifest.json && echo "OK $p" // echo "MISS $p"; done` -> 4. `bash: node "$SKILLED/skills/sk-doc/sk-create-skill/scripts/validate-playbook-topology.cjs" --skill-dir . --dir sk-create-figjam/manual-testing-playbook` | Step 1 prints `PASSED the hub`. Step 2 prints the `TYPE_SIGNALS` row for `state`, which carries the `status` cue. Step 3 prints `OK` for all 5 leaves. Step 4 prints `PASS  FJR-005` | The four command outputs with their exit status | PASS if the hub routes the prompt to `sk-create-figjam`, the `TYPE_SIGNALS` row for `state` carries the `status` cue and every leaf resolves. FAIL if the hub routes elsewhere, the `TYPE_SIGNALS` row or its cue is missing or a leaf is missing from the packet or the manifest | 1. Check the gold row in `benchmark/hub-routing-cases.json` and the stage one rules in the hub `SKILL.md` 2. Regenerate `leaf-manifest.json` with `generate-leaf-manifest.cjs --write` when a leaf is missing from it |
+| FJR-005 | State routing | Verify that a request for a FigJam state reaches `sk-create-figjam` at the hub and resolves the Flow pair, the state files and the quality rubric as leaves, with the rubric loading before the gate | `put the booking status lifecycle on a FigJam state diagram` | 1. `bash: python3 benchmark/gates/check_hub.py` -> 2. `bash: grep -n -e '"state": (.*"status"' sk-create-figjam/SKILL.md` -> 3. `bash: for p in references/modes/flow-mode.md assets/templates/flow-templates.md references/types/state.md assets/templates/state.md references/rules/quality-rubric.md; do test -e "sk-create-figjam/$p" && grep -q "$p" leaf-manifest.json && echo "OK $p" // echo "MISS $p"; done` -> 4. `bash: node "$SKILLED/skills/sk-doc/sk-create-skill/scripts/validate-playbook-topology.cjs" --skill-dir . --dir sk-create-figjam/manual-testing-playbook` | Step 1 prints `PASSED the hub`. Step 2 prints the `TYPE_SIGNALS` row for `state`, which carries the `status` cue. Step 3 prints `OK` for all 5 leaves. Step 4 prints `PASS  FJR-005` | The four command outputs with their exit status | PASS if the hub routes the prompt to `sk-create-figjam`, the `TYPE_SIGNALS` row for `state` carries the `status` cue and every leaf resolves. FAIL if the hub routes elsewhere, the `TYPE_SIGNALS` row or its cue is missing or a leaf is missing from the packet or the manifest | 1. Check the gold row in `benchmark/hub-routing-cases.json` and the stage one rules in the hub `SKILL.md` 2. Regenerate `leaf-manifest.json` with `generate-leaf-manifest.cjs --write` when a leaf is missing from it |
 
 ### Commands
 
 1. `bash: python3 benchmark/gates/check_hub.py`
 2. `bash: grep -n -e '"state": (.*"status"' sk-create-figjam/SKILL.md`
-3. `bash: for p in references/flow-mode.md assets/flow-templates.md references/types/state.md assets/templates/state.md references/quality-rubric.md; do test -e "sk-create-figjam/$p" && grep -q "$p" leaf-manifest.json && echo "OK $p" || echo "MISS $p"; done`
+3. `bash: for p in references/modes/flow-mode.md assets/templates/flow-templates.md references/types/state.md assets/templates/state.md references/rules/quality-rubric.md; do test -e "sk-create-figjam/$p" && grep -q "$p" leaf-manifest.json && echo "OK $p" || echo "MISS $p"; done`
 4. `bash: node "$SKILLED/skills/sk-doc/sk-create-skill/scripts/validate-playbook-topology.cjs" --skill-dir . --dir sk-create-figjam/manual-testing-playbook`
 
 ### Expected

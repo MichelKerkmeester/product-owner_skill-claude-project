@@ -5,8 +5,8 @@
 
 """Differential gate between the executable router and the router contract's pseudocode.
 
-`references/router-contract.md` carries a Smart Router pseudocode block, the
-exact algorithm the skill's prose routing in `references/routing.md` summarizes,
+`references/routing/router-contract.md` carries a Smart Router pseudocode block, the
+exact algorithm the skill's prose routing in `references/routing/routing.md` summarizes,
 and the executable route contract carries the same router as running Python.
 The Claude Project kernel ends with the same code minus its comments, because
 the kernel is the one file a Project reads on every turn while a Knowledge
@@ -17,7 +17,7 @@ against the route contract on every input in the corpus.
 
 Nine guards fire, each on its own:
 
-0. Prose parity. `references/routing.md` is what a model actually reads, and it carries a
+0. Prose parity. `references/routing/routing.md` is what a model actually reads, and it carries a
    compact semantic topic table so a request reaching the scoring step can be
    routed from the prose alone. That table is a summary rather than a copy, so
    it is checked as a subset: every topic it names must exist in the
@@ -98,13 +98,13 @@ REPO_ROOT = HERE.parent.parent
 SKILL_ROOT = REPO_ROOT / "sk-product-owner"
 SKILL_MD = SKILL_ROOT / "SKILL.md"
 # SKILL.md Section 2 keeps the command map and the loading levels, and the topic
-# table and the contract pointer live in references/routing.md, so they are read
+# table and the contract pointer live in references/routing/routing.md, so they are read
 # there, and both files are held free of a pasted router.
-ROUTER_MD = SKILL_ROOT / "references" / "routing.md"
+ROUTER_MD = SKILL_ROOT / "references" / "routing" / "routing.md"
 # The packet's sibling router, which SKILL.md links. It is prose a model reads
 # beside SKILL.md, so it is held free of a pasted router the same way.
 SIBLING_ROUTER_MD = SKILL_ROOT / "ROUTER.md"
-ROUTER_CONTRACT_MD = SKILL_ROOT / "references" / "router-contract.md"
+ROUTER_CONTRACT_MD = SKILL_ROOT / "references" / "routing" / "router-contract.md"
 PROJECT_MD = REPO_ROOT / "claude project" / "Custom Instructions.md"
 CORPUS_PATH = HERE / "differential_corpus.json"
 FIXTURES_PATH = HERE / "fixtures.json"
@@ -355,7 +355,7 @@ def kernel_router_block(kernel_text: str) -> str:
 def check_copy_parity() -> List[str]:
     """Prove the kernel ends with the reference router minus its comments.
 
-    `references/router-contract.md` owns the pseudocode block, the copy every
+    `references/routing/router-contract.md` owns the pseudocode block, the copy every
     guard below executes. The kernel ends with the same code minus every
     comment, because a Project always reads the kernel and retrieves Knowledge
     only by relevance, so a router kept in a document alone routed a turn only
@@ -461,7 +461,7 @@ def check_copy_parity() -> List[str]:
             "points at is named by nothing a model reads"
         )
     else:
-        relative = f"references/{ROUTER_CONTRACT_MD.name}"
+        relative = ROUTER_CONTRACT_MD.relative_to(SKILL_ROOT).as_posix()
         if relative not in _section(router_text, CONTRACT_HEADING):
             failures.append(
                 f"copy parity: routing.md's {CONTRACT_HEADING.strip('# ')} section names no path "

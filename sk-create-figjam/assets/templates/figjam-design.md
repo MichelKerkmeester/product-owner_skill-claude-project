@@ -70,7 +70,7 @@ Light blue serves three roles but never two on one board. A flow and a state dia
 
 ## 3. THE ACCENT
 
-The accent marks the one node, message or task a reader should see first. It is a pair no role draws, light pink by default, drawn as an `accent.node` outline of 8 pixels around a node or bar and an `accent.message` line of 4 pixels along a sequence message. A user flow or a process names it with a `style` line and the other types with `%% focus:`, as `references/style-guide.md` Section 3 sets out.
+The accent marks the one node, message or task a reader should see first. It is a pair no role draws, light pink by default, drawn as an `accent.node` outline of 8 pixels around a node or bar and an `accent.message` line of 4 pixels along a sequence message. A user flow or a process names it with a `style` line and the other types with `%% focus:`, as `references/rules/style-guide.md` Section 3 sets out.
 
 It keeps first place by three measures, which Section 7 holds every edit to:
 
@@ -118,7 +118,7 @@ A line colour is one of the colours the swatch block holds, any fill, stroke or 
 
 `zone.cycle` lists the section tints zones and gantt sections take in turn. Each takes the first tint along the cycle that no node inside it draws and that no zone it faces took, along its row or its column, however wide a label made the gap between them. An orange exit never sits in an orange zone and two neighbouring zones never read as one, however the layout placed them. When no tint keeps both rules, a zone only keeps clear of the zones within two zone gaps on any side, and when none keeps that either, it keeps the neighbour rule, repeats a member's hue and the composer's warnings say so. Pink stays out of the cycle, because it is the accent's hue, and gray is left for the key.
 
-Spacing stays the composer's: the gaps between ranks and zones, the zone margins and the board's margin. The router measures every clearance against that spacing, so a board that reads cramped is fixed in the model, as `references/style-guide.md` Section 7 sets out.
+Spacing stays the composer's: the gaps between ranks and zones, the zone margins and the board's margin. The router measures every clearance against that spacing, so a board that reads cramped is fixed in the model, as `references/rules/style-guide.md` Section 7 sets out.
 
 ---
 

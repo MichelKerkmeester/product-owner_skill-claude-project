@@ -18,7 +18,7 @@ version: 0.17.0.11
 
 Copy/apply scaffolds for new product or engineering documentation in the repository's ClickUp Markdown style. Refinements preserve the supplied document's existing structure instead of imposing these shapes.
 
-- **Loading Condition:** CONDITIONAL, with `references/doc-mode.md` whenever Doc intent is selected
+- **Loading Condition:** CONDITIONAL, with `references/modes/doc-mode.md` whenever Doc intent is selected
 - **Purpose:** Provides the adaptive ClickUp-native document scaffolds a new Doc artifact is copied from, plus the overlay a refinement uses instead
 - **Scope:** The Guide, Catalog, Behavior reference, Proposal and Narrative overview shapes, the ClickUp layout contract they share, and the refinement overlay
 - **Output Path:** `export/[###] - doc-[description].md` for a new document, or `export/[original-source-filename].md` for a refinement
@@ -162,7 +162,7 @@ Omit empty classes. Source basis does not replace local status labels in mixed m
 
 Use when readers need an ordered process, practical instruction, or content standard.
 
-Worked example: [`examples/doc/doc-example-guide.md`](examples/doc/doc-example-guide.md) shows one writing standard adapted across four distinct empty-state intents, including when no call to action is correct.
+Worked example: [`examples/doc/doc-example-guide.md`](../examples/doc/doc-example-guide.md) shows one writing standard adapted across four distinct empty-state intents, including when no call to action is correct.
 
 ```markdown
 # {Guide Title}
@@ -254,7 +254,7 @@ Barter creation, copywriting, image, and tone-of-voice material demonstrates thi
 
 Use when readers need to find and compare repeated entries, stable identifiers, or shared fields.
 
-Worked example: [`examples/doc/doc-example-catalog.md`](examples/doc/doc-example-catalog.md) shows local status labels preserved across current, approved and proposed entries in one mixed-status catalog.
+Worked example: [`examples/doc/doc-example-catalog.md`](../examples/doc/doc-example-catalog.md) shows local status labels preserved across current, approved and proposed entries in one mixed-status catalog.
 
 ```markdown
 # {Catalog Title}
@@ -350,7 +350,7 @@ The Notification corpus demonstrates this shape through indexes, message IDs, vo
 
 Use when readers need to understand product or system states, rules, flows, components, combinations, boundaries, and outcomes.
 
-Worked example: [`examples/doc/doc-example-behavior-reference.md`](examples/doc/doc-example-behavior-reference.md) shows a state machine with timing, offline behavior, precedence and one unresolved edge kept outside settled rules. A longer, system-scale behavior reference lives in [`examples/doc/doc-example-how-it-works.md`](examples/doc/doc-example-how-it-works.md): a subscription billing lifecycle explained through its states, renewal and proration, dunning retries, cancellation and precedence.
+Worked example: [`examples/doc/doc-example-behavior-reference.md`](../examples/doc/doc-example-behavior-reference.md) shows a state machine with timing, offline behavior, precedence and one unresolved edge kept outside settled rules. A longer, system-scale behavior reference lives in [`examples/doc/doc-example-how-it-works.md`](../examples/doc/doc-example-how-it-works.md): a subscription billing lifecycle explained through its states, renewal and proration, dunning retries, cancellation and precedence.
 
 ````markdown
 # {Behavior Reference Title}
@@ -478,7 +478,7 @@ Feed behavior, geo-targeting, and dead-deal material demonstrates this shape thr
 
 Use when sources describe candidate behavior, a desired future state, or approved direction that is not confirmed as shipped.
 
-Worked example: [`examples/doc/doc-example-proposal.md`](examples/doc/doc-example-proposal.md) shows verified current context separated from candidate design while the recommendation owner and evidence gap remain open.
+Worked example: [`examples/doc/doc-example-proposal.md`](../examples/doc/doc-example-proposal.md) shows verified current context separated from candidate design while the recommendation owner and evidence gap remain open.
 
 ```markdown
 # {Proposal Title}
@@ -602,7 +602,7 @@ Feed Functions, Weighted Ranking, and proposed Notification additions demonstrat
 
 Use when the reader needs orientation and story rather than lookup or procedure: a folder README, a project status, an investigation log, a handover, a post-mortem. This is the prose-first shape; its structured blocks are sparse and earned.
 
-Worked example: [`examples/doc/doc-example-readme.md`](examples/doc/doc-example-readme.md) shows a working-folder README that orients a newcomer in one screen, earns its reading map and keeps one open question visible.
+Worked example: [`examples/doc/doc-example-readme.md`](../examples/doc/doc-example-readme.md) shows a working-folder README that orients a newcomer in one screen, earns its reading map and keeps one open question visible.
 
 ```markdown
 # {Document Title}
@@ -673,7 +673,7 @@ A working folder's read-me-first document demonstrates this shape: current state
 
 Quick uses the same five shapes with less optional detail.
 
-Worked example: [`examples/doc/doc-example-quick.md`](examples/doc/doc-example-quick.md) shows a Quick Guide dropping optional sections while the status notice, an explicitly unverified step and the full ClickUp contract survive.
+Worked example: [`examples/doc/doc-example-quick.md`](../examples/doc/doc-example-quick.md) shows a Quick Guide dropping optional sections while the status notice, an explicitly unverified step and the full ClickUp contract survive.
 
 ### Quick Guide
 
@@ -788,4 +788,4 @@ Refined document:
 export/[original-source-filename].md
 ```
 
-Never overwrite the source fixture. Validate, save, verify, then reply in the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3.
+Never overwrite the source fixture. Validate, save, verify, then reply in the Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3.

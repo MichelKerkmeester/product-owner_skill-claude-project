@@ -91,9 +91,9 @@ Capture the reply, the side-effect ledger, the export path and read-back result,
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Quick energy may skip ordinary preference questions at line 289 |
 | [`SKILL.md`](../../SKILL.md) | Epic export at line 207, the quick wish allowance in Story-work clarification and the Epic gate at lines 388 and 389 |
-| [`story-mode.md`](../../references/story-mode.md) | Every gate under Quick at line 83, Epic kind at line 126, stated child-story set at line 134, Quick keeps needed gates at line 137, Delivery opt-in at line 156, Epic H1 at line 170 and Epic draft order at line 206 |
-| [`epic-template.md`](../../assets/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | The Quick energy row at line 126 and the Story intake gate at lines 169 to 173 |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Every gate under Quick at line 83, Epic kind at line 126, stated child-story set at line 134, Quick keeps needed gates at line 137, Delivery opt-in at line 156, Epic H1 at line 170 and Epic draft order at line 206 |
+| [`epic-template.md`](../../assets/templates/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | The Quick energy row at line 126 and the Story intake gate at lines 169 to 173 |
 | [`fernhouse-context.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Fernhouse surfaces, today's CS-only returns, guest orders, pallet items and the epic title pattern |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |
 

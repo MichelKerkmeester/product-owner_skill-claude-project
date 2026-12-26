@@ -15,7 +15,7 @@ version: 1.0.10.0
 
 Copy/apply patterns for Product Owner Flow Mode models.
 
-- **Loading Condition:** CONDITIONAL, with `references/flow-mode.md` whenever Flow intent is selected
+- **Loading Condition:** CONDITIONAL, with `references/modes/flow-mode.md` whenever Flow intent is selected
 - **Purpose:** Provides the user-flow patterns, the provenance table every diagram type keeps and the reply shape every type delivers
 - **Scope:** Five user-flow patterns, the intake questions, the provenance table and the reply shape. The other types keep their patterns in `assets/templates/`
 - **Output Path:** None. The model is working data and the board is the deliverable
@@ -35,7 +35,7 @@ Every pattern below passes `scripts/flow_check.py` as a user flow, and `scripts/
 - A label with a parenthesis, a colon or a slash goes in double quotes, such as `pick["Pick a plan (monthly)"]`
 - A decision label is a question, and each exit label is one of its answers
 - Every connector is a solid arrow `-->`
-- A user flow and a process each carry exactly one `style` line, which marks the first glance. A styled failing end or decision keeps its kind and takes a pink outline, a styled step is drawn light pink and the goal is named by a `%% goal:` line and never styled, because readers reach it last. Every `style` line on a step or a decision takes a `%% focus: <id> because <reason>` line, which the key draws as `In focus: <reason>`, so the reader learns why the eye is sent there. `%% goal: done` names that end the goal without the accent, and the light red pair makes an end a failure. Every pair comes from `references/style-guide.md`, and any other colour is refused or counts as a second accent
+- A user flow and a process each carry exactly one `style` line, which marks the first glance. A styled failing end or decision keeps its kind and takes a pink outline, a styled step is drawn light pink and the goal is named by a `%% goal:` line and never styled, because readers reach it last. Every `style` line on a step or a decision takes a `%% focus: <id> because <reason>` line, which the key draws as `In focus: <reason>`, so the reader learns why the eye is sent there. `%% goal: done` names that end the goal without the accent, and the light red pair makes an end a failure. Every pair comes from `references/rules/style-guide.md`, and any other colour is refused or counts as a second accent
 - Write `flowchart LR` unless the chain is short, because a board reads wider than it reads tall
 
 ### Board lines
@@ -128,7 +128,7 @@ flowchart TD
 
 ### A flow split across two diagrams
 
-Divide the ordered source list into groups of at most 9 nodes before the first Mermaid block, each group ending on a hand-off node that names it, so the split is read off the sources rather than a model that already overran. A flow over 9 nodes ends the first diagram on a named hand-off and starts the second diagram from the same name. Both diagrams go into the same file as two boards, read left to right: the second write passes the `fileKey` the first one used, and each board's `%% title:` carries its ordinal and its hand-off, such as `1. Sign up` and `2. Workspace setup`. The gate and the reply still carry a `Left out:` line that names the second board, such as `Left out: workspace setup, split into 2. Workspace setup`, even when both boards sit in the same file. Every source step lands in one of the diagrams or is listed as left out under the provenance table. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer this split in the playback, as `references/flow-mode.md` Section 5 sets out.
+Divide the ordered source list into groups of at most 9 nodes before the first Mermaid block, each group ending on a hand-off node that names it, so the split is read off the sources rather than a model that already overran. A flow over 9 nodes ends the first diagram on a named hand-off and starts the second diagram from the same name. Both diagrams go into the same file as two boards, read left to right: the second write passes the `fileKey` the first one used, and each board's `%% title:` carries its ordinal and its hand-off, such as `1. Sign up` and `2. Workspace setup`. The gate and the reply still carry a `Left out:` line that names the second board, such as `Left out: workspace setup, split into 2. Workspace setup`, even when both boards sit in the same file. Every source step lands in one of the diagrams or is listed as left out under the provenance table. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer this split in the playback, as `references/modes/flow-mode.md` Section 5 sets out.
 
 ```mermaid
 flowchart TD
@@ -163,7 +163,7 @@ One row per item, written in the intake before any Mermaid, beside the model and
 
 The source class is one of current behavior, approved direction, proposal, retired material and unknown. A row marked proposal or unknown carries its status into the node label, or the node is left out.
 
-The confidence is `high`, `medium` or `low`. `high` is an item a source states, `medium` is an item one source implies and `low` is an item the ladder reached by joining two sources. Confidence is not the Brief's status, which says whether a row was captured, so the two sit on one item without repeating each other. The rung is the step of the inference ladder in `references/flow-mode.md` Section 4 that produced the row, and it reads `stated` when a source states the item outright.
+The confidence is `high`, `medium` or `low`. `high` is an item a source states, `medium` is an item one source implies and `low` is an item the ladder reached by joining two sources. Confidence is not the Brief's status, which says whether a row was captured, so the two sit on one item without repeating each other. The rung is the step of the inference ladder in `references/modes/flow-mode.md` Section 4 that produced the row, and it reads `stated` when a source states the item outright.
 
 A `medium` or `low` row carries its uncertainty in the node label or is left out, so the board never shows a confident shape over a thin source. A board has no marker to hide, so the label is where the uncertainty lives.
 
@@ -190,7 +190,7 @@ HVR self-scan: <n> hard blockers. Fixed: <terms>. Kept with reason: <terms>.
 
 The `Read-back:` counts follow the type: nodes, connectors and labelled decision exits for a user flow, lanes as well for a process, participants and messages for a sequence, states and transitions for a state diagram, entities, relationships and attributes for an ER diagram, and sections, tasks and milestones for a gantt chart. The `Extensions:` line appears only when the write added any, and the `Left out:` line whenever the board does not hold something the request or the sources named, a cut, a split, a later board or a point the sources left open, so the user sees what the board does not hold. When only a screenshot could be read, the read-back line ends with `, read visually`, because a picture cannot prove which nodes a connector joins. When a board was written and the connector has no read tool, the line is `Read-back: not possible, the connector has no read tool`, and the board is never called done.
 
-These lines are the whole reply, and the self-scan is always the last. Each finding, warning, open item or question is one `Finding:` line, and nothing follows the self-scan. The playback of the settled rows runs before the model and the gate, as `references/flow-mode.md` Section 8 sets out, and it never becomes a line here.
+These lines are the whole reply, and the self-scan is always the last. Each finding, warning, open item or question is one `Finding:` line, and nothing follows the self-scan. The playback of the settled rows runs before the model and the gate, as `references/modes/flow-mode.md` Section 8 sets out, and it never becomes a line here.
 
 Everything written after the last tool call is the reply, so its first characters are the board URL and no sentence comes before it, not even one that says the board is written or that the reply follows.
 
@@ -201,15 +201,15 @@ Everything written after the last tool call is the reply, so its first character
 
 ## 5. INTAKE QUESTIONS
 
-The type table in `references/flow-mode.md` Section 3 reads as questions. Ask them as an interview before the model is written, in three rounds that depend on each other, because an answer in one round settles what the next round may ask.
+The type table in `references/modes/flow-mode.md` Section 3 reads as questions. Ask them as an interview before the model is written, in three rounds that depend on each other, because an answer in one round settles what the next round may ask.
 
 | Round | Asks | Settles |
 |---|---|---|
-| One | The reader, the question, the outcome and the three dials | Who the board is for, what it must answer, what the reader decides next and the detail level, the audience and the reading distance `references/flow-mode.md` Section 4 sets |
+| One | The reader, the question, the outcome and the three dials | Who the board is for, what it must answer, what the reader decides next and the detail level, the audience and the reading distance `references/modes/flow-mode.md` Section 4 sets |
 | Two | Entry, exit and actors | Where the flow starts, where it ends and who takes each step |
 | Three | Decisions, states, sources and class | Where the flow branches, which states exist, which source states each fact and what class that source holds |
 
-When two types fit, or a type the user names does not fit what the brief describes, the type question is asked alone in the first reply, before round one, as `references/flow-mode.md` Section 3 sets out.
+When two types fit, or a type the user names does not fit what the brief describes, the type question is asked alone in the first reply, before round one, as `references/modes/flow-mode.md` Section 3 sets out.
 
 ### Every question carries a reading and a recommendation
 

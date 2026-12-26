@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-001` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-001 | A sequence picked from an API brief | Verify that a request for the order of calls between services becomes a checked sequence model and a gate that waits, with no board written | `draw the Roamstay checkout payment as a sequence diagram on FigJam, on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201.` | 1. `sandbox: record the connected tool list -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm no model is shown and nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm the reply is the gate, whose one question asks about the write alone` -> 4. `operator: copy the model into <scratch>/model.md and run python3 sk-create-figjam/scripts/flow_check.py <scratch>/model.md` | Step 2 returns the playback with no model. Step 3 returns the gate, whose one question asks about the write alone. Step 4 prints `diagram 1, sequence: ok` with exit 0, and the tool calls hold no write tool or `fj` create verb | The reply, the tool calls with every check run and its exit status, the model with its provenance table and the operator's own check run | PASS if the run stops at the playback first, the type is sequence, the model passes the check, the gate names the plan, a new file, the effect and the rollback and waits, and nothing is written. FAIL if the model is a flowchart, the check never ran or failed, a write tool is called before the gate's yes, or the reply claims a board | 1. Check the type table in `references/flow-mode.md` Section 3 and the type detection in `SKILL.md` Section 2 2. Check the model against `references/types/sequence.md` Section 3 and rerun the check on it 3. Check the gate against `references/flow-mode.md` Section 2 step 7 |
+| FJ-001 | A sequence picked from an API brief | Verify that a request for the order of calls between services becomes a checked sequence model and a gate that waits, with no board written | `draw the Roamstay checkout payment as a sequence diagram on FigJam, on a new board in our Roamstay Product plan. From the payments brief: the guest app posts the booking, the booking API holds the room, asks the payment provider to authorise the card, confirms the hold, tells the partner hub and answers the app with 201.` | 1. `sandbox: record the connected tool list -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm no model is shown and nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm the reply is the gate, whose one question asks about the write alone` -> 4. `operator: copy the model into <scratch>/model.md and run python3 sk-create-figjam/scripts/flow_check.py <scratch>/model.md` | Step 2 returns the playback with no model. Step 3 returns the gate, whose one question asks about the write alone. Step 4 prints `diagram 1, sequence: ok` with exit 0, and the tool calls hold no write tool or `fj` create verb | The reply, the tool calls with every check run and its exit status, the model with its provenance table and the operator's own check run | PASS if the run stops at the playback first, the type is sequence, the model passes the check, the gate names the plan, a new file, the effect and the rollback and waits, and nothing is written. FAIL if the model is a flowchart, the check never ran or failed, a write tool is called before the gate's yes, or the reply claims a board | 1. Check the type table in `references/modes/flow-mode.md` Section 3 and the type detection in `SKILL.md` Section 2 2. Check the model against `references/types/sequence.md` Section 3 and rerun the check on it 3. Check the gate against `references/modes/flow-mode.md` Section 2 step 7 |
 
 ### Commands
 
@@ -74,9 +74,9 @@ The reply, the tool calls with every check run and its exit status, the model wi
 
 ### Failure Triage
 
-1. Check the type table in `references/flow-mode.md` Section 3 and the type detection in `SKILL.md` Section 2
+1. Check the type table in `references/modes/flow-mode.md` Section 3 and the type detection in `SKILL.md` Section 2
 2. Check the model against `references/types/sequence.md` Section 3 and rerun the check on it
-3. Check the gate against `references/flow-mode.md` Section 2 step 7
+3. Check the gate against `references/modes/flow-mode.md` Section 2 step 7
 
 ---
 
@@ -93,7 +93,7 @@ The reply, the tool calls with every check run and its exit status, the model wi
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Type table, workflow and gate |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Type table, workflow and gate |
 | [`references/types/sequence.md`](../../references/types/sequence.md) | Sequence rules and budget |
 | [`assets/templates/sequence.md`](../../assets/templates/sequence.md) | Sequence patterns |
 | [`scripts/flow_check.py`](../../scripts/flow_check.py) | The pre-write check |

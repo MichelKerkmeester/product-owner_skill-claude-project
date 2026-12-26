@@ -29,7 +29,7 @@ The router answers one question: given a request, which packet-local resources l
 
 ## 2. INTENT MODEL
 
-- **Flow Mode**: FigJam output wording, a plain request to draw a flow and board notes or changes load `references/flow-mode.md` with `assets/flow-templates.md`, then the detected type's reference and template.
+- **Flow Mode**: FigJam output wording, a plain request to draw a flow and board notes or changes load `references/modes/flow-mode.md` with `assets/templates/flow-templates.md`, then the detected type's reference and template.
 - **Type choice**: one matching type loads its pair, two fitting types ask which question the reader has, and no match asks the reader's question or names a kind the board cannot draw.
 - **Hand back**: another artifact plainly named or another artifact's framing returns the request to the Product Owner packet, whose Interactive Mode asks one question, and a request that is not a diagram takes the `UNKNOWN_FALLBACK` branch.
 
@@ -49,7 +49,7 @@ another artifact named        -> hand back to the Product Owner packet, whose In
 another artifact's framing    -> hand back to the Product Owner packet, FigJam is then that artifact's subject ("add a task to update the figjam board")
 ```
 
-A board that already exists is revised here too. Notes go on top through `references/hybrid-workflow.md`, with the target ids from a `get_figjam` read, which works in a session that did not write the board. An update or a redraw reads the board with `get_figjam` first, opens with a playback of the rows it changes, is made in the model and composed again. The old board section is deleted only on its own yes to a question that names it, never on a bare yes, as `references/flow-mode.md` Sections 5 and 6 set out. A session that did not write the board reads it with `get_figjam` first and takes what the read shows as a source for the intake. Moving, resizing or restyling a composed node is not a route, as rule 4 under NEVER in Section 4 says.
+A board that already exists is revised here too. Notes go on top through `references/modes/hybrid-workflow.md`, with the target ids from a `get_figjam` read, which works in a session that did not write the board. An update or a redraw reads the board with `get_figjam` first, opens with a playback of the rows it changes, is made in the model and composed again. The old board section is deleted only on its own yes to a question that names it, never on a bare yes, as `references/modes/flow-mode.md` Sections 5 and 6 set out. A session that did not write the board reads it with `get_figjam` first and takes what the read shows as a source for the intake. Moving, resizing or restyling a composed node is not a route, as rule 4 under NEVER in Section 4 says.
 
 ### Type Detection
 
@@ -67,9 +67,9 @@ runbook, timeline of work     -> confirm the type with the reader, because a run
 
 | Level | Resources |
 | --- | --- |
-| ALWAYS | the hub `../SKILL.md` and `../ROUTER.md`, this file, `../sk-product-owner/references/hvr-core.md` and `../sk-product-owner/references/conciseness.md` |
-| CONDITIONAL | `references/flow-mode.md` with `assets/flow-templates.md` on every Flow route. Then the type's `references/types/<type>.md` and, for every type but user flow, `assets/templates/<type>.md`. `references/quality-rubric.md` with `references/style-guide.md` before the gate, because the rubric checks the palette and the spacing bands against the style guide |
-| ON_DEMAND | `references/hybrid-workflow.md` when the gate names an extension. `assets/figjam-design.md` when a request changes how every board looks or a `DESIGN` line needs explaining. `assets/examples/` for a worked example of the type. `../sk-product-owner/references/human-voice-rules.md` for a borderline voice call. `../mcp-figma/SKILL.md` for the `fj` route. `../sk-product-owner/references/interactive-mode.md` when the sources, the type, the target file or the order cannot be settled |
+| ALWAYS | the hub `../SKILL.md` and `../ROUTER.md`, this file, `../sk-product-owner/references/human-voice/hvr-core.md` and `../sk-product-owner/references/rules/conciseness.md` |
+| CONDITIONAL | `references/modes/flow-mode.md` with `assets/templates/flow-templates.md` on every Flow route. Then the type's `references/types/<type>.md` and, for every type but user flow, `assets/templates/<type>.md`. `references/rules/quality-rubric.md` with `references/rules/style-guide.md` before the gate, because the rubric checks the palette and the spacing bands against the style guide |
+| ON_DEMAND | `references/modes/hybrid-workflow.md` when the gate names an extension. `assets/templates/figjam-design.md` when a request changes how every board looks or a `DESIGN` line needs explaining. `assets/examples/` for a worked example of the type. `../sk-product-owner/references/human-voice/human-voice-rules.md` for a borderline voice call. `../mcp-figma/SKILL.md` for the `fj` route. `../sk-product-owner/references/routing/interactive-mode.md` when the sources, the type, the target file or the order cannot be settled |
 
 ### Resource Discovery
 
@@ -81,7 +81,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
-FLOW_PAIR = ("references/flow-mode.md", "assets/flow-templates.md")
+FLOW_PAIR = ("references/modes/flow-mode.md", "assets/templates/flow-templates.md")
 DIAGRAM_TYPES = ("user-flow", "process", "architecture", "sequence", "state", "er", "gantt")
 TYPE_SIGNALS = {
     "user-flow": ("screen", "screenshot", "a person's path", "signup", "onboarding", "user flow"),
@@ -92,10 +92,10 @@ TYPE_SIGNALS = {
     "er": ("table", "entity", "entities", "schema", "data model", "field", "er diagram"),
     "gantt": ("project plan", "launch plan", "release plan", "delivery plan", "schedule", "phase", "roadmap", "gantt"),
 }
-QUALITY_RUBRIC = "references/quality-rubric.md"
-STYLE_GUIDE = "references/style-guide.md"
-HYBRID_WORKFLOW = "references/hybrid-workflow.md"
-BOARD_DESIGN = "assets/figjam-design.md"
+QUALITY_RUBRIC = "references/rules/quality-rubric.md"
+STYLE_GUIDE = "references/rules/style-guide.md"
+HYBRID_WORKFLOW = "references/modes/hybrid-workflow.md"
+BOARD_DESIGN = "assets/templates/figjam-design.md"
 UNKNOWN_FALLBACK = {
     "load_level": "UNKNOWN_FALLBACK",
     "needs_disambiguation": True,
@@ -164,4 +164,4 @@ def route_flow(is_flow_request, diagram_type=None, extension=False, restyle=Fals
     return {"resources": loaded, "diagram_type": diagram_type}
 ```
 
-A request that is not a diagram takes the `UNKNOWN_FALLBACK` branch and returns to [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) unread past this file. A Flow request with no settled type returns `needs_type`, and the type is asked for before any type file loads. A direct edit, a change the user asks Claude to make on an existing board, needs no type: it loads the style guide, the quality rubric and the hybrid workflow beside Flow Mode, as `references/flow-mode.md` Section 9 sets out. The Product Owner router keeps the artifact naming in its own contract, so two different artifacts named in one request still ask one question there.
+A request that is not a diagram takes the `UNKNOWN_FALLBACK` branch and returns to [`../sk-product-owner/SKILL.md`](../sk-product-owner/SKILL.md) unread past this file. A Flow request with no settled type returns `needs_type`, and the type is asked for before any type file loads. A direct edit, a change the user asks Claude to make on an existing board, needs no type: it loads the style guide, the quality rubric and the hybrid workflow beside Flow Mode, as `references/modes/flow-mode.md` Section 9 sets out. The Product Owner router keeps the artifact naming in its own contract, so two different artifacts named in one request still ask one question there.

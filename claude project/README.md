@@ -8,7 +8,7 @@ Hand-maintained local package for the Product Owner claude.ai Project. The kerne
 
 ```text
 claude project/
-|-- Custom Instructions.md        <- synthesized Project kernel v1.2.32 (routing authority, SKILL.md is not loaded in this Project)
+|-- Custom Instructions.md        <- synthesized Project kernel v1.2.33 (routing authority, SKILL.md is not loaded in this Project)
 |-- README.md                     <- upload manifest and hand-authored parity note
 |-- kernel-review.json            <- dated record of one kernel review, read by no tool
 |-- templates/                    <- Product Owner - Local - Push Targets.md, filled and uploaded per user, never shared
@@ -75,7 +75,7 @@ claude project/
 
 ## Custom Instructions = Skill Kernel, Project-Adapted
 
-`Custom Instructions.md` v1.2.32 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.30.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
+`Custom Instructions.md` v1.2.33 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.31.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
 
 CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Block**, direct resource loading becomes Project Knowledge consultation, and the response reports an export-equivalent path. Refinements keep delivery metadata outside preserved content unless equivalent metadata already exists in the source.
 
@@ -83,29 +83,29 @@ CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Bloc
 
 | Source | Project Knowledge mirror |
 | --- | --- |
-| `sk-product-owner/references/interactive-mode.md` | `Product Owner - System - Interactive Mode.md` |
-| `sk-product-owner/references/task-mode.md` | `Product Owner - Templates - Task Mode.md` |
-| `sk-product-owner/references/briefing-mode.md` | `Product Owner - Templates - Briefing Mode.md` |
-| `sk-product-owner/references/bug-mode.md` | `Product Owner - Templates - Bug Mode.md` |
-| `sk-product-owner/references/doc-mode.md` | `Product Owner - Templates - Doc Mode.md` |
-| `sk-product-owner/references/story-mode.md` | `Product Owner - Templates - Story Mode.md` |
-| `sk-product-owner/assets/task-templates.md` | `Product Owner - Assets - Task Templates.md` |
-| `sk-product-owner/assets/design-briefing-template.md` | `Product Owner - Assets - Design Briefing Template.md` |
-| `sk-product-owner/assets/bug-report-template.md` | `Product Owner - Assets - Bug Report Template.md` |
-| `sk-product-owner/assets/interactive-response-templates.md` | `Product Owner - Assets - Interactive Response Templates.md` |
-| `sk-product-owner/assets/doc-templates.md` | `Product Owner - Assets - Doc Templates.md` |
-| `sk-product-owner/assets/story-template.md` | `Product Owner - Assets - Story Template.md` |
-| `sk-product-owner/assets/epic-template.md` | `Product Owner - Assets - Epic Template.md` |
+| `sk-product-owner/references/routing/interactive-mode.md` | `Product Owner - System - Interactive Mode.md` |
+| `sk-product-owner/references/modes/task-mode.md` | `Product Owner - Templates - Task Mode.md` |
+| `sk-product-owner/references/modes/briefing-mode.md` | `Product Owner - Templates - Briefing Mode.md` |
+| `sk-product-owner/references/modes/bug-mode.md` | `Product Owner - Templates - Bug Mode.md` |
+| `sk-product-owner/references/modes/doc-mode.md` | `Product Owner - Templates - Doc Mode.md` |
+| `sk-product-owner/references/modes/story-mode.md` | `Product Owner - Templates - Story Mode.md` |
+| `sk-product-owner/assets/templates/task-templates.md` | `Product Owner - Assets - Task Templates.md` |
+| `sk-product-owner/assets/templates/design-briefing-template.md` | `Product Owner - Assets - Design Briefing Template.md` |
+| `sk-product-owner/assets/templates/bug-report-template.md` | `Product Owner - Assets - Bug Report Template.md` |
+| `sk-product-owner/assets/templates/interactive-response-templates.md` | `Product Owner - Assets - Interactive Response Templates.md` |
+| `sk-product-owner/assets/templates/doc-templates.md` | `Product Owner - Assets - Doc Templates.md` |
+| `sk-product-owner/assets/templates/story-template.md` | `Product Owner - Assets - Story Template.md` |
+| `sk-product-owner/assets/templates/epic-template.md` | `Product Owner - Assets - Epic Template.md` |
 | `sk-product-owner/assets/languages/templates-nl.md` | `Product Owner - Assets - Language Templates - NL.md` |
 | `sk-product-owner/assets/languages/templates-de.md` | `Product Owner - Assets - Language Templates - DE.md` |
 | `sk-product-owner/assets/languages/templates-fr.md` | `Product Owner - Assets - Language Templates - FR.md` |
 | `sk-product-owner/assets/languages/templates-es.md` | `Product Owner - Assets - Language Templates - ES.md` |
 | `sk-product-owner/assets/languages/templates-it.md` | `Product Owner - Assets - Language Templates - IT.md` |
 | `sk-product-owner/assets/languages/templates-pt.md` | `Product Owner - Assets - Language Templates - PT.md` |
-| `sk-create-figjam/references/flow-mode.md` | `Product Owner - Templates - Flow Mode.md` |
-| `sk-create-figjam/assets/flow-templates.md` | `Product Owner - Assets - Flow Templates.md` |
+| `sk-create-figjam/references/modes/flow-mode.md` | `Product Owner - Templates - Flow Mode.md` |
+| `sk-create-figjam/assets/templates/flow-templates.md` | `Product Owner - Assets - Flow Templates.md` |
 | `sk-create-figjam/assets/compose-board.js` | `Product Owner - Assets - Flow Board Composer.md` |
-| `sk-create-figjam/assets/figjam-design.md` | `Product Owner - Assets - Flow Board Design.md` |
+| `sk-create-figjam/assets/templates/figjam-design.md` | `Product Owner - Assets - Flow Board Design.md` |
 | `sk-create-figjam/references/types/user-flow.md` | `Product Owner - Templates - Flow Type - User Flow.md` |
 | `sk-create-figjam/references/types/process.md` | `Product Owner - Templates - Flow Type - Process.md` |
 | `sk-create-figjam/references/types/architecture.md` | `Product Owner - Templates - Flow Type - Architecture.md` |
@@ -113,9 +113,9 @@ CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Bloc
 | `sk-create-figjam/references/types/state.md` | `Product Owner - Templates - Flow Type - State.md` |
 | `sk-create-figjam/references/types/er.md` | `Product Owner - Templates - Flow Type - ER.md` |
 | `sk-create-figjam/references/types/gantt.md` | `Product Owner - Templates - Flow Type - Gantt.md` |
-| `sk-create-figjam/references/hybrid-workflow.md` | `Product Owner - Templates - Flow Hybrid Workflow.md` |
-| `sk-create-figjam/references/style-guide.md` | `Product Owner - Rules - Flow Style Guide.md` |
-| `sk-create-figjam/references/quality-rubric.md` | `Product Owner - Rules - Flow Quality Rubric.md` |
+| `sk-create-figjam/references/modes/hybrid-workflow.md` | `Product Owner - Templates - Flow Hybrid Workflow.md` |
+| `sk-create-figjam/references/rules/style-guide.md` | `Product Owner - Rules - Flow Style Guide.md` |
+| `sk-create-figjam/references/rules/quality-rubric.md` | `Product Owner - Rules - Flow Quality Rubric.md` |
 | `USER-GUIDE.md` | `Product Owner - Reference - Connector Setup.md` |
 | `sk-create-figjam/assets/templates/process.md` | `Product Owner - Assets - Flow Templates - Process.md` |
 | `sk-create-figjam/assets/templates/architecture.md` | `Product Owner - Assets - Flow Templates - Architecture.md` |
@@ -136,17 +136,17 @@ CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Bloc
 | `sk-product-owner/assets/examples/bug/` (4 files) | `Product Owner - Examples - Bug - ...`, one mirror per example |
 | `sk-product-owner/assets/examples/doc/` (7 files) | `Product Owner - Examples - Doc - ...`, one mirror per example |
 | `sk-product-owner/assets/examples/story/` (6 files) | `Product Owner - Examples - Story - ...`, one mirror per example |
-| `sk-product-owner/references/hvr-core.md` | `Product Owner - Rules - Human Voice Core.md` |
-| `sk-product-owner/references/conciseness.md` | `Product Owner - Rules - Conciseness.md` |
-| `sk-product-owner/references/human-voice-rules.md` | `Product Owner - Rules - Human Voice - EN.md` |
-| `sk-product-owner/references/human-voice-rules-nl.md` | `Product Owner - Rules - Human Voice - NL.md` |
-| `sk-product-owner/references/human-voice-rules-de.md` | `Product Owner - Rules - Human Voice - DE.md` |
-| `sk-product-owner/references/human-voice-rules-fr.md` | `Product Owner - Rules - Human Voice - FR.md` |
-| `sk-product-owner/references/human-voice-rules-es.md` | `Product Owner - Rules - Human Voice - ES.md` |
-| `sk-product-owner/references/human-voice-rules-it.md` | `Product Owner - Rules - Human Voice - IT.md` |
-| `sk-product-owner/references/human-voice-rules-pt.md` | `Product Owner - Rules - Human Voice - PT.md` |
-| `sk-product-owner/references/conciseness-rationale.md` | `Product Owner - Rules - Conciseness - On Demand Rationale.md` |
-| `sk-product-owner/references/quality-scoring.md` | `Product Owner - Rules - Quality Scoring.md` |
+| `sk-product-owner/references/human-voice/hvr-core.md` | `Product Owner - Rules - Human Voice Core.md` |
+| `sk-product-owner/references/rules/conciseness.md` | `Product Owner - Rules - Conciseness.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules.md` | `Product Owner - Rules - Human Voice - EN.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-nl.md` | `Product Owner - Rules - Human Voice - NL.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-de.md` | `Product Owner - Rules - Human Voice - DE.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-fr.md` | `Product Owner - Rules - Human Voice - FR.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-es.md` | `Product Owner - Rules - Human Voice - ES.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-it.md` | `Product Owner - Rules - Human Voice - IT.md` |
+| `sk-product-owner/references/human-voice/human-voice-rules-pt.md` | `Product Owner - Rules - Human Voice - PT.md` |
+| `sk-product-owner/references/rules/conciseness-rationale.md` | `Product Owner - Rules - Conciseness - On Demand Rationale.md` |
+| `sk-product-owner/references/rules/quality-scoring.md` | `Product Owner - Rules - Quality Scoring.md` |
 
 Every knowledge file is hand-authored from its skill source for Project retrieval, so it carries the decision rules and examples without the skill-only mechanics. The four shared rule files and the six voice cards of the other languages under `references/` are byte copies of cards in the shared knowledge folder, and their Project counterparts are byte copies of the same cards rather than hand-written documents.
 

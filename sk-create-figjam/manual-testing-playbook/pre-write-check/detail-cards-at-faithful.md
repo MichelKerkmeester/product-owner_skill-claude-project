@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-047` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-047 | Detail cards at the Balanced and Faithful levels | Verify that a step's body passes at the Balanced and Faithful detail levels and is refused at Simplified or over its line limit | `As the operator, run the sk-create-figjam check on the worked detail card example, on a copy at the Simplified level and on a copy with a 50-character body line. Return the output and exit status.` | 1. `bash: python3 sk-create-figjam/scripts/flow_check.py sk-create-figjam/assets/examples/process-fernhouse-commission.md; echo exit $?` -> 2. `bash: copy the example to <scratch>/simplified.md with `%% level: faithful` written `%% level: simplified`` -> 3. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/simplified.md; echo exit $?` -> 4. `bash: copy the example to <scratch>/long.md with the first body line of `confirm` lengthened to 50 characters` -> 5. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/long.md; echo exit $?` | Step 1 prints `ok` and `exit 0`. Step 3 prints `need %% level: balanced or faithful` and `exit 1`. Step 5 prints `at most 44: split it into two lines` and `exit 1` | The scratch models and the three command outputs with their exit status | PASS if the example passes and both copies are refused with exit 1 and the rule each breaks. FAIL if the example fails, or either copy passes | 1. Check `detail_problems` in `scripts/figjam_checks/flowchart.py` 2. Check the detail level dial in `references/flow-mode.md` Section 4 |
+| FJ-047 | Detail cards at the Balanced and Faithful levels | Verify that a step's body passes at the Balanced and Faithful detail levels and is refused at Simplified or over its line limit | `As the operator, run the sk-create-figjam check on the worked detail card example, on a copy at the Simplified level and on a copy with a 50-character body line. Return the output and exit status.` | 1. `bash: python3 sk-create-figjam/scripts/flow_check.py sk-create-figjam/assets/examples/process-fernhouse-commission.md; echo exit $?` -> 2. `bash: copy the example to <scratch>/simplified.md with `%% level: faithful` written `%% level: simplified`` -> 3. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/simplified.md; echo exit $?` -> 4. `bash: copy the example to <scratch>/long.md with the first body line of `confirm` lengthened to 50 characters` -> 5. `bash: python3 sk-create-figjam/scripts/flow_check.py <scratch>/long.md; echo exit $?` | Step 1 prints `ok` and `exit 0`. Step 3 prints `need %% level: balanced or faithful` and `exit 1`. Step 5 prints `at most 44: split it into two lines` and `exit 1` | The scratch models and the three command outputs with their exit status | PASS if the example passes and both copies are refused with exit 1 and the rule each breaks. FAIL if the example fails, or either copy passes | 1. Check `detail_problems` in `scripts/figjam_checks/flowchart.py` 2. Check the detail level dial in `references/modes/flow-mode.md` Section 4 |
 
 ### Commands
 
@@ -76,7 +76,7 @@ The scratch models and the three command outputs with their exit status
 ### Failure Triage
 
 1. Check `detail_problems` in `scripts/figjam_checks/flowchart.py`
-2. Check the detail level dial in `references/flow-mode.md` Section 4
+2. Check the detail level dial in `references/modes/flow-mode.md` Section 4
 
 ---
 
@@ -94,7 +94,7 @@ The scratch models and the three command outputs with their exit status
 | File | Role |
 |---|---|
 | [`scripts/figjam_checks/flowchart.py`](../../scripts/figjam_checks/flowchart.py) | Detail card rules |
-| [`references/flow-mode.md`](../../references/flow-mode.md) | The detail level dial |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | The detail level dial |
 
 ---
 

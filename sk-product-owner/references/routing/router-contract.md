@@ -14,15 +14,15 @@ version: 0.17.0.8
 
 # Product Owner - Router Contract
 
-The Smart Router expressed as running Python, one level below the prose routing rules in `../SKILL.md` Section 2 and `routing.md`. This is the algorithm those rules summarize, and `../../benchmark/router/differential.py` executes it to hold `../../benchmark/router/route_contract.py` equal to it.
+The Smart Router expressed as running Python, one level below the prose routing rules in `../../SKILL.md` Section 2 and `routing.md`. This is the algorithm those rules summarize, and `../../../benchmark/router/differential.py` executes it to hold `../../../benchmark/router/route_contract.py` equal to it.
 
 - **Loading Condition:** ON-DEMAND
 - **Purpose:** Provides the exact router algorithm, primary detection, phase order, semantic scoring, confidence thresholds, resource loading and Story/Epic shape resolution, for a reader who needs the precise regex or scoring behavior rather than the summarized rule
 - **Scope:** Primary detection, phase order, semantic topic scoring, confidence thresholds, resource loading, Story/Epic shape resolution and the Doc context gate
 - **Output Path:** None. This file decides which resources a request loads, and writes no artifact
-- **Loads With:** nothing. It is read alone, one level below the prose routing rules in `../SKILL.md` Section 2 and `routing.md`, when a request needs the exact algorithm rather than the rule
-- **Routed By:** nothing automatic. A reader opens it deliberately, and `../../benchmark/router/differential.py` extracts its Python fence on every gate run and holds `../../benchmark/router/route_contract.py` equal to it
-- **Hands Off To:** nothing. It is the leaf authority that `../SKILL.md` Section 2 and `routing.md` summarize, and the resource map inside it names the mode reference each route loads
+- **Loads With:** nothing. It is read alone, one level below the prose routing rules in `../../SKILL.md` Section 2 and `routing.md`, when a request needs the exact algorithm rather than the rule
+- **Routed By:** nothing automatic. A reader opens it deliberately, and `../../../benchmark/router/differential.py` extracts its Python fence on every gate run and holds `../../../benchmark/router/route_contract.py` equal to it
+- **Hands Off To:** nothing. It is the leaf authority that `../../SKILL.md` Section 2 and `routing.md` summarize, and the resource map inside it names the mode reference each route loads
 
 ---
 
@@ -50,7 +50,7 @@ from typing import Optional
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
-DEFAULT_RESOURCE = ["references/hvr-core.md", "references/conciseness.md"]
+DEFAULT_RESOURCE = ["references/human-voice/hvr-core.md", "references/rules/conciseness.md"]
 CONFIDENCE_THRESHOLDS = {"HIGH": 0.85, "MEDIUM": 0.60, "LOW": 0.40}
 
 
@@ -138,17 +138,17 @@ SEMANTIC_TOPICS = {
 
 RESOURCE_MAP = {
     "ALWAYS": DEFAULT_RESOURCE,
-    "TASK": ["references/task-mode.md", "assets/task-templates.md"],
-    "BRIEFING": ["references/briefing-mode.md", "assets/design-briefing-template.md"],
-    "BUG": ["references/bug-mode.md", "assets/bug-report-template.md"],
-    "DOC": ["references/doc-mode.md", "assets/doc-templates.md"],
-    "STORY": ["references/story-mode.md"],
+    "TASK": ["references/modes/task-mode.md", "assets/templates/task-templates.md"],
+    "BRIEFING": ["references/modes/briefing-mode.md", "assets/templates/design-briefing-template.md"],
+    "BUG": ["references/modes/bug-mode.md", "assets/templates/bug-report-template.md"],
+    "DOC": ["references/modes/doc-mode.md", "assets/templates/doc-templates.md"],
+    "STORY": ["references/modes/story-mode.md"],
     # The Flow pair lives in the sk-create-figjam packet, so the guard drops it
     # here and SKILL.md Section 2 hands a Flow route to that packet. A Project keeps the
     # same names as its Flow Knowledge files, which is why the lane stays.
-    "FLOW": ["references/flow-mode.md", "assets/flow-templates.md"],
-    "INTERACTIVE": ["references/interactive-mode.md", "assets/interactive-response-templates.md"],
-    "ON_DEMAND": ["references/human-voice-rules.md"],
+    "FLOW": ["references/modes/flow-mode.md", "assets/templates/flow-templates.md"],
+    "INTERACTIVE": ["references/routing/interactive-mode.md", "assets/templates/interactive-response-templates.md"],
+    "ON_DEMAND": ["references/human-voice/human-voice-rules.md"],
 }
 
 # The files of every output language but English. The Output Language rule in
@@ -156,13 +156,13 @@ RESOURCE_MAP = {
 # caller passes it in. Without one the router answers for English, so a request
 # that asks for no other language never opens a file of one.
 LANGUAGE_RESOURCES = {
-    code: [f"references/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
+    code: [f"references/human-voice/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
     for code in ("nl", "de", "fr", "es", "it", "pt")
 }
 
 SHAPE_TEMPLATES = {
-    "STORY": "assets/story-template.md",
-    "EPIC": "assets/epic-template.md",
+    "STORY": "assets/templates/story-template.md",
+    "EPIC": "assets/templates/epic-template.md",
 }
 # Most specific shape first. An epic noun names the initiative, and every
 # other requirements framing is a Story.
@@ -1144,7 +1144,7 @@ Phase detection order:
 
 Route result fields:
 
-An artifact route result carries `intent`, `energy` and `source`. The resolver emits `then: "FLOW"` when a paired board is requested. The paired-output handoff, board gate, read-back and artifact link placement are owned by `sk-create-figjam/references/flow-mode.md` Section 8.
+An artifact route result carries `intent`, `energy` and `source`. The resolver emits `then: "FLOW"` when a paired board is requested. The paired-output handoff, board gate, read-back and artifact link placement are owned by `sk-create-figjam/references/modes/flow-mode.md` Section 8.
 
 Confidence thresholds and the artifact-kind guard:
 

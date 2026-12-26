@@ -14,7 +14,7 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-One file per diagram type: `architecture.md`, `er.md`, `gantt.md`, `process.md`, `sequence.md` and `state.md`. Each holds Mermaid patterns already shaped for that type's FigJam rules. `../../scripts/flow_check.py` checks every model under `assets/`, so each pattern here must keep passing.
+One file per diagram type: `architecture.md`, `er.md`, `gantt.md`, `process.md`, `sequence.md` and `state.md`. Each holds Mermaid patterns already shaped for that type's FigJam rules. Two more files sit beside them. `figjam-design.md` is the design every composed board is drawn in. `flow-templates.md` holds the user-flow patterns, the provenance table and the reply shape. `../../scripts/flow_check.py` checks every model under `assets/`, so each pattern here must keep passing.
 
 ---
 

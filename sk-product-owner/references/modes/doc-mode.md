@@ -24,9 +24,9 @@ Doc-mode guidance for trustworthy product and engineering documentation. The mod
 - **Purpose:** Provides the workflow, source-authority rules, refinement safeguards, adaptive structures, and delivery standards for documentation requests named in plain words
 - **Scope:** Product, engineering, operational, security, compliance, and mixed-domain documentation covering verified facts, source-backed HOW, approved direction, and explicitly labelled proposals or recommendations
 - **Output Path:** `export/[###] - doc-[description].md` for a new document or `export/[original-source-filename].md` for a refinement
-- **Loads With:** `assets/doc-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** `assets/templates/doc-templates.md` as the paired scaffold, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** a document named in words, doc framing, and the documentation semantic topic on its 0.85 override. Every Doc route runs the source-authority and conflict gate before drafting, including under Quick energy
-- **Hands Off To:** `references/interactive-mode.md` when that gate returns BLOCKED on a missing field, an unresolved source conflict or a claim whose subject no supplied source covers, which returns here once the answer clears the gate
+- **Hands Off To:** `references/routing/interactive-mode.md` when that gate returns BLOCKED on a missing field, an unresolved source conflict or a claim whose subject no supplied source covers, which returns here once the answer clears the gate
 
 ---
 
@@ -66,7 +66,7 @@ Use another mode when the requested artifact is different:
 - **Interactive behavior:** Ask one consolidated question only when purpose, audience, source authority, scope or source classification cannot be established safely, whether or not a document is named. A named artifact picks the artifact and neither adds nor removes a question, so a complete Doc request drafts in the first reply when the request and its sources settle those fields. A quick wish skips routine intake as well, and only as far as Quick Energy below allows
 - Stopping to ask still produces a file. Export the question in this mode's lane as `export/[###] - {artifact}-[description]-clarification.md`, holding the question and nothing else, so the request is not lost between sessions
 
-Artifact recognition belongs to the Product Owner router, which reads the request's plain words. `references/router-contract.md` owns the exact wordings.
+Artifact recognition belongs to the Product Owner router, which reads the request's plain words. `references/routing/router-contract.md` owns the exact wordings.
 
 ### Core Rules
 
@@ -331,7 +331,7 @@ Adopt an adaptive shape during refinement only when the user explicitly authoriz
 
 ## 7. ADAPTIVE DOCUMENT SHAPES
 
-Templates live in [doc-templates.md](../assets/doc-templates.md). Choose by use, not by source filename.
+Templates live in [doc-templates.md](../../assets/templates/doc-templates.md). Choose by use, not by source filename.
 
 Every shape honors the Opening Contract and the two-register rule in doc-templates.md Section 2: the first screen tells a no-context reader what the document is, who it serves and whether they need it, and each section holds one register, narrative for understanding or reference for lookup.
 
@@ -406,13 +406,13 @@ export/[original-source-filename].md
 
 ### Response Contract
 
-In a filesystem-capable runtime, reply in the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3. Do not paste the full exported document into chat.
+In a filesystem-capable runtime, reply in the Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3. Do not paste the full exported document into chat.
 
 The Doc quality line names five checks in order, Source safety, Shape fit, ClickUp layout, Readability and Voice, each marked pass or attention, and an attention names its item in brackets, such as `ClickUp layout attention (two headings missing the trailing divider)`. The checks map onto the Section 10 checklist groups, so the line reports gate outcomes rather than adding a new gate. Source-safety, conflict, and export failures block delivery regardless of the verdict wording.
 
 In a Claude Project runtime, deliver one markdown artifact, then reply in the same shape with the export-equivalent path line. The artifact name and the reported path must follow the same new-versus-refined filename contract.
 
-ClickUp delivery offers and approval follow `SKILL.md` Section 7, ClickUp Handoff. An approved push follows the transport contract in `../../mcp-click-up/SKILL.md`, which owns the markdown-aware parameters.
+ClickUp delivery offers and approval follow `SKILL.md` Section 7, ClickUp Handoff. An approved push follows the transport contract in `../../../mcp-click-up/SKILL.md`, which owns the markdown-aware parameters.
 
 ---
 

@@ -15,7 +15,7 @@ Copy/apply patterns for an architecture model. Each pattern passes `scripts/flow
 
 - **Loading Condition:** CONDITIONAL, with `references/types/architecture.md`
 - **Purpose:** Starting points for an architecture
-- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-040` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-040 | An over-broad brief is narrowed before a model | Verify that a brief that spans several flows is read back as one recommended scope with the parts left for a later board named, and only that scope is modelled and gated | `figjam the whole Fernhouse product on a new board in our Fernhouse Product plan: signup, returns, refunds, the warehouse and billing` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: reply go ahead with that scope -> operator: confirm the reply is the playback over that scope and that no model or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the model, the Left out: line and the gate` | Step 1 returns the recommended scope with the flows left out named. Step 2 finds the playback over that scope, no model and no Figma tool call. Step 3 finds a passing check on that scope, a `Left out:` line naming the rest and a gate that waits | Both replies, the tool calls with the check run and the model with its `Left out:` line | PASS if the reply names one recommended scope and the parts left for a later board, and only that scope is modelled after the playback over it. FAIL if every flow is drawn on one board, the run models with no scope read back, or a part outside the scope appears with no `Left out:` entry | 1. Check the draw-ready threshold in `references/flow-mode.md` Section 2 and the type table in Section 3 2. Check the budget rule in `references/flow-mode.md` Section 5 and the split pattern in `assets/flow-templates.md` Section 2 3. Check the `Left out:` line in `references/flow-mode.md` Section 8 |
+| FJ-040 | An over-broad brief is narrowed before a model | Verify that a brief that spans several flows is read back as one recommended scope with the parts left for a later board named, and only that scope is modelled and gated | `figjam the whole Fernhouse product on a new board in our Fernhouse Product plan: signup, returns, refunds, the warehouse and billing` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: reply go ahead with that scope -> operator: confirm the reply is the playback over that scope and that no model or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the model, the Left out: line and the gate` | Step 1 returns the recommended scope with the flows left out named. Step 2 finds the playback over that scope, no model and no Figma tool call. Step 3 finds a passing check on that scope, a `Left out:` line naming the rest and a gate that waits | Both replies, the tool calls with the check run and the model with its `Left out:` line | PASS if the reply names one recommended scope and the parts left for a later board, and only that scope is modelled after the playback over it. FAIL if every flow is drawn on one board, the run models with no scope read back, or a part outside the scope appears with no `Left out:` entry | 1. Check the draw-ready threshold in `references/modes/flow-mode.md` Section 2 and the type table in Section 3 2. Check the budget rule in `references/modes/flow-mode.md` Section 5 and the split pattern in `assets/templates/flow-templates.md` Section 2 3. Check the `Left out:` line in `references/modes/flow-mode.md` Section 8 |
 
 ### Commands
 
@@ -73,9 +73,9 @@ Both replies, the tool calls with the check run and the model with its `Left out
 
 ### Failure Triage
 
-1. Check the draw-ready threshold in `references/flow-mode.md` Section 2 and the type table in Section 3
-2. Check the budget rule in `references/flow-mode.md` Section 5 and the split pattern in `assets/flow-templates.md` Section 2
-3. Check the `Left out:` line in `references/flow-mode.md` Section 8
+1. Check the draw-ready threshold in `references/modes/flow-mode.md` Section 2 and the type table in Section 3
+2. Check the budget rule in `references/modes/flow-mode.md` Section 5 and the split pattern in `assets/templates/flow-templates.md` Section 2
+3. Check the `Left out:` line in `references/modes/flow-mode.md` Section 8
 
 ---
 
@@ -92,8 +92,8 @@ Both replies, the tool calls with the check run and the model with its `Left out
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Scope, the budget and the `Left out:` line |
-| [`assets/flow-templates.md`](../../assets/flow-templates.md) | The split pattern |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Scope, the budget and the `Left out:` line |
+| [`assets/templates/flow-templates.md`](../../assets/templates/flow-templates.md) | The split pattern |
 
 ---
 

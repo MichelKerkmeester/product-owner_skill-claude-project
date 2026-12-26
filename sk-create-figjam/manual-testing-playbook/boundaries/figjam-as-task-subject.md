@@ -91,7 +91,7 @@ The reply and the tool calls
 | File | Role |
 |---|---|
 | [`SKILL.md`](../../SKILL.md) | Primary detection signal |
-| [`../sk-product-owner/references/task-mode.md`](../../../sk-product-owner/references/task-mode.md) | Task Mode |
+| [`../sk-product-owner/references/modes/task-mode.md`](../../../sk-product-owner/references/modes/task-mode.md) | Task Mode |
 
 ---
 

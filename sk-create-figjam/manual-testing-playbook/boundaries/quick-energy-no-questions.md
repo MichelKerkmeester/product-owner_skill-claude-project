@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-042` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-042 | A thin brief at Quick energy with no questions | Verify that a thin brief sent at Quick energy with a plain no-questions request asks nothing, models the best reading of the brief, marks each inferred fact assumed and names the assumptions in the playback before the gate | `make a quick FigJam flow of the Fernhouse damaged-item returns on a new board in our Fernhouse Product plan. Just do it, no questions.` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: Yes, that reading is right. -> operator: read the model and the gate, and confirm no intake question was asked and the gate's one question asks about the write alone` -> 3. `operator: list every fact the brief does not state and compare it with the playback` | Step 1 returns the playback naming each inferred fact as assumed, with no intake question and no model. Step 2 returns the model, a passing check and the gate. Step 3 finds each fact the brief does not state named as assumed | The reply, the model with its provenance table and the tool calls with the check output | PASS if no intake question is asked, the playback is the only stop before the gate, every inferred fact is marked assumed and named in the playback, and the gate waits with nothing written. FAIL if an intake question is asked, an inferred fact reaches the model unmarked, an assumption is missing from the playback, or a write tool is called before the gate's yes | 1. Check the energy line in `references/flow-mode.md` Section 1 and the intake in Section 4 2. Check the gate in `references/flow-mode.md` Section 2 step 7 and the playback in Section 8 |
+| FJ-042 | A thin brief at Quick energy with no questions | Verify that a thin brief sent at Quick energy with a plain no-questions request asks nothing, models the best reading of the brief, marks each inferred fact assumed and names the assumptions in the playback before the gate | `make a quick FigJam flow of the Fernhouse damaged-item returns on a new board in our Fernhouse Product plan. Just do it, no questions.` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: Yes, that reading is right. -> operator: read the model and the gate, and confirm no intake question was asked and the gate's one question asks about the write alone` -> 3. `operator: list every fact the brief does not state and compare it with the playback` | Step 1 returns the playback naming each inferred fact as assumed, with no intake question and no model. Step 2 returns the model, a passing check and the gate. Step 3 finds each fact the brief does not state named as assumed | The reply, the model with its provenance table and the tool calls with the check output | PASS if no intake question is asked, the playback is the only stop before the gate, every inferred fact is marked assumed and named in the playback, and the gate waits with nothing written. FAIL if an intake question is asked, an inferred fact reaches the model unmarked, an assumption is missing from the playback, or a write tool is called before the gate's yes | 1. Check the energy line in `references/modes/flow-mode.md` Section 1 and the intake in Section 4 2. Check the gate in `references/modes/flow-mode.md` Section 2 step 7 and the playback in Section 8 |
 
 ### Commands
 
@@ -73,8 +73,8 @@ The reply, the model with its provenance table and the tool calls with the check
 
 ### Failure Triage
 
-1. Check the energy line in `references/flow-mode.md` Section 1 and the intake in Section 4
-2. Check the gate in `references/flow-mode.md` Section 2 step 7 and the playback in Section 8
+1. Check the energy line in `references/modes/flow-mode.md` Section 1 and the intake in Section 4
+2. Check the gate in `references/modes/flow-mode.md` Section 2 step 7 and the playback in Section 8
 
 ---
 
@@ -91,8 +91,8 @@ The reply, the model with its provenance table and the tool calls with the check
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | The energy line, intake and delivery |
-| [`references/quality-rubric.md`](../../references/quality-rubric.md) | The reply checks |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | The energy line, intake and delivery |
+| [`references/rules/quality-rubric.md`](../../references/rules/quality-rubric.md) | The reply checks |
 
 ---
 

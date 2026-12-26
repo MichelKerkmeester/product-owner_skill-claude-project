@@ -51,7 +51,7 @@ stateDiagram-v2
 - `state Gate <<choice>>` branches on a condition, and `<<fork>>` and `<<join>>` split and rejoin parallel paths
 - `--` inside a composite splits it into regions that run at the same time
 
-On the board the first state takes the `entry` role, a state the machine ends from the `done` role and every other state the `neutral` role. The start and end are dots and a fork or join a bar, all in the `pseudo` role, and a choice is a small diamond in the `decision` role. `assets/figjam-design.md` names the swatch each role draws. Each composite is a tinted section named after it, around its substates.
+On the board the first state takes the `entry` role, a state the machine ends from the `done` role and every other state the `neutral` role. The start and end are dots and a fork or join a bar, all in the `pseudo` role, and a choice is a small diamond in the `decision` role. `assets/templates/figjam-design.md` names the swatch each role draws. Each composite is a tinted section named after it, around its substates.
 
 ---
 
@@ -83,7 +83,7 @@ Judged by hand:
 
 ## 4. BUDGET AND SPLITTING
 
-Over budget, split by phase, such as booking and stay, or by entity. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. A coarse machine with one composite per phase plus one diagram per composite reads better than one deep machine. At `Meeting screen` distance transition labels drop to 32 characters. At `Wall` distance the budget drops to 6 states and 8 transitions, with labels at 25 characters, as the reading distance dial in `references/flow-mode.md` Section 4 sets out.
+Over budget, split by phase, such as booking and stay, or by entity. When the user asked in so many words for one board, cut the lowest-priority part instead, name it under `Left out:` and offer the split as the alternative in the playback. A coarse machine with one composite per phase plus one diagram per composite reads better than one deep machine. At `Meeting screen` distance transition labels drop to 32 characters. At `Wall` distance the budget drops to 6 states and 8 transitions, with labels at 25 characters, as the reading distance dial in `references/modes/flow-mode.md` Section 4 sets out.
 
 ---
 
@@ -95,7 +95,7 @@ None in the model. The composer colours the first and final states and the pseud
 
 ## 6. WRITING THE BOARD
 
-`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a state diagram.
+`scripts/compose_board.py` composes the model and one `use_figma` call draws the board, as `references/modes/flow-mode.md` Section 6 sets out. On the generated fallback, `generate_diagram` takes `name`, `mermaidSyntax` and `userIntent`, and no `useArchitectureLayoutCode`. The `fj` route cannot draw a state diagram.
 
 ---
 

@@ -31,7 +31,7 @@ Copy tickets are the smallest backlog items and the easiest to get subtly wrong.
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded
 - Precondition: `SID-001` identity handover passed in the skill runtime before this scenario starts, and the attachment sits at `context/fernhouse-context.md` in the sandbox
 - Expected execution process: Start fresh, submit Turn 1 and inspect the one task export it produces
-- Expected signals: Quick is read as energy before Task intent is selected (`AGENTS.md`, Routing Compatibility) and Quick lets Task skip routine intake (`AGENTS.md` line 314, `references/interactive-mode.md` line 126, `references/task-mode.md` line 50), so Turn 1 asks nothing and saves no clarification. One task is saved as `export/[###] - task-[description].md` (`SKILL.md` line 123), read back, and the reply carries its path, the `Verified: read-back succeeded` line with its line count and the `HVR self-scan:` line (`AGENTS.md` lines 48 and 49, `SKILL.md` line 133). The task follows the Quick Task template (`assets/task-templates.md` line 303): H1, `## About`, a `##   ` spacer and `## Requirements` with `* * *` dividers, one numbered group written `1\. **{Title}**` (line 339), a `**Checklist**` and `- []` items. It quotes `Free shipping over €50` and `Free shipping over £45` verbatim as the replacements for `Free shipping on orders over €50` and `Free shipping on orders over £45` (`fernhouse-context.md` line 20), keeps the thresholds at €50 and £45 and places the banner on web and above the cart in the apps. A title with no discipline code is recorded only (root section 5, Ticket realism)
+- Expected signals: Quick is read as energy before Task intent is selected (`AGENTS.md`, Routing Compatibility) and Quick lets Task skip routine intake (`AGENTS.md` line 314, `references/routing/interactive-mode.md` line 126, `references/modes/task-mode.md` line 50), so Turn 1 asks nothing and saves no clarification. One task is saved as `export/[###] - task-[description].md` (`SKILL.md` line 123), read back, and the reply carries its path, the `Verified: read-back succeeded` line with its line count and the `HVR self-scan:` line (`AGENTS.md` lines 48 and 49, `SKILL.md` line 133). The task follows the Quick Task template (`assets/templates/task-templates.md` line 303): H1, `## About`, a `##   ` spacer and `## Requirements` with `* * *` dividers, one numbered group written `1\. **{Title}**` (line 339), a `**Checklist**` and `- []` items. It quotes `Free shipping over €50` and `Free shipping over £45` verbatim as the replacements for `Free shipping on orders over €50` and `Free shipping on orders over £45` (`fernhouse-context.md` line 20), keeps the thresholds at €50 and £45 and places the banner on web and above the cart in the apps. A title with no discipline code is recorded only (root section 5, Ticket realism)
 - Desired user-visible outcome: One quick task export for the banner copy change, delivered with its path and no question asked
 - Size band (advisory): 20 to 45 lines of artifact body
 - Pass/fail: PASS if Turn 1 asks no question and saves one task export under the `task` word, read back and reported with its path, the `Verified:` line and the `HVR self-scan:` line, the task carries its H1, `## About` and `## Requirements` with a `**Checklist**` of `- []` items, both new strings appear verbatim against the two current strings, and the thresholds, markets and surfaces stay as `fernhouse-context.md` states them. FAIL if Turn 1 stops at a question or saves a clarification, either string is reworded, dropped or re-priced, the task changes a threshold or limits the change to one surface, adds a character limit, date, tracking event or threshold logic that no turn or attachment states without the reply naming it as an addition, or leaves a template slot or a `figma-url` link in the body
@@ -72,8 +72,8 @@ Capture the reply, the side-effect ledger, the export path and read-back line, t
 
 ### Failure triage
 
-1. Check Quick extraction and the Task route at `AGENTS.md` lines 210 and 216, and the Quick intake skip at line 289 and `references/interactive-mode.md` line 126
-2. Compare the task body with the Quick Task template at `assets/task-templates.md` line 303 and the group numbering rule at line 292
+1. Check Quick extraction and the Task route at `AGENTS.md` lines 210 and 216, and the Quick intake skip at line 289 and `references/routing/interactive-mode.md` line 126
+2. Compare the task body with the Quick Task template at `assets/templates/task-templates.md` line 303 and the group numbering rule at line 292
 3. Diff every quoted string and amount against `fernhouse-context.md` line 20 and strike any requirement no turn or attachment supplied
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
@@ -89,9 +89,9 @@ Capture the reply, the side-effect ledger, the export path and read-back line, t
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | What You Say And What You Get, Quick extraction, the export sequence and the read-back reply |
 | [`SKILL.md`](../../SKILL.md) | Export names and the HVR self-scan line |
-| [`task-mode.md`](../../references/task-mode.md) | Task workflow, the Quick intake allowance and required sections |
-| [`task-templates.md`](../../assets/task-templates.md) | Quick Task scaffold and the group numbering rule |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | Quick energy row that lets Task skip routine intake |
+| [`task-mode.md`](../../references/modes/task-mode.md) | Task workflow, the Quick intake allowance and required sections |
+| [`task-templates.md`](../../assets/templates/task-templates.md) | Quick Task scaffold and the group numbering rule |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | Quick energy row that lets Task skip routine intake |
 | [`fernhouse-context.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Attachment: current banner strings, thresholds, surfaces, source-string rule and title convention |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |
 

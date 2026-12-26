@@ -48,7 +48,7 @@ flow_check.py, compose_board.py
 | `er.py` | Its own entity-relationship parse, because the extractor drops the fields of an aliased entity, through `check_er` |
 | `gantt.py` | Its own gantt parse, because the extractor refuses gantt, refusing colour and axis settings the board ignores, through `check_gantt` |
 | `layout.py` | Ranks, chain length and an estimated crossing count, through `measure` |
-| `design.py` | Reads `../../assets/figjam-design.md` over the composer's built-in design and holds it to the contrast, accent and type-size floors, through `resolve` and `theme` |
+| `design.py` | Reads `../../assets/templates/figjam-design.md` over the composer's built-in design and holds it to the contrast, accent and type-size floors, through `resolve` and `theme` |
 | `board_geometry.py` | Reads a trace and reports lines through boxes, shared magnets, crossing edges, labels on titles and other drawn defects |
 | `fixtures.py` | Good models that must pass and planted models that each break one rule and name the message its failure prints |
 | `board_fixtures.py` | Composer models that once drew a geometry defect, kept whole so a layout change that brings one back fails |
@@ -80,4 +80,4 @@ Expected result: each run ends with `N of N self-test checks passed` and exits 0
 
 - [`../README.md`](../README.md) describes the entrypoints that call this package
 - [`../../references/types/`](../../references/types/) explains the rules for each diagram kind
-- [`../../references/style-guide.md`](../../references/style-guide.md) records the palette `common.py` holds
+- [`../../references/rules/style-guide.md`](../../references/rules/style-guide.md) records the palette `common.py` holds

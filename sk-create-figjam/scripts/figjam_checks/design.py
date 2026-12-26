@@ -5,7 +5,7 @@
 
 """The style a composed board is drawn in: the composer's built-in design, the design file and its floors.
 
-`assets/compose-board.js` carries a built-in design, the values an empty theme draws. `assets/figjam-design.md`
+`assets/compose-board.js` carries a built-in design, the values an empty theme draws. `assets/templates/figjam-design.md`
 is the copy a team edits: prose that says what each token means, then one fenced json block. `resolve` reads
 that block over the built-in design token by token and holds the result to the floors every board keeps:
 text that reads on its fill, an accent that wins by hue, contrast and weight, kinds a reader can tell apart
@@ -27,7 +27,7 @@ from .common import CANVAS, contrast
 
 PACKET = Path(__file__).resolve().parents[2]
 COMPOSER = PACKET / "assets" / "compose-board.js"
-DESIGN_FILE = PACKET / "assets" / "figjam-design.md"
+DESIGN_FILE = PACKET / "assets" / "templates" / "figjam-design.md"
 SCHEMA_VERSION = 1
 # The groups a team edits, and the two it reads: FigJam's own pairs and tints are named, never changed.
 EDITABLE = ("role", "accent", "kind", "type", "line", "zone", "key")
@@ -384,7 +384,7 @@ def put(design: dict, path: tuple, value: object) -> None:
 def resolve(text: str | None = None, base: dict | None = None) -> tuple[dict, list[str]]:
     """The design a board is drawn in, and a warning for every token that fell back.
 
-    `text` is the design file's text, read from `assets/figjam-design.md` when left out. The result holds every
+    `text` is the design file's text, read from `assets/templates/figjam-design.md` when left out. The result holds every
     built-in token, so the floors and the composer read one complete design. A design file that cannot be read
     for any reason, including one no rule below foresaw, falls back whole, so an edit never stops a board.
     """

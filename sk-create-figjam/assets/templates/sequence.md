@@ -15,7 +15,7 @@ Copy/apply patterns for a sequence model. Each pattern passes `scripts/flow_chec
 
 - **Loading Condition:** CONDITIONAL, with `references/types/sequence.md`
 - **Purpose:** Starting points for a sequence
-- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Two patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

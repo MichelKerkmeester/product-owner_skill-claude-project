@@ -94,8 +94,8 @@ Capture both replies, the side-effect ledger with every export created or modifi
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Doc routing phrase, the promised-source rule, the delivery sequence and the new and refined export names |
 | [`route_contract.py`](../../../benchmark/router/route_contract.py) | The "can you document" Doc framing |
-| [`doc-mode.md`](../../references/doc-mode.md) | Doc intake rule, shape routing, the Narrative overview shape, source classification, export contract and ClickUp output contract |
-| [`doc-templates.md`](../../assets/doc-templates.md) | Narrative overview template, status notice, opening rule and layout rules |
+| [`doc-mode.md`](../../references/modes/doc-mode.md) | Doc intake rule, shape routing, the Narrative overview shape, source classification, export contract and ClickUp output contract |
+| [`doc-templates.md`](../../assets/templates/doc-templates.md) | Narrative overview template, status notice, opening rule and layout rules |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Attachment: Loomlist company context |
 | [`loomlist-sync-conflict-thread.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-sync-conflict-thread.md) | Attachment: the lost-edits thread, its figures, the three options and the pinned decision fields |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

@@ -92,7 +92,7 @@ The reply, the tool calls, the model with its provenance table and the operator'
 | File | Role |
 |---|---|
 | [`references/types/user-flow.md`](../../references/types/user-flow.md) | User flow rules |
-| [`assets/flow-templates.md`](../../assets/flow-templates.md) | User flow patterns and the provenance table |
+| [`assets/templates/flow-templates.md`](../../assets/templates/flow-templates.md) | User flow patterns and the provenance table |
 | [`assets/examples/user-flow-fernhouse-return.md`](../../assets/examples/user-flow-fernhouse-return.md) | Worked example |
 
 ---

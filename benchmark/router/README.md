@@ -18,7 +18,7 @@ testing remains mandatory.
   energy, disambiguation, resources and schema
 - `fixtures.json`, the expected route objects, which is the test oracle
 - `differential.py`, the anti-drift gate. It lifts the Smart Router pseudocode
-  out of `sk-product-owner/references/router-contract.md`, executes it, and
+  out of `sk-product-owner/references/routing/router-contract.md`, executes it, and
   proves the contract agrees with it on tables, on each detection layer and on
   the whole route object
 - `flow_types.json`, the phrasings the FigJam packet's type detector is held to
@@ -68,13 +68,13 @@ Every request resolves to one stable object:
   "confidence": null,
   "needs_disambiguation": false,
   "resources": [
-    "references/hvr-core.md",
-    "references/conciseness.md",
-    "references/doc-mode.md",
-    "assets/doc-templates.md"
+    "references/human-voice/hvr-core.md",
+    "references/rules/conciseness.md",
+    "references/modes/doc-mode.md",
+    "assets/templates/doc-templates.md"
   ],
   "on_demand": [
-    "references/human-voice-rules.md"
+    "references/human-voice/human-voice-rules.md"
   ],
   "then": null
 }
@@ -106,7 +106,7 @@ and the schema rejects it on a route that produces no artifact.
 - **One Story lane, two shapes**: a story or PRD wish (Story) and
   an epic wish (Epic) both bind STORY and never conflict with each other. The
   shape decides which single scaffold loads beside
-  `references/story-mode.md`, so it is resolved before any file is read and is
+  `references/modes/story-mode.md`, so it is resolved before any file is read and is
   carried on the route object where a fixture can assert it. A named artifact
   first, then framing read most-specific-shape-first, then the Story default,
   which is the only shape a topic score can honestly claim.
@@ -142,12 +142,12 @@ and the schema rejects it on a route that produces no artifact.
   and above and asks one consolidated question below it. Quick energy trusts
   the same score down to 0.40, and only below that falls back to Task, the
   narrow safe default the Routing Compatibility list in `AGENTS.md` and
-  `references/router-contract.md` both state. This
+  `references/routing/router-contract.md` both state. This
   mirrors the live router's HIGH/MEDIUM/LOW/FALLBACK bands without asserting
   the exact prose difference between a MEDIUM confirmation line and a LOW
   clarify target, since neither changes the fixed-field route object.
 - **Runtime discovery + guarded loading**: every routing call resolves
-  resource names against the live `references/*.md` and `assets/*.md`
+  resource names against the live `references/**/*.md` and `assets/**/*.md`
   inventory (discover, existence-check, dedupe). A renamed or deleted
   reference degrades to a smaller resource set instead of a dead path or
   crash. The guard stays lexical (`.absolute()`, never `.resolve()`), so a
@@ -164,16 +164,16 @@ and the schema rejects it on a route that produces no artifact.
 
 ## 6. DRIFT GUARD
 
-`sk-product-owner/references/router-contract.md` carries the same router as
+`sk-product-owner/references/routing/router-contract.md` carries the same router as
 pseudocode, and the packet's prose routing in `SKILL.md` Section 2 and
-`references/routing.md` states the two must never
+`references/routing/routing.md` states the two must never
 drift. Nothing executes prose, so `differential.py` executes it: the fenced
 block is lifted out of the markdown, run as a real module with no-op stubs for
 its two side effects, and compared against this contract.
 
 Nine guards fire independently: prose-table parity, copy parity, table parity, kernel surface parity, corpus coverage, per-input behavior parity, hub vocabulary reach, stage agreement and Flow type detection.
 
-- **Prose-table parity**: `references/routing.md` carries a compact topic
+- **Prose-table parity**: `references/routing/routing.md` carries a compact topic
   table a model reads. It is checked as a subset: every topic it names exists
   in the executable tables in the same order, with the same route and
   override, and every trigger word it prints is a real synonym

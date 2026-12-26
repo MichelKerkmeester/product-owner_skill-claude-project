@@ -6,23 +6,23 @@ title: "FJH-001 -- State routing in plain words"
 description: "This scenario validates state routing in plain words for `FJH-001`. It checks that a request that never says state diagram, lifecycle or transition still reads as a state diagram through the word statuses."
 expected_intent: sk-create-figjam
 expected_resources:
-  - sk-create-figjam/references/flow-mode.md
-  - sk-create-figjam/assets/flow-templates.md
+  - sk-create-figjam/references/modes/flow-mode.md
+  - sk-create-figjam/assets/templates/flow-templates.md
   - sk-create-figjam/references/types/state.md
   - sk-create-figjam/assets/templates/state.md
-  - sk-create-figjam/references/quality-rubric.md
+  - sk-create-figjam/references/rules/quality-rubric.md
 expected_workflow_mode: sk-create-figjam
 expected_leaf_resources:
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: references/flow-mode.md
+    leaf_resource_id: references/modes/flow-mode.md
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: assets/flow-templates.md
+    leaf_resource_id: assets/templates/flow-templates.md
   - workflow_mode: sk-create-figjam
     leaf_resource_id: references/types/state.md
   - workflow_mode: sk-create-figjam
     leaf_resource_id: assets/templates/state.md
   - workflow_mode: sk-create-figjam
-    leaf_resource_id: references/quality-rubric.md
+    leaf_resource_id: references/rules/quality-rubric.md
 version: 1.0.1.0
 ---
 

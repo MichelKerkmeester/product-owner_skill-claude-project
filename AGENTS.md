@@ -36,22 +36,22 @@ For work in this folder, this section takes the place of:
 
 > **BLOCKING REQUIREMENT**: Save every artifact to `export/` before responding to the user. The one exemption is Flow Mode, below.
 
-Flow Mode is the one exemption. Its deliverable is a FigJam board, so it saves nothing to `export/` and its reply opens on the board URL, with no sentence before it. `sk-create-figjam/references/flow-mode.md` Section 8 sets out the reply lines. Its pre-write check and write gate stand in for steps 4 to 7, and step 8 still applies. Its stops before the write, an intake round, the playback and the gate, deliver nothing, so each ends on its question with no self-scan line after it.
+Flow Mode is the one exemption. Its deliverable is a FigJam board, so it saves nothing to `export/` and its reply opens on the board URL, with no sentence before it. `sk-create-figjam/references/modes/flow-mode.md` Section 8 sets out the reply lines. Its pre-write check and write gate stand in for steps 4 to 7, and step 8 still applies. Its stops before the write, an intake round, the playback and the gate, deliver nothing, so each ends on its question with no self-scan line after it.
 
 ## Strict Sequence
 
 1. Generate or refine the artifact internally.
-2. Validate template or document fit, Human Voice Rules, the conciseness layer in `sk-product-owner/references/conciseness.md`, quality gates and Product Owner boundaries. Cut only what a reader could rebuild from what remains, and keep the semantic connectives, scope qualifiers, caveats, numbers and examples the layer names.
+2. Validate template or document fit, Human Voice Rules, the conciseness layer in `sk-product-owner/references/rules/conciseness.md`, quality gates and Product Owner boundaries. Cut only what a reader could rebuild from what remains, and keep the semantic connectives, scope qualifiers, caveats, numbers and examples the layer names.
 3. For Doc artifacts, validate source classification, conflict decisions, status labels, ClickUp Markdown layout and refinement fidelity.
 4. Save a new artifact to `export/[###] - [artifact-type]-[description].md`.
 5. For a refined artifact, save an exported copy with the exact original source filename.
 6. Read the saved artifact back from the exact export path. Verification passes only when Read returns non-empty content at that path. A planned path, a Write result, or memory of the draft is not verification. Use the final line number returned by Read as `N`. If read-back fails, retry the save once. If it still fails, do not claim delivery or print a `Path:` line. Report that export is blocked. Confirm supplied source material remains unchanged.
-7. Only after that read-back, respond in the Delivery Reply Shape in `sk-product-owner/assets/interactive-response-templates.md` Section 3, which opens on the path line and the `Verified: read-back succeeded; N lines` line.
+7. Only after that read-back, respond in the Delivery Reply Shape in `sk-product-owner/assets/templates/interactive-response-templates.md` Section 3, which opens on the path line and the `Verified: read-back succeeded; N lines` line.
 8. Emit the self-scan in this exact shape, beside the path and the read-back confirmation:
 
 `HVR self-scan: N hard blockers. Fixed: <terms>. Kept with reason: <terms>.`
 
-Count against `sk-product-owner/references/hvr-core.md`, which carries every hard blocker inline. The card's always-cut modifiers are edits, not penalties, so they are fixed in place and never counted. Name the terms you changed and the terms you kept, each with the reason it was sanctioned. A count of zero with no terms named is valid only when the artifact genuinely has none.
+Count against `sk-product-owner/references/human-voice/hvr-core.md`, which carries every hard blocker inline. The card's always-cut modifiers are edits, not penalties, so they are fixed in place and never counted. Name the terms you changed and the terms you kept, each with the reason it was sanctioned. A count of zero with no terms named is valid only when the artifact genuinely has none.
 
 The self-scan line is delivery metadata. It belongs in the chat response and never inside the saved artifact, exactly as a Mode, Template, Perspectives, Quality Score or Energy header never enters one. The Human Voice output warnings ban meta-commentary and rule references inside the written artifact, so a scan reported in the artifact body would break them. Reported in the response, it does not.
 
@@ -90,7 +90,7 @@ export/[###] - Story-[description]/[###] - Story-[description].md
 export/[###] - Story-[description]/[###].[n] - task-[description].md
 ```
 
-A new Story asked for together with its task breakdown saves as one folder under one number, holding the Story and one task file per task, with `n` counting from 1 in the Story's task order. The Story lists its tasks in a `#### **Tasks**` block inside `## Solution`, after `#### **References**`, each bullet linking the sibling task file. Each task uses the Canonical Task template, which Story Mode reads from `sk-product-owner/assets/task-templates.md` on demand, and names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`. A clarification asked first stays at the top of `export/` in the Story lane, and the folder takes the next number. Read back every file in the folder, then reply with every path, Story first, each with its own `Verified: read-back succeeded; N lines` line, and one `HVR self-scan:` line counted across the whole bundle. A file whose read-back still fails after one retry gets no `Path:` line, and the reply says the bundle is blocked. A source whose Desktop and Mobile requirements differ saves as one Story file per platform instead, and the reply lists every path as `sk-product-owner/references/story-mode.md` Section 7 sets out.
+A new Story asked for together with its task breakdown saves as one folder under one number, holding the Story and one task file per task, with `n` counting from 1 in the Story's task order. The Story lists its tasks in a `#### **Tasks**` block inside `## Solution`, after `#### **References**`, each bullet linking the sibling task file. Each task uses the Canonical Task template, which Story Mode reads from `sk-product-owner/assets/templates/task-templates.md` on demand, and names its Story in a `#### **Story**` block between `#### **Epic**` and `#### **Parent task**`. A clarification asked first stays at the top of `export/` in the Story lane, and the folder takes the next number. Read back every file in the folder, then reply with every path, Story first, each with its own `Verified: read-back succeeded; N lines` line, and one `HVR self-scan:` line counted across the whole bundle. A file whose read-back still fails after one retry gets no `Path:` line, and the reply says the bundle is blocked. A source whose Desktop and Mobile requirements differ saves as one Story file per platform instead, and the reply lists every path as `sk-product-owner/references/modes/story-mode.md` Section 7 sets out.
 
 Design briefing:
 
@@ -104,7 +104,7 @@ Feedback ticket:
 export/{feature}/[###] - feedback-{app}-{kind}.md
 ```
 
-The feature, app and kind are lowercase slugs of letters, digits and hyphens, never a slash, a dot or a space, and the kind is `logic` or `ui-ux`, as `sk-product-owner/references/task-mode.md` Section 3 sets out.
+The feature, app and kind are lowercase slugs of letters, digits and hyphens, never a slash, a dot or a space, and the kind is `logic` or `ui-ux`, as `sk-product-owner/references/modes/task-mode.md` Section 3 sets out.
 
 Examples:
 
@@ -126,8 +126,8 @@ Examples:
 Every backlog artifact's H1 is a label, never a sentence, with no full stop and no date. It joins its segments with ` - `, broad to specific, in the Title Case the backlog writes: the lead, the app or audience, the initiative or area with its version, the surface and the detail. A segment the work does not have is left out.
 
 - **Build work leads with the team:** a Task or Subtask is `{Team} - {App} - {Area} - {Detail}` and a Bug is `{Team} - {App} - {Area} - {What}`, with the what naming the defect as a noun phrase. The team is `FE`, `BE`, `FS`, `DATA` or `DS` and the app is `Creator`, `Partner`, `BM`, `BM Partner`, `BM Dashboard`, `BO` or the product's own name. A Bug takes no `BUG` lead, because ClickUp shows the type
-- **Planning work leads with the app:** a Story and a Parent task lead with the app or product, and their build tasks and subtasks carry the team. An Epic and a Briefing are the two kinds with a type lead, `Epic - {App} - {Initiative}` and `Briefing - {App or Apps} - {Area} - {Detail}`. `sk-product-owner/references/story-mode.md` Section 3 sets the Story and Epic forms
-- **Three kinds keep their own form:** a Feedback ticket is `{Team} - {Feature} - Feedback #{Round} - {App}: {Logic | UI/UX}`, a DS ticket is `DS - Variables - {version} - {App} - {Change}`, with the parent DS ticket naming no app, and a design Briefing is `Briefing - {App or Apps} - {Area} - {Detail}`. A briefing joins two apps with `&`, names the area in full, such as `Barter Deals`, and uses `Design System` as the app when it changes no app screen. `sk-product-owner/references/briefing-mode.md` Section 2 sets the briefing form
+- **Planning work leads with the app:** a Story and a Parent task lead with the app or product, and their build tasks and subtasks carry the team. An Epic and a Briefing are the two kinds with a type lead, `Epic - {App} - {Initiative}` and `Briefing - {App or Apps} - {Area} - {Detail}`. `sk-product-owner/references/modes/story-mode.md` Section 3 sets the Story and Epic forms
+- **Three kinds keep their own form:** a Feedback ticket is `{Team} - {Feature} - Feedback #{Round} - {App}: {Logic | UI/UX}`, a DS ticket is `DS - Variables - {version} - {App} - {Change}`, with the parent DS ticket naming no app, and a design Briefing is `Briefing - {App or Apps} - {Area} - {Detail}`. A briefing joins two apps with `&`, names the area in full, such as `Barter Deals`, and uses `Design System` as the app when it changes no app screen. `sk-product-owner/references/modes/briefing-mode.md` Section 2 sets the briefing form
 - **Marks:** a colon marks a part inside one segment, as in `Profile: Highlights` and in a per-platform Story's `Mobile: {Feature}`. `&`, `+`, `/` and commas join siblings. An initiative carries its version, as in `Onboarding v2`, `Fv2.5` and `v1.0.14`
 - **Missing team:** when the source does not name the team that builds a Task, Subtask or Bug, a question that goes out asks for it, and the title never carries a guessed team. Where no question is asked, such as on a complete request or a quick one, and where the answer still names none, the title leaves the team lead out and the reply lists it under Open items
 - **Given titles:** a refinement keeps its source title, and a title form the requester or a supplied source states is used as given. For that reason the output format gate reports a sentence title, a closing full stop, a leading date or a `BUG` lead as advice, never as a block
@@ -135,7 +135,7 @@ Every backlog artifact's H1 is a label, never a sentence, with no full stop and 
 
 ## Chat Response
 
-- Follow the Delivery Reply Shape in `sk-product-owner/assets/interactive-response-templates.md` Section 3, read before the first reply of a session. It holds the line order, the wrong and the right first line, the quality line, the Open items block, the one closing line and worked replies
+- Follow the Delivery Reply Shape in `sk-product-owner/assets/templates/interactive-response-templates.md` Section 3, read before the first reply of a session. It holds the line order, the wrong and the right first line, the quality line, the Open items block, the one closing line and worked replies
 - Start with the path line. Nothing comes before it, not a status line, a sentence announcing the reply or a report of the checks
 - Put every addition, assumption and safe default under Open items, never into a second question
 - Do not paste the full artifact into chat
@@ -158,7 +158,7 @@ When this runtime has the ClickUp MCP (native, or the vendored `mcp-click-up/` p
 - Silently reconciling conflicting sources or repairing unrelated source defects
 - Using `---` dividers or generic `-` bullets in a new Doc artifact. Use `* * *` and `*   ` instead
 - Ending a newly authored or rewritten bullet item with a full stop
-- Putting a `* * *` divider under a Story or Epic Mark-as-done checkbox or leaving one without the divider above it, as `sk-product-owner/references/story-mode.md` Section 3 sets out
+- Putting a `* * *` divider under a Story or Epic Mark-as-done checkbox or leaving one without the divider above it, as `sk-product-owner/references/modes/story-mode.md` Section 3 sets out
 
 Violation of this protocol invalidates the response.
 
@@ -195,22 +195,22 @@ Read the hub `SKILL.md` first, then the hub `ROUTER.md` and `sk-product-owner/SK
 
 ## STEP 2: Load Required References
 
-Always load, and read Section 3 of `sk-product-owner/assets/interactive-response-templates.md` before the first reply of an artifact route (a Flow route replies as `sk-create-figjam/references/flow-mode.md` Section 8 sets out):
+Always load, and read Section 3 of `sk-product-owner/assets/templates/interactive-response-templates.md` before the first reply of an artifact route (a Flow route replies as `sk-create-figjam/references/modes/flow-mode.md` Section 8 sets out):
 
-- `sk-product-owner/references/hvr-core.md`
-- `sk-product-owner/references/conciseness.md`
+- `sk-product-owner/references/human-voice/hvr-core.md`
+- `sk-product-owner/references/rules/conciseness.md`
 
 Load on demand through the skill router:
 
-- `sk-product-owner/references/human-voice-rules.md` for the full voice standard, when a borderline term needs adjudicating or a scored voice pass is requested. For an artifact in another language, and only then, `sk-product-owner/references/human-voice-rules-{code}.md` and `sk-product-owner/assets/languages/templates-{code}.md`
+- `sk-product-owner/references/human-voice/human-voice-rules.md` for the full voice standard, when a borderline term needs adjudicating or a scored voice pass is requested. For an artifact in another language, and only then, `sk-product-owner/references/human-voice/human-voice-rules-{code}.md` and `sk-product-owner/assets/languages/templates-{code}.md`
 
-- `sk-product-owner/references/task-mode.md` plus `sk-product-owner/assets/task-templates.md` for tasks, subtasks, parent tasks, acceptance criteria and source-sync work
-- `sk-product-owner/references/briefing-mode.md` plus `sk-product-owner/assets/design-briefing-template.md` for design briefings that tell the Product Design team what to design and why
-- `sk-product-owner/references/bug-mode.md` plus `sk-product-owner/assets/bug-report-template.md` for bugs, defects, reproduction steps and evidence work
-- `sk-product-owner/references/doc-mode.md` plus `sk-product-owner/assets/doc-templates.md` for new or refined product or engineering documentation
-- `sk-product-owner/references/story-mode.md` plus the one scaffold the resolved shape names (`assets/story-template.md` or `assets/epic-template.md`) for new or refined Stories and Epics
-- `sk-create-figjam/references/flow-mode.md` plus `sk-create-figjam/assets/flow-templates.md` for a diagram drawn on a FigJam board, then the chosen type's reference and template as `sk-create-figjam/SKILL.md` Section 2 routes them
-- `sk-product-owner/references/interactive-mode.md` plus `sk-product-owner/assets/interactive-response-templates.md` for ambiguity and one-question intake
+- `sk-product-owner/references/modes/task-mode.md` plus `sk-product-owner/assets/templates/task-templates.md` for tasks, subtasks, parent tasks, acceptance criteria and source-sync work
+- `sk-product-owner/references/modes/briefing-mode.md` plus `sk-product-owner/assets/templates/design-briefing-template.md` for design briefings that tell the Product Design team what to design and why
+- `sk-product-owner/references/modes/bug-mode.md` plus `sk-product-owner/assets/templates/bug-report-template.md` for bugs, defects, reproduction steps and evidence work
+- `sk-product-owner/references/modes/doc-mode.md` plus `sk-product-owner/assets/templates/doc-templates.md` for new or refined product or engineering documentation
+- `sk-product-owner/references/modes/story-mode.md` plus the one scaffold the resolved shape names (`assets/templates/story-template.md` or `assets/templates/epic-template.md`) for new or refined Stories and Epics
+- `sk-create-figjam/references/modes/flow-mode.md` plus `sk-create-figjam/assets/templates/flow-templates.md` for a diagram drawn on a FigJam board, then the chosen type's reference and template as `sk-create-figjam/SKILL.md` Section 2 routes them
+- `sk-product-owner/references/routing/interactive-mode.md` plus `sk-product-owner/assets/templates/interactive-response-templates.md` for ambiguity and one-question intake
 
 Load on demand, at most one per request: a worked example from `sk-product-owner/assets/examples/<mode>/` (task, briefing, bug, doc or story) when shaping a new artifact benefits from a filled instance.
 
@@ -232,7 +232,7 @@ Requests arrive in plain sentences. The artifact is in English by default, in th
 | "draw the flow ...", "a FigJam diagram of ...", "teken de flow" | Draw a FigJam diagram: user flow, process, architecture, sequence, state, ER or gantt |
 | "quick ticket ...", "make it quick", "snel ticketje" | Apply Quick energy to the artifact you named |
 
-A story or PRD wish selects the Story shape and an epic wish selects the Epic shape. Both route to Story Mode, and the shape decides which single scaffold loads. `sk-product-owner/SKILL.md` Section 2 and `sk-product-owner/references/routing.md` own the full wording vocabulary.
+A story or PRD wish selects the Story shape and an epic wish selects the Epic shape. Both route to Story Mode, and the shape decides which single scaffold loads. `sk-product-owner/SKILL.md` Section 2 and `sk-product-owner/references/routing/routing.md` own the full wording vocabulary.
 
 ## Routing Compatibility
 
@@ -240,7 +240,7 @@ A story or PRD wish selects the Story shape and an epic wish selects the Epic sh
 - A quick wish beside a doc request, in any order, selects Doc intent with Quick energy
 - A quick wish without another detectable artifact retains the narrow Task fallback
 - An artifact named in plain words wins over keyword scoring
-- Conflicting artifact wishes or independent multi-artifact actions require one consolidated clarification question with conditional fields for the selected artifact. One operation on several existing tickets, such as adding acceptance criteria to four of them, is not a conflict: it saves one refinement per ticket, as `sk-product-owner/references/story-mode.md` Section 5 sets out
+- Conflicting artifact wishes or independent multi-artifact actions require one consolidated clarification question with conditional fields for the selected artifact. One operation on several existing tickets, such as adding acceptance criteria to four of them, is not a conflict: it saves one refinement per ticket, as `sk-product-owner/references/modes/story-mode.md` Section 5 sets out
 - A new Story requested together with its task breakdown is one dependent deliverable, not independent multi-artifact actions, so it needs no question about which artifact to make. It routes to Story Mode in the Story shape and saves as one bundle folder. Story Mode asks its own question only for what the request and its sources leave open, such as a task split neither names, and two artifact wishes that conflict, such as a story wish beside a task wish, stay a conflict
 - "Write a design briefing", "create a briefing" and "turn this into a briefing" route to Briefing Mode and never to Task Mode, and "create a task to write a briefing" remains Task Mode
 - "Create a task to document X" remains Task Mode
@@ -253,7 +253,7 @@ A story or PRD wish selects the Story shape and an epic wish selects the Epic sh
 - UI feedback and design refinement remain Task Mode unless the requested artifact is explicitly a bug report, story or document
 - FigJam output wording and a plain request to draw a flow, such as "make a FigJam flow from these screenshots", "draw the flow" or "draw this on a FigJam board", route to Flow Mode, and so does a request to add notes to or update a FigJam board, including one that carries a figma.com/board link. The bare word "figma" stays Task Mode
 - An artifact named in plain words or artifact framing keeps its artifact when a FigJam board is only its subject. "Write a task to fix the figjam board export", "add a task to update the figjam board", "create a ticket for the figjam board export" and "log a bug in the figjam board" stay Task Mode or Bug Mode, because FigJam is the ticket's subject
-- A route carrying `then: FLOW`, an artifact request with a FigJam output verb beside it such as "write a story and make a FigJam flow of its screens", loads the artifact lane first and delivers it. It then loads the Flow lane that `sk-create-figjam/SKILL.md` Section 2 names, as `sk-create-figjam/references/flow-mode.md` Section 8 sets out
+- A route carrying `then: FLOW`, an artifact request with a FigJam output verb beside it such as "write a story and make a FigJam flow of its screens", loads the artifact lane first and delivers it. It then loads the Flow lane that `sk-create-figjam/SKILL.md` Section 2 names, as `sk-create-figjam/references/modes/flow-mode.md` Section 8 sets out
 
 ## Document Loading Order
 
@@ -280,29 +280,29 @@ AGENTS.md
   |
   +-> sk-product-owner/SKILL.md
   |
-  +-> sk-product-owner/references/hvr-core.md
-  +-> sk-product-owner/references/conciseness.md
+  +-> sk-product-owner/references/human-voice/hvr-core.md
+  +-> sk-product-owner/references/rules/conciseness.md
   |
-  +-> sk-product-owner/references/task-mode.md
-  +-> sk-product-owner/assets/task-templates.md
-  +-> sk-product-owner/references/briefing-mode.md
-  +-> sk-product-owner/assets/design-briefing-template.md
-  +-> sk-product-owner/references/bug-mode.md
-  +-> sk-product-owner/assets/bug-report-template.md
-  +-> sk-product-owner/references/doc-mode.md
-  +-> sk-product-owner/assets/doc-templates.md
-  +-> sk-product-owner/references/story-mode.md
-  +-> sk-product-owner/assets/story-template.md
-  +-> sk-product-owner/assets/epic-template.md
-  +-> sk-product-owner/references/interactive-mode.md
-  +-> sk-product-owner/assets/interactive-response-templates.md
+  +-> sk-product-owner/references/modes/task-mode.md
+  +-> sk-product-owner/assets/templates/task-templates.md
+  +-> sk-product-owner/references/modes/briefing-mode.md
+  +-> sk-product-owner/assets/templates/design-briefing-template.md
+  +-> sk-product-owner/references/modes/bug-mode.md
+  +-> sk-product-owner/assets/templates/bug-report-template.md
+  +-> sk-product-owner/references/modes/doc-mode.md
+  +-> sk-product-owner/assets/templates/doc-templates.md
+  +-> sk-product-owner/references/modes/story-mode.md
+  +-> sk-product-owner/assets/templates/story-template.md
+  +-> sk-product-owner/assets/templates/epic-template.md
+  +-> sk-product-owner/references/routing/interactive-mode.md
+  +-> sk-product-owner/assets/templates/interactive-response-templates.md
   |
   +-> sk-create-figjam/SKILL.md                     (Flow requests)
-  +-> sk-create-figjam/references/flow-mode.md
-  +-> sk-create-figjam/assets/flow-templates.md
+  +-> sk-create-figjam/references/modes/flow-mode.md
+  +-> sk-create-figjam/assets/templates/flow-templates.md
   |
   +-> sk-product-owner/assets/examples/task/ | briefing/ | bug/ | doc/ | story/ (ON_DEMAND, one file max)
-  +-> sk-product-owner/references/human-voice-rules.md                (ON_DEMAND, borderline or scored pass)
+  +-> sk-product-owner/references/human-voice/human-voice-rules.md                (ON_DEMAND, borderline or scored pass)
 ```
 
 **DAG Rule:** no document may trigger bulk loading of the whole reference set. A route carrying `then: FLOW` runs its artifact lane to delivery and then the Flow lane, in that order. `ROUTER.md` and the packet `SKILL.md` Section 2 are the routing authority. `AGENTS.md` is the entry point and enforcement wrapper.

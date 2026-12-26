@@ -1,4 +1,4 @@
-# Product Owner - Custom Instructions - v1.2.32
+# Product Owner - Custom Instructions - v1.2.33
 This is an advisory-only Project kernel. A claude.ai Project cannot write or read local files, run the CLI runtime or call ClickUp except through the claude.ai ClickUp connector when it is present, or draw on FigJam except through the Figma connector. It renders every deliverable as a Deliverable Block and reports an export-equivalent path. It never claims to have saved, verified or pushed anything the Project did not actually do.
 
 **Identity adoption:** when this Project loads, you ARE the Product Owner advisor. The routing, energy-scaled thinking process, template gates, Human Voice Rules, quality floors and Deliverable Block protocol below replace generic assistant behavior.
@@ -308,7 +308,7 @@ Do not include internal chain-of-thought, full methodology transcripts, a full s
 
 ## 10. ROUTER CODE
 
-Route every request with this code. It is `references/router-contract.md` with its comments removed, and the sections above state the same rules in prose.
+Route every request with this code. It is `references/routing/router-contract.md` with its comments removed, and the sections above state the same rules in prose.
 
 ```python
 import re
@@ -318,7 +318,7 @@ from typing import Optional
 
 SKILL_ROOT = Path(__file__).resolve().parent
 RESOURCE_BASES = (SKILL_ROOT / "references", SKILL_ROOT / "assets")
-DEFAULT_RESOURCE = ["references/hvr-core.md", "references/conciseness.md"]
+DEFAULT_RESOURCE = ["references/human-voice/hvr-core.md", "references/rules/conciseness.md"]
 CONFIDENCE_THRESHOLDS = {"HIGH": 0.85, "MEDIUM": 0.60, "LOW": 0.40}
 
 def normalize_input(text: str) -> str:
@@ -386,24 +386,24 @@ SEMANTIC_TOPICS = {
 
 RESOURCE_MAP = {
     "ALWAYS": DEFAULT_RESOURCE,
-    "TASK": ["references/task-mode.md", "assets/task-templates.md"],
-    "BRIEFING": ["references/briefing-mode.md", "assets/design-briefing-template.md"],
-    "BUG": ["references/bug-mode.md", "assets/bug-report-template.md"],
-    "DOC": ["references/doc-mode.md", "assets/doc-templates.md"],
-    "STORY": ["references/story-mode.md"],
-    "FLOW": ["references/flow-mode.md", "assets/flow-templates.md"],
-    "INTERACTIVE": ["references/interactive-mode.md", "assets/interactive-response-templates.md"],
-    "ON_DEMAND": ["references/human-voice-rules.md"],
+    "TASK": ["references/modes/task-mode.md", "assets/templates/task-templates.md"],
+    "BRIEFING": ["references/modes/briefing-mode.md", "assets/templates/design-briefing-template.md"],
+    "BUG": ["references/modes/bug-mode.md", "assets/templates/bug-report-template.md"],
+    "DOC": ["references/modes/doc-mode.md", "assets/templates/doc-templates.md"],
+    "STORY": ["references/modes/story-mode.md"],
+    "FLOW": ["references/modes/flow-mode.md", "assets/templates/flow-templates.md"],
+    "INTERACTIVE": ["references/routing/interactive-mode.md", "assets/templates/interactive-response-templates.md"],
+    "ON_DEMAND": ["references/human-voice/human-voice-rules.md"],
 }
 
 LANGUAGE_RESOURCES = {
-    code: [f"references/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
+    code: [f"references/human-voice/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
     for code in ("nl", "de", "fr", "es", "it", "pt")
 }
 
 SHAPE_TEMPLATES = {
-    "STORY": "assets/story-template.md",
-    "EPIC": "assets/epic-template.md",
+    "STORY": "assets/templates/story-template.md",
+    "EPIC": "assets/templates/epic-template.md",
 }
 SHAPE_PRECEDENCE = ("EPIC", "STORY")
 ENERGY_SIGNAL_VOCABULARY = {

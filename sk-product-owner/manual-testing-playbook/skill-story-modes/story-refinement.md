@@ -89,9 +89,9 @@ Capture both replies, the side-effect ledger, the export path and read-back line
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Line 47 a refined copy keeps the source file name, line 341 a named artifact neither adds nor removes a question |
 | [`SKILL.md`](../../SKILL.md) | Line 96 refinement keeps the source basename, line 106 self-scan line, line 122 the plain-words rule, line 167 no build steps in a Story requirement |
-| [`story-mode.md`](../../references/story-mode.md) | Line 64 one question only when a field cannot be established, whether or not an artifact is named, line 152 no build steps in Requirements and a `**Checklist**` label only over a numbered section's checks, line 167 the H1 with no `PRD -` prefix, lines 236 to 247 the refinement workflow, line 243 create-time checks only on request, line 245 the source basename, line 247 restructure needs explicit leave |
-| [`story-template.md`](../../assets/story-template.md) | Lines 40 to 104 Story scaffold, line 22 the refinement output path |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Section 3 delivery reply shape and the Open items block |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Line 64 one question only when a field cannot be established, whether or not an artifact is named, line 152 no build steps in Requirements and a `**Checklist**` label only over a numbered section's checks, line 167 the H1 with no `PRD -` prefix, lines 236 to 247 the refinement workflow, line 243 create-time checks only on request, line 245 the source basename, line 247 restructure needs explicit leave |
+| [`story-template.md`](../../assets/templates/story-template.md) | Lines 40 to 104 Story scaffold, line 22 the refinement output path |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Section 3 delivery reply shape and the Open items block |
 | [fernhouse-context.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Company context: stored card data limits, surfaces, story title pattern, tracking plan rule |
 | [fernhouse-save-card-draft.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-save-card-draft.md) | The rough draft being refined |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

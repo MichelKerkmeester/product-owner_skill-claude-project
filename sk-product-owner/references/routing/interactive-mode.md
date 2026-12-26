@@ -23,7 +23,7 @@ When a request is too thin to draft, this mode asks one consolidated question, w
 - **Purpose:** Provides the conversation flows and state management for interactive guidance, driving the single-question intake, artifact-intent and energy detection, source-safety clarification, two-layer transparency, quality control and formatting rules that turn an ambiguous request into a scoped deliverable
 - **Scope:** Conversation flows, state machines, artifact-intent detection from the words a request uses, energy detection from its energy words, the clarification export contract, source-safety and Story-shape clarification across Story and Epic, two-layer transparency, quality control, formatting rules, cognitive rigor enforcement and response template usage pointer
 - **Output Path:** `export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md`
-- **Loads With:** `assets/interactive-response-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** `assets/templates/interactive-response-templates.md` as the paired scaffold, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** two or more artifact wishes in one request, confidence under the 0.40 fallback band, a blocked Doc or Story contract gate, and missing scope, user value or evidence
 - **Hands Off To:** the resolved mode reference with its paired scaffold once the user answers, Task, Briefing, Bug, Doc or Story Mode. The clarification file it wrote is left untouched, and the artifact takes the next number
 
@@ -56,7 +56,7 @@ For an ambiguous request, the first question offers the artifact choices in plai
 
 ### Core Rules
 
-1. **ONE comprehensive question** - Ask for ALL unresolved information at once. When two artifact wishes conflict and one of them draws a board, such as a ticket wish beside a drawing wish, the first question settles the artifact and asks no board fact, and neither the question nor its Open items names one, such as the target file, the type or the reader. The board facts wait for Flow Mode's own round. Once the user answers, the next reply drafts: a gap with a safe default is drafted with that default and listed under Open items, and only a source conflict with no authority winner, a promised source that has not arrived or a decision the user calls unsettled or a board intake still short of the draw-ready threshold and stop rule in `../sk-create-figjam/references/flow-mode.md` Section 2 may hold the draft a second time, with a question about those alone. For a board that second round asks three things only: who reads it, which question it answers and what the reader should decide
+1. **ONE comprehensive question** - Ask for ALL unresolved information at once. When two artifact wishes conflict and one of them draws a board, such as a ticket wish beside a drawing wish, the first question settles the artifact and asks no board fact, and neither the question nor its Open items names one, such as the target file, the type or the reader. The board facts wait for Flow Mode's own round. Once the user answers, the next reply drafts: a gap with a safe default is drafted with that default and listed under Open items, and only a source conflict with no authority winner, a promised source that has not arrived or a decision the user calls unsettled or a board intake still short of the draw-ready threshold and stop rule in `../sk-create-figjam/references/modes/flow-mode.md` Section 2 may hold the draft a second time, with a question about those alone. For a board that second round asks three things only: who reads it, which question it answers and what the reader should decide
 2. **OFFER the choices in plain words** - The comprehensive question opens with what the request could mean, in the user's own words, then gathers the rest in the same prompt. It never names a mode or an energy level
 3. **WAIT for response** - Never proceed without user input when clarification or a document safety decision is required
 4. **SEPARATE intent from energy** - Recognize Task, Briefing, Bug, Doc, Story or Interactive intent independently from Quick, Standard or Deep energy
@@ -76,7 +76,7 @@ Energy-scaled processing list:
 - **Raw:** Skip the phase flow only when the request explicitly says "skip depth"
 - **Deep:** Select Deep for "go deep", "go deeper", "deep dive", "deep pass", "deep version", "think longer", "full depth" or "complex multi-source work" and run the full phase flow with broader in-scope source consultation
 
-Resolve energy in this order: Quick takes precedence, then the explicit "skip depth" phrase selects Raw, then a documented Deep signal selects Deep, otherwise use Standard. "Make it quick" and "just do it" never select Raw. Two wishes that pull against each other, such as "make it quick but thorough", take Standard, and the reply names the default. An unmatched Quick request uses the Task fallback owned by `references/routing.md` Section 2.
+Resolve energy in this order: Quick takes precedence, then the explicit "skip depth" phrase selects Raw, then a documented Deep signal selects Deep, otherwise use Standard. "Make it quick" and "just do it" never select Raw. Two wishes that pull against each other, such as "make it quick but thorough", take Standard, and the reply names the default. An unmatched Quick request uses the Task fallback owned by `references/routing/routing.md` Section 2.
 - **Interactive:** Ask one consolidated question and wait when a safe artifact cannot be produced
 
 Perspective minimums:
@@ -95,7 +95,7 @@ export/[###] - {task|briefing|bug|doc|Story|Epic}-[description]-clarification.md
 
 The next number is one more than the highest leading number anywhere under `export/`, subfolders included, in one sequence across every artifact kind, so list the folder before saving.
 
-A request that reached Interactive Mode through a Task, Doc, Story or Bug gate keeps that lane and prefix, because the clarification is about that artifact. A Story asked for with its tasks asks in the Story lane at the top of `export/`, outside the bundle folder, which then takes the next number. A request with no resolved artifact at all uses `intake` in place of the artifact word. Read the file back and reply in the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3, whose closing line says the artifact comes next once the user answers, without naming the artifact's path or file.
+A request that reached Interactive Mode through a Task, Doc, Story or Bug gate keeps that lane and prefix, because the clarification is about that artifact. A Story asked for with its tasks asks in the Story lane at the top of `export/`, outside the bundle folder, which then takes the next number. A request with no resolved artifact at all uses `intake` in place of the artifact word. Read the file back and reply in the Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3, whose closing line says the artifact comes next once the user answers, without naming the artifact's path or file.
 
 Two rules keep this from turning into a half-artifact:
 
@@ -123,7 +123,7 @@ Never ask about language when the request names one, when the instruction and th
 | Layer                  | Details                                                                                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Internal** (Full)    | Energy-specific perspectives: Quick recommends 1-2, Standard requires 3 and targets 5, Deep requires all 5; phase flow and cognitive rigor scale with energy; quality self-rating 8+ |
-| **External** (Concise) | The Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3, and nothing else                                        |
+| **External** (Concise) | The Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3, and nothing else                                        |
 
 ### Conversation Templates
 
@@ -138,7 +138,7 @@ Never ask about language when the request names one, when the instruction and th
 
 ---
 
-Templates: see [interactive-response-templates.md](../assets/interactive-response-templates.md).
+Templates: see [interactive-response-templates.md](../../assets/templates/interactive-response-templates.md).
 
 ---
 

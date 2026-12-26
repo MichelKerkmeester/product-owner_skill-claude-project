@@ -89,9 +89,9 @@ Capture both replies, the side-effect ledger, both folder listings, all twelve f
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Lines 86 to 93 the bundle naming block and its reply, line 243 the Routing Compatibility exception, line 341 a named artifact neither adds nor removes a question |
 | [`SKILL.md`](../../SKILL.md) | Line 91 the bundle contract, line 124 the task split in the Story question |
-| [`story-mode.md`](../../references/story-mode.md) | Line 376 the bundle exception to one artifact, lines 403 to 427 Story With Nested Tasks, line 417 which split is settled and what a later cut saves, line 419 the Tasks block, line 420 the task template and the Story block, line 444 the bundle reply |
-| [`story-template.md`](../../assets/story-template.md) | Lines 40 to 104 Story scaffold |
-| [`task-templates.md`](../../assets/task-templates.md) | Lines 39 to 206 Canonical Task template, lines 80 to 84 the `#### **Story**` block, line 205 the Story block in a bundle |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Line 376 the bundle exception to one artifact, lines 403 to 427 Story With Nested Tasks, line 417 which split is settled and what a later cut saves, line 419 the Tasks block, line 420 the task template and the Story block, line 444 the bundle reply |
+| [`story-template.md`](../../assets/templates/story-template.md) | Lines 40 to 104 Story scaffold |
+| [`task-templates.md`](../../assets/templates/task-templates.md) | Lines 39 to 206 Canonical Task template, lines 80 to 84 the `#### **Story**` block, line 205 the Story block in a bundle |
 | [fernhouse-context.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Company context: surfaces, services, pallet limits, story and task title patterns |
 | [fernhouse-order-tracking-pm-brief.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-order-tracking-pm-brief.md) | The PM brief: statuses, estimate strings, rules and the expected task list |
 | [fernhouse-carrier-tracking-api-facts.md](../../../benchmark/fixtures/companies/fernhouse/fernhouse-carrier-tracking-api-facts.md) | The carrier tracking facts behind the BE tracking webhook |

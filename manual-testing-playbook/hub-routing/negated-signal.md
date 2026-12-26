@@ -5,14 +5,14 @@ stage: routing
 title: "A negated tool mention starts no packet"
 expected_intent: sk-product-owner
 expected_resources:
-  - sk-product-owner/references/hvr-core.md
-  - sk-product-owner/references/conciseness.md
+  - sk-product-owner/references/human-voice/hvr-core.md
+  - sk-product-owner/references/rules/conciseness.md
 expected_workflow_mode: sk-product-owner
 expected_leaf_resources:
   - workflow_mode: sk-product-owner
-    leaf_resource_id: references/hvr-core.md
+    leaf_resource_id: references/human-voice/hvr-core.md
   - workflow_mode: sk-product-owner
-    leaf_resource_id: references/conciseness.md
+    leaf_resource_id: references/rules/conciseness.md
 created: 2026-10-20
 version: 1.0.0.0
 ---

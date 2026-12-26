@@ -148,7 +148,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.48.0, `sk-product-owner` 1.2.30.0, `sk-create-figjam` 1.0.25.0, Project kernel v1.2.32 |
+| Versions | Hub 1.0.49.0, `sk-product-owner` 1.2.31.0, `sk-create-figjam` 1.0.26.0, Project kernel v1.2.33 |
 | License | MIT |
 
 &nbsp;
@@ -440,7 +440,7 @@ When two types fit, such as an architecture and a sequence for the same system, 
 - **A key.** One sample for every mark the board uses, and nothing else
 - **One pink outline.** The node a reader should see first takes a heavy pink outline, the only pink and the heaviest line on the board. A user flow or a process always carries one, and on the other five types it is optional
 - **A source line.** Under the key, naming the sources the board was drawn from and what was left out
-- **Your team's look.** `sk-create-figjam/assets/figjam-design.md` holds the design every board is drawn in: which FigJam colour means what, the first-glance accent, the type sizes, the lines, the zone tints and the words on the key. Edit it once and every board composed after it follows. An edit that would weaken contrast or compete with the pink outline falls back to the shipped value, and the reply names it on a `Finding:` line
+- **Your team's look.** `sk-create-figjam/assets/templates/figjam-design.md` holds the design every board is drawn in: which FigJam colour means what, the first-glance accent, the type sizes, the lines, the zone tints and the words on the key. Edit it once and every board composed after it follows. An edit that would weaken contrast or compete with the pink outline falls back to the shipped value, and the reply names it on a `Finding:` line
 
 A real board the packet composed on a fictional test file. The pink outline on the green Confirmation with QR code goal is the first glance, three zones run left to right and each decision is a yellow diamond with labelled exits:
 
@@ -527,7 +527,7 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.32, and the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.2.33, and the routing authority inside the Project
 - `knowledge/` holds the 85 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
@@ -640,7 +640,7 @@ Yes, by hand in FigJam. Product Owner itself never moves, resizes, restyles or r
 
 ### Can my team change the colours or the type on every board?
 
-Yes. Edit the token block in `sk-create-figjam/assets/figjam-design.md`, which says what each colour means, which pair carries the first glance, the type sizes and the words on the key, and run `python3 sk-create-figjam/scripts/compose_board.py --design-check` to see what the boards will use. Every board composed after the edit follows it. A token that would weaken contrast or compete with the first glance falls back to the shipped value and is named in the reply. Colours stay on FigJam's own palette, so anyone can still recolour a shape from FigJam's picker.
+Yes. Edit the token block in `sk-create-figjam/assets/templates/figjam-design.md`, which says what each colour means, which pair carries the first glance, the type sizes and the words on the key, and run `python3 sk-create-figjam/scripts/compose_board.py --design-check` to see what the boards will use. Every board composed after the edit follows it. A token that would weaken contrast or compete with the first glance falls back to the shipped value and is named in the reply. Colours stay on FigJam's own palette, so anyone can still recolour a shape from FigJam's picker.
 
 &nbsp;
 
@@ -705,17 +705,17 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Mode references**
 
-- **[→ Task Mode](sk-product-owner/references/task-mode.md)** - task and subtask rules
-- **[→ Briefing Mode](sk-product-owner/references/briefing-mode.md)** - design briefings for the Product Design team
-- **[→ Bug Mode](sk-product-owner/references/bug-mode.md)** - defect evidence and reproduction rules
-- **[→ Story Mode](sk-product-owner/references/story-mode.md)** - the house format for Stories and Epics
-- **[→ Doc Mode](sk-product-owner/references/doc-mode.md)** - source classes and the authority order
-- **[→ Flow Mode](sk-create-figjam/references/flow-mode.md)** - the FigJam workflow from Brief to read-back
-- **[→ FigJam Style Guide](sk-create-figjam/references/style-guide.md)** - colour by kind and the pink accent
-- **[→ Interactive Mode](sk-product-owner/references/interactive-mode.md)** - the one-question flow
+- **[→ Task Mode](sk-product-owner/references/modes/task-mode.md)** - task and subtask rules
+- **[→ Briefing Mode](sk-product-owner/references/modes/briefing-mode.md)** - design briefings for the Product Design team
+- **[→ Bug Mode](sk-product-owner/references/modes/bug-mode.md)** - defect evidence and reproduction rules
+- **[→ Story Mode](sk-product-owner/references/modes/story-mode.md)** - the house format for Stories and Epics
+- **[→ Doc Mode](sk-product-owner/references/modes/doc-mode.md)** - source classes and the authority order
+- **[→ Flow Mode](sk-create-figjam/references/modes/flow-mode.md)** - the FigJam workflow from Brief to read-back
+- **[→ FigJam Style Guide](sk-create-figjam/references/rules/style-guide.md)** - colour by kind and the pink accent
+- **[→ Interactive Mode](sk-product-owner/references/routing/interactive-mode.md)** - the one-question flow
 
 **Release notes**
 
-- **[→ Hub v1.0.48.0](changelog/v1.0.48.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.30.0](sk-product-owner/changelog/v1.2.30.0.md)** - the latest backlog and doc packet release
-- **[→ `sk-create-figjam` v1.0.25.0](sk-create-figjam/changelog/v1.0.25.0.md)** - the latest FigJam packet release
+- **[→ Hub v1.0.49.0](changelog/v1.0.49.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.31.0](sk-product-owner/changelog/v1.2.31.0.md)** - the latest backlog and doc packet release
+- **[→ `sk-create-figjam` v1.0.26.0](sk-create-figjam/changelog/v1.0.26.0.md)** - the latest FigJam packet release

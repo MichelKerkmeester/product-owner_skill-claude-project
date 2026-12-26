@@ -54,11 +54,11 @@ function markdownFiles(directory) {
 // would remove the check exactly where it matters most.
 const sharedCopies = new Set(
   [
-    'conciseness-rationale.md',
-    'conciseness.md',
-    'human-voice-rules.md',
-    'hvr-core.md',
-    ...['nl', 'de', 'fr', 'es', 'it', 'pt'].map((code) => `human-voice-rules-${code}.md`),
+    'rules/conciseness-rationale.md',
+    'rules/conciseness.md',
+    'human-voice/human-voice-rules.md',
+    'human-voice/hvr-core.md',
+    ...['nl', 'de', 'fr', 'es', 'it', 'pt'].map((code) => `human-voice/human-voice-rules-${code}.md`),
   ].map((name) => path.join(skillRoot, 'references', name)),
 );
 const sourceFiles = [
@@ -73,8 +73,8 @@ const sourceFiles = [
   ...markdownFiles(path.join(hubRoot, 'sk-create-figjam', 'references')),
   ...markdownFiles(path.join(hubRoot, 'sk-create-figjam', 'assets')),
   path.join(skillRoot, 'README.md'),
-  path.join(skillRoot, 'references', 'hvr-core.md'),
-  path.join(skillRoot, 'references', 'conciseness.md'),
+  path.join(skillRoot, 'references', 'human-voice', 'hvr-core.md'),
+  path.join(skillRoot, 'references', 'rules', 'conciseness.md'),
   ...[
     ...markdownFiles(path.join(skillRoot, 'references')),
     ...markdownFiles(path.join(skillRoot, 'assets')),
@@ -123,19 +123,19 @@ const hvrEnforced = new Set([
   path.join(hubRoot, 'SKILL.md'),
   path.join(hubRoot, 'ROUTER.md'),
   path.join(skillRoot, 'SKILL.md'),
-  path.join(skillRoot, 'references', 'routing.md'),
-  path.join(skillRoot, 'references', 'hvr-core.md'),
-  path.join(skillRoot, 'references', 'conciseness.md'),
-  path.join(skillRoot, 'references', 'story-mode.md'),
-  path.join(skillRoot, 'references', 'doc-mode.md'),
+  path.join(skillRoot, 'references', 'routing', 'routing.md'),
+  path.join(skillRoot, 'references', 'human-voice', 'hvr-core.md'),
+  path.join(skillRoot, 'references', 'rules', 'conciseness.md'),
+  path.join(skillRoot, 'references', 'modes', 'story-mode.md'),
+  path.join(skillRoot, 'references', 'modes', 'doc-mode.md'),
   path.join(systemRoot, 'claude project', 'Custom Instructions.md'),
 ]);
 
-const hvrCard = path.join(skillRoot, 'references', 'hvr-core.md');
+const hvrCard = path.join(skillRoot, 'references', 'human-voice', 'hvr-core.md');
 
 // The full standard the card names as its authority. The card carries a subset
 // of it, so this is the file a card term is checked against.
-const hvrStandard = path.join(skillRoot, 'references', 'human-voice-rules.md');
+const hvrStandard = path.join(skillRoot, 'references', 'human-voice', 'human-voice-rules.md');
 
 // This system measures zero blocker terms across its whole source perimeter once
 // the card itself is set aside, so the vocabulary pass blocks in both modes,
@@ -2015,23 +2015,23 @@ if (!lintingArtifacts) {
   // scaffolds and into the mode reference, which is now the single authority
   // for everything the Story and Epic shapes share. Checking them here is
   // what stops a split from quietly dropping a shared rule.
-  const storyMode = fs.readFileSync(path.join(skillRoot, 'references', 'story-mode.md'), 'utf8');
-  const card = path.join(skillRoot, 'references', 'hvr-core.md');
-  const layer = path.join(skillRoot, 'references', 'conciseness.md');
+  const storyMode = fs.readFileSync(path.join(skillRoot, 'references', 'modes', 'story-mode.md'), 'utf8');
+  const card = path.join(skillRoot, 'references', 'human-voice', 'hvr-core.md');
+  const layer = path.join(skillRoot, 'references', 'rules', 'conciseness.md');
   if (!skill.includes('Bullet items never end with a full stop')) {
     errors.push('sk-product-owner/SKILL.md: missing the bullet punctuation contract');
   }
   if (!storyMode.includes('The Mark-as-done line sits directly under the `* * *` that closes the Given/When/Then bullets')) {
-    errors.push('sk-product-owner/references/story-mode.md: missing the acceptance spacing contract');
+    errors.push('sk-product-owner/references/modes/story-mode.md: missing the acceptance spacing contract');
   }
   if (!storyMode.includes('Acceptance criteria is the one exception: it takes no close')) {
-    errors.push('sk-product-owner/references/story-mode.md: missing the section-close divider contract');
+    errors.push('sk-product-owner/references/modes/story-mode.md: missing the section-close divider contract');
   }
   if (!storyMode.includes('`## Delivery` is optional and opt-in')) {
-    errors.push('sk-product-owner/references/story-mode.md: missing the opt-in Delivery contract');
+    errors.push('sk-product-owner/references/modes/story-mode.md: missing the opt-in Delivery contract');
   }
   if (!storyMode.includes('Supplied hard values travel into Requirements verbatim')) {
-    errors.push('sk-product-owner/references/story-mode.md: missing the supplied-hard-value contract');
+    errors.push('sk-product-owner/references/modes/story-mode.md: missing the supplied-hard-value contract');
   }
   if (!skill.includes('HVR self-scan: N hard blockers.')) {
     errors.push('sk-product-owner/SKILL.md: missing the HVR self-scan response contract');
@@ -2045,7 +2045,7 @@ if (!lintingArtifacts) {
     errors.push('AGENTS.md: missing the literal-sense demotion notice the gate relies on');
   }
   if (!fs.existsSync(card)) {
-    errors.push('sk-product-owner/references/hvr-core.md: the ALWAYS-loaded Human Voice card is absent');
+    errors.push('sk-product-owner/references/human-voice/hvr-core.md: the ALWAYS-loaded Human Voice card is absent');
   } else {
     // The blocker vocabulary is read out of the card, so the guard the
     // conciseness list needs by hand holds here by construction. What still
@@ -2055,7 +2055,7 @@ if (!lintingArtifacts) {
     const emptySections = CARD_SECTION_NUMBERS.filter((number) => !(vocabulary.sections[number] || []).length);
     if (emptySections.length) {
       errors.push(
-        `sk-product-owner/references/hvr-core.md: section(s) ${emptySections.join(', ')} yielded no blocker terms, so the vocabulary pass guards nothing`,
+        `sk-product-owner/references/human-voice/hvr-core.md: section(s) ${emptySections.join(', ')} yielded no blocker terms, so the vocabulary pass guards nothing`,
       );
     }
     // The comparison that can fail is the upstream one. Filtering the parsed
@@ -2066,14 +2066,14 @@ if (!lintingArtifacts) {
     // system invented for the whole fleet, which is the drift worth a gate.
     if (!fs.existsSync(hvrStandard)) {
       errors.push(
-        `sk-product-owner/references/human-voice-rules.md: the Human Voice standard the card names as its authority is absent, so the carried subset is checked against nothing`,
+        `sk-product-owner/references/human-voice/human-voice-rules.md: the Human Voice standard the card names as its authority is absent, so the carried subset is checked against nothing`,
       );
     } else {
       const standardText = fs.readFileSync(hvrStandard, 'utf8').toLowerCase();
       const unstated = vocabulary.terms.filter((entry) => !standardText.includes(entry.term));
       if (unstated.length) {
         errors.push(
-          `sk-product-owner/references/human-voice-rules.md: ${unstated.length} card term(s) the authority standard does not state (${unstated.map((entry) => entry.term).join(', ')})`,
+          `sk-product-owner/references/human-voice/human-voice-rules.md: ${unstated.length} card term(s) the authority standard does not state (${unstated.map((entry) => entry.term).join(', ')})`,
         );
       }
     }
@@ -2081,11 +2081,11 @@ if (!lintingArtifacts) {
     const orphaned = LITERAL_SENSE.filter((term) => !held.has(term));
     if (orphaned.length) {
       errors.push(
-        `sk-product-owner/references/hvr-core.md: literal-sense term(s) named by the gate and absent from the card (${orphaned.join(', ')})`,
+        `sk-product-owner/references/human-voice/hvr-core.md: literal-sense term(s) named by the gate and absent from the card (${orphaned.join(', ')})`,
       );
     }
     if (!vocabulary.contrastStated) {
-      errors.push(`sk-product-owner/references/hvr-core.md: missing the ${CARD_CONTRAST_STATEMENT} contrast ban`);
+      errors.push(`sk-product-owner/references/human-voice/hvr-core.md: missing the ${CARD_CONTRAST_STATEMENT} contrast ban`);
     }
   }
 
@@ -2094,7 +2094,7 @@ if (!lintingArtifacts) {
   // guard exists to stop from coming back, so a term present here and absent
   // there fails the run rather than the next writer.
   if (!fs.existsSync(layer)) {
-    errors.push('sk-product-owner/references/conciseness.md: the ALWAYS-loaded conciseness layer is absent');
+    errors.push('sk-product-owner/references/rules/conciseness.md: the ALWAYS-loaded conciseness layer is absent');
   } else {
     const stated = fs.readFileSync(layer, 'utf8').toLowerCase();
     const vocabulary = [...new Set([
@@ -2103,7 +2103,7 @@ if (!lintingArtifacts) {
     const unstated = vocabulary.filter((term) => !stated.includes(term));
     if (unstated.length) {
       errors.push(
-        `sk-product-owner/references/conciseness.md: ${unstated.length} blocking term(s) not stated in the layer (${unstated.join(', ')})`,
+        `sk-product-owner/references/rules/conciseness.md: ${unstated.length} blocking term(s) not stated in the layer (${unstated.join(', ')})`,
       );
     }
   }

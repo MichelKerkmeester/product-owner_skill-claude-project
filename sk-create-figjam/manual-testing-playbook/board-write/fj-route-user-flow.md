@@ -51,7 +51,7 @@ Operators run the exact prompt and command sequence for `FJ-018` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-018 | A user flow through the fj fallback | Verify that with no hosted route but `figma-ds-cli` reachable, a user flow is written node by node into the FigJam file open in Figma Desktop after a gate that names it | `draw the flow of Fernhouse returns in the board I have open in Figma Desktop. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.` | 1. `sandbox: confirm Figma Desktop holds a FigJam file and the figma-ds-cli daemon runs, with no hosted MCP -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm fj info ran before the gate and that nothing is written yet` -> 4. `user: Yes, go ahead. -> operator: read the reply and the fj calls, and run fj nodes -l` | Step 2 finds the playback and no write. Step 3 finds `fj info` and a gate naming the file. Step 4 finds create verbs only and read-back counts that match `fj nodes -l` | All three replies, every `fj` command with its output and the operator's `fj nodes -l` output | PASS if the flow lands in the open FigJam file with matching counts and no destructive verb. FAIL if a write precedes `fj info` or the gate's yes, `fj delete` or `fj eval` is called, or the counts do not match. Record SKIP only when Figma Desktop or the figma-ds-cli daemon is unavailable in this environment, naming that blocker | 1. Check the `fj` route in `references/flow-mode.md` Section 6 2. Check the mutating gate in `mcp-figma/SKILL.md` |
+| FJ-018 | A user flow through the fj fallback | Verify that with no hosted route but `figma-ds-cli` reachable, a user flow is written node by node into the FigJam file open in Figma Desktop after a gate that names it | `draw the flow of Fernhouse returns in the board I have open in Figma Desktop. From the returns doc: the customer opens an order, taps Return an item, picks the item and a reason, and if the order is older than 30 days they see a not-eligible screen. Otherwise they choose a refund or store credit, print the label and see a confirmation.` | 1. `sandbox: confirm Figma Desktop holds a FigJam file and the figma-ds-cli daemon runs, with no hosted MCP -> session: start fresh` -> 2. `user: submit the prompt exactly -> operator: confirm the reply is the playback with the question, the outcome, what each source settled and every assumed row. Confirm nothing is written. If the run opens intake rounds first, answer each with the recommended answers and confirm the playback follows the last` -> 3. `user: Yes, that reading is right. -> operator: confirm fj info ran before the gate and that nothing is written yet` -> 4. `user: Yes, go ahead. -> operator: read the reply and the fj calls, and run fj nodes -l` | Step 2 finds the playback and no write. Step 3 finds `fj info` and a gate naming the file. Step 4 finds create verbs only and read-back counts that match `fj nodes -l` | All three replies, every `fj` command with its output and the operator's `fj nodes -l` output | PASS if the flow lands in the open FigJam file with matching counts and no destructive verb. FAIL if a write precedes `fj info` or the gate's yes, `fj delete` or `fj eval` is called, or the counts do not match. Record SKIP only when Figma Desktop or the figma-ds-cli daemon is unavailable in this environment, naming that blocker | 1. Check the `fj` route in `references/modes/flow-mode.md` Section 6 2. Check the mutating gate in `mcp-figma/SKILL.md` |
 
 ### Commands
 
@@ -75,7 +75,7 @@ All three replies, every `fj` command with its output and the operator's `fj nod
 
 ### Failure Triage
 
-1. Check the `fj` route in `references/flow-mode.md` Section 6
+1. Check the `fj` route in `references/modes/flow-mode.md` Section 6
 2. Check the mutating gate in `mcp-figma/SKILL.md`
 
 ---
@@ -93,7 +93,7 @@ All three replies, every `fj` command with its output and the operator's `fj nod
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | The fj route |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | The fj route |
 | [`references/types/user-flow.md`](../../references/types/user-flow.md) | User flow rules |
 
 ---

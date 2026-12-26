@@ -15,7 +15,7 @@ Copy/apply patterns for a state model. Each pattern passes `scripts/flow_check.p
 
 - **Loading Condition:** CONDITIONAL, with `references/types/state.md`
 - **Purpose:** Starting points for a state diagram
-- **Scope:** Three patterns. The provenance table and the reply shape are in `assets/flow-templates.md`
+- **Scope:** Three patterns. The provenance table and the reply shape are in `assets/templates/flow-templates.md`
 
 ---
 

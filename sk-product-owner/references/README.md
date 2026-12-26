@@ -14,23 +14,20 @@ version: 1.0.0.0
 
 ## 1. OVERVIEW
 
-Each file is a workflow or rule set the router loads for a request.
+Each file is a workflow or rule set the router loads for a request, grouped by what it does.
 
 | File | What it holds |
 | --- | --- |
-| `task-mode.md`, `story-mode.md`, `bug-mode.md`, `doc-mode.md`, `briefing-mode.md` | One workflow per artifact kind |
-| `interactive-mode.md` | The conversation flow for guidance |
-| `routing.md`, `router-contract.md` | How a request reaches its mode |
-| `hvr-core.md`, `human-voice-rules.md` | The Human Voice rules |
-| `human-voice-rules-nl.md` and five more, one per language | The Human Voice rules for an artifact in that language |
-| `conciseness.md`, `conciseness-rationale.md` | What to cut and why |
-| `quality-scoring.md` | The quality rubric behind the blocking floors |
+| `human-voice/` | The Human Voice rules: `hvr-core.md`, `human-voice-rules.md` and one `human-voice-rules-*.md` card per language for Dutch, German, French, Spanish, Italian and Portuguese |
+| `rules/` | What to cut and why, in `conciseness.md` and `conciseness-rationale.md`, and the quality rubric behind the blocking floors in `quality-scoring.md` |
+| `modes/` | One workflow per artifact kind: `task-mode.md`, `story-mode.md`, `bug-mode.md`, `doc-mode.md` and `briefing-mode.md` |
+| `routing/` | How a request reaches its mode, in `routing.md` and `router-contract.md`, and the conversation flow for guidance in `interactive-mode.md` |
 
 ---
 
 ## 2. USAGE
 
-The router loads files by name, and `hvr-core.md` and `conciseness.md` load on every request. Add a new reference to `../ROUTER.md` too, and update its Claude Project mirror.
+The router loads files by path, and `human-voice/hvr-core.md` and `rules/conciseness.md` load on every request. Add a new reference to `../ROUTER.md` too, and update its Claude Project mirror.
 
 ---
 

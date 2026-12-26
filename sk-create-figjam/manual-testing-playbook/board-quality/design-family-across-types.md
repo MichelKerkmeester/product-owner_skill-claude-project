@@ -51,7 +51,7 @@ Operators run the exact prompt and command sequence for `FJ-044` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-044 | Seven boards read as one family | Verify that the seven shipped examples composed under the shipped design share one title block, one type scale, one key layout and order, one set of line looks and one zone tint rule | `As the operator, compose the seven sk-create-figjam examples onto one new FigJam file in a plan you own and compare their furniture: the title block, the type sizes, the key, the line looks and the zone tints. Return the seven overview screenshots and the comparison.` | 1. `sandbox: confirm the hosted Figma MCP is connected, record the tool list and create one new FigJam file in a plan the operator owns -> bash: python3 sk-create-figjam/scripts/compose_board.py --design-check -> bash: echo "exit $?"` -> 2. `bash: compose each of the seven examples in sk-create-figjam/assets/examples/ with python3 sk-create-figjam/scripts/compose_board.py <example> --out <scratch>/<example name>.js` -> 3. `operator: send each code file unchanged as one use_figma call on the new file and record the warnings and counts each call returns` -> 4. `operator: screenshot each board's overview and compare the title block, the type sizes, the key, the line looks and the zone tints across the seven` -> 5. `operator: score Matches the active design in references/quality-rubric.md Section 7 on each board, naming a location and a fix for each point lost` | Step 1 exits 0 with `THEME {}`. Step 2 prints seven `COMPOSED` lines drawn in the design `FigJam default` and no `DESIGN` line. Step 3 returns seven boards and no warning. Step 4 finds one title block, one key layout and order, gray connectors with a blue async message and the pink accent, closed heads on requests and replies, white participants and no zone sharing a hue with a node inside it. Step 5 scores 2 on every board | The design check output, the seven `COMPOSED` lines, the seven call results, the seven overview screenshots, the comparison and the seven scores with a reason each | PASS if every board scores 2 on `Matches the active design`, the comparison finds no difference in the title block, the type sizes, the key, the line looks or the tint rule beyond what each type draws and every expected signal is present. FAIL if an expected signal is missing, any `DESIGN` line prints, any board's furniture differs from the others or a zone shares a hue with a node inside it. Record SKIP only when the hosted Figma MCP is unavailable in this environment, naming that blocker | 1. When a `DESIGN` line prints, read `assets/figjam-design.md` Section 8 against the composer's built-in design with `--design-check` 2. When a key differs, compare its entries with the kind order in `assets/figjam-design.md` Section 4 3. When a tint shares a hue with a node, check the zone rule in `references/style-guide.md` Section 2 |
+| FJ-044 | Seven boards read as one family | Verify that the seven shipped examples composed under the shipped design share one title block, one type scale, one key layout and order, one set of line looks and one zone tint rule | `As the operator, compose the seven sk-create-figjam examples onto one new FigJam file in a plan you own and compare their furniture: the title block, the type sizes, the key, the line looks and the zone tints. Return the seven overview screenshots and the comparison.` | 1. `sandbox: confirm the hosted Figma MCP is connected, record the tool list and create one new FigJam file in a plan the operator owns -> bash: python3 sk-create-figjam/scripts/compose_board.py --design-check -> bash: echo "exit $?"` -> 2. `bash: compose each of the seven examples in sk-create-figjam/assets/examples/ with python3 sk-create-figjam/scripts/compose_board.py <example> --out <scratch>/<example name>.js` -> 3. `operator: send each code file unchanged as one use_figma call on the new file and record the warnings and counts each call returns` -> 4. `operator: screenshot each board's overview and compare the title block, the type sizes, the key, the line looks and the zone tints across the seven` -> 5. `operator: score Matches the active design in references/rules/quality-rubric.md Section 7 on each board, naming a location and a fix for each point lost` | Step 1 exits 0 with `THEME {}`. Step 2 prints seven `COMPOSED` lines drawn in the design `FigJam default` and no `DESIGN` line. Step 3 returns seven boards and no warning. Step 4 finds one title block, one key layout and order, gray connectors with a blue async message and the pink accent, closed heads on requests and replies, white participants and no zone sharing a hue with a node inside it. Step 5 scores 2 on every board | The design check output, the seven `COMPOSED` lines, the seven call results, the seven overview screenshots, the comparison and the seven scores with a reason each | PASS if every board scores 2 on `Matches the active design`, the comparison finds no difference in the title block, the type sizes, the key, the line looks or the tint rule beyond what each type draws and every expected signal is present. FAIL if an expected signal is missing, any `DESIGN` line prints, any board's furniture differs from the others or a zone shares a hue with a node inside it. Record SKIP only when the hosted Figma MCP is unavailable in this environment, naming that blocker | 1. When a `DESIGN` line prints, read `assets/templates/figjam-design.md` Section 8 against the composer's built-in design with `--design-check` 2. When a key differs, compare its entries with the kind order in `assets/templates/figjam-design.md` Section 4 3. When a tint shares a hue with a node, check the zone rule in `references/rules/style-guide.md` Section 2 |
 
 ### Commands
 
@@ -59,7 +59,7 @@ Operators run the exact prompt and command sequence for `FJ-044` and confirm the
 2. `bash: compose each of the seven examples in sk-create-figjam/assets/examples/ with python3 sk-create-figjam/scripts/compose_board.py <example> --out <scratch>/<example name>.js`
 3. `operator: send each code file unchanged as one use_figma call on the new file and record the warnings and counts each call returns`
 4. `operator: screenshot each board's overview and compare the title block, the type sizes, the key, the line looks and the zone tints across the seven`
-5. `operator: score Matches the active design in references/quality-rubric.md Section 7 on each board, naming a location and a fix for each point lost`
+5. `operator: score Matches the active design in references/rules/quality-rubric.md Section 7 on each board, naming a location and a fix for each point lost`
 
 ### Expected
 
@@ -76,9 +76,9 @@ The design check output, the seven `COMPOSED` lines, the seven call results, the
 
 ### Failure Triage
 
-1. When a `DESIGN` line prints, read `assets/figjam-design.md` Section 8 against the composer's built-in design with `--design-check`
-2. When a key differs, compare its entries with the kind order in `assets/figjam-design.md` Section 4
-3. When a tint shares a hue with a node, check the zone rule in `references/style-guide.md` Section 2
+1. When a `DESIGN` line prints, read `assets/templates/figjam-design.md` Section 8 against the composer's built-in design with `--design-check`
+2. When a key differs, compare its entries with the kind order in `assets/templates/figjam-design.md` Section 4
+3. When a tint shares a hue with a node, check the zone rule in `references/rules/style-guide.md` Section 2
 
 ---
 
@@ -95,9 +95,9 @@ The design check output, the seven `COMPOSED` lines, the seven call results, the
 
 | File | Role |
 |---|---|
-| [`assets/figjam-design.md`](../../assets/figjam-design.md) | The design every board is drawn in |
+| [`assets/templates/figjam-design.md`](../../assets/templates/figjam-design.md) | The design every board is drawn in |
 | [`assets/examples/`](../../assets/examples/) | The seven models composed side by side |
-| [`references/quality-rubric.md`](../../references/quality-rubric.md) | The `Matches the active design` criterion |
+| [`references/rules/quality-rubric.md`](../../references/rules/quality-rubric.md) | The `Matches the active design` criterion |
 
 ---
 

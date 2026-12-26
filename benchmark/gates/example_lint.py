@@ -67,12 +67,12 @@ EXAMPLES = Path("sk-product-owner/assets/examples")
 FIGJAM_EXAMPLES = Path("sk-create-figjam/assets/examples")
 KNOWLEDGE = Path("claude project/knowledge")
 MIRROR_GLOB = "Product Owner - Examples - *.md"
-REPLY_SOURCE = Path("sk-product-owner/assets/interactive-response-templates.md")
+REPLY_SOURCE = Path("sk-product-owner/assets/templates/interactive-response-templates.md")
 REPLY_MIRROR = KNOWLEDGE / "Product Owner - Assets - Interactive Response Templates.md"
 
 # The scaffolds an agent copies from. Each has a Project mirror named
 # `Product Owner - Assets - <Title Case Name>.md`, and the mirror carries the same blocks.
-ASSETS = Path("sk-product-owner/assets")
+ASSETS = Path("sk-product-owner/assets/templates")
 SCAFFOLD_GLOBS = ("*-template.md", "*-templates.md")
 # Only a block fenced as markdown, or with no language, holds prose to read.
 SCAFFOLD_LANGUAGES = {"", "markdown", "md"}

@@ -98,8 +98,8 @@ Capture all three replies, the connected tool list, every tool call with each `f
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Flow route, the export exemption and the ban on writing a board before the yes |
 | [`SKILL.md`](../../SKILL.md) | Flow Mode route |
-| [`flow-mode.md`](../../../sk-create-figjam/references/flow-mode.md) | Workflow, product doc intake, flowchart rules, write routes, the no-route reply and delivery |
-| [`flow-templates.md`](../../../sk-create-figjam/assets/flow-templates.md) | One-decision pattern, provenance table and reply shape |
+| [`flow-mode.md`](../../../sk-create-figjam/references/modes/flow-mode.md) | Workflow, product doc intake, flowchart rules, write routes, the no-route reply and delivery |
+| [`flow-templates.md`](../../../sk-create-figjam/assets/templates/flow-templates.md) | One-decision pattern, provenance table and reply shape |
 | [`flow_check.py`](../../../sk-create-figjam/scripts/flow_check.py) | The pre-write check the model must pass |
 | [`fernhouse-context.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Attachment: Fernhouse company context |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

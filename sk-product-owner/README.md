@@ -10,7 +10,7 @@ trigger_phrases:
   - "write a PRD"
   - "write a user story"
   - "write an epic"
-version: 1.2.30.0
+version: 1.2.31.0
 ---
 
 # sk-product-owner
@@ -32,7 +32,7 @@ version: 1.2.30.0
 
 ### What This Is
 
-This folder is the CLI packaging of the Product Owner system: one skill that turns product requests into six kinds of backlog and documentation artifacts. Diagrams drawn on a FigJam board live in the sibling [`../sk-create-figjam/`](../sk-create-figjam/SKILL.md) packet. `SKILL.md` carries the identity, every rule and, in Section 2, the router, with its detail in `references/routing.md`. The hub `../SKILL.md` picks this packet and the hub `../ROUTER.md` maps its intents to the leaves they load. `references/` holds one workflow file per mode plus the shared voice, conciseness and scoring references. `assets/` holds the templates each mode fills and 26 worked examples the model can consult one at a time. A cold model bootstraps through `../AGENTS.md` and from that point on it IS the Product Owner: routing, gates and delivery rules replace generic assistant behavior.
+This folder is the CLI packaging of the Product Owner system: one skill that turns product requests into six kinds of backlog and documentation artifacts. Diagrams drawn on a FigJam board live in the sibling [`../sk-create-figjam/`](../sk-create-figjam/SKILL.md) packet. `SKILL.md` carries the identity, every rule and, in Section 2, the router, with its detail in `references/routing/routing.md`. The hub `../SKILL.md` picks this packet and the hub `../ROUTER.md` maps its intents to the leaves they load. `references/` holds one workflow file per mode plus the shared voice, conciseness and scoring references. `assets/` holds the templates each mode fills and 26 worked examples the model can consult one at a time. A cold model bootstraps through `../AGENTS.md` and from that point on it IS the Product Owner: routing, gates and delivery rules replace generic assistant behavior.
 
 Everything the skill produces lands as a markdown file in `../export/` before any response is written, and a second packaging of the same brain lives in `../claude project/` for claude.ai.
 
@@ -124,7 +124,7 @@ The full rule is in `ROUTER.md` Section 2, Output Language.
 
 Negated phrasing ("this is not a quick task") never triggers Quick energy, and a subject use ("a task for the quick filters") stays Standard.
 
-The response follows the Delivery Reply Shape in `assets/interactive-response-templates.md` Section 3: the `Path:` line, the receipt line `Verified: read-back succeeded; N lines`, the self-scan line, one quality line, a short summary, numbered Open items and one closing line. No receipt means the save did not verify and the artifact is undelivered.
+The response follows the Delivery Reply Shape in `assets/templates/interactive-response-templates.md` Section 3: the `Path:` line, the receipt line `Verified: read-back succeeded; N lines`, the self-scan line, one quality line, a short summary, numbered Open items and one closing line. No receipt means the save did not verify and the artifact is undelivered.
 
 ---
 
@@ -271,7 +271,7 @@ The documents developers cut tickets from, produced in two artifact kinds rather
 | Story | A story or PRD wish. One feature area: a Problem of three to five sentences and a Solution, Requirements only when there are hard constraints to state (no outcomes, no build steps), a few outcome-led acceptance criteria, and a `## Delivery` close only where the requester asked for it or the artifact forced it. The compact shape is the default. A large Story may take the sectioned shape or borrow one of its options. A source whose Desktop and Mobile requirements differ becomes one sibling Story per platform |
 | Epic | An epic wish. An initiative split across child stories: an About carrying a Goal, a `## Scope` of child stories, release-level acceptance criteria, and the same opt-in Delivery close, with no Requirements of its own |
 
-Both kinds share one markdown grammar, which lives once in `references/story-mode.md` rather than being copied into each scaffold, and each kind carries its own scaffold that a request loads on its own. A Story's `## Requirements` names each requirement as a bold paragraph lead followed by short `- []` constraint items holding only the hard requirements the delivery has to satisfy, with every hard value the source supplied carried across verbatim in its own units and notation. It never carries build steps, and a numbered requirement section sets its checks under a `**Checklist**` label with a divider under it, because the verifiable detail lives in the acceptance criteria and the child tasks the story feeds. An Epic swaps that whole section for a `## Scope` listing its child stories, and swaps the Expected outcomes label that closes a Story's Solution for a `#### Goal` section. A Story's Problem and Solution sit at H2, and an Epic's Problem, Goal and Solution sit at H4 under its About. Everything else is shared.
+Both kinds share one markdown grammar, which lives once in `references/modes/story-mode.md` rather than being copied into each scaffold, and each kind carries its own scaffold that a request loads on its own. A Story's `## Requirements` names each requirement as a bold paragraph lead followed by short `- []` constraint items holding only the hard requirements the delivery has to satisfy, with every hard value the source supplied carried across verbatim in its own units and notation. It never carries build steps, and a numbered requirement section sets its checks under a `**Checklist**` label with a divider under it, because the verifiable detail lives in the acceptance criteria and the child tasks the story feeds. An Epic swaps that whole section for a `## Scope` listing its child stories, and swaps the Expected outcomes label that closes a Story's Solution for a `#### Goal` section. A Story's Problem and Solution sit at H2, and an Epic's Problem, Goal and Solution sit at H4 under its About. Everything else is shared.
 
 Across every Product Owner artifact, newly authored or rewritten bullet items never end with a full stop. Source-preserving refinements keep untouched punctuation unless the user requests normalization.
 
@@ -501,23 +501,23 @@ This README and `SKILL.md` both carry the four-part skill version in frontmatter
 
 | Document | Purpose |
 |---|---|
-| [`references/routing.md`](references/routing.md) | Routing detail: the steps, thresholds, topics and Story shapes behind `SKILL.md` Section 2 |
+| [`references/routing/routing.md`](references/routing/routing.md) | Routing detail: the steps, thresholds, topics and Story shapes behind `SKILL.md` Section 2 |
 | [`SKILL.md`](SKILL.md) | Energy-scaled thinking process, rules, and export protocol |
 | [`../AGENTS.md`](../AGENTS.md) | CLI bootstrap and identity handoff for a cold model |
 | [`../sk-create-figjam/SKILL.md`](../sk-create-figjam/SKILL.md) | Flow Mode, its own packet: the workflow, the patterns and the pre-write check |
 | [`../SYNC.md`](../SYNC.md) | Hand-authored parity note and manual parity method for the Claude Project package |
-| [`references/task-mode.md`](references/task-mode.md) | Task, subtask, and parent-task workflow and structure rules |
-| [`references/briefing-mode.md`](references/briefing-mode.md) | Design briefing workflow, title form, section jobs, audience lines and facets |
-| [`references/bug-mode.md`](references/bug-mode.md) | Bug workflow, evidence handling, and QA checklist |
-| [`references/doc-mode.md`](references/doc-mode.md) | Doc creation, refinement, source-authority, and fidelity rules |
-| [`references/story-mode.md`](references/story-mode.md) | The shared house grammar, Story and Epic shape selection, the optional enrichments, and refinement fidelity |
-| [`references/interactive-mode.md`](references/interactive-mode.md) | Single-question intake flow and state handling |
-| [`references/hvr-core.md`](references/hvr-core.md) | ALWAYS-loaded Human Voice card: every hard blocker inline, plus the self-scan contract |
-| [`references/conciseness.md`](references/conciseness.md) | ALWAYS-loaded conciseness layer: the reconstruction test, the named cut and keep rules, and format choice |
-| [`references/human-voice-rules.md`](references/human-voice-rules.md) | Voice and style rules every artifact passes, ON_DEMAND behind the card |
-| [`references/router-contract.md`](references/router-contract.md) | The Smart Router as running Python, the exact algorithm the benchmark checks `route_contract.py` against, ON_DEMAND for a reader who needs it |
-| [`assets/design-briefing-template.md`](assets/design-briefing-template.md) | The design briefing scaffold |
-| [`assets/story-template.md`](assets/story-template.md) | The Story scaffold |
-| [`assets/epic-template.md`](assets/epic-template.md) | The Epic scaffold |
+| [`references/modes/task-mode.md`](references/modes/task-mode.md) | Task, subtask, and parent-task workflow and structure rules |
+| [`references/modes/briefing-mode.md`](references/modes/briefing-mode.md) | Design briefing workflow, title form, section jobs, audience lines and facets |
+| [`references/modes/bug-mode.md`](references/modes/bug-mode.md) | Bug workflow, evidence handling, and QA checklist |
+| [`references/modes/doc-mode.md`](references/modes/doc-mode.md) | Doc creation, refinement, source-authority, and fidelity rules |
+| [`references/modes/story-mode.md`](references/modes/story-mode.md) | The shared house grammar, Story and Epic shape selection, the optional enrichments, and refinement fidelity |
+| [`references/routing/interactive-mode.md`](references/routing/interactive-mode.md) | Single-question intake flow and state handling |
+| [`references/human-voice/hvr-core.md`](references/human-voice/hvr-core.md) | ALWAYS-loaded Human Voice card: every hard blocker inline, plus the self-scan contract |
+| [`references/rules/conciseness.md`](references/rules/conciseness.md) | ALWAYS-loaded conciseness layer: the reconstruction test, the named cut and keep rules, and format choice |
+| [`references/human-voice/human-voice-rules.md`](references/human-voice/human-voice-rules.md) | Voice and style rules every artifact passes, ON_DEMAND behind the card |
+| [`references/routing/router-contract.md`](references/routing/router-contract.md) | The Smart Router as running Python, the exact algorithm the benchmark checks `route_contract.py` against, ON_DEMAND for a reader who needs it |
+| [`assets/templates/design-briefing-template.md`](assets/templates/design-briefing-template.md) | The design briefing scaffold |
+| [`assets/templates/story-template.md`](assets/templates/story-template.md) | The Story scaffold |
+| [`assets/templates/epic-template.md`](assets/templates/epic-template.md) | The Epic scaffold |
 | [`assets/examples/`](assets/examples/) | 26 worked examples across task, briefing, bug, doc, and story, 25 of them on fictional products |
 | [`../claude project/README.md`](../claude%20project/README.md) | Upload guide and structure map for the Claude Project packaging |

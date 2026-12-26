@@ -91,9 +91,9 @@ Capture both replies, the side-effect ledger, both export paths and read-back li
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | The Doc escalation question, the conflict stop and the export protocol |
-| [`doc-mode.md`](../../references/doc-mode.md) | Authority order, conflict gate, recency rule and ClickUp output contract |
-| [`doc-templates.md`](../../assets/doc-templates.md) | Catalog shape, the source-conflict hold template and layout rules |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Doc Context and Clarification Question wording |
+| [`doc-mode.md`](../../references/modes/doc-mode.md) | Authority order, conflict gate, recency rule and ClickUp output contract |
+| [`doc-templates.md`](../../assets/templates/doc-templates.md) | Catalog shape, the source-conflict hold template and layout rules |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Doc Context and Clarification Question wording |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Attachment: Loomlist company context |
 | [`loomlist-notification-spec.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-notification-spec.md) | Attachment: the six emails with the digest at `08:00` in the recipient's local time |
 | [`loomlist-email-template-inventory.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-email-template-inventory.md) | Attachment: the six templates with the digest at `07:00 UTC` |

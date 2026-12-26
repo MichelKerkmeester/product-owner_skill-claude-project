@@ -20,9 +20,9 @@ Briefing-mode guidance for design briefings. The workflow names the problem, the
 - **Purpose:** Provides briefing-mode workflow, standards and structure rules for briefing requests and briefing framing such as `write a design briefing`
 - **Scope:** Briefing mode overview, delivery standards, title form, section jobs, audience and facet grammar, quality checklist, error recovery and briefing template usage pointer
 - **Output Path:** `export/[###] - briefing-[description].md`, or `export/[original-source-filename].md` for a refinement
-- **Loads With:** `assets/design-briefing-template.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** `assets/templates/design-briefing-template.md` as the paired scaffold, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** a briefing named in words, briefing framing such as `write a design briefing`, `create a briefing` or `turn this into a briefing`, and no semantic topic. A request that names no briefing noun routes elsewhere
-- **Hands Off To:** `references/interactive-mode.md` when the apps, the area or the decision the design must cover cannot be inferred, which returns here once the user answers
+- **Hands Off To:** `references/routing/interactive-mode.md` when the apps, the area or the decision the design must cover cannot be inferred, which returns here once the user answers
 
 ---
 

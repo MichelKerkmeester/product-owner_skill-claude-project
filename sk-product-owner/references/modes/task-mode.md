@@ -20,9 +20,9 @@ Task-mode guidance aligned to the current Product Owner task corpus. This versio
 - **Purpose:** Provides task-mode workflow, standards and structure rules for task requests named in plain words
 - **Scope:** Task mode overview, delivery standards, structure rules, error recovery and task template usage pointer
 - **Output Path:** `export/[existing-task-name].md` or `export/[###] - task-[description].md`. Story bundle task paths and a conflict between a story wish and a task wish follow the contract in `story-mode.md` Section 7
-- **Loads With:** `assets/task-templates.md` as the paired scaffold, beside the always-loaded `references/hvr-core.md` and `references/conciseness.md`
+- **Loads With:** `assets/templates/task-templates.md` as the paired scaffold, beside the always-loaded `references/human-voice/hvr-core.md` and `references/rules/conciseness.md`
 - **Routed By:** a ticket or task named in words, a subtask wish such as "a subtask of", task framing, the feature, acceptance, user_need, technical_task and integration semantic topics, and the ui_refinement topic on its 0.80 override
-- **Hands Off To:** `references/interactive-mode.md` when scope, user value or testable acceptance criteria cannot be inferred, which returns here once the user answers
+- **Hands Off To:** `references/routing/interactive-mode.md` when scope, user value or testable acceptance criteria cannot be inferred, which returns here once the user answers
 
 ---
 
@@ -267,7 +267,7 @@ Keep one of Pattern A or Pattern B per task.
 - **Then:** {outcome}
 ```
 
-The labels carry a colon and the block takes no divider under `**User Story**`, which is what the task corpus writes and what [task-templates.md](../assets/task-templates.md) shows. The divider rules above cover `## About`, `## Requirements`, context headings, section titles and bold state labels, and `**Checklist**` and `**User Story**` are not among them. A refinement keeps whatever the source task already uses.
+The labels carry a colon and the block takes no divider under `**User Story**`, which is what the task corpus writes and what [task-templates.md](../../assets/templates/task-templates.md) shows. The divider rules above cover `## About`, `## Requirements`, context headings, section titles and bold state labels, and `**Checklist**` and `**User Story**` are not among them. A refinement keeps whatever the source task already uses.
 
 ### Feedback Tickets
 
@@ -289,7 +289,7 @@ Use a table when every row shares the same fields, such as token or property val
 - A table carries at most 4 columns. When the columns would pass that, split them across more tables that each repeat the first column
 - A table of values that vary by size puts Size in the leftmost column with one row per size. Each token or property gets its own column, though tokens that share every value may share one
 
-A design token release is the exception: it lists values per size as bold size lines with bullets, as [`examples/task/task-example-ds-variables.md`](../assets/examples/task/task-example-ds-variables.md) shows.
+A design token release is the exception: it lists values per size as bold size lines with bullets, as [`examples/task/task-example-ds-variables.md`](../../assets/examples/task/task-example-ds-variables.md) shows.
 
 ---
 
@@ -374,7 +374,7 @@ A design token release is the exception: it lists values per size as bold size l
 
 ---
 
-Templates: see [task-templates.md](../assets/task-templates.md).
+Templates: see [task-templates.md](../../assets/templates/task-templates.md).
 
 ---
 

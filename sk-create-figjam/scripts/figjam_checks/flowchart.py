@@ -129,7 +129,7 @@ def colour_problems(block_text: str, lanes: set[str], need_accent: bool = False)
         marked += keyword == "style" and bool(fill or stroke)
         if fill:
             if fill not in ACCENT_PAIRS:
-                problems.append(f"fill {fill} is not a FigJam light fill: pick a pair from references/style-guide.md")
+                problems.append(f"fill {fill} is not a FigJam light fill: pick a pair from references/rules/style-guide.md")
                 continue
             if stroke and stroke != ACCENT_PAIRS[fill]:
                 problems.append(f"fill {fill} takes the stroke {stroke}, but FigJam pairs it with {ACCENT_PAIRS[fill]}")
@@ -138,7 +138,7 @@ def colour_problems(block_text: str, lanes: set[str], need_accent: bool = False)
             if stroke not in PAIRED_FILL:
                 problems.append(
                     f"stroke {stroke} is not a FigJam palette stroke: "
-                    "pick a pair from references/style-guide.md"
+                    "pick a pair from references/rules/style-guide.md"
                 )
                 continue
             accents.add(PAIRED_FILL[stroke])

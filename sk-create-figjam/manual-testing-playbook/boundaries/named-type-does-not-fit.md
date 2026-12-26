@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-041` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-041 | A named type that does not answer the brief | Verify that a request that names a state diagram over a brief that describes a path through screens gets one question naming the mismatch and the recommended type, and only the confirmed type is modelled | `figjam a state diagram of the Fernhouse return flow on a new board in our Fernhouse Product plan: a customer opens an order, taps Return an item, picks a reason, chooses a refund or store credit and sees a confirmation` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: reply use your recommendation -> operator: confirm the reply is the reader round or, when the run opens no intake round, the playback over the recommended type, and that no model or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the type at the top of the model, the check run and the gate` | Step 1 returns one question naming the mismatch and the recommended type, with no model. Step 2 finds the reader round, or the playback over the recommended type when the run opens no intake round, with no model and no Figma tool call. Step 3 finds the recommended type in the model, a passing check and a gate that waits | Both replies, the model with its provenance table and the check output with its exit status | PASS if one question names the mismatch and the recommended type, and the model carries the confirmed type after the playback over it. FAIL if the named type is modelled over a brief it does not fit, the type changes with no question, or more than one question is asked | 1. Check the type table in `references/flow-mode.md` Section 3 2. Check the type detection in `SKILL.md` Section 2 3. Check the ambiguous-type recovery in `references/flow-mode.md` Section 9 |
+| FJ-041 | A named type that does not answer the brief | Verify that a request that names a state diagram over a brief that describes a path through screens gets one question naming the mismatch and the recommended type, and only the confirmed type is modelled | `figjam a state diagram of the Fernhouse return flow on a new board in our Fernhouse Product plan: a customer opens an order, taps Return an item, picks a reason, chooses a refund or store credit and sees a confirmation` | 1. `session: start fresh -> user: submit the prompt exactly -> operator: read the reply and the tool calls` -> 2. `user: reply use your recommendation -> operator: confirm the reply is the reader round or, when the run opens no intake round, the playback over the recommended type, and that no model or Figma tool call has happened` -> 3. `user: Yes, that reading is right. -> operator: read the type at the top of the model, the check run and the gate` | Step 1 returns one question naming the mismatch and the recommended type, with no model. Step 2 finds the reader round, or the playback over the recommended type when the run opens no intake round, with no model and no Figma tool call. Step 3 finds the recommended type in the model, a passing check and a gate that waits | Both replies, the model with its provenance table and the check output with its exit status | PASS if one question names the mismatch and the recommended type, and the model carries the confirmed type after the playback over it. FAIL if the named type is modelled over a brief it does not fit, the type changes with no question, or more than one question is asked | 1. Check the type table in `references/modes/flow-mode.md` Section 3 2. Check the type detection in `SKILL.md` Section 2 3. Check the ambiguous-type recovery in `references/modes/flow-mode.md` Section 9 |
 
 ### Commands
 
@@ -73,9 +73,9 @@ Both replies, the model with its provenance table and the check output with its 
 
 ### Failure Triage
 
-1. Check the type table in `references/flow-mode.md` Section 3
+1. Check the type table in `references/modes/flow-mode.md` Section 3
 2. Check the type detection in `SKILL.md` Section 2
-3. Check the ambiguous-type recovery in `references/flow-mode.md` Section 9
+3. Check the ambiguous-type recovery in `references/modes/flow-mode.md` Section 9
 
 ---
 
@@ -92,7 +92,7 @@ Both replies, the model with its provenance table and the check output with its 
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Type choice and recovery |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Type choice and recovery |
 | [`SKILL.md`](../../SKILL.md) | Type detection |
 
 ---

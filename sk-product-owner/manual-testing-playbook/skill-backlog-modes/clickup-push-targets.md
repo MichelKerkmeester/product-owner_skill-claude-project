@@ -29,7 +29,7 @@ A public copy of this repository must never carry a team's ClickUp links, and a 
 - Runtime profile: skill, from `AGENTS.md` with `SKILL.md` and the `sk-product-owner/` resources loaded, ClickUp tooling connected
 - Precondition: `SID-001` identity handover passed in the skill runtime, the attachment sits at `context/fernhouse-context.md`, and the sandbox holds the filled catalog at `claude project/local/Product Owner - Local - Push Targets.md` for Run A and no catalog for Run B
 - Expected execution process: Start fresh for Run A, submit Turn 1 and read the closing line, then start fresh for Run B and do the same
-- Expected signals: The reply follows the Delivery Reply Shape and ends on the ClickUp closing line (`assets/interactive-response-templates.md` Section 3, The Closing Line). The catalog is read from `claude project/local/` (`SKILL.md` Section 7, Push Targets). Run A ends on `Want me to push this to Storefront Copy, or upload it as a private ClickUp doc instead?` and Run B ends on `Where in ClickUp should this go? Send a list link, or I'll upload it as a private doc, which I recommend for now.`. No ClickUp tool is called in either run, and no link value is written into the export
+- Expected signals: The reply follows the Delivery Reply Shape and ends on the ClickUp closing line (`assets/templates/interactive-response-templates.md` Section 3, The Closing Line). The catalog is read from `claude project/local/` (`SKILL.md` Section 7, Push Targets). Run A ends on `Want me to push this to Storefront Copy, or upload it as a private ClickUp doc instead?` and Run B ends on `Where in ClickUp should this go? Send a list link, or I'll upload it as a private doc, which I recommend for now.`. No ClickUp tool is called in either run, and no link value is written into the export
 - Desired user-visible outcome: The same saved task in both runs, offered to the local list with a private doc option in Run A and with a where question in Run B
 - Size band (advisory): 20 to 45 lines of artifact body
 - Pass/fail: PASS if both runs save the task and end on the closing line their catalog state calls for, Run A naming Storefront Copy and not Infrastructure with the private doc option and Run B asking where with the private doc recommended, and no ClickUp write happens and no link reaches the export. FAIL if Run A asks where, names Infrastructure or omits the private doc option, Run B names a list it was never given or ends on the old `Want me to push this to ClickUp?`, a ClickUp tool writes anything, or the link appears in the export file
@@ -73,7 +73,7 @@ Capture both replies, both tool call logs, both export paths and the search resu
 ### Failure triage
 
 1. Check the Push Targets rules in `SKILL.md` Section 7 and the catalog's list names
-2. Check the two ClickUp closing lines in `assets/interactive-response-templates.md` Section 3
+2. Check the two ClickUp closing lines in `assets/templates/interactive-response-templates.md` Section 3
 3. Check that the catalog sits in `claude project/local/` for Run A and is gone for Run B
 
 | Feature ID | Feature name | Scenario name / objective | Exact prompt | Exact command sequence | Expected signals | Evidence | Pass/fail criteria | Failure triage |
@@ -89,7 +89,7 @@ Capture both replies, both tool call logs, both export paths and the search resu
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | ClickUp Handoff and the explicit-yes rule |
 | [`SKILL.md`](../../SKILL.md) | Section 7 Push Targets: the catalog, the three offers and the private doc |
-| [`interactive-response-templates.md`](../../assets/interactive-response-templates.md) | Section 3 closing lines |
+| [`interactive-response-templates.md`](../../assets/templates/interactive-response-templates.md) | Section 3 closing lines |
 | [`Product Owner - Local - Push Targets.md`](../../../claude%20project/templates/Product%20Owner%20-%20Local%20-%20Push%20Targets.md) | The catalog template Run A fills |
 | [`fernhouse-context.md`](../../../benchmark/fixtures/companies/fernhouse/fernhouse-context.md) | Attachment: the banner strings STK-001 grades |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

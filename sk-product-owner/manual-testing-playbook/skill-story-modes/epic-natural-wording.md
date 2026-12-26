@@ -76,7 +76,7 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 
 ### Failure triage
 
-1. Check the natural framing rule in `AGENTS.md` line 227 and `references/routing.md` line 72, and the Epic clarification lane in `SKILL.md` line 124
+1. Check the natural framing rule in `AGENTS.md` line 227 and `references/routing/routing.md` line 72, and the Epic clarification lane in `SKILL.md` line 124
 2. Check the Epic scaffold and its Notes For Use in `epic-template.md` lines 41 to 122
 3. Reconcile Scope, Goal and the dependency against `loomlist-offline-mode-brief.md`, and strike any Web item or conflict-handling decision
 
@@ -93,9 +93,9 @@ Capture both replies, the side-effect ledger, both export paths and read-back re
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy, Ticket realism rubric and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Epic-lane clarification at lines 79 and 82, and the "write an epic for X" route at line 213 |
 | [`SKILL.md`](../../SKILL.md) | Epic triggers at line 44, shape resolution by framing at line 142, Epic export at line 207, clarification lane at line 208 and the Epic gate at lines 388 and 389 |
-| [`story-mode.md`](../../references/story-mode.md) | Epic kind at line 126, natural framing at line 131, stated child-story set at line 134, Epic H1 at line 170, Epic draft order at line 206 and Epic export at line 381 |
-| [`epic-template.md`](../../assets/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
-| [`interactive-mode.md`](../../references/interactive-mode.md) | Epic-lane clarification at line 93 and the Story intake gate at lines 169 to 173 |
+| [`story-mode.md`](../../references/modes/story-mode.md) | Epic kind at line 126, natural framing at line 131, stated child-story set at line 134, Epic H1 at line 170, Epic draft order at line 206 and Epic export at line 381 |
+| [`epic-template.md`](../../assets/templates/epic-template.md) | Epic scaffold at lines 41 to 112 and its Notes For Use at lines 117 to 121 |
+| [`interactive-mode.md`](../../references/routing/interactive-mode.md) | Epic-lane clarification at line 93 and the Story intake gate at lines 169 to 173 |
 | [`loomlist-context.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-context.md) | Loomlist surfaces, plans, teams and the epic title pattern |
 | [`loomlist-offline-mode-brief.md`](../../../benchmark/fixtures/companies/loomlist/loomlist-offline-mode-brief.md) | The four areas, the numbers, the Web exclusion and the open conflict dependency |
 | [`SID-001`](../skill-identity/identity-handover.md) | Runtime precondition and identity proof |

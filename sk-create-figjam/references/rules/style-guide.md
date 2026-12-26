@@ -15,7 +15,7 @@ version: 1.0.7.0
 
 # FigJam Diagram Style Guide
 
-The rules for colour, type and spacing on a FigJam board. The composer in `assets/compose-board.js` draws every board in the design `assets/figjam-design.md` holds, which ships as the tables below record, and every hex a model, a design or a note extension uses comes from the palette in Section 3. `scripts/flow_check.py` refuses any other.
+The rules for colour, type and spacing on a FigJam board. The composer in `assets/compose-board.js` draws every board in the design `assets/templates/figjam-design.md` holds, which ships as the tables below record, and every hex a model, a design or a note extension uses comes from the palette in Section 3. `scripts/flow_check.py` refuses any other.
 
 - **Loading Condition:** CONDITIONAL, before the gate on every Flow route, and when a model or a note extension uses colour
 - **Purpose:** Names the colour each kind draws in, the type scale, the grid, the palette pairs the check accepts and the measured contrast record
@@ -35,7 +35,7 @@ Three rules carry the board:
 - **The key names every colour.** The composer draws one key under the diagram, with a sample of every kind, line and arrow the board uses and nothing else, the plain one-way connector included as `Leads to`, so a reader never meets a colour or a line the board does not explain
 - **Colour never carries meaning alone.** Most kinds also differ by shape, such as a diamond for a decision or a cylinder for a data store. Kinds that share a shape and whose fills sit close in greyscale also differ by outline: a goal, a final state, a gateway and a critical bar take a 4 pixel outline, an exit, an outside system and a bar in progress a dashed one and an error both. A client and a planned bar take the connector gray. The label names the outcome and the key draws each outline, so a reader on a greyscale copy still tells a goal from an exit
 
-The board's look is a design a team can change. `assets/figjam-design.md` holds it as tokens: the palette pair each colour role draws, the role each kind takes, the accent, the type sizes, the line colours, the zone tints and the words on the key. The tables below record the shipped design. A design that changes a token changes the board and not this guide, and a token that breaks a gate in Section 4 or a floor in that file's Section 7 falls back to its shipped value with a warning.
+The board's look is a design a team can change. `assets/templates/figjam-design.md` holds it as tokens: the palette pair each colour role draws, the role each kind takes, the accent, the type sizes, the line colours, the zone tints and the words on the key. The tables below record the shipped design. A design that changes a token changes the board and not this guide, and a token that breaks a gate in Section 4 or a floor in that file's Section 7 falls back to its shipped value with a warning.
 
 The board carries one accent, by default a heavy pink outline on the node, message or task the first glance names. A user flow or a process marks it with a `style` line and the check refuses a model that has none. The other five types may name it with a `%% focus:` line. A `style` line does not colour a node for the board. It tells the composer what the node means, as Section 3 sets out.
 
@@ -211,7 +211,7 @@ sk-design-diagram's type ramp and grid carry over, because the composer sets the
 
 Every position and size sits on an 8 pixel grid. A shape grows from its kind's base size until its label fits inside it, with a 32 pixel inset in a round shape whose text FigJam clips to the inscribed box, and every shape of one kind on a board takes the size of the largest, so a rank reads as one row.
 
-The scale is tuned for a laptop at overview zoom. Reading distance does not change it, as `references/flow-mode.md` Section 4 sets out, and buys fewer nodes and shorter labels instead.
+The scale is tuned for a laptop at overview zoom. Reading distance does not change it, as `references/modes/flow-mode.md` Section 4 sets out, and buys fewer nodes and shorter labels instead.
 
 A design re-maps meanings onto the pairs in Section 3 and never adds a colour. A board is shared and recoloured in FigJam, so a brand palette would turn every swatch into a custom colour. A brand colour asked for by name is a hand edit after the write, and the reply says it is off-palette.
 
@@ -230,7 +230,7 @@ An edge label reads at overview zoom when its outcome stands out. The composer s
 ## 6. WHAT HOLDS THE RECORD
 
 - `scripts/figjam_checks/common.py` holds the pairs the check accepts
-- `assets/figjam-design.md` holds the design a board is drawn in, and `scripts/figjam_checks/design.py` reads it, checks every token against its floor and sends the composer only what differs from the built-in design
+- `assets/templates/figjam-design.md` holds the design a board is drawn in, and `scripts/figjam_checks/design.py` reads it, checks every token against its floor and sends the composer only what differs from the built-in design
 - `assets/compose-board.js` holds the built-in design, the swatches, the tints and the shapes, and `scripts/compose_board.py --self-test` measures the accent's hue, weight and ink on every board it composes and fails when the design file leaves out a token or breaks a floor
 - `scripts/compose_board.py --design-check` prints the resolved design with its measured ratios and names every design warning
 - The self-test fails when the record above names a pair the check does not accept, or the check accepts one the record does not name

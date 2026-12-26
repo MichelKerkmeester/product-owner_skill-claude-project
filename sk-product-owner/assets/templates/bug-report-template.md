@@ -16,7 +16,7 @@ version: 0.17.0.7
 
 Copy/apply template for isolated Product Owner bug reports.
 
-- **Loading Condition:** CONDITIONAL, with `references/bug-mode.md` whenever Bug intent is selected
+- **Loading Condition:** CONDITIONAL, with `references/modes/bug-mode.md` whenever Bug intent is selected
 - **Purpose:** Provides the bug report scaffold a new defect report is copied from
 - **Scope:** Context, observed and expected behavior, reproduction steps, the evidence fields and the QA handoff checklist
 - **Output Path:** `export/[###] - bug-[description].md`
@@ -52,13 +52,13 @@ A Figma comparison, a design review or a spec walkthrough supplied without a sha
 
 ## 2. BUG REPORT TEMPLATE
 
-Worked example: [`examples/bug/bug-example-frontend-visual.md`](examples/bug/bug-example-frontend-visual.md) shows a visual stacking defect supported by cross-browser evidence, exact design tokens and a focused BDD scenario.
+Worked example: [`examples/bug/bug-example-frontend-visual.md`](../examples/bug/bug-example-frontend-visual.md) shows a visual stacking defect supported by cross-browser evidence, exact design tokens and a focused BDD scenario.
 
-Worked example: [`examples/bug/bug-example-mobile-crash.md`](examples/bug/bug-example-mobile-crash.md) shows crash-log evidence and an explicitly labelled memory-pressure hypothesis instead of an asserted root cause.
+Worked example: [`examples/bug/bug-example-mobile-crash.md`](../examples/bug/bug-example-mobile-crash.md) shows crash-log evidence and an explicitly labelled memory-pressure hypothesis instead of an asserted root cause.
 
-Worked example: [`examples/bug/bug-example-backend-api.md`](examples/bug/bug-example-backend-api.md) shows a concurrency-sensitive API defect with paired request evidence and conditional reproduction.
+Worked example: [`examples/bug/bug-example-backend-api.md`](../examples/bug/bug-example-backend-api.md) shows a concurrency-sensitive API defect with paired request evidence and conditional reproduction.
 
-Worked example: [`examples/bug/bug-example-quick.md`](examples/bug/bug-example-quick.md) shows the compact form, honest missing environment data and an unverified route hypothesis.
+Worked example: [`examples/bug/bug-example-quick.md`](../examples/bug/bug-example-quick.md) shows the compact form, honest missing environment data and an unverified route hypothesis.
 
 ````markdown
 # {Team} - {App} - {Area} - {What}

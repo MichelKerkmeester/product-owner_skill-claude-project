@@ -9,13 +9,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -29,13 +29,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -49,13 +49,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -69,13 +69,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -89,13 +89,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -109,13 +109,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -129,13 +129,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -149,13 +149,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -169,13 +169,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -189,13 +189,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -209,13 +209,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -229,13 +229,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -249,13 +249,13 @@
       "confidence": 0.0,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -269,13 +269,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -289,13 +289,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -309,13 +309,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -329,13 +329,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -349,13 +349,13 @@
       "confidence": 0.95,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -369,13 +369,13 @@
       "confidence": 0.95,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -389,13 +389,13 @@
       "confidence": 0.5,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -409,13 +409,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -429,13 +429,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -449,13 +449,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -469,13 +469,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -489,13 +489,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -509,13 +509,13 @@
       "confidence": null,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -529,13 +529,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -549,13 +549,13 @@
       "confidence": 0.5,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -569,13 +569,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -589,13 +589,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -609,13 +609,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -629,13 +629,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -649,13 +649,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -669,13 +669,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -689,13 +689,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -709,13 +709,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -729,13 +729,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -749,13 +749,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -769,13 +769,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -789,13 +789,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -809,13 +809,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -829,13 +829,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -849,13 +849,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -869,13 +869,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -889,13 +889,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -909,13 +909,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -929,13 +929,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -949,13 +949,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -969,13 +969,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -989,13 +989,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1009,13 +1009,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1029,13 +1029,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1049,13 +1049,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1069,13 +1069,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1089,13 +1089,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1109,13 +1109,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1129,13 +1129,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1149,13 +1149,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1169,13 +1169,13 @@
       "confidence": 0.75,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1189,13 +1189,13 @@
       "confidence": 0.95,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1209,13 +1209,13 @@
       "confidence": 0.95,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1229,13 +1229,13 @@
       "confidence": 0.95,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1249,13 +1249,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1269,13 +1269,13 @@
       "confidence": 0.75,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1289,13 +1289,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1309,13 +1309,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1329,13 +1329,13 @@
       "confidence": null,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1349,13 +1349,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1369,13 +1369,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1389,13 +1389,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1409,13 +1409,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1429,13 +1429,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1449,13 +1449,13 @@
       "confidence": 0.75,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1469,13 +1469,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1489,13 +1489,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1509,13 +1509,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1529,13 +1529,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1549,13 +1549,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1569,13 +1569,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1589,13 +1589,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1609,13 +1609,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1629,13 +1629,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1649,13 +1649,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1669,13 +1669,13 @@
       "confidence": 0.85,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1689,13 +1689,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1709,13 +1709,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1729,13 +1729,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1749,13 +1749,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1769,13 +1769,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1789,13 +1789,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1809,13 +1809,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1829,13 +1829,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1849,13 +1849,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1869,13 +1869,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -1890,13 +1890,13 @@
       "confidence": 0.5,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1910,13 +1910,13 @@
       "confidence": 0.5,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1930,13 +1930,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1950,13 +1950,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1970,13 +1970,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -1990,13 +1990,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2010,13 +2010,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2030,13 +2030,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2050,13 +2050,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2070,13 +2070,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2090,13 +2090,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2110,13 +2110,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2130,13 +2130,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2150,13 +2150,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2170,13 +2170,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2190,13 +2190,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2210,13 +2210,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2230,13 +2230,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2250,13 +2250,13 @@
       "confidence": 0.8,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2270,13 +2270,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2290,13 +2290,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2310,13 +2310,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2330,13 +2330,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2350,11 +2350,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2368,11 +2368,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2386,11 +2386,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2404,11 +2404,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2422,11 +2422,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2441,13 +2441,13 @@
       "then": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2461,13 +2461,13 @@
       "confidence": null,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -2481,11 +2481,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -3193,13 +3193,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3213,13 +3213,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3233,13 +3233,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3253,13 +3253,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3273,13 +3273,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3293,13 +3293,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3313,13 +3313,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": "FLOW"
     }
@@ -3334,13 +3334,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3354,13 +3354,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3374,13 +3374,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3394,13 +3394,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3414,13 +3414,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3434,13 +3434,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3454,13 +3454,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3474,13 +3474,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3494,13 +3494,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3514,13 +3514,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3534,13 +3534,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3554,13 +3554,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3574,13 +3574,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3594,13 +3594,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3614,13 +3614,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3634,13 +3634,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3654,13 +3654,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3674,13 +3674,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3694,13 +3694,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3714,13 +3714,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3734,13 +3734,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3754,13 +3754,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3774,13 +3774,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3794,15 +3794,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3816,15 +3816,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3838,13 +3838,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/story-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/story-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3858,13 +3858,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3878,13 +3878,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3898,13 +3898,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3918,13 +3918,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3938,13 +3938,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3958,11 +3958,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3976,11 +3976,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -3994,11 +3994,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4012,13 +4012,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4032,13 +4032,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4052,13 +4052,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4072,15 +4072,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4094,15 +4094,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4116,15 +4116,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4138,13 +4138,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4158,13 +4158,13 @@
       "confidence": 0.25,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4178,13 +4178,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4198,13 +4198,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4218,13 +4218,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4238,13 +4238,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4259,13 +4259,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4279,13 +4279,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4300,13 +4300,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4320,13 +4320,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4340,13 +4340,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4360,13 +4360,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4380,13 +4380,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4400,13 +4400,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4420,13 +4420,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4440,13 +4440,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4460,11 +4460,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4478,13 +4478,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4498,13 +4498,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4518,13 +4518,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4538,13 +4538,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ]
     }
   },
@@ -4558,13 +4558,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4579,15 +4579,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4602,15 +4602,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4625,15 +4625,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/story-mode.md",
-        "assets/epic-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/story-mode.md",
+        "assets/templates/epic-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4648,13 +4648,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4669,15 +4669,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4692,13 +4692,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4713,13 +4713,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4734,13 +4734,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4755,15 +4755,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4778,13 +4778,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4799,13 +4799,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/briefing-mode.md",
+        "assets/templates/design-briefing-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4820,13 +4820,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4841,11 +4841,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4860,12 +4860,12 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/human-voice-rules-nl.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/human-voice/human-voice-rules-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4880,11 +4880,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4899,11 +4899,11 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4918,13 +4918,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4939,15 +4939,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4962,13 +4962,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -4983,15 +4983,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5006,13 +5006,13 @@
       "confidence": null,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5027,15 +5027,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5050,15 +5050,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5073,13 +5073,13 @@
       "confidence": 0.0,
       "needs_disambiguation": true,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/interactive-mode.md",
-        "assets/interactive-response-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/routing/interactive-mode.md",
+        "assets/templates/interactive-response-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5094,13 +5094,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5115,13 +5115,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5136,13 +5136,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/doc-mode.md",
+        "assets/templates/doc-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5157,13 +5157,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5178,15 +5178,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/task-mode.md",
-        "assets/task-templates.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/task-mode.md",
+        "assets/templates/task-templates.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5201,13 +5201,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5222,15 +5222,15 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md",
-        "references/human-voice-rules-nl.md",
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md",
+        "references/human-voice/human-voice-rules-nl.md",
         "assets/languages/templates-nl.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5245,13 +5245,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5266,13 +5266,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }
@@ -5287,13 +5287,13 @@
       "confidence": null,
       "needs_disambiguation": false,
       "resources": [
-        "references/hvr-core.md",
-        "references/conciseness.md",
-        "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "references/human-voice/hvr-core.md",
+        "references/rules/conciseness.md",
+        "references/modes/bug-mode.md",
+        "assets/templates/bug-report-template.md"
       ],
       "on_demand": [
-        "references/human-voice-rules.md"
+        "references/human-voice/human-voice-rules.md"
       ],
       "then": null
     }

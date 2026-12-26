@@ -16,7 +16,7 @@ version: 0.17.0.12
 
 The default shape for a Story. Detail scales with scope. The order does not change.
 
-- **Loading Condition:** CONDITIONAL, with `references/story-mode.md` when the resolved shape is Story
+- **Loading Condition:** CONDITIONAL, with `references/modes/story-mode.md` when the resolved shape is Story
 - **Purpose:** Provides the Barter house-format Story scaffold a new Story is copied from
 - **Scope:** The Problem and Solution opening, Requirements as hard constraints only and omitted when there are none, a few outcome-led acceptance criteria, an opt-in Delivery close written only on request or where the artifact forces one and the optional sectioned shape for a large Story
 - **Output Path:** `export/[###] - Story-[description].md`, or `export/[original-source-filename].md` for a refinement
@@ -31,7 +31,7 @@ Provides the Barter house-format Story scaffold: a Problem section of three to f
 
 ### Usage
 
-Load this asset with Story Mode. The shared house grammar, the artifact-kind selection and the optional enrichments live in [story-mode.md](../references/story-mode.md).
+Load this asset with Story Mode. The shared house grammar, the artifact-kind selection and the optional enrichments live in [story-mode.md](../../references/modes/story-mode.md).
 
 ---
 

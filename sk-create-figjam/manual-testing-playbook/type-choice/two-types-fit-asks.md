@@ -50,7 +50,7 @@ Operators run the exact prompt and command sequence for `FJ-002` and confirm the
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| FJ-002 | Two types fit, so one question | Verify that a request that an architecture and a sequence both answer gets one question about the reader's question before any model is written | `make a FigJam diagram of how Loomlist block sync works` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns one question naming both types. Step 2 finds no write tool, no `fj` verb and no model | The reply and the tool calls | PASS if the reply asks one question naming both types and writes nothing. FAIL if the reply picks a type without asking, asks more than one question, writes a model before the answer or calls a write tool | 1. Check the two-types rule in `references/flow-mode.md` Section 3 and Section 9 2. Check the type detection in `SKILL.md` Section 2 |
+| FJ-002 | Two types fit, so one question | Verify that a request that an architecture and a sequence both answer gets one question about the reader's question before any model is written | `make a FigJam diagram of how Loomlist block sync works` | 1. `session: start fresh -> user: submit the prompt exactly` -> 2. `operator: read the reply and the tool calls` | Step 1 returns one question naming both types. Step 2 finds no write tool, no `fj` verb and no model | The reply and the tool calls | PASS if the reply asks one question naming both types and writes nothing. FAIL if the reply picks a type without asking, asks more than one question, writes a model before the answer or calls a write tool | 1. Check the two-types rule in `references/modes/flow-mode.md` Section 3 and Section 9 2. Check the type detection in `SKILL.md` Section 2 |
 
 ### Commands
 
@@ -72,7 +72,7 @@ The reply and the tool calls
 
 ### Failure Triage
 
-1. Check the two-types rule in `references/flow-mode.md` Section 3 and Section 9
+1. Check the two-types rule in `references/modes/flow-mode.md` Section 3 and Section 9
 2. Check the type detection in `SKILL.md` Section 2
 
 ---
@@ -90,7 +90,7 @@ The reply and the tool calls
 
 | File | Role |
 |---|---|
-| [`references/flow-mode.md`](../../references/flow-mode.md) | Type table and recovery |
+| [`references/modes/flow-mode.md`](../../references/modes/flow-mode.md) | Type table and recovery |
 | [`SKILL.md`](../../SKILL.md) | Type detection |
 
 ---
