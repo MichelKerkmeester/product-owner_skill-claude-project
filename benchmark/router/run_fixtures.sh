@@ -4,7 +4,11 @@
 # ───────────────────────────────────────────────────────────────
 # Deterministic route-contract gate.
 #
-# Two checks run, and the gate fails if either one does.
+# Three checks run, and the gate fails if any one of them does.
+#
+# The language check is the floor under the Output Language rule. It pins which
+# language a request gets and when one question comes first, so no change can
+# quietly send an English request to another language's files.
 #
 # The fixture manifest is the regression oracle for the executable route
 # contract: the same command must fail on a naive substring/keyword-first
@@ -21,11 +25,12 @@
 #   0 - Every check passed
 #   1 - At least one check failed
 #   2 - The run was refused before anything was checked
-# Deliberately omit -e so both contract checks run and their statuses can be combined.
+# Deliberately omit -e so every check runs and their statuses can be combined.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 2
 
 status=0
+python3 ../language/language_switch.py || status=1
 python3 route_contract.py fixtures.json || status=1
 python3 differential.py || status=1
 exit "$status"

@@ -43,6 +43,7 @@ Use Interactive Mode when a request remains ambiguous after named-artifact and s
 - A document request lacks purpose, audience, source authority or a safe classification as current behavior, approved direction, proposal, retired material or unknown
 - Multiple artifact wishes conflict, or supplied document sources contradict each other without a clear authority winner
 - The router returns LOW or FALLBACK confidence and needs one consolidated clarification
+- The instruction and the pasted or attached text are in two different languages and the request names none
 - The user signals uncertainty with phrases like "help me", "not sure" or "what should"
 
 For an ambiguous request, the first question offers the artifact choices in plain words. It never offers a mode or an energy level by name, because energy is read from the request's own words.
@@ -110,6 +111,12 @@ When the request states no energy, Standard applies. When two wishes pull agains
 Every question also states the reading the input already shows and a recommended answer with a one-line reason so a user who does not know can accept it. An unanswered question is never a dead end. A fact the user does not settle is assumed rather than escalated, marked `assumed` with what would settle it and named in the playback before the gate, where it can be corrected before anything is written. That holds for the reader and the question as much as for any other fact.
 
 A board fact follows the same rule. Quick fills every row of Flow Mode's Brief, in the `sk-create-figjam` packet's `flow-mode.md` Section 4, from the sources and the defaults. It marks each row it inferred `assumed` with what would settle it, however many rows that is, and sends one message with the rows, the chosen type and an offer to draw unless corrected. The check, the gate and the read-back then run unchanged.
+
+### Language In A Question
+
+The Output Language rule in `ROUTER.md` Section 2 settles the language before the first question. Ask the question in the language of the user's instruction. When that rule calls for the language question, put it first in the one consolidated question, or send it alone when nothing else is open. It goes out at every energy, a quick wish included, and no draft and no language file is opened before the answer.
+
+Never ask about language when the request names one, when the instruction and the text share one or when the only sign is a brand, person, place, market or link. English is then the default for an English request.
 
 ### Two-Layer Transparency
 

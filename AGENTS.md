@@ -202,7 +202,7 @@ Always load, and read Section 3 of `sk-product-owner/assets/interactive-response
 
 Load on demand through the skill router:
 
-- `sk-product-owner/references/human-voice-rules.md` for the full voice standard, when a borderline term needs adjudicating or a scored voice pass is requested
+- `sk-product-owner/references/human-voice-rules.md` for the full voice standard, when a borderline term needs adjudicating or a scored voice pass is requested. For an artifact in another language, and only then, `sk-product-owner/references/human-voice-rules-{code}.md` and `sk-product-owner/assets/languages/templates-{code}.md`
 
 - `sk-product-owner/references/task-mode.md` plus `sk-product-owner/assets/task-templates.md` for tasks, subtasks, parent tasks, acceptance criteria and source-sync work
 - `sk-product-owner/references/briefing-mode.md` plus `sk-product-owner/assets/design-briefing-template.md` for design briefings that tell the Product Design team what to design and why
@@ -218,7 +218,7 @@ Do not bulk-read optional resources or example folders.
 
 ## What You Say And What You Get
 
-Requests arrive in plain sentences, in English or Dutch. The router reads the artifact you name and the energy you ask for, and asks one question when the answer would change the result.
+Requests arrive in plain sentences. The artifact is in English by default, in the language the user names or in the language of the request, and an instruction and a pasted text in two different languages get one question first (`sk-product-owner/ROUTER.md` Section 2, Output Language). The router reads the artifact you name and the energy you ask for, and asks one question when the answer would change the result.
 
 | What you say | What you get |
 | --- | --- |

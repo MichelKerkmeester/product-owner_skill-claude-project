@@ -2,7 +2,7 @@
 name: sk-product-owner
 description: "Writes Barter tasks, briefings, bug reports, Stories, Epics and source-safe product or engineering docs as ClickUp-ready markdown."
 allowed-tools: [Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
-version: 1.2.28.0
+version: 1.2.29.0
 ---
 
 <!-- Keywords: product-owner, backlog, task, subtask, parent task, bug report, acceptance criteria, story mode, user story, prd, product requirements document, epic, doc mode, product documentation, engineering documentation, ClickUp -->
@@ -33,7 +33,7 @@ Use this skill for Product Owner backlog artifacts and product, engineering, ope
 
 ### Triggers
 
-Requests arrive in plain sentences, in English or Dutch. Name the artifact you want: make a ticket or task, a subtask of another task, a design briefing, a bug report, a runbook or other document, a user story, a PRD or an epic. A short wish such as "quick ticket" or "make it quick" sets the energy and never the artifact. Section 2 and `references/routing.md` own the full trigger vocabulary.
+Requests arrive in plain sentences, in any of the seven languages `ROUTER.md` lists. Name the artifact you want: make a ticket or task, a subtask of another task, a design briefing, a bug report, a runbook or other document, a user story, a PRD or an epic. A short wish such as "quick ticket" or "make it quick" sets the energy and never the artifact. Section 2 and `references/routing.md` own the full trigger vocabulary.
 
 ### When Not To Use
 
@@ -99,9 +99,9 @@ Deliverables are markdown artifacts saved before any response.
 - The next number is one above the highest anywhere under `export/`, across every artifact kind, so list the folder before saving
 - Refinement of an existing task, briefing, Doc, Story or Epic: keep the original source basename and never overwrite the supplied source
 
-After saving, Read the exact export path and require non-empty returned content. A path string, planned write, or Write result alone does not pass verification. Use the final line number Read returns as `N`. If read-back fails, retry the save once. If it still fails, do not print a `Path:` line or claim delivery, and report that export is blocked. Never paste the full deliverable in chat after filesystem export.
+After saving, Read the exact export path and require non-empty returned content. A path string or Write result is not verification. Use the final line number Read returns as `N`. If read-back fails, retry the save once. If it still fails, do not print a `Path:` line or claim delivery, and report that export is blocked. Never paste the full deliverable in chat after filesystem export.
 
-Only after successful read-back, reply in the Delivery Reply Shape, `assets/interactive-response-templates.md` Section 3. The file export never waits for permission, and a ClickUp push always does.
+Only after successful read-back, reply in the Delivery Reply Shape, `assets/interactive-response-templates.md` Section 3. The export never waits for permission, a ClickUp push always does.
 
 ### HVR Self-Scan
 
@@ -109,7 +109,7 @@ Every delivery response carries this line, in this exact shape, next to the expo
 
 `HVR self-scan: N hard blockers. Fixed: <terms>. Kept with reason: <terms>.`
 
-Count against `references/hvr-core.md`, which carries every hard blocker inline. The card's always-cut modifiers are edits, not penalties, so they are fixed in place and never counted. Name the terms you changed and the terms you kept, each with the reason it was sanctioned, such as a ClickUp definition delimiter, preserved source punctuation in a refinement, or a literal identifier. A count of zero with no terms named is valid only when the artifact genuinely has none. Producing the count is the point: an unscanned line is a false report, not a formality.
+Count against `references/hvr-core.md`, which carries every hard blocker inline. The card's always-cut modifiers are edits, not penalties, so they are fixed in place and never counted. Name the terms you changed and the terms you kept, each with the reason it was sanctioned, such as a ClickUp definition delimiter, preserved source punctuation in a refinement, or a literal identifier. A zero with no terms named needs an artifact that has none. An unscanned line is a false report.
 
 The self-scan line is delivery metadata, so it belongs in the chat response and never inside a delivered artifact, where the Human Voice output warnings would read it as a rule reference.
 
@@ -183,6 +183,10 @@ Ask one consolidated question and wait when artifact type, scope, user value, te
 - Outcome before mechanism for backlog artifacts, and audience-appropriate WHAT, WHY and source-backed or explicitly proposed HOW for documents
 - Acceptance clarity, dependency awareness, progressive detail, tool-appropriate precision and context preservation across related work
 
+### Output Language
+
+English is the default. `ROUTER.md` Section 2 settles another one before any language file opens, and its language question goes out before any draft.
+
 ---
 
 ## 5. REFERENCES
@@ -200,6 +204,7 @@ Ask one consolidated question and wait when artifact type, scope, user value, te
 ### Templates And Assets
 
 - [task-templates.md](assets/task-templates.md), [design-briefing-template.md](assets/design-briefing-template.md), [bug-report-template.md](assets/bug-report-template.md), [doc-templates.md](assets/doc-templates.md), [story-template.md](assets/story-template.md), [epic-template.md](assets/epic-template.md), [interactive-response-templates.md](assets/interactive-response-templates.md) - The scaffold each route loads
+- `assets/languages/templates-{code}.md` with `references/human-voice-rules-{code}.md` - Labels, examples and voice of one other language. CONDITIONAL
 - `assets/examples/<mode>/` - Worked artifacts, three to seven per mode. At most one, ON_DEMAND, for the routed mode only
 
 ### Preamble Standard
@@ -271,23 +276,23 @@ The artifact's H1 becomes the ClickUp task name and is dropped from the body. In
 
 ### Push Targets
 
-Where a push lands is a local setting, so a public copy of this repository never carries a team's ClickUp links. Before the closing line, read `../claude project/local/Product Owner - Local - Push Targets.md`, which git ignores and the Claude Project receives as the same uploaded file. It names ClickUp lists under **Lists** and docs under **Docs**, each under the team that owns it. Match the artifact against each name and team: tasks, subtasks, parent tasks, briefings, bugs, Stories and Epics go to a list, and a document becomes a new page in a doc.
+Where a push lands is a local setting, so a public copy of this repository never carries a team's ClickUp links. Before the closing line, read `../claude project/local/Product Owner - Local - Push Targets.md`, which git ignores and the Claude Project receives as the same uploaded file. It names ClickUp **Lists** and **Docs**, each under its team. Match the artifact against each name and team: tasks, subtasks, parent tasks, briefings, bugs, Stories and Epics go to a list, and a document becomes a new page in a doc.
 
-- When one list or doc fits, the closing line names it and adds a private doc: `Want me to push this to {name}, or upload it as a private ClickUp doc instead?`
+- When one list or doc fits, the closing line adds a private doc: `Want me to push this to {name}, or upload it as a private ClickUp doc instead?`
 - When more than one could fit, it names them and asks: `Should this go to {name} or {name}, or should I upload it as a private ClickUp doc instead?`
-- When none fits or the file is absent, it asks where and recommends a private doc: `Where in ClickUp should this go? Send a list link, or I'll upload it as a private doc, which I recommend for now.` A link the user sends is used for this push only and is never written to the file
+- When none fits or the file is absent, it recommends a private doc: `Where in ClickUp should this go? Send a list link, or I'll upload it as a private doc, which I recommend for now.` A link the user sends is used for this push only and is never written to the file
 - A list's id follows `/v/li/` in its link, and a doc's `document_id` follows `/v/dc/`. A page in a named doc starts as one `clickup_create_document_page` call with that `document_id`, the artifact's H1 as `name`, the single line `[[BODY]]` as `content` and `content_format: "text/md"`
 - A private doc takes two calls: `clickup_create_document` with `name`, `parent`, `visibility: "PRIVATE"` and `create_page: false`, which takes no content, then `clickup_create_document_page` on the new document the same way. It goes under the fitting list, otherwise under the space or folder the user names
 - Every push first asks, each time, with the structured question tool, whether to write through Aside or Chrome signed in to ClickUp, recommended as the only way to keep the layout exact, or through the MCP alone, and asks to set a browser up first when neither is. A browser-written task is then checked and fixed in the editor
 - The page body goes in browser-first, through the page writer in `../mcp-click-up/references/mcp-tools.md` Section 8, "Browser-first page write". It pastes the artifact body over `[[BODY]]` in the user's logged-in browser, so dividers stay tight, a `1\.` title or `1 )` criterion keeps its number gray and regular before the bold title, and a Mark-as-done line reads gray italic. The approved push covers it, so it needs no second yes
-- Without a browser, the page takes the body as markdown `content`, shows a gap under every divider and loses the gray text, so the push ends with the Section 8 routine "Required after every page write" and the reply says the gray styling is missing
+- Without a browser, the page takes the body as markdown `content`, shows a gap under every divider and loses the gray text, so it ends with the Section 8 routine "Required after every page write" and the reply says the gray styling is missing
 - When an artifact pairs a built-screen screenshot with its Figma frame, a doc page shows the pair side by side in a ClickUp columns block. The export keeps a built-screen label line, such as `DEV` or `Code`, and a Figma label line carrying the Figma link, each above its images. The push wraps each pair as `[[COLS]]`, the built-screen lines, `[[|]]`, the Figma lines and `[[/COLS]]`, and the page writer builds it in the same paste. On the markdown fallback, each pair becomes a `[[COLS-n]]` line the Section 8 columns routine builds after the gap pass. On a task, columns come only through the ClickUp editor, and a task holding them is never rewritten through `markdown_description`, which drops them
 - A set of feedback tickets pushes each ticket as its own private doc unless the user names a list, and the closing line names how many docs it will create
-- A page that holds columns is never rewritten with `replace`, because the markdown read-back drops the columns. A later change to it uses `append` or `prepend`, or the user edits it in ClickUp
+- A page that holds columns is never rewritten with `replace`, because the markdown read-back drops them. A later change uses `append` or `prepend`, or the user edits it in ClickUp
 - After the yes and before the session's first ClickUp write, run the first-use readiness check in `../mcp-click-up/references/mcp-tools.md` Section 3. For each missing piece, such as the one-time MCP approval or a ClickUp login in Aside or Chrome, ask with the structured question tool, such as `AskUserQuestion`, in the check's words, wait, recheck and only then push. The push approval covers the check, which never writes, and later pushes in the session skip it
 - The push is reported done only when the import check shows no missing line, no gap and no leftover placeholder or marker. When the page writer or gap pass reports `login: true`, the reply asks the check's login question and runs the routine again. When the user picks a skip, the push still lands and the reply names what was skipped
-- When a link does not show which container it is, `clickup_get_workspace_hierarchy` settles it before the push
-- A link's value never enters an export, a spec document or any tracked file, and every push still waits for the user's explicit yes
+- When a link does not show its container, `clickup_get_workspace_hierarchy` settles it first
+- A link's value never enters an export, a spec document or any tracked file, and every push waits for an explicit yes
 
 The skill is the source of truth, and `SYNC.md` states how the Claude Project mirrors follow it. `SKILL.md` itself is not mirrored: a Project routes from `claude project/Custom Instructions.md`.
 

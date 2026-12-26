@@ -2,7 +2,7 @@
 name: sk-create-figjam
 description: "Draws FigJam diagrams, from user flows to sequence, state, ER and gantt, as checked Mermaid models composed into framed boards."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, mcp__code_mode__call_tool_chain]
-version: 1.0.24.0
+version: 1.0.25.0
 ---
 
 <!-- Keywords: sk-create-figjam, flow mode, figjam, user flow, process, architecture, sequence diagram, state diagram, er diagram, gantt, flowchart, mermaid, board -->
@@ -64,7 +64,7 @@ sk-create-figjam/
   manual-testing-playbook/       the packet's test scenarios, grouped by what they prove
 ```
 
-The packet runs under the Product Owner bootstrap in [`../AGENTS.md`](../AGENTS.md), so the persona and the HVR self-scan in step 8 apply here unchanged. It reads the two always-loaded Human Voice cards from `../sk-product-owner/references/` and carries no copy of them.
+The packet runs under the Product Owner bootstrap in [`../AGENTS.md`](../AGENTS.md), so the persona and the HVR self-scan in step 8 apply here unchanged. It reads the two always-loaded Human Voice cards from `../sk-product-owner/references/` and carries no copy of them. The Output Language rule in `../sk-product-owner/ROUTER.md` Section 2 settles the language of the board text, and a board in another language than English also reads that one language's `../sk-product-owner/references/human-voice-rules-{code}.md`.
 
 ---
 

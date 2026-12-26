@@ -3797,7 +3797,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/story-mode.md",
-        "assets/story-template.md"
+        "assets/story-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -3817,7 +3819,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4071,7 +4075,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4091,7 +4097,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/doc-mode.md",
-        "assets/doc-templates.md"
+        "assets/doc-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4111,7 +4119,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/briefing-mode.md",
-        "assets/design-briefing-template.md"
+        "assets/design-briefing-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4572,7 +4582,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4593,7 +4605,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4614,7 +4628,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/story-mode.md",
-        "assets/epic-template.md"
+        "assets/epic-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4656,7 +4672,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4740,7 +4758,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4841,7 +4861,8 @@
       "needs_disambiguation": false,
       "resources": [
         "references/hvr-core.md",
-        "references/conciseness.md"
+        "references/conciseness.md",
+        "references/human-voice-rules-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4921,7 +4942,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -4963,7 +4986,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -5005,7 +5030,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -5026,7 +5053,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -5152,7 +5181,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/task-mode.md",
-        "assets/task-templates.md"
+        "assets/task-templates.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"
@@ -5194,7 +5225,9 @@
         "references/hvr-core.md",
         "references/conciseness.md",
         "references/bug-mode.md",
-        "assets/bug-report-template.md"
+        "assets/bug-report-template.md",
+        "references/human-voice-rules-nl.md",
+        "assets/languages/templates-nl.md"
       ],
       "on_demand": [
         "references/human-voice-rules.md"

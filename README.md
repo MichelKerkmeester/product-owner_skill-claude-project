@@ -148,7 +148,7 @@ Both routes run the same rules and the same templates. Section 3 sets up either 
 | Artifacts | Task, subtask, design briefing, bug report, Story, Epic, Doc and FigJam diagram |
 | Diagram types | Seven: user flow, process, architecture, sequence, state, ER and gantt |
 | Worked examples | 26 filled artifacts and 8 FigJam examples, one per diagram type and a second process with a status lane and detail cards |
-| Versions | Hub 1.0.46.0, `sk-product-owner` 1.2.28.0, `sk-create-figjam` 1.0.24.0, Project kernel v1.2.30 |
+| Versions | Hub 1.0.47.0, `sk-product-owner` 1.2.29.0, `sk-create-figjam` 1.0.25.0, Project kernel v1.2.31 |
 | License | MIT |
 
 &nbsp;
@@ -201,7 +201,7 @@ A feature name is not a scope, so the first reply saves one question as `export/
 ### Use It in a claude.ai Project
 
 1. Paste `claude project/Custom Instructions.md` into the custom instructions of a Project named **Product Owner**
-2. Remove superseded knowledge uploads, then upload all 73 files in `claude project/knowledge/` with their filenames unchanged
+2. Remove superseded knowledge uploads, then upload all 85 files in `claude project/knowledge/` with their filenames unchanged
 3. Start a chat and ask for a task. The reply opens with a Deliverable Block, the artifact rendered in the side panel, because a Project cannot write files
 4. Optionally add the ClickUp and Figma connectors to push tasks and draw boards. [USER-GUIDE.md](./USER-GUIDE.md) Section 2 walks through adding them and Section 7 checks that each one works, and the rest of the guide covers day-to-day use
 
@@ -255,6 +255,15 @@ An artifact named in plain words wins over the topic words around it. Two wishes
 #### Plain Words
 
 Every request works in plain words. "Turn these notes into a PRD" and "make a FigJam flow from the signup doc" each route on their own. The artifact you name beats the topic you mention, so "create a task to document Feed v2" is a Task while "document how Feed v2 works" is a Doc. Symptom wording such as "freezes" routes to a Bug, and polish, spacing, wording or Figma feedback routes to a Task even beside "fix" or "broken". When the request is too vague to call, you get one question instead of a guess.
+
+#### Which Language You Get
+
+An artifact is written in English unless you ask for something else.
+
+- A language you name always wins, such as "in German" or "a French bug report"
+- A request you write in Dutch gives a Dutch artifact, and the same goes for German, French, Spanish, Italian and Portuguese
+- An instruction and a pasted text in two different languages get one question first
+- A brand, city, market or link never switches the language
 
 #### Precedence, By Example
 
@@ -504,8 +513,9 @@ Every shape is a plain markdown file you can change to fit your team.
 | Folder | What it holds |
 |---|---|
 | [`sk-product-owner/assets/`](sk-product-owner/assets/) | Seven templates: Task, Design Briefing, Bug, Doc, Story, Epic and the intake questions |
+| [`sk-product-owner/assets/languages/`](sk-product-owner/assets/languages/) | Headings, labels and one example per kind in six other languages, one file each |
 | [`sk-product-owner/assets/examples/`](sk-product-owner/assets/examples/) | 26 worked artifacts: 6 tasks, 3 briefings, 4 bugs, 7 docs and 6 Stories, one of them an Epic |
-| [`sk-product-owner/references/`](sk-product-owner/references/) | 13 rule files: the mode rules, routing, quality scoring and the two voice cards |
+| [`sk-product-owner/references/`](sk-product-owner/references/) | 19 rule files: the mode rules, routing, quality scoring, the two voice cards and one voice card for each of six other languages |
 | [`sk-create-figjam/assets/`](sk-create-figjam/assets/) | The diagram patterns per type, the reply shapes, the board composer and 8 worked examples on fictional companies |
 | [`sk-create-figjam/references/`](sk-create-figjam/references/) | The Flow Mode workflow, the notes-on-a-board workflow, one reference per diagram type, the style guide and the quality rubric |
 
@@ -517,8 +527,8 @@ A backlog or doc route loads one mode reference and its template, never a second
 
 `claude project/` carries the same system for a claude.ai Project, which has no filesystem.
 
-- `Custom Instructions.md` is the kernel, v1.2.30, and the routing authority inside the Project
-- `knowledge/` holds the 73 knowledge files you upload
+- `Custom Instructions.md` is the kernel, v1.2.31, and the routing authority inside the Project
+- `knowledge/` holds the 85 knowledge files you upload
 - `README.md` holds the upload steps and the smoke matrix
 
 #### What Changes in a Project
@@ -706,6 +716,6 @@ Your Figma plan or seat has used its monthly tool calls. Open your FigJam drafts
 
 **Release notes**
 
-- **[→ Hub v1.0.46.0](changelog/v1.0.46.0.md)** - the latest hub release
-- **[→ `sk-product-owner` v1.2.28.0](sk-product-owner/changelog/v1.2.28.0.md)** - the latest backlog and doc packet release
-- **[→ `sk-create-figjam` v1.0.24.0](sk-create-figjam/changelog/v1.0.24.0.md)** - the latest FigJam packet release
+- **[→ Hub v1.0.47.0](changelog/v1.0.47.0.md)** - the latest hub release
+- **[→ `sk-product-owner` v1.2.29.0](sk-product-owner/changelog/v1.2.29.0.md)** - the latest backlog and doc packet release
+- **[→ `sk-create-figjam` v1.0.25.0](sk-create-figjam/changelog/v1.0.25.0.md)** - the latest FigJam packet release

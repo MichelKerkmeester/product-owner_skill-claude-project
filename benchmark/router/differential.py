@@ -578,6 +578,7 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
     # to behavior parity whenever no corpus input happens to reach the shape it
     # broke, so they are compared value for value here.
     compare("SHAPE_TEMPLATES", skill.SHAPE_TEMPLATES, rc.SHAPE_TEMPLATES)
+    compare("LANGUAGE_RESOURCES", skill.LANGUAGE_RESOURCES, rc.LANGUAGE_RESOURCES)
     compare("SHAPE_PRECEDENCE", skill.SHAPE_PRECEDENCE, rc.SHAPE_PRECEDENCE)
     compare("SHAPE_FRAMES", skill.SHAPE_FRAMES, rc.SHAPE_FRAMES)
     compare("disambiguation checklist", skill.UNKNOWN_FALLBACK_CHECKLIST, rc.DISAMBIGUATION_CHECKLIST)
@@ -636,9 +637,9 @@ def check_kernel_surface_parity() -> List[str]:
 # 5. GUARD 3: BEHAVIOR PARITY
 # ───────────────────────────────────────────────────────────────
 
-def skill_route(skill: types.ModuleType, text: str) -> Dict[str, Any]:
+def skill_route(skill: types.ModuleType, text: str, language: Optional[str] = None) -> Dict[str, Any]:
     """Adapt the pseudocode's route dict onto the contract's fixed field set."""
-    raw = skill.route_product_owner_resources(text)
+    raw = skill.route_product_owner_resources(text, output_language=language or rc.output_language(text))
     named_source = raw.get("source")
     if named_source is None:
         # The LOW band returns a clarify target rather than a named source. It
@@ -964,6 +965,38 @@ def read_json(path: Path) -> Any:
         sys.exit(2)
 
 
+def check_language_lane(skill: types.ModuleType, corpus: List[str]) -> List[str]:
+    """Prove a request opens the files of its own output language and of no other.
+
+    An English route that carries one foreign file writes a ticket nobody asked
+    for, and a German route that carries the Dutch card mixes two languages. So
+    every input runs in all seven languages through both routers, and the
+    language may add its own files and move nothing else.
+    """
+    failures: List[str] = []
+    every = {name for names in rc.LANGUAGE_RESOURCES.values() for name in names}
+    missing = sorted(every - rc.discover_resource_inventory())
+    if missing:
+        failures.append(f"language lane: the router names files that do not exist: {missing}")
+    for text in corpus:
+        for label, route_of in (("contract", rc.route_request),
+                                ("skill", lambda value, code: skill_route(skill, value, code))):
+            english = route_of(text, "en")
+            opened = sorted(every & set(english["resources"]))
+            if opened:
+                failures.append(f"language lane: {text!r} in English opens {opened} in the {label}")
+            for code, files in rc.LANGUAGE_RESOURCES.items():
+                route = route_of(text, code)
+                own = {"INTERACTIVE": [], "FLOW": files[:1]}.get(route["intent"], files)
+                if route["resources"] != english["resources"] + own:
+                    failures.append(f"language lane: {text!r} in {code} loads {route['resources']} in the {label}")
+                moved = sorted(field for field in route
+                               if field != "resources" and route[field] != english[field])
+                if moved:
+                    failures.append(f"language lane: {code} moves {moved} for {text!r} in the {label}")
+    return failures
+
+
 def load_corpus() -> List[str]:
     """Fixture inputs first, then the grouped differential corpus, deduped."""
     corpus: List[str] = []
@@ -1005,6 +1038,7 @@ def main() -> int:
     failures.extend(check_hub_vocabulary_reach())
     failures.extend(check_stage_agreement(corpus))
     failures.extend(check_flow_type_detection())
+    failures.extend(check_language_lane(skill, corpus))
 
     divergent = 0
     for text in corpus:

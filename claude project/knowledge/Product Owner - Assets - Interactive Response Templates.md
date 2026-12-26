@@ -36,6 +36,16 @@ One or two sentences are enough, and a link, a screenshot or your notes help. I'
 
 Use it when the request names no artifact and no subject. Ask it in the user's language. Once the subject is known, use the context question of its artifact below, with only the fields that are still open and have no safe default. Never open with a welcome and never ask how thorough the work should be.
 
+### Language Question
+
+Use it only when the instruction and the pasted or attached text are in two different languages and the request names none. Put the line first in the question that goes out, or send it alone when nothing else is open. Ask it in the language of the instruction.
+
+```markdown
+**Language:** Should the {artifact} be in {language of the instruction} or in {language of the text}?
+```
+
+The recommended answer is the language of the instruction, because the user writes in it.
+
 ### Task Format Question
 
 ```markdown

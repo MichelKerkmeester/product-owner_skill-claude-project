@@ -8,12 +8,12 @@ Hand-maintained local package for the Product Owner claude.ai Project. The kerne
 
 ```text
 claude project/
-|-- Custom Instructions.md        <- synthesized Project kernel v1.2.30 (routing authority, SKILL.md is not loaded in this Project)
+|-- Custom Instructions.md        <- synthesized Project kernel v1.2.31 (routing authority, SKILL.md is not loaded in this Project)
 |-- README.md                     <- upload manifest and hand-authored parity note
 |-- kernel-review.json            <- dated record of one kernel review, read by no tool
 |-- templates/                    <- Product Owner - Local - Push Targets.md, filled and uploaded per user, never shared
 |-- local/                        <- gitignored home for a filled push targets copy
-`-- knowledge/                    <- upload all 73 files as Project Knowledge
+`-- knowledge/                    <- upload all 85 files as Project Knowledge
     |-- Product Owner - System - Interactive Mode.md
     |-- Product Owner - Templates - Task Mode.md
     |-- Product Owner - Templates - Briefing Mode.md
@@ -36,6 +36,12 @@ claude project/
     |-- Product Owner - Assets - Doc Templates.md
     |-- Product Owner - Assets - Story Template.md
     |-- Product Owner - Assets - Epic Template.md
+    |-- Product Owner - Assets - Language Templates - NL.md
+    |-- Product Owner - Assets - Language Templates - DE.md
+    |-- Product Owner - Assets - Language Templates - FR.md
+    |-- Product Owner - Assets - Language Templates - ES.md
+    |-- Product Owner - Assets - Language Templates - IT.md
+    |-- Product Owner - Assets - Language Templates - PT.md
     |-- Product Owner - Assets - Flow Board Composer.md
     |-- Product Owner - Assets - Flow Board Design.md
     |-- Product Owner - Assets - Flow Templates.md
@@ -47,6 +53,12 @@ claude project/
     |-- Product Owner - Assets - Flow Templates - Gantt.md
     |-- Product Owner - Rules - Human Voice Core.md
     |-- Product Owner - Rules - Human Voice - EN.md
+    |-- Product Owner - Rules - Human Voice - NL.md
+    |-- Product Owner - Rules - Human Voice - DE.md
+    |-- Product Owner - Rules - Human Voice - FR.md
+    |-- Product Owner - Rules - Human Voice - ES.md
+    |-- Product Owner - Rules - Human Voice - IT.md
+    |-- Product Owner - Rules - Human Voice - PT.md
     |-- Product Owner - Rules - Conciseness.md
     |-- Product Owner - Rules - Conciseness - On Demand Rationale.md
     |-- Product Owner - Rules - Quality Scoring.md
@@ -63,7 +75,7 @@ claude project/
 
 ## Custom Instructions = Skill Kernel, Project-Adapted
 
-`Custom Instructions.md` v1.2.30 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.28.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
+`Custom Instructions.md` v1.2.31 is the synthesized claude.ai kernel aligned to **Product Owner Skill v1.2.29.0**. It is the routing authority for this Project because `SKILL.md` is no longer mirrored into Project Knowledge. The kernel carries the full smart-routing prose, energy-scaled quality gates, backlog WHAT/WHY boundaries, source-backed technical HOW, product and engineering Doc routing, Quick as a separate energy override, Human Voice Rules, source authority, conflict blocking, ClickUp formatting, refinement fidelity and export-equivalent delivery.
 
 CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Block**, direct resource loading becomes Project Knowledge consultation, and the response reports an export-equivalent path. Refinements keep delivery metadata outside preserved content unless equivalent metadata already exists in the source.
 
@@ -84,6 +96,12 @@ CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Bloc
 | `sk-product-owner/assets/doc-templates.md` | `Product Owner - Assets - Doc Templates.md` |
 | `sk-product-owner/assets/story-template.md` | `Product Owner - Assets - Story Template.md` |
 | `sk-product-owner/assets/epic-template.md` | `Product Owner - Assets - Epic Template.md` |
+| `sk-product-owner/assets/languages/templates-nl.md` | `Product Owner - Assets - Language Templates - NL.md` |
+| `sk-product-owner/assets/languages/templates-de.md` | `Product Owner - Assets - Language Templates - DE.md` |
+| `sk-product-owner/assets/languages/templates-fr.md` | `Product Owner - Assets - Language Templates - FR.md` |
+| `sk-product-owner/assets/languages/templates-es.md` | `Product Owner - Assets - Language Templates - ES.md` |
+| `sk-product-owner/assets/languages/templates-it.md` | `Product Owner - Assets - Language Templates - IT.md` |
+| `sk-product-owner/assets/languages/templates-pt.md` | `Product Owner - Assets - Language Templates - PT.md` |
 | `sk-create-figjam/references/flow-mode.md` | `Product Owner - Templates - Flow Mode.md` |
 | `sk-create-figjam/assets/flow-templates.md` | `Product Owner - Assets - Flow Templates.md` |
 | `sk-create-figjam/assets/compose-board.js` | `Product Owner - Assets - Flow Board Composer.md` |
@@ -121,10 +139,16 @@ CLI-only mechanics are adapted: filesystem export becomes the **Deliverable Bloc
 | `sk-product-owner/references/hvr-core.md` | `Product Owner - Rules - Human Voice Core.md` |
 | `sk-product-owner/references/conciseness.md` | `Product Owner - Rules - Conciseness.md` |
 | `sk-product-owner/references/human-voice-rules.md` | `Product Owner - Rules - Human Voice - EN.md` |
+| `sk-product-owner/references/human-voice-rules-nl.md` | `Product Owner - Rules - Human Voice - NL.md` |
+| `sk-product-owner/references/human-voice-rules-de.md` | `Product Owner - Rules - Human Voice - DE.md` |
+| `sk-product-owner/references/human-voice-rules-fr.md` | `Product Owner - Rules - Human Voice - FR.md` |
+| `sk-product-owner/references/human-voice-rules-es.md` | `Product Owner - Rules - Human Voice - ES.md` |
+| `sk-product-owner/references/human-voice-rules-it.md` | `Product Owner - Rules - Human Voice - IT.md` |
+| `sk-product-owner/references/human-voice-rules-pt.md` | `Product Owner - Rules - Human Voice - PT.md` |
 | `sk-product-owner/references/conciseness-rationale.md` | `Product Owner - Rules - Conciseness - On Demand Rationale.md` |
 | `sk-product-owner/references/quality-scoring.md` | `Product Owner - Rules - Quality Scoring.md` |
 
-Every knowledge file is hand-authored from its skill source for Project retrieval, so it carries the decision rules and examples without the skill-only mechanics. The four shared rule files under `references/` are byte copies of cards in the shared knowledge folder, and their Project counterparts are byte copies of the same cards rather than hand-written documents.
+Every knowledge file is hand-authored from its skill source for Project retrieval, so it carries the decision rules and examples without the skill-only mechanics. The four shared rule files and the six voice cards of the other languages under `references/` are byte copies of cards in the shared knowledge folder, and their Project counterparts are byte copies of the same cards rather than hand-written documents.
 
 ## Paired-Version + Checksum Table
 
@@ -149,7 +173,7 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 1. Create or open a claude.ai Project named **Product Owner**.
 2. Paste `Custom Instructions.md` into the Project custom instructions field.
 3. Remove superseded Project Knowledge uploads.
-4. Upload all 73 files in `knowledge/` with filenames unchanged (39 core files plus the 34 Examples mirrors).
+4. Upload all 85 files in `knowledge/` with filenames unchanged (51 core files plus the 34 Examples mirrors).
 5. Run the smoke matrix below.
 6. Confirm the Deliverable Block appears first and the reported path follows the create or refinement contract.
 7. To deliver to ClickUp or draw on FigJam, add the two connectors and run their checks as `../USER-GUIDE.md` sets out.
@@ -167,6 +191,9 @@ Push targets come from a private Knowledge file, `Product Owner - Local - Push T
 - `create a task to write engineering docs` stays Task and `bug report about incorrect API documentation` stays Bug.
 - Architecture, debugging, operational, legal, compliance and security subject matter may be documented from supplied or verified material; those nouns alone do not trigger refusal.
 - `doc write the api reference` routes to Doc, because the opening word names the artifact.
+- `make a ticket for the French market page of Hotel Lisboa` gives an English task and opens no language file.
+- `maak een ticket voor de lege staat van de zoekpagina` gives a Dutch task with Dutch headings. `write it in German` gives a German one.
+- An English instruction with a pasted Dutch text and no named language gets one question that asks for English or Dutch, with no draft.
 - `create a task and create a guide` has two independent natural-language artifact actions and produces one consolidated question.
 - Conflicting artifact wishes produce one consolidated question and no artifact.
 - Unresolved source authority, contradictory claims and current-versus-proposed ambiguity block Doc drafting under every energy.

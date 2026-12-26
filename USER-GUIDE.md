@@ -42,7 +42,7 @@ A Project cannot write files, so each artifact renders in the chat first, in a D
 
 1. On claude.ai, make a Project named **Product Owner**.
 2. Paste `claude project/Custom Instructions.md` into the Project's custom instructions.
-3. Remove superseded knowledge uploads, then upload all 73 files in `claude project/knowledge/` with their filenames unchanged, as `claude project/README.md` lists them.
+3. Remove superseded knowledge uploads, then upload all 85 files in `claude project/knowledge/` with their filenames unchanged, as `claude project/README.md` lists them.
 4. Start a chat and ask for a task. The reply opens with a Deliverable Block, the artifact rendered in the side panel.
 
 ### In a terminal agent

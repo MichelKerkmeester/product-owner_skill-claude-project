@@ -86,6 +86,12 @@ Every question also states the reading the input already shows and a recommended
 
 A board fact follows the same rule. Quick fills every row of the Brief in Templates - Flow Mode Section 4 from the sources and the defaults. It marks each row it inferred `assumed` with what would settle it, however many rows that is, and sends one message with the rows, the chosen type and an offer to draw unless corrected. The check, the gate and the read-back then run unchanged.
 
+### Language In A Question
+
+The Output Language rule in the Custom Instructions, Section 2 settles the language before the first question. Ask the question in the language of the user's instruction. When that rule calls for the language question, put it first in the one consolidated question, or send it alone when nothing else is open. It goes out at every energy, a quick wish included, and no draft and no language file is opened before the answer.
+
+Never ask about language when the request names one, when the instruction and the text share one or when the only sign is a brand, person, place, market or link. English is then the default for an English request.
+
 ### Two-Layer Transparency
 
 | Layer                  | Details                                                                                                                                    |

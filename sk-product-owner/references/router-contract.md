@@ -151,6 +151,15 @@ RESOURCE_MAP = {
     "ON_DEMAND": ["references/human-voice-rules.md"],
 }
 
+# The files of every output language but English. The Output Language rule in
+# ROUTER.md Section 2 settles the language before any file is read, and the
+# caller passes it in. Without one the router answers for English, so a request
+# that asks for no other language never opens a file of one.
+LANGUAGE_RESOURCES = {
+    code: [f"references/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
+    for code in ("nl", "de", "fr", "es", "it", "pt")
+}
+
 SHAPE_TEMPLATES = {
     "STORY": "assets/story-template.md",
     "EPIC": "assets/epic-template.md",
@@ -926,6 +935,7 @@ def finalize_artifact_route(
     doc_context: Optional[dict] = None,
     text: str = "",
     shape_hint: Optional[str] = None,
+    output_language: str = "en",
     **metadata,
 ) -> dict:
     for reference in RESOURCE_MAP[primary]:
@@ -936,6 +946,10 @@ def finalize_artifact_route(
     shape = resolve_shape(primary, text, shape_hint)
     if shape:
         load_if_available(SHAPE_TEMPLATES[shape], inventory, loaded, seen)
+    # A board has labels and no written template, so Flow takes the voice card alone.
+    for reference in LANGUAGE_RESOURCES.get(output_language, []):
+        if primary != "FLOW" or reference.startswith("references/"):
+            load_if_available(reference, inventory, loaded, seen)
 
     # The pair forms only on an artifact route, since a bare Flow request is the
     # diagram itself.
@@ -979,7 +993,7 @@ def finalize_artifact_route(
         })
     return result
 
-def route_product_owner_resources(user_input: str, doc_context: Optional[dict] = None):
+def route_product_owner_resources(user_input: str, doc_context: Optional[dict] = None, output_language: str = "en"):
     text = _flat(normalize_input(user_input or ""))
     inventory = discover_markdown_resources()
     loaded = []
@@ -1030,6 +1044,7 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
             doc_context,
             text,
             shape_hint=controls["shape"],
+            output_language=output_language,
         )
 
     best = score_semantic_topics(text)[0]
@@ -1049,6 +1064,7 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
             doc_context,
             text,
             confidence=best.score,
+            output_language=output_language,
         )
 
     if best.score >= CONFIDENCE_THRESHOLDS["HIGH"]:
@@ -1062,6 +1078,7 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
             doc_context,
             text,
             confidence=best.score,
+            output_language=output_language,
         )
 
     if best.score >= CONFIDENCE_THRESHOLDS["MEDIUM"]:
@@ -1076,6 +1093,7 @@ def route_product_owner_resources(user_input: str, doc_context: Optional[dict] =
             doc_context,
             text,
             confidence=best.score,
+            output_language=output_language,
         )
 
     if best.score >= CONFIDENCE_THRESHOLDS["LOW"]:
@@ -1143,6 +1161,7 @@ Resource loading levels:
 | -------------| ------------------------------------------------------------| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | ALWAYS      | Every answer                                               | Human Voice Core, Rules - Conciseness                                                                                                                                                                              |
 | CONDITIONAL | Mode matches                                               | Task Mode + Task Templates, Briefing Mode + Design Briefing Template, Bug Mode + Bug Report Template, Doc Mode + Doc Templates, Story Mode + one of Story Template or Epic Template, Interactive Mode + Interactive Response Templates |
+| LANGUAGE    | The artifact is in another language than English | Human Voice card and Language Templates of that one language. Flow takes the card alone, Interactive takes neither |
 | ON_DEMAND   | Missing fact, source-preservation check or template detail | Rules - Human Voice EN for a borderline term. One reference or asset for the gap, and at most one worked example per mode, never a bulk folder read                                                                |
 
 Smart routing matrix:

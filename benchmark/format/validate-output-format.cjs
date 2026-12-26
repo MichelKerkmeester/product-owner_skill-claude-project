@@ -44,16 +44,22 @@ function markdownFiles(directory) {
   });
 }
 
-// The four shared rule files are regular-file copies of cards governed once at
-// the shared knowledge hub, carried as copies so this system works as its own
-// repository. The walk leaves all four out, and the two always-loaded cards are
+// The four shared rule files and the voice card of each other language are
+// regular-file copies of cards governed once at the shared knowledge hub,
+// carried as copies so this system works as its own repository. The language
+// cards follow the punctuation of their own language, which these English
+// checks would misread. The walk leaves them all out, and the two always-loaded cards are
 // named here explicitly instead. They are the strictest-enforced files in the
 // system and the ones the whole fleet reads, so dropping either from the lint
 // would remove the check exactly where it matters most.
 const sharedCopies = new Set(
-  ['conciseness-rationale.md', 'conciseness.md', 'human-voice-rules.md', 'hvr-core.md'].map((name) =>
-    path.join(skillRoot, 'references', name),
-  ),
+  [
+    'conciseness-rationale.md',
+    'conciseness.md',
+    'human-voice-rules.md',
+    'hvr-core.md',
+    ...['nl', 'de', 'fr', 'es', 'it', 'pt'].map((code) => `human-voice-rules-${code}.md`),
+  ].map((name) => path.join(skillRoot, 'references', name)),
 );
 const sourceFiles = [
   path.join(systemRoot, 'AGENTS.md'),

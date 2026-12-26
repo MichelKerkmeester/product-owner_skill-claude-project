@@ -24,8 +24,11 @@ testing remains mandatory.
 - `flow_types.json`, the phrasings the FigJam packet's type detector is held to
 - `differential_corpus.json`, the differential inputs grouped by what each
   group exists to exercise. Fixture inputs are added automatically
-- `run_fixtures.sh`, the gate runner. It runs both checks and exits 0 only
-  when both pass
+- `../language/language_switch.py`, the test script of the Output Language rule,
+  with its requests in `../language/fixtures.json`. Every writer keeps the same
+  copy. `route_contract.py` takes the settled language from it
+- `run_fixtures.sh`, the gate runner. It runs all three checks and exits 0 only
+  when all three pass
 
 ---
 

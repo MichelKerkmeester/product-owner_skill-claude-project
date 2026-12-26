@@ -22,6 +22,7 @@ Each file is a workflow or rule set the router loads for a request.
 | `interactive-mode.md` | The conversation flow for guidance |
 | `routing.md`, `router-contract.md` | How a request reaches its mode |
 | `hvr-core.md`, `human-voice-rules.md` | The Human Voice rules |
+| `human-voice-rules-nl.md` and five more, one per language | The Human Voice rules for an artifact in that language |
 | `conciseness.md`, `conciseness-rationale.md` | What to cut and why |
 | `quality-scoring.md` | The quality rubric behind the blocking floors |
 

@@ -45,6 +45,10 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "language"))
+
+from language_switch import output_language  # noqa: E402  (needs the language folder on the path first)
+
 # ───────────────────────────────────────────────────────────────
 # 1. NORMALIZATION AND PHRASE MACHINERY (WORD-BOUNDARY MATCHES ONLY)
 # ───────────────────────────────────────────────────────────────
@@ -834,6 +838,14 @@ SHAPE_TEMPLATES: Dict[str, str] = {
     "EPIC": "assets/epic-template.md",
 }
 
+# The files of every output language but English, loaded beside the routed lane
+# once the shared language rule settles on one. English has no entry, so an
+# English request can never open a file of another language.
+LANGUAGE_RESOURCES: Dict[str, List[str]] = {
+    code: [f"references/human-voice-rules-{code}.md", f"assets/languages/templates-{code}.md"]
+    for code in ("nl", "de", "fr", "es", "it", "pt")
+}
+
 # One consolidated intake question governs every ambiguous or conflicting
 # turn: the router asks once, then waits, and never guesses the artifact.
 DISAMBIGUATION_CHECKLIST = [
@@ -890,18 +902,23 @@ def guard_resources(names: List[str], inventory: Set[str]) -> List[str]:
     return kept
 
 
-def conditional_for(intent: str, shape: Optional[str]) -> List[str]:
-    """The routed lane: one mode reference, plus one scaffold on the Story lane."""
+def conditional_for(intent: str, shape: Optional[str], language: str = "en") -> List[str]:
+    """The routed lane: one mode reference, one scaffold on the Story lane and the files of the language."""
     lane = list(RESOURCE_MAP.get(intent, []))
     if intent == "STORY" and shape in SHAPE_TEMPLATES:
         lane.append(SHAPE_TEMPLATES[shape])
+    # A question produces no artifact yet, so it opens no language file. A board
+    # has labels and no written template, so Flow takes the voice card alone.
+    if intent != "INTERACTIVE":
+        lane += [name for name in LANGUAGE_RESOURCES.get(language, [])
+                 if intent != "FLOW" or name.startswith("references/")]
     return lane
 
 
-def resources_for(intent: str, shape: Optional[str] = None) -> List[str]:
+def resources_for(intent: str, shape: Optional[str] = None, language: str = "en") -> List[str]:
     """Return the guarded resource list for a route and shape."""
     inventory = discover_resource_inventory()
-    return guard_resources(list(ALWAYS) + conditional_for(intent, shape), inventory)
+    return guard_resources(list(ALWAYS) + conditional_for(intent, shape, language), inventory)
 
 
 def on_demand_for(intent: str, shape: Optional[str] = None) -> List[str]:
@@ -1070,7 +1087,7 @@ def score_semantic_topics(text: str) -> Tuple[str, float, str]:
 
 def _route(intent: str, energy: str, source: str, confidence: Optional[float],
            needs_disambiguation: bool, text: str = "",
-           shape_hint: Optional[str] = None) -> Dict[str, Any]:
+           shape_hint: Optional[str] = None, language: str = "en") -> Dict[str, Any]:
     """Build one route object with its shape and any paired FigJam output."""
     shape = resolve_shape(intent, text, shape_hint)
     # The paired output rides on the route instead of the intent, so the
@@ -1084,14 +1101,15 @@ def _route(intent: str, energy: str, source: str, confidence: Optional[float],
         "shape": shape,
         "confidence": confidence,
         "needs_disambiguation": needs_disambiguation,
-        "resources": resources_for(intent, shape),
+        "resources": resources_for(intent, shape, language),
         "on_demand": on_demand_for(intent, shape),
         "then": "FLOW" if second_output else None,
     }
 
 
-def route_request(text: str) -> Dict[str, Any]:
-    """Return the route object for a request text."""
+def route_request(text: str, language: Optional[str] = None) -> Dict[str, Any]:
+    """Return the route object for one request, in the given language or the one the shared rule settles."""
+    language = language or output_language(text or "")
     normalized = _flat(normalize_input(text or ""))
     energy = detect_energy(normalized)
 
@@ -1114,7 +1132,7 @@ def route_request(text: str) -> Dict[str, Any]:
     if named:
         intent = next(iter(named))
         source = "explicit" if explicit is not None else "framing"
-        return _route(intent, energy, source, None, False, normalized, shape_hint)
+        return _route(intent, energy, source, None, False, normalized, shape_hint, language)
 
     _, score, intent = score_semantic_topics(normalized)
 
@@ -1125,11 +1143,11 @@ def route_request(text: str) -> Dict[str, Any]:
     # fallback.
     if energy == "QUICK":
         if score >= CONFIDENCE_THRESHOLDS["LOW"]:
-            return _route(intent, energy, "semantic", score, False, normalized)
-        return _route("TASK", energy, "quick-fallback", score, False, normalized)
+            return _route(intent, energy, "semantic", score, False, normalized, language=language)
+        return _route("TASK", energy, "quick-fallback", score, False, normalized, language=language)
 
     if score >= CONFIDENCE_THRESHOLDS["MEDIUM"]:
-        return _route(intent, energy, "semantic", score, False, normalized)
+        return _route(intent, energy, "semantic", score, False, normalized, language=language)
     return _route("INTERACTIVE", energy, "fallback", score, True, normalized)
 
 

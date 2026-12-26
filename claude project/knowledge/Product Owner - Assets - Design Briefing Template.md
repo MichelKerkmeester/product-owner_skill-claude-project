@@ -12,7 +12,7 @@ Provides a reusable markdown scaffold for briefing the Product Design team on wh
 
 ### Usage
 
-Use this scaffold with the Briefing Mode document, which holds the wider briefing rules. Title the briefing by the title rule in the Custom Instructions Rules section. Copy the template, remove optional sections that do not apply and keep the section headings, audience lines and facet labels as written. Do not end a newly authored or rewritten bullet item with a full stop.
+Use this scaffold with the Briefing Mode document, which holds the wider briefing rules. Title the briefing by the title rule in the Custom Instructions Rules section. Copy the template, remove optional sections that do not apply and keep the section headings, audience lines and facet labels as written, or in the form the language file gives when the briefing is in another language. Do not end a newly authored or rewritten bullet item with a full stop.
 
 ---
 
@@ -99,7 +99,7 @@ Three worked examples instantiate this scaffold:
 - Requirements and Deliverables use `- []`. Every other list uses `*   `
 - Spacing: one blank line separates every section, audience and facet. A `##   ` spacer line goes directly below the last line of Suggested solution and the last line above Dev Handover, so the three H2 sections read apart in ClickUp
 - A `* * *` divider sits directly under every heading and nowhere else, and never under a `##   ` spacer. A paragraph directly above `* * *` imports into ClickUp as a heading
-- The section headings, the ALL-CAPS audience lines and the Title Case facet labels are this shape's own labels. The briefing keeps them as written, and a heading case rule in another shape does not rename them. Human Voice Rules sentence case covers every other heading and label in the briefing
+- The section headings, the ALL-CAPS audience lines and the Title Case facet labels are this shape's own labels. The briefing keeps them as written, or in the form the language file gives when it is in another language, and a heading case rule in another shape does not rename them. Human Voice Rules sentence case covers every other heading and label in the briefing
 - Write no markdown tables. A numbered title, if one is ever needed, is written `1\. **{Title}**`
 - Wrap every file name and every component or layer name in backticks, such as `Form | Location`, so ClickUp does not auto-link a file name and the name reads as a literal
 - Pushed to ClickUp, each `- []` is sent as `- [ ]` so it imports as a checkbox. The export keeps `- []`

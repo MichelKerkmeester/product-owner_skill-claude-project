@@ -25,6 +25,7 @@ Each artifact the skill writes starts from a template here.
 | `design-briefing-template.md` | Design briefings for the Product Design team |
 | `doc-templates.md` | Guides, catalogs, behavior references and proposals |
 | `interactive-response-templates.md` | Intake questions and the delivery reply |
+| `languages/` | Headings, labels and one example per kind in Dutch, German, French, Spanish, Italian and Portuguese, one file per language |
 | `examples/` | Worked examples per artifact kind |
 
 ---

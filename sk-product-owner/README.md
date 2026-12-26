@@ -10,7 +10,7 @@ trigger_phrases:
   - "write a PRD"
   - "write a user story"
   - "write an epic"
-version: 1.2.28.0
+version: 1.2.29.0
 ---
 
 # sk-product-owner
@@ -93,6 +93,17 @@ need acceptance criteria for the new filter panel
 ```
 
 The system works out the rest from what you wrote and asks one question when the answer would change the result. An artifact named in plain words wins over keyword scoring. Requests route by artifact framing: "create a task to document X" is a task, "document bug behavior" is a document. Two conflicting artifact wishes trigger one consolidated question instead of a guess.
+
+### Which Language You Get
+
+An artifact is written in English unless you ask for something else:
+
+- A language you name always wins, such as "in German" or "a French bug report"
+- A request you write in Dutch gives a Dutch artifact, and the same goes for German, French, Spanish, Italian and Portuguese
+- An instruction and a pasted text in two different languages get one question first, a quick wish included
+- A brand, city, market or link never switches the language
+
+The full rule is in `ROUTER.md` Section 2, Output Language.
 
 ### Precedence, By Example
 

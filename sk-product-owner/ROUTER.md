@@ -35,6 +35,29 @@ The router answers one question: given a request, which packet-local resources l
 
 `references/routing.md` is detail-only and is not a runtime lane. This router and the router contract carry the resources and executable rules used on each route. Read `routing.md` for routing maintenance or when the thresholds, topic table or Story shape rules need explanation.
 
+### Output Language
+
+English is the default. Settle the language of the artifact once, before any language file is opened, by the first of these that applies:
+
+1. **A language the user names for the output**, such as "in German", "a French headline" or "make it Dutch". The last one named wins, "not in German" names none and two joined by "and" give one version each
+2. **An instruction and a pasted or attached text in two different languages, with none named:** ask which of the two the artifact should be in, together with any other open question, and write nothing before the answer
+3. **The language the request is written in**
+4. **English**
+
+- Nothing else switches the language: not a brand, person, city, country, market, link, linked page, hashtag, short quote or single foreign word. "For the French market" stays English
+- A language that is the subject of the work names no output, such as "a ticket to translate the app to German", "the Dutch login page" or "an English course". When a sentence can mean both, such as "write the German headline", ask
+- A pasted text counts from one full sentence. A text sent alone is the request, so its own language counts
+- A request that only scores or checks a text asks nothing about language and reports in the language of the instruction. It opens the voice card of the language the text is in
+- A follow-up keeps the language of the work until the user names another
+- Questions and remarks outside the artifact use the language of the user's instruction. "Answer me in English" changes only those
+- No answer, or "your choice", takes the language of the instruction
+- The languages are English, Dutch, German, French, Spanish, Italian and European Portuguese. For another one, say so and ask which of these to use
+- An English artifact opens no language file. Another language opens only its own files
+- This question joins the one consolidated question, and a quick wish asks it too
+- Another language opens `references/human-voice-rules-{code}.md` and `assets/languages/templates-{code}.md` beside the routed pair, with `nl`, `de`, `fr`, `es`, `it` or `pt` as the code. A Flow board takes the voice card alone and a question takes neither. `../claude project/local/Product Owner - Local - Names and Terms.md` holds the app terms when that file exists
+- The language file gives the headings and labels, so a rule that keeps a heading as written means its form in that language. Titles take the sentence case of that language
+- The self-scan line keeps its English form and counts the hard blockers of that voice card too
+
 ---
 
 ## 3. MACHINE ROUTER
@@ -71,4 +94,5 @@ Resources are discovered recursively by `discover_markdown_resources` from `refe
 | --- | --- |
 | ALWAYS | The router's ALWAYS lane loads `references/hvr-core.md` and `references/conciseness.md`. The hub `../SKILL.md` and `../ROUTER.md` and this file are already in context when this packet is chosen, and Section 3 of `assets/interactive-response-templates.md` is read before the first reply |
 | CONDITIONAL | One routed pair, never more, then the Flow lane when the route carries `then: "FLOW"`. Task loads `references/task-mode.md` with `assets/task-templates.md`. Briefing loads `references/briefing-mode.md` with `assets/design-briefing-template.md`. Bug loads `references/bug-mode.md` with `assets/bug-report-template.md`. Doc loads `references/doc-mode.md` with `assets/doc-templates.md`. Story loads `references/story-mode.md` with the one scaffold its shape resolved: `assets/story-template.md` or `assets/epic-template.md`, never both. A single Flow route follows the Section 2 handoff to [`../sk-create-figjam/SKILL.md`](../sk-create-figjam/SKILL.md), which loads its own pair beside the two ALWAYS cards. Interactive loads `references/interactive-mode.md` with `assets/interactive-response-templates.md` |
+| LANGUAGE | Only when the Output Language rule in Section 2 settles on another language than English, and beside the routed pair: `references/human-voice-rules-{code}.md` and `assets/languages/templates-{code}.md` for that one language (`nl`, `de`, `fr`, `es`, `it` or `pt`). A Flow route takes the voice card alone, an Interactive route takes neither and an English artifact opens none |
 | ON_DEMAND | `references/human-voice-rules.md` for a borderline voice call or a scored pass. `references/quality-scoring.md` for a borderline quality dimension. One reference or asset for a missing fact or template detail. At most one worked example from `assets/examples/<mode>/`, never a bulk folder read |
