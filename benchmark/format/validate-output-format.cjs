@@ -379,16 +379,26 @@ const SEMANTIC_CONNECTIVES = [
   // The French `car` stays out because it is also the English noun.
   'parce que', 'puisque', 'donc', 'mais', 'pourtant', 'cependant', 'alors', 'ensuite',
   'tandis que', 'afin de', 'quand', 'lorsque', 'si', 'pour que', 'avant de', 'bien que',
+  // The Spanish, Italian and Portuguese words, each listed once where two of the
+  // languages share it. The Italian `ma` and `se` stay out because they are also
+  // a French possessive and a Spanish pronoun, and `perché` stays out because the
+  // word boundary below cannot close on its accented last letter.
+  'porque', 'pero', 'aunque', 'cuando', 'mientras', 'antes de', 'hasta que', 'para que',
+  'por eso', 'en vez de',
+  'quindi', 'anche se', 'quando', 'mentre', 'prima di', 'invece di', 'appena',
+  'mas', 'embora', 'enquanto', 'depois de', 'por isso', 'em vez de', 'assim que',
 ];
 
-// Articles in the four deal languages, for the same reason. The fences are
+// Articles in the seven deal languages, for the same reason. The fences are
 // Unicode letters rather than the ASCII word boundary, which treats an accented
 // letter as a break and so counted the tail of rôle or modèle as the article le.
 // The French elided article takes no closing fence, so l'été still counts. The
 // French du stays out because it is also the German pronoun, and counting it
-// would inflate a German deal's article total.
+// would inflate a German deal's article total. For the same reason the Spanish
+// los and las, the Italian il and lo and the Portuguese os and as stay out,
+// because each is another word in German, Dutch, French or English.
 const ARTICLE_PATTERN =
-  /(?<![\p{L}\p{N}_])(?:the|a|an|de|het|een|der|die|das|dem|den|des|ein|eine|einen|einem|einer|eines|le|la|les|un|une)(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])[ld]'/gu;
+  /(?<![\p{L}\p{N}_])(?:the|a|an|de|het|een|der|die|das|dem|den|des|ein|eine|einen|einem|einer|eines|le|la|les|un|une|el|una|unos|unas|gli|uno|um|uma|o)(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])(?:[ld]|un)'/gu;
 
 const contentWords = (text) =>
   text
@@ -800,7 +810,7 @@ function statesListingDeal(texts) {
   if (texts.some((text) => DEAL_H1_SECTION.test(text))) return true;
   return texts.some((text) => DEAL_VALUE_LINE.test(text) || DEAL_LISTING_LABEL.test(text));
 }
-const DEAL_LISTING_LABEL = /^(?:What you receive|Wat je ontvangt|Das erhältst du|Ce que tu reçois|Perfect for|Perfect voor|Perfekt für|Parfait pour)$/;
+const DEAL_LISTING_LABEL = /^(?:What you receive|Wat je ontvangt|Das erhältst du|Ce que tu reçois|Lo que recibes|Cosa ricevi|O que recebes|Perfect for|Perfect voor|Perfekt für|Parfait pour)$/;
 const CREATOR_FIT_LABEL = '**Perfect for:**';
 const CREATOR_FIT_LABEL_SHAPE = /^\*\*[A-Za-z][A-Za-z' ]*? for:\*\*$/;
 // The creator-fit lead names the creator, not the deal. The deal Standards allow
@@ -839,7 +849,7 @@ const DEAL_BULLET = /^[-*+]\s+\S/;
 const DEAL_VARIATION_LABEL = /\*\*Most (?:valuable|authentic|concise)\*\*/;
 const DEAL_NUMBERED_ITEM = /^\d+[.)]\s+\S/;
 const DEAL_HEADING = /^#{1,6}\s+\S/;
-const DEAL_VALUE_LINE = /^-\s*(?:Total value|Totale waarde|Gesamtwert|Valeur totale)\s*:/;
+const DEAL_VALUE_LINE = /^-\s*(?:Total value|Totale waarde|Gesamtwert|Valeur totale|Valor total|Valore totale)\s*:/;
 const DEAL_CONTENT_IDEAS = /Content ?ideas|Contentideeën|Content-Ideen|Idées de contenu/i;
 // A hashtag line is nothing but tags, which is what tells it apart from a heading:
 // there the `#` is followed by a space.
@@ -859,7 +869,7 @@ const DEAL_CTA_OBLIGATION_FLOOR = 2;
 // A market tag such as `(BE/FR)` may follow the closing emoji, so it comes off
 // before the emoji and the length are read.
 const DEAL_MARKET_TAG = /\s*\((?:[A-Z]{2})(?:\/[A-Z]{2})*\)\s*$/;
-const DEAL_TITLE_AMOUNT = /[€$£]\s?\d|\bEUR\s?\d|\d[\d.,]*\s?(?:€|euros?\b|eur\b)|\bt\.w\.v\.|\bim Wert von\b|\b(?:d'|pour )une valeur de\b/i;
+const DEAL_TITLE_AMOUNT = /[€$£]\s?\d|\bEUR\s?\d|\d[\d.,]*\s?(?:€|euros?\b|eur\b)|\bt\.w\.v\.|\bim Wert von\b|\b(?:d'|pour )une valeur de\b|\bpor valor de\b|\b(?:del|dal) valore di\b|\bno valor de\b/i;
 // A flag is a pair of regional indicators, which the pictograph range also
 // covers, so the title's no-flag rule reads them on their own.
 const DEAL_TITLE_FLAG = /[\u{1F1E6}-\u{1F1FF}]/u;
@@ -867,9 +877,9 @@ const DEAL_TITLE_FLAG = /[\u{1F1E6}-\u{1F1FF}]/u;
 // H1 repeats option 1, and a title may open on one emoji, close on one, do both
 // or carry none, so long as the options do not all share one pattern.
 const DEAL_TITLE_OPTIONS_FROM = [0, 121];
-const DEAL_TITLE_OPTIONS_HEADING = /^###\s+(?:Title options|Titelopties|Titeloptionen|Propositions de titre)\s*$/;
+const DEAL_TITLE_OPTIONS_HEADING = /^###\s+(?:Title options|Titelopties|Titeloptionen|Propositions de titre|Opciones de título|Opzioni di titolo|Opções de título)\s*$/;
 const DEAL_TITLE_OPTION_ITEM = /^\d+[.)]\s+(\S.*?)\s*$/;
-const DEAL_CARD_HEADING = /^###\s+(?:Company info|Bedrijfsgegevens|Unternehmensangaben|Infos entreprise)\s*$/;
+const DEAL_CARD_HEADING = /^###\s+(?:Company info|Bedrijfsgegevens|Unternehmensangaben|Infos entreprise|Datos de la empresa|Dati dell'azienda|Dados da empresa)\s*$/;
 const DEAL_TITLE_OPTION_FLOOR = 5;
 // From export template v0.122 the team dropped the creator-fit block from About
 // and the Content ideas section from the reply, so About ends on the value line
