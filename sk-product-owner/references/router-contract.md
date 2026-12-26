@@ -947,9 +947,12 @@ def finalize_artifact_route(
     if shape:
         load_if_available(SHAPE_TEMPLATES[shape], inventory, loaded, seen)
     # A board has labels and no written template, so Flow takes the voice card alone.
-    for reference in LANGUAGE_RESOURCES.get(output_language, []):
-        if primary != "FLOW" or reference.startswith("references/"):
-            load_if_available(reference, inventory, loaded, seen)
+    # A blocked Doc asks its question first, so it opens no language file yet.
+    gate = evaluate_doc_context(doc_context) if primary == "DOC" else {"status": "READY"}
+    if gate["status"] != "BLOCKED":
+        for reference in LANGUAGE_RESOURCES.get(output_language, []):
+            if primary != "FLOW" or reference.startswith("references/"):
+                load_if_available(reference, inventory, loaded, seen)
 
     # The pair forms only on an artifact route, since a bare Flow request is the
     # diagram itself.
@@ -966,7 +969,6 @@ def finalize_artifact_route(
     if primary != "DOC":
         return result
 
-    gate = evaluate_doc_context(doc_context)
     result.update({"doc_gate": gate["status"], "draft_allowed": gate["draft_allowed"]})
     if gate["status"] == "PENDING":
         result["next"] = gate["next"]
@@ -1132,7 +1134,7 @@ Phase detection order:
 
 1. Normalize the request. Read quick or fast wording as energy only, never as intent.
 2. Detect subtask wording before the bare task noun. Both give Task intent, the first with child-task scope.
-3. Collect every artifact the request plainly names, in English or Dutch, instead of stopping at the first match. A denied artifact does not count. More than one different artifact is a conflict routed to one consolidated question. A Story noun and an Epic noun never conflict, since both select Story Mode and differ only in the one scaffold they consult. `routing.md` Section 1 lists the wordings.
+3. Collect every artifact the request plainly names, in any of the seven languages, instead of stopping at the first match. A denied artifact does not count. More than one different artifact is a conflict routed to one consolidated question. A Story noun and an Epic noun never conflict, since both select Story Mode and differ only in the one scaffold they consult. `routing.md` Section 1 lists the wordings.
 4. With exactly one artifact named, it wins over topic scoring. A quick wish beside it, before or after, changes the energy and never the artifact.
 5. With none named, detect artifact framing ("write a task/briefing/bug/PRD/doc ..."). Framing beats subject nouns and semantic scores, and more than one framing match is also a conflict. "Create a task to document X" is Task, "bug report about documentation" is Bug, and "document bug behavior" is Doc. A clear write/create/draft request whose object is documentation, docs, a document, guide, reference, catalog, runbook, proposal, recommendation or decision record routes to Doc regardless of subject modifiers (developer, API, endpoint, deployment, debugging, SDK, CLI, integration, infrastructure or service). Explicit Task or Bug framing still wins. "Recommend/select/choose/compare/analyze ... and document it" is a Doc proposal or recommendation. The "refine/update/edit" form plus a typed or titled document is a Doc refinement. A FigJam board named beside another artifact's framing is that artifact's subject, so "add a task to update the figjam board" is Task and "log a bug in the figjam board" is Bug. A FigJam output verb, a request to add notes to or update a FigJam board and a figma.com/board link are Flow framing, which any other artifact framing outranks.
 6. Apply the UI-refinement Task override only after plain naming and framing are checked: UI feedback and polish route to Task Mode even when "fix" or "broken" co-occurs with feedback language, because Bug Mode is reserved for unexpected system behavior.

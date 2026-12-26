@@ -10,7 +10,7 @@ trigger_phrases:
   - "write a PRD"
   - "write a user story"
   - "write an epic"
-version: 1.2.29.0
+version: 1.2.30.0
 ---
 
 # sk-product-owner
@@ -460,7 +460,7 @@ Those twenty-five use invented products (Driftboard, Ledgerly, Ordly, Prism, Fie
 
 ## 8. DUAL PACKAGING
 
-This folder is authoritative. A second packaging lives in `../claude project/` for upload to a claude.ai Project: `Custom Instructions.md` is a hand-synthesized kernel carrying the full router and rules, and is the routing authority in that Project because `SKILL.md` itself is not mirrored there. `knowledge/` holds seventy-three documents: seventy-two drawn from `references/` and `assets/` here and in `../sk-create-figjam/` and one from `../USER-GUIDE.md`. Nothing regenerates them. The AI System Sync Compiler is retired, no manifest, lock file or checksum ledger is kept, and every knowledge document is written by hand under the manual parity method. The four shared rule files under `references/` (`hvr-core.md`, `conciseness.md`, `conciseness-rationale.md` and `human-voice-rules.md`) are regular-file copies of cards in `z — Knowledge/`, carried as copies so this system also works as its own repository. Their Project mirrors are byte copies of the same cards, and the parity gate holds both to the cards byte for byte, so neither can fork from the shared source. `../SYNC.md` holds that parity note and the method.
+This folder is authoritative. A second packaging lives in `../claude project/` for upload to a claude.ai Project: `Custom Instructions.md` is a hand-synthesized kernel carrying the full router and rules, and is the routing authority in that Project because `SKILL.md` itself is not mirrored there. `knowledge/` holds 85 documents: 84 drawn from `references/` and `assets/` here and in `../sk-create-figjam/` and one from `../USER-GUIDE.md`. Nothing regenerates them. The AI System Sync Compiler is retired, no manifest, lock file or checksum ledger is kept, and every knowledge document is written by hand under the manual parity method. The four shared rule files under `references/` (`hvr-core.md`, `conciseness.md`, `conciseness-rationale.md` and `human-voice-rules.md`) and the six voice cards of the other languages (`human-voice-rules-nl.md` and the ones for `de`, `fr`, `es`, `it` and `pt`) are regular-file copies of cards in `z — Knowledge/`, carried as copies so this system also works as its own repository. Their Project mirrors are byte copies of the same cards, and the parity gate holds both to the cards byte for byte, so neither can fork from the shared source. `../SYNC.md` holds that parity note and the method.
 
 ---
 

@@ -96,7 +96,8 @@ and the schema rejects it on a route that produces no artifact.
 
 ## 5. DECISION RULES (DURABLE RATIONALE)
 
-- **Plain words**: requests arrive as plain sentences, in English or Dutch.
+- **Plain words**: requests arrive as plain sentences, in any of the seven
+  languages.
   A plainly named artifact ("make a ticket", "log a bug", "a subtask of",
   "draw the flow") wins over word-boundary keyword scoring. A habit-typed
   leading token reads as the plain word it names and a one-letter token is

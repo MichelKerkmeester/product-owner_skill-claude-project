@@ -994,6 +994,12 @@ def check_language_lane(skill: types.ModuleType, corpus: List[str]) -> List[str]
                                if field != "resources" and route[field] != english[field])
                 if moved:
                     failures.append(f"language lane: {code} moves {moved} for {text!r} in the {label}")
+    # A Doc whose facts are missing becomes a question, and a question opens no language file.
+    for code in rc.LANGUAGE_RESOURCES:
+        blocked = skill.route_product_owner_resources("write a runbook for the login service", {}, code)
+        opened = sorted(every & set(blocked["resources"]))
+        if blocked.get("doc_gate") != "BLOCKED" or opened:
+            failures.append(f"language lane: a blocked Doc in {code} has gate {blocked.get('doc_gate')} and opens {opened}")
     return failures
 
 
