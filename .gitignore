@@ -67,3 +67,15 @@ mcp-code-mode/mcp-server/dist/
 /specs/personal/z_archive/*
 !/specs/personal/z_archive/.gitkeep
 !/specs/personal/z_archive/README.md
+
+# Local links to the Skilled agent tooling on this machine, never part of the repository
+# The one command this repository publishes stays tracked
+/.claude/*
+!/.claude/commands/
+/.claude/commands/*
+!/.claude/commands/vendor-update.md
+/.codex
+/.opencode
+/.pi
+/.skilled
+/.vibe
