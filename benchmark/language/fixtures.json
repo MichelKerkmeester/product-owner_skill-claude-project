@@ -723,7 +723,7 @@
    "reason": "differs"
   },
   {
-   "input": "Turn this into a barter deal:\nWij verkopen verzorgingspakketten en sturen deze naar jouw huis. Het pakket is €40 waard en je ontvangt een serum voor de nacht.",
+   "input": "Turn this into a product deal:\nWij verkopen verzorgingspakketten en sturen deze naar jouw huis. Het pakket is €40 waard en je ontvangt een serum voor de nacht.",
    "expect": "ask"
   },
   {
